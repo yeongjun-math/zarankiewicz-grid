@@ -4,7 +4,10 @@ For every integer `q ≥ 7`, this package proves the degree criterion and unique
 
 The [scope guide](SCOPE.md) gives the hypotheses, declarations and dependencies. At the boundary, exactly one construction type applies. Only the deletion type admits a regular completion, and that completion is unique on the given labels. The classification allows different witnesses for the same type.
 
-**Lean source** · `2c283e49698f8302c980db6e7ebd88533f0ed4da`  
+**Public proof sources** · [Entry point](Grid.lean) · [Modules](Grid) · [Checksums](SHA256SUMS)
+
+The proof sources came from commit `2c283e49698f8302c980db6e7ebd88533f0ed4da` in the private development repository. All files needed to identify the packaged sources are listed in the checksums above.
+
 **Companion to** · Yeongjun Kim, *Completion, Stability, and Supersaturation in the Zarankiewicz Problem and Finite Projective Planes*, version 2.0.0.
 
 The [entry point](Grid.lean) has 18 public imports and reaches all 114 Grid modules. Choose one import according to the result you need.

@@ -16,7 +16,7 @@ These entries identify working versions. No public release date, repository tag 
 
 - The [contribution statement](paper/back.tex#L134-L161) and the README describe the author’s research design, AI contributions and verification limits. For integers q ≥ 7 the Lean proofs include the full classification in Theorem 5.8 and Yan’s Conjecture 9.3. The ordered degree spreads, minimum and equality cases in Corollary 7.9 remain unformalized.
 - The [license schedule](LICENSE.md) and three legal texts accompany the full distribution and section exports.
-- The Lean companion tracks source `2c283e4`. The [scope guide](lean/SCOPE.md) distinguishes unique types from construction witnesses and traces the dependencies on Davies’s Theorems 1–3. The [replay instructions](lean/README.md#replay-from-an-extracted-copy) cover 157 kernel modules, 92 examples and 41 dependency checks.
+- The [Lean companion](lean/README.md) includes the proof sources from private development commit `2c283e4`. The [scope guide](lean/SCOPE.md) distinguishes unique types from construction witnesses and traces the dependencies on Davies’s Theorems 1–3. The [replay instructions](lean/README.md#replay-from-an-extracted-copy) cover 157 kernel modules, 92 examples and 41 dependency checks.
 
 ### Reading and checking this copy
 

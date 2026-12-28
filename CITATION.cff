@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "Review copy. Software is Apache-2.0, report CC BY 4.0, original certificates CC0 1.0. See LICENSE.md. Cite the manuscript version and statement numbers. For calculations, also give the module and command."
 type: software
+repository-code: "https://github.com/yeongjun-math/zarankiewicz-grid"
 license: Apache-2.0
 title: "Computational materials for Completion, Stability, and Supersaturation in the Zarankiewicz Problem and Finite Projective Planes"
 version: "2.0.0"
@@ -17,6 +18,7 @@ keywords:
   - computational certificates
 preferred-citation:
   type: report
+  url: "https://github.com/yeongjun-math/zarankiewicz-grid/blob/8b15d962b9ceb0b7f2a722a904df1ac452cf044c/results/grid-research-report-v2.pdf"
   license: CC-BY-4.0
   title: "Completion, Stability, and Supersaturation in the Zarankiewicz Problem and Finite Projective Planes"
   authors:

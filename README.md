@@ -12,9 +12,9 @@ When does a rectangle-free board near the extremal size determine its own regula
 
 Let $q\ge 7$ be an integer, $n=q^2+q+2$ and $P=(q+1)(q^2+q+1)$. Write $z(n)$ for the maximum number of marks on a rectangle-free $n\times n$ board.
 
-- **Completion and classification.** Every such board with at least $P+4$ marks has a unique regular completion of degree $q+1$. At exactly $P+3$ marks, [Theorem 5.8](paper/sections/Core.tex#L263-L280) classifies all boards into three families. Only one family admits a regular completion.
+- **Completion and classification.** Every such board with at least $P+4$ marks has a unique regular completion of degree $q+1$. For $q\ge 7$, the cited literature gives no example with that many marks. At exactly $P+3$ marks, [Theorem 5.8](paper/sections/Core.tex#L263-L280) classifies all boards into three families. Only one family admits a regular completion.
 - **Exact maximum.** For every prime power $q\ge 7$, except possibly when $q$ itself is a prime of the form $4s^2+1$ for some integer $s$, [Section 7](paper/sections/Ext.tex) gives $z(n)=P+3$. The case $q=8$ uses an [external computation](paper/sections/Ext.tex#L240-L258).
-- **Yan’s Conjecture 9.3.** The [proof following Theorem 5.1](paper/sections/Core.tex#L53-L62) establishes the conjecture for every integer $q\ge 7$. The interval is empty at order 4. Orders 5 and 6 follow from [Yan’s computations](#related-work).
+- **Yan’s Conjecture 9.3.** The [proof following Theorem 5.1](paper/sections/Core.tex#L53-L62) establishes the conjecture for every integer $q\ge 7$. The interval is empty at order 4. Order 5 follows from [Yan’s exact value](https://doi.org/10.5281/zenodo.23292104) $z(32)=189$, and order 6 from [Yan’s bound](https://doi.org/10.5281/zenodo.23396899) $z(44)\le 303$.
 
 ## A degree test for completion
 
@@ -50,7 +50,7 @@ The [literature discussion](paper/sections/Ext.tex#L361-L380) credits Bognár (2
 
 ## Other questions and limits
 
-- **Extremal size.** [Theorem 7.4](paper/sections/Ext.tex#L131-L183) gives the determinant argument. The formula covers higher powers of primes of the form $4s^2+1$. For $q=8$, [the proof](paper/sections/Ext.tex#L240-L258) uses the external computation in [Adriaensen, Bamberg and Williford, Theorem 2.8](https://arxiv.org/abs/2611.17855v1). [Yan (11 October 2026), Theorem 1.2](https://doi.org/10.5281/zenodo.23292090) gives $z(58)=459$, $z(74)=660$ and $z(92)=913$. At order twelve, $z(158)=2044$ is equivalent to the existence of a projective plane of order twelve.
+- **Extremal size.** For prime powers $q\ge 7$, [Theorem 7.4](paper/sections/Ext.tex#L131-L183) proves $z(n)=P+3$ by a determinant argument unless $q=8$ or $q$ itself is a prime of the form $4s^2+1$. The argument covers all higher powers of those primes. [The separate proof for order eight](paper/sections/Ext.tex#L240-L258) gives $z(74)=660$ using the external computation in [Adriaensen, Bamberg and Williford, Theorem 2.8](https://arxiv.org/abs/2611.17855v1). [Yan (11 October 2026), Theorem 1.2](https://doi.org/10.5281/zenodo.23292090) gives $z(58)=459$, $z(74)=660$ and $z(92)=913$. At order twelve, $z(158)=2044$ is equivalent to the existence of a projective plane of order twelve.
 - **Labelled completions.** [Theorem 9.1](paper/sections/Dist.tex#L21-L56) gives the maximum $\lfloor h/(k-1)\rfloor!$ after $h$ erasures in four specified ranges, provided a regular board of the given size exists. Otherwise the maximum is zero.
 - **Rectangles on a 58 by 58 board.** For arbitrary boards with 459 through 472 marks, [Theorem 16.6](paper/sections/High.tex#L452-L475) gives $\lfloor(e-458)^2/4\rfloor$. [Theorem 17.8](paper/sections/Eq.tex#L519-L552) describes every minimizer at 470 and 471. At 472 the minimum is **49**. [Corollary 17.14](paper/sections/Eq.tex#L1407-L1451) exhibits **at least 19** classes even allowing independent row and column permutations and transposition. A complete classification remains open.
 - **Lines of order twelve.** Fix 157 points and distinct 13-sets meeting pairwise once. [Theorem 20.9](paper/sections/Plane.tex#L739-L757) gives unique extension for 134 through 157 lines. At 133 lines [Corollary 21.1](paper/sections/Edge.tex#L3-L23) gives a local test and at most two completions. A deficiency-one point forces a unique completion. The report does not prove that all 133-line inputs extend.
@@ -67,7 +67,7 @@ The [reading guide](docs/index.md) covers all seven parts, including recovery fr
 
 [Davies, Theorem 1](https://hexagonmath.org/pdf/2612.04037v1) settles Yan’s Conjecture 9.1 by taking $m=q^2$, which yields $z(q^2,N)\le q^3+q^2+1$. Conjecture 9.2 asks for nonexistence of regular antipodal planes for all $q\ge4$ and remains open in general. The completion argument does not assume this conjecture.
 
-**Yan’s Conjecture 9.3** states that no cap-terminal board exists for $(q-1)/3\lt \Delta\le q-3$. For $q\ge7$, the [unnumbered proof after Theorem 5.1](paper/sections/Core.tex#L53-L62) excludes them throughout $1\le\Delta\le q-3$. Both exceptions have deficit $q-2$. The board therefore completes, and inserting one new mark from the completion preserves both degree bounds and rectangle-freeness. This uses neither Davies's bound nor an existence assumption.
+**Yan’s Conjecture 9.3** states that no cap-terminal board exists for $(q-1)/3\lt \Delta\le q-3$. For $q\ge7$, the [unnumbered proof after Theorem 5.1](paper/sections/Core.tex#L53-L62) excludes them throughout $1\le\Delta\le q-3$. For a capped board with $e\ge P+3$ marks, [Theorem 5.1](paper/sections/Core.tex#L4-L51) gives just two possible triples for failure of regular completion, $(\Delta,R,S)=(q-2,1,1)$ and $(q-2,2,2)$. In the stated range $\Delta\le q-3$, so neither can occur. Since $\Delta\gt 0$, the completion supplies a new mark whose insertion preserves both degree bounds and rectangle-freeness. This uses neither Davies's bound nor an existence assumption.
 
 <details>
 <summary>Orders 4–9 and the assumptions in Yan’s Theorem 9.4</summary>
@@ -91,7 +91,7 @@ For §§27–28 see [Moorhouse on three directions](https://ericmoorhouse.org/pu
 
 ## Partial Lean formalization
 
-The [Lean companion](lean/README.md) uses source `2c283e49698f8302c980db6e7ebd88533f0ed4da`. A separate AI-assisted audit compared the formal statements with Section 5. The packaged proofs were rebuilt and checked after extraction. Use `import Grid` for the full library, `import Grid.Main.Criterion` for the degree test or `import Grid.Main.Yan` for the insertion result.
+The [Lean companion](lean/README.md) includes the [proof sources](lean/Grid) and [entry point](lean/Grid.lean) in this repository. A separate AI-assisted audit compared the formal statements with Section 5. The packaged proofs were rebuilt and checked after extraction. Use `import Grid` for the full library, `import Grid.Main.Criterion` for the degree test or `import Grid.Main.Yan` for the insertion result.
 
 For $q\ge7$, the proofs cover the degree criterion and unique completion formula of Theorem 5.1, Theorem 5.4, the full boundary classification of Theorem 5.8, and the threshold bound and equality criterion of Theorem 5.9. At $P+3$ exactly one of three construction types applies. The construction witnesses need not be unique. Only the deletion type admits a regular completion, which is unique. Lean also proves Yan’s Conjecture 9.3 for $q\ge7$. The criterion and Yan proofs are independent of Davies’s results. The full classification uses Davies’s Theorems 1 and 2 through the long-axis case and reaches Theorem 3 transitively through Theorem 1. The ordered degree spreads, minimum and equality cases of Corollary 7.9 remain unformalized. The computational certificates are outside the Lean checks. See the [scope guide](lean/SCOPE.md).
 
@@ -117,7 +117,9 @@ make reproduce ONLY="High Eq FortyNine"
 
 ## Citation and authorship
 
-Yeongjun Kim (2026). *Completion, Stability, and Supersaturation in the Zarankiewicz Problem and Finite Projective Planes*. Research report, version 2.0.0, review copy. Include the statement number and, for a calculation, its module and command. The year identifies the manuscript. See [citation metadata](CITATION.cff) and [working versions](CHANGELOG.md).
+Yeongjun Kim (2026). *Completion, Stability, and Supersaturation in the Zarankiewicz Problem and Finite Projective Planes*. Research report, version 2.0.0, review copy. <https://github.com/yeongjun-math/zarankiewicz-grid>
+
+Include the statement number and, for a calculation, its module and command. The year identifies the manuscript. See [citation metadata](CITATION.cff) and [working versions](CHANGELOG.md).
 
 Yeongjun Kim set the research objectives and designed the investigation. He proposed exploring arithmetic tensor geometry and cohomological methods, combining approaches, and seeking structural proofs that avoid exhaustive case analysis. He pursued the extension of the completion and threshold results to every integer $q\ge7$ and coordinated the mathematical and computational checks and the Lean formalization of selected results.
 
