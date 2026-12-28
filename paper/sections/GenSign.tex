@@ -1,0 +1,378 @@
+\section{Signing symmetries, cycle parity and small supports}\label{sec:GenSign}
+\begingroup
+Let $\mathcal B$ be a symmetric $2$-$(v,k,2)$ design, with $k\ge3$
+and $v=1+\binom{k}{2}$. Both incidence degrees are $k$, and two
+distinct vertices on the same side have two common neighbours.
+Let $B$ have blocks as rows and points as columns. Then
+$BB^{\mathsf T}=B^{\mathsf T}B=(k-2)I+2J$.
+A signing $\sigma$ assigns $\pm1$ to each flag. It is orthogonal if
+the corresponding signed matrix $W$ satisfies $WW^{\mathsf T}=kI$,
+or equivalently if every square in the incidence graph has sign product
+$-1$. A switch multiplies all signs at a vertex by $-1$.
+All automorphisms below preserve the two types.
+
+\subsection{A congruence class excluding even stabilizers}
+
+\begin{theorem}[The induced group]\label{GenSign:odd}
+Suppose $q\equiv17\pmod{64}$, $q\ge2$ and $k=q+1$.
+The stabilizer of any orthogonal signing class modulo switching
+has odd order. Thus for a regular antipodal plane of order $q$,
+the group induced on its antipodal quotient has odd order.
+The plane is neither point-transitive nor line-transitive under its
+type-preserving automorphisms.
+\end{theorem}
+\begin{proof}
+The unsigned design may have more automorphisms than the stabilizer.
+We first exclude involutions with a fixed point in the stabilizer,
+then use the binary rank to exclude fixed-point-free involutions even
+in the unsigned group. An involution $g$ has equally many fixed points
+and fixed blocks since the invertible $B$ intertwines their permutation
+matrices.
+
+\emph{Fixed points.}
+Assume $g$ stabilizes the class, so for vertex signs $s_z$
+\[
+  \sigma(gL,gp)=s_Ls_p\sigma(L,p).
+\]
+Applying this twice shows $s_zs_{gz}$ is constant by connectivity of
+the incidence graph. A fixed point makes the constant $+1$.
+For any moved pair $p,gp$ its two common blocks cannot be interchanged,
+since in that case the product of the four signs would be
+$s_L^2s_ps_{gp}=+1$. The two blocks are therefore fixed, and their
+vertex signs are opposite by the same square product.
+Conversely fixed blocks of opposite signs cannot share a fixed point
+since its sign would have to equal both. Their two common points
+are thus interchanged. This pairs the moved point orbits bijectively
+with opposite-sign fixed block pairs.
+
+Write $a,b$ for the numbers of positive and negative fixed blocks.
+Both are positive because a nonidentity automorphism moves some point.
+We obtain $v=a+b+2ab$. Every positive fixed block contains exactly
+$b$ moved pairs and every negative one contains $a$. Put
+$A=k-2b$ and $D=k-2a$, their respective fixed point counts.
+Two distinct fixed blocks of the same sign meet in two fixed points.
+Conversely two fixed points on a fixed block lie together on one more
+block, which must be fixed and of the same sign. Consequently
+\[
+ a=1+\binom A2,\quad b=1+\binom D2,\quad
+ A-D=2(a-b)=(A-D)(A+D-1).
+\]
+If $A+D=2$, the three possible ordered pairs give $k\le4$.
+If $A=D$, then $a=b$, and $v=2a+2a^2=1+\binom{2a+A}{2}$ implies
+$(4A-6)a+A^2-A+2=0$. This is impossible for $A\ge2$.
+For $A=0,1$ we have $a=1$ and $k\le3$.
+
+\emph{No fixed points.}
+Write $q=64j+17$ and $v=2m$, so
+$m=1024j^2+560j+77\equiv5\pmod8$. The binary rank of $B$ equals $m$,
+in agreement with \cite[Proposition 2.12]{abw}. Indeed the row space
+is self-orthogonal, and reducing $W$ modulo two also gives $B$.
+If the rank is $r$, lifting elementary binary row additions and swaps
+to integer operations makes $2m-r$ rows even. But
+$|\det W|=k^m$ and $k\equiv2\pmod4$, so $2m-r\le m$.
+
+Suppose an involution fixes no points and hence no blocks. Order both
+sides by one choice from every orbit and then their mates. Write
+\[
+ B=\begin{pmatrix}C&D\\D&C\end{pmatrix},\qquad M=C+D,\quad N=C-D,
+ \qquad A=M\bmod2 .
+\]
+On the equal and opposite pairs of coordinates respectively the Gram
+identity gives
+\[
+ MM^{\mathsf T}=(k-2)I+4J,\qquad NN^{\mathsf T}=(k-2)I.
+\]
+For all $w\in\mathbb Z^m$ with $A^{\mathsf T}w=0\bmod2$ let
+$\alpha=M^{\mathsf T}w/2$ and $\beta=N^{\mathsf T}w/2$.
+They are integral. Denote their binary images by $U,V$ respectively,
+both linear subspaces since the inputs form an additive group.
+Both contain $R=\operatorname{im}_{\mathbb F_2}A^{\mathsf T}$
+by using even inputs.
+
+Project a binary row-space word $(z,z')$ onto $z+z'$. Its image is
+$R$. For an element of the kernel write the word as the reduction
+of $B^{\mathsf T}(t,w-t)$ for integral $t,w$. Then $w$ is admissible
+for $\alpha,\beta$ and
+$z=\alpha-\beta+A^{\mathsf T}t\bmod2$. Since $z$ determines the word
+in the kernel, rank-nullity gives
+\[
+ m\le \dim R+\dim(U+V)\le\dim U+\dim V .
+\]
+The squared norms are
+\[
+ \|\alpha\|^2=\frac{k-2}{4}\|w\|^2+\left(\sum_i w_i\right)^2,
+ \qquad \|\beta\|^2=\frac{k-2}{4}\|w\|^2.
+\]
+As $16\mid k-2$, the weights of all words of $V$ and of the subspace
+of $U$ obtained from inputs of even sum are divisible by four.
+The latter subspace has codimension at most one in $U$, since the
+sum parity takes at most two values on the input group.
+
+For completeness, any binary linear code $T$ of length $m\equiv5\pmod8$
+with all weights divisible by four has dimension at most $(m-3)/2$.
+The weight identity for a binary sum makes $T$ self-orthogonal, so
+only dimension $(m-1)/2$ needs exclusion. At that dimension
+$T^\perp=T\sqcup(\mathbf1+T)$ since the all-one vector has odd weight.
+On a coset $u+T$ the sum of $\mathrm i^{\operatorname{wt}}$ is
+\[
+ \mathrm i^{\operatorname{wt}(u)}
+    \sum_{c\in T}(-1)^{u\cdot c}.
+\]
+This vanishes outside $T^\perp$ by pairing terms with opposite signs.
+Summing over cosets gives
+$(1+\mathrm i)^m=2^{(m-1)/2}(1+\mathrm i^m)$, whereas the left
+side is $-2^{(m-1)/2}(1+\mathrm i)$ and $\mathrm i^m=\mathrm i$.
+Thus $\dim U+\dim V\le m-2$, a contradiction.
+
+A finite group of even order contains an involution by pairing elements
+with their inverses. This proves the odd-order assertion. In the
+balanced weighing correspondence \cite[Theorem 2.2]{abw}, a regular
+antipodal plane is the double cover in which $(L,\epsilon)$ and
+$(p,\delta)$ are incident exactly over a flag with
+$\epsilon\delta=\sigma(L,p)$. The two copies are intrinsic antipodes,
+so an induced permutation acts within the fibres by vertex signs.
+It therefore preserves the switching class. Transitivity upstairs
+would imply transitivity on the corresponding $2m$ quotient vertices,
+impossible for an odd-order group.
+\end{proof}
+
+\subsection{Cycle parity for a pair of blocks}
+
+For a block $L$ and $i\notin L$, form $F_i^L$ on $L$ by putting in
+an edge $xy$ if the other block through $x,y$ contains $i$.
+Each vertex has degree two because exactly two blocks contain that
+vertex and $i$. Write $c_L(i)$ for the number of cycles.
+The following comparison uses permutations of cycles, related to the
+permutation description of antipodal planes in
+\cite[Proposition 2.13]{abw}. The resulting test uses only the
+unsigned design.
+
+\begin{theorem}[Parity across two differences]\label{GenSign:parity}
+Let $\mathcal B$ admit an orthogonal signing and take distinct blocks
+$L,E$ with $L\cap E=\{u,v_0\}$. Put $X=L\setminus E$, $Y=E\setminus L$
+and $m=k-2$. For $x\in X$ let $\theta(x)$ be the second intersection
+with $E$ of the block other than $L$ through $u,x$. Define $\eta(x)$
+similarly using $v_0,x$. Both maps are bijections from $X$ to $Y$ and
+\[
+ (-1)^{\sum_{i\in Y}c_L(i)+\sum_{x\in X}c_E(x)}
+     =(-1)^{\binom m2}\operatorname{sgn}(\theta^{-1}\eta).
+\]
+In particular the first factor on the right equals one for $k=18$.
+\end{theorem}
+\begin{proof}
+For $i\in Y$, the other block through $u,i$ meets $L$ in $u$
+and one point of $X$, giving the inverse of $\theta$. The same
+argument applies to $\eta$. For $x,y\in X$ distinct, their other
+block $D_{xy}$ meets $E$ in a pair of $Y$, since it meets $L$
+only in $x,y$. The resulting map on unordered pairs is a bijection,
+with inverse obtained by interchanging $L,E$.
+
+Switch at points of $L$ to make all signs on $L$ positive. At points
+$i\in Y$ switch to make $\sigma(E,i)=\sigma(E,v_0)$. For each $i\in Y$,
+orient an edge of $F_i^L$ coming from block $D$ towards the endpoint
+$z$ with $\sigma(D,z)\sigma(D,i)=1$. The endpoints have opposite signs
+by the square with $L$. At each vertex one edge enters and one leaves
+by the square on that vertex and $i$. In particular $u\to v_0$ in
+all these graphs. Each $xy$ in $X$ occurs in just two graphs, indexed
+by $D_{xy}\cap E$. Its two orientations are opposite by the square
+on these two points with blocks $D_{xy},E$.
+
+For $x\ne y$ in $X$, let $I(x,y)$ index the graph containing $x\to y$,
+and put $J(x,y)=I(y,x)$. At $x$ the only exit outside $X$ is
+$x\to u$ in the graph indexed by $\theta(x)$, and the only entrance
+from outside $X$ is $v_0\to x$ at $\eta(x)$. Thus
+$R_x(y)=I(x,y)$ and $S_x(y)=J(x,y)$ extend to bijections $X\to Y$
+on setting $R_x(x)=\theta(x)$, $S_x(x)=\eta(x)$.
+
+For $i\in Y$ contract the directed path
+$\theta^{-1}(i)\to u\to v_0\to\eta^{-1}(i)$ to one arc, obtaining
+a permutation $f_i$ on $X$ with $c_L(i)$ cycles. Likewise
+$g_x=S_xR_x^{-1}$ has $c_E(x)$ cycles on $Y$. Indeed its arcs from
+off-diagonal arguments $y\ne x$ join $I(x,y)$ to $J(x,y)$, precisely
+the pairs cut out on $E$ by the blocks $D_{xy}$. Its remaining arc
+joins $\theta(x)$ to $\eta(x)$, replacing the path through $u,v_0$
+in $F_x^E$. This lists all edges with multiplicity after contraction.
+Since $g_x$ is a permutation each component is directed cyclically.
+In both contractions a triangle becomes a fixed point and a four-cycle
+becomes a transposition.
+
+Choose orders on $X,Y$ and lexicographic orders on products. Define
+bijections $T,U:X^2\to Y^2$ by
+\[
+\begin{array}{c|cc}
+ &x\ne y&x=y\\ \hline
+ T(x,y)&(I(x,y),J(x,y))&(\theta(x),\theta(x))\\
+ U(x,y)&(J(x,y),I(x,y))&(\eta(x),\eta(x)).
+\end{array}
+\]
+Bijectivity follows from the unordered pair correspondence and the
+two diagonal bijections. The permutation $UT^{-1}$ swaps the two orders
+of each off-diagonal pair and acts by $\eta\theta^{-1}$ on the diagonal.
+Its sign is therefore the proposed right-hand side.
+
+Alternatively factor $T$ by sending $(x,y)$ to $(x,R_x(y))$, swapping
+coordinates to $(i,x)$ and then applying $(i,x)\mapsto(i,P_i(x))$.
+The last step defines bijections $P_i:X\to Y$. Use $S_x,Q_i$ in the
+same factorization of $U$. Then $Q_i f_i=P_i$. In fact if $x\to y$
+inside $X$ has index $i$, the two second outputs for $T(x,y)$ and
+$U(y,x)$ agree. At the contracted arc the two diagonal outputs are
+both $(i,i)$. The coordinate swap signs cancel between the two
+factorizations. Multiplying the remaining signs yields
+\[
+ \operatorname{sgn}(UT^{-1})
+ =\prod_{x\in X}\operatorname{sgn}g_x
+  \prod_{i\in Y}\operatorname{sgn}f_i
+ =(-1)^{2m^2-\sum_x c_E(x)-\sum_i c_L(i)} .
+\]
+This proves the identity without any choice of signing in its statement.
+\end{proof}
+\endgroup
+
+\subsection{Small supports at block size eighteen}
+\begingroup
+We specialize the preceding notation to $k=18$ and $v=154$, keeping
+blocks as the rows of $B$. For a binary self-dual code $C$, write
+$C_0$ for the words of weight divisible by four and call
+$C_0^\perp\setminus C$ its shadow. We consider the row and column codes
+of $B$. This uses a binary rank assumption alone for the weight bounds.
+Orthogonal signings impose an additional test at weight ten.
+
+\begin{proposition}[Small codewords and shadows]\label{GenSign:shadow}
+Suppose the binary rank of $B$ is $77$. On either side the minimum
+nonzero code weight is at least ten and the minimum shadow weight is at
+least thirteen. For a shadow support $S$ of size thirteen the numbers
+$n_i$ of opposite vertices meeting $S$ in $i$ points satisfy
+\[
+ (n_1,n_3,n_5,n_7)\in
+ \{(123,22,9,0),\ (122,25,6,1),\ (121,28,3,2)\}.
+\]
+A code support $T$ of size ten meets every opposite vertex in zero or
+two points. If the design admits an orthogonal signing, choose for
+each pair in $T$ the block on which its two signs have positive product.
+For each $x$ outside $T$, the two-point intersections of blocks on $x$
+give a disjoint union of cycles on $T$. Each cycle must use an even
+number of chosen blocks. All statements apply also after exchanging
+points and blocks.
+\end{proposition}
+\begin{proof}
+We give the argument for $C=\operatorname{im}_{\mathbb F_2}B^{\mathsf T}$
+on points. Since $BB^{\mathsf T}=16I+2J$, the code is self-orthogonal,
+hence self-dual by the rank assumption. The same holds on blocks.
+In particular $C=\ker_{\mathbb F_2}B$. A nonempty support $T$ of
+$C$ meets every block evenly. At a point of $T$, the $18$ blocks each
+need another point of $T$, and each other point occurs twice.
+Thus $2(|T|-1)\ge18$. Equality forces every nonempty intersection
+to have size two. Conversely a ten-set with these intersections gives
+a codeword by the kernel description.
+
+\emph{Shadow weights.}
+On $C$ the function $\lambda(c)=\operatorname{wt}(c)/2\bmod2$ is linear,
+since any two words have even intersection. Each generating block
+has value one. A vector in $C_0^\perp\setminus C$ restricts by dot
+product to the unique nonzero linear functional on $C$ vanishing
+on $C_0$, namely $\lambda$. Thus the shadow is exactly the solution
+coset $Bz=\mathbf1$ over $\mathbb F_2$. For each coset $z+C$,
+\[
+ \sum_{c\in C}\mathrm i^{\operatorname{wt}(z+c)}
+   =\mathrm i^{\operatorname{wt}(z)}
+       \sum_{c\in C}(-1)^{z\cdot c+\lambda(c)} .
+\]
+Only the shadow coset contributes to the sum over all cosets, by
+cancellation under translation when the functional is nonzero.
+As $(1+\mathrm i)^{154}=2^{77}\mathrm i$, each shadow weight is
+one modulo four.
+
+For a shadow support $S$ of size $s$ put
+$j_L=(|S\cap L|-1)/2$. These are nonnegative integers. Incidence
+counts and the Gram identity, now over the integers, give
+\[
+ \sum_L j_L=9s-77,\qquad
+ B^{\mathsf T}j=8\mathbf1_S+(s-9)\mathbf1,\qquad
+ \sum_L |S\cap L|(|S\cap L|-1)=2s(s-1).
+\]
+The first gives $s\ge9$. If $s=9$, every block contains an outside
+point at which the second sum of incident $j_L$ is zero.
+Then all $j_L=0$, contradicting $\sum_L j_L=4$.
+This proves $s\ge13$.
+
+\emph{Intersections at $s=13$.}
+The identities give $\sum_L j_L=40$ and
+$\sum_L\binom{j_L}{2}=9$. Each block contains an outside point
+and hence has $j_L\le4$. Call a block special if $j_L>0$.
+If $j_L=4$, every other special block meets $L$ in two points of
+$S$, since the available sum four at an outside point is exhausted
+by $L$. At each $p\in S\cap L$, the other eight points of $S\cap L$
+give eight distinct further special blocks on $p$ by taking the
+second block on each pair. They exhaust the remaining sum $12-4=8$.
+Thus all other special blocks have $j=1$, leaving only six in the
+binomial sum, a contradiction. Two blocks with $j=3$ must meet
+in two points of $S$, since $3+3>4$. Three such blocks would cover
+at least $21-6=15$ points of $S$. Hence $n_7\le2$. Solving
+\[
+ n_5+3n_7=9,\qquad n_3+2n_5+3n_7=40,\qquad
+ n_1+n_3+n_5+n_7=154
+\]
+gives the displayed list. Also $B^{\mathsf T}j$ is even, so the
+reduction of $j$ belongs to the opposite code and has weight
+$n_3+n_7$, respectively $22,26,30$.
+
+For further detail fix a seven-point intersection on $L$ and put
+$R=S\setminus L$. Let $a,b$ count three-point intersections using
+three or two points of $R$, respectively. Each of the eleven outside
+points of $L$ needs exactly one more unit of $j$. Only three-point
+intersections can supply it. Each five-point or other seven-point
+intersection meets $L$ in two points of $S$. Counting these units
+and then the pairs within $R$ yields
+\[
+ 2a+b=11,\qquad 3a+b+3n_5+10(n_7-1)=30 .
+\]
+We get $(a,b)=(1,9)$ if $n_7=1$ and $(0,11)$ if $n_7=2$.
+In the latter case write the two seven-point intersections as
+$A\cup P,A\cup Q$ with $|A|=2$, $|P|=|Q|=5$, leaving one point $r$.
+Each five-point intersection must contain $r$ and two points from
+each of $P,Q$ to meet both seven-sets twice. Their three blocks use
+six of the twelve units at $r$. The remaining six three-point
+intersections there cannot use two points of $P$ or two of $Q$,
+since $a=0$ for either seven-set. They cannot use both points of
+$A$ either, because that pair is already covered twice. Exactly
+four pair incidences with $r$ remain in each of $A,P,Q$, forcing
+two intersections of each type $rAP,rAQ,rPQ$.
+
+\emph{Weight ten and signs.}
+There are $90$ blocks meeting $T$ twice and $64$ avoiding it. Each
+outside point $x$ lies on ten of the first kind, by counting its
+pairs with $T$, and on eight of the second kind. The latter blocks,
+viewed as points with the outside points as blocks, give a
+$2$-$(64,8,2)$ design since two such blocks meet twice outside $T$.
+The ten blocks of the first kind through $x$ give a simple graph
+on $T$ of degree two. No two can represent the same edge since
+they already share $x$.
+
+For an orthogonal signing, square products force exactly one positive
+block product for each pair in $T$. Multiply the square products on
+the pairs $x,i$ for the vertices $i$ of one cycle of length $l$.
+Each sign at $x$ occurs twice, leaving the product of the $l$
+edge products equal to $(-1)^l$. Thus the positive ones are even
+in number. Switching at the ten points changes the $45$ choices
+by a cut of the complete graph. One may fix the nine tree edges
+arbitrarily by successive vertex switches from a root, leaving
+$36$ binary variables. The cycle equations alone test compatibility
+on the squares with one point in $T$ and one outside. Indeed once
+the signs at the two endpoints of each edge realize its prescribed
+product, the equations for signs at each $x$ propagate around its
+cycles, with the product condition exactly ensuring closure.
+Squares on two outside points still need separate checks.
+
+Finally let $q_x$ denote the number of positive choices through
+$x\notin T$. All $q_x$ are even. Counting outside points of chosen
+blocks, and then their pairwise intersections off $T$, gives
+\[
+ \sum_x q_x=45\cdot16=720,\qquad
+ \sum_x\binom{q_x}{2}=2\binom{45}{2}-10\binom92=1620 ,
+\]
+since each point of $T$ is on nine chosen blocks.
+Hence $\sum_x(q_x-5)^2=360$. Writing $b_i$ for the counts of the
+values $i$ and subtracting one per outside point gives
+$b_2+b_8+3(b_0+b_{10})=27$.
+\end{proof}
+\endgroup

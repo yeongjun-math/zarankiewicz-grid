@@ -1,0 +1,309 @@
+\section{Binary obstructions from pairs of points}\label{sec:Faces}
+\begingroup
+We consider the biplane of Section~\ref{sec:Sign} without assuming a
+signing. Write $M=B^t$ for its block-by-point matrix, so
+$M^tM=MM^t=16I+2J$ over the integers. Unless indicated otherwise we
+work over $\mathbb F_2$. Let $V$ be the point vector space and put
+\[
+ D=\operatorname{im}M^t\subset V,\qquad E=\operatorname{im}M.
+\]
+Both codes are self-orthogonal. A face set can be specified by the
+alternating matrix $A$ on points whose edges are the selected pairs.
+Here alternating means symmetric with zero diagonal. At an incidence
+$(L,p)$ its boundary has coefficient $(MA)_{Lp}$, the degree of $p$
+in the induced graph on $L$ modulo two. Thus it is a 2-cycle exactly
+when $MA$ vanishes at every incidence. By Proposition~\ref{Sign:quotient},
+odd 2-cycles obstruct signing.
+
+\subsection{A necessary linear system}
+The codes admit a perfect pairing
+$\beta(Mv,M^tu)=v^tM^tu=(Mv)^tu$. Either expression shows independence
+of one of the lifts. Vanishing against all $u$ forces $Mv=0$, and the
+dual argument gives nondegeneracy on the other side.
+For a binary mask $Z$ of negative signs supported on the incidences, the
+signing equations are $M^tZ+Z^tM=I+J$. Indeed each off-diagonal entry
+counts the negatives around one face, and the diagonal vanishes.
+Multiplication on the right by $M^t$ yields the necessary system
+\begin{equation}\label{Faces:system}
+ M^tZM^t=M^t,\qquad\text{equivalently}\qquad
+ e^tZd=\beta(e,d)\quad(e\in E,\ d\in D).
+\end{equation}
+Here $JM^t=0$ by even block size. It suffices to impose the
+$(\operatorname{rank} M)^2$ equations on pairs of basis vectors.
+
+\begin{proposition}[Mixed obstructions]\label{Faces:mixed}
+System \eqref{Faces:system}, with $Z$ supported on incidences, is
+inconsistent exactly when there exist pairs $e_i=Mv_i,\ d_i\in D$
+such that $\sum_i e_i d_i^t$ vanishes on all incidences and
+$\sum_i\beta(e_i,d_i)=1$. Each such obstruction gives an odd 2-cycle
+\[
+ A=\sum_i(v_i d_i^t+d_i v_i^t).
+\]
+At binary rank 77, inconsistency is equivalent to the existence of
+an odd 2-cycle with $MAM^t=0$.
+\end{proposition}
+\begin{proof}
+A binary linear system is inconsistent exactly when a sum of its
+rows gives the equation $0=1$, by row reduction. The coefficients
+of each equation here are the restrictions of $ed^t$ to incidences.
+For the displayed $A$, $MA=\sum_i e_i d_i^t$ since $MD=0$.
+The upper-triangle sum of a summand is
+$(\sum_p v_i(p))(\sum_p d_i(p))+v_i^td_i=v_i^td_i$ since $D$
+has even weights. This proves the parity assertion and also
+$MAM^t=0$ since $Md_i=0$.
+
+At rank 77 we have $D=\ker M$. Extend a basis of $D$ to a basis of $V$.
+The matrices $xy^t+yx^t$ for unordered pairs of different basis
+vectors form a basis of alternating matrices by invertible congruence.
+Those from two added basis vectors have linearly independent images
+under $A\mapsto MAM^t$ because their vector images under $M$ are
+independent. All other basis elements map to zero. Hence a cycle in
+this kernel has the asserted form, and its odd parity gives the
+obstruction.
+\end{proof}
+
+\begin{corollary}[Residual equations]\label{Faces:residual}
+At binary rank 77, any solution of \eqref{Faces:system} leaves a
+point-pair error matrix $C=M^t Z+Z^tM+I+J$ in the span of
+$xy^t+yx^t$ with $x,y\in D$. Thus it represents an even 2-cycle.
+The same holds for the block-pair error matrix with $E$ in place of $D$.
+\end{corollary}
+\begin{proof}
+We have $CM^t=0$, hence $MC=0$ by symmetry. Its columns lie in $D$.
+In the congruence basis above this restricts both indices to $D$.
+The parity formula vanishes for these pairs by self-orthogonality.
+The transposed necessary equation gives the block version.
+This conclusion alone does not remove the error.
+\end{proof}
+
+\subsection{Obstructions with one term}
+\begin{proposition}\label{Faces:one}
+For fixed $d\in D$ a one-term obstruction exists precisely when $d$
+is outside the span of the rows of $M$ meeting its support. Its
+associated odd 2-cycle has at least 75 faces. Equality holds exactly
+in the following configuration. With supports identified with vectors,
+let $X=v\setminus d,\ Y=d\setminus v,\ Z=v\cap d$. All three sizes
+are five. Every block meeting $d=Y\cup Z$ meets it in two points.
+For a pair in the same part the block misses $X$, and for a pair
+across $Y,Z$ the block meets $X$ once.
+\end{proposition}
+\begin{proof}
+The one-term equations require $v$ orthogonal to all those rows and
+$v^td=1$, exactly the asserted span criterion by taking orthogonal
+complements twice. Put $(a,b,c)=(|X|,|Y|,|Z|)$. Both $b$ and $c$ are
+odd since $d$ has even weight and $v^td=1$.
+The supports $d,v,v+d$ each contain a point of $d$. Every block through
+that point meets the respective support evenly, by $Md=0$ and the
+one-term condition. If its size is $w$, the other points supply
+$2(w-1)\ge18$ incidences through the chosen point. Thus all pairwise
+sums of $a,b,c$ are at least ten.
+
+The selected pairs run exactly between different parts. If their
+smallest part has size $m\le5$, the two others each have size at
+least $10-m$, giving $ab+bc+ca\ge100-m^2\ge75$. If $m>5$ the bound is
+strict. Equality requires $a=b=c=5$. The preceding incidence count
+is then tight for $d$ at every one of its points, for $v+d$ at each
+point of $Y$ and for $v$ at each point of $Z$. Thus each such
+intersection has size two, giving the block conditions stated.
+Conversely, given $d\in D$ and these disjoint parts with those traces,
+$v=X\cup Z$ meets every block through $d$ evenly and has odd inner
+product with $d$, giving the required obstruction.
+\end{proof}
+
+\begin{theorem}[Nonincident code supports]\label{Faces:weights}
+Let $d\in D,e\in E$ be nonzero, with no incidence between their
+supports. For $t=|d|,\ u=|e|$ one has $(t+8)(u+8)\le1296$.
+At binary rank 77 the smaller weight is at most 22. If it is 22
+then both weights are 22. In this case partition the blocks by
+membership in $e$ and then by meeting $d$ twice or four times,
+and partition points dually. The numbers of points of each class
+on a block of each class are
+\[
+ \begin{pmatrix}0&6&12\\2&10&6\\4&6&8\end{pmatrix},
+\]
+and likewise after dualizing.
+\end{theorem}
+\begin{proof}
+Take zero-one integer representatives. On the subspace orthogonal
+to constants, $M$ scales real norms by four. Since $e^tMd=0$,
+subtracting the means from both vectors and applying Cauchy's
+inequality gives $18^2tu\le16(154-t)(154-u)$, equivalent to the
+first bound. By duality arrange $u\le t$, so $u\le28$. The vector
+$j=M^te/2$ is integral by self-orthogonality, vanishes on $d$, and
+has sum $9u$ and squared norm $u(u+8)/2$. Hence
+\[
+ 0\le\sum_{p\notin d}(j_p-1)(j_p-2)
+ =u(u+8)/2-27u+2(154-t)\le (u-22)(u-28)/2.
+\]
+Weights are even, so only $u=28$ remains above 22. It forces $t=28$
+and $j=2(\mathbf1-d)$ by the equality and sum conditions.
+
+Assume now that the rank is 77. Choose a binary lift $v$ to the
+points and write $Mv=e+2w$ over the integers, $s=|v|$.
+On $E$ the half-weight modulo two is linear, since intersections of
+codewords are even. Every column has half-weight nine, while $e$
+has half-weight fourteen. Hence $s$ is even. Now
+\[
+ M^tw=8v+(s-2)\mathbf1+2d
+\]
+is even, so $w\bmod2\in\ker M^t=E$. Consequently $e^tw$ and
+$\|w\|^2$ are even. The identity
+\[
+ 16s+2s^2=\|Mv\|^2=28+4e^tw+4\|w\|^2
+\]
+has residues zero and four modulo eight, a contradiction.
+
+At $u=22$ the moment bound forces $t=22$ and $j$ takes values one
+and two each 66 times outside $d$. The dual statement holds for
+$h=Md/2$. Write $j=P+2Q$ for the indicators of the second and third
+point classes. Since $P+Q=\mathbf1-d$, we get
+$MQ=Mj-M(P+Q)=8e+4\mathbf1+2h$. The other entries follow by using
+$Md=2h$ and total size eighteen. Interchanging sides gives the dual
+table.
+\end{proof}
+
+Thus at rank 77 the one-term test may be confined to words of weight
+at most 22 on either side. In fact for $e=Mv$ and $d=M^tu$ the scalar
+$v^td=e^tu$ is unchanged by interchanging the two sides. The support
+bound itself does not require that scalar to be one.
+
+\subsection{Rank two on the point side}
+\begin{theorem}\label{Faces:short}
+An odd 2-cycle of at most 21 faces whose point matrix has binary rank
+two consists of 15 faces. Its selected point pairs form a complete
+tripartite graph with parts $\{x\}$, $Y=\{y_1,y_2,y_3\}$ and
+$Z=\{z_1,z_2,z_3\}$, apart from isolates. After relabelling, the block
+traces on these seven points that meet several parts are exactly
+\[
+ \{x,y_i,z_j\}\ (i\ne j),\qquad
+ \{y_j,z_j:j\ne i\}\ (1\le i\le3).
+\]
+Conversely those nine traces suffice. No incidence rank hypothesis
+is needed.
+\end{theorem}
+\begin{proof}
+Choose $i,j$ with $A_{ij}=1$ and take the corresponding columns $v,w$.
+These form a basis of the column space, and comparison in rows $i,j$
+gives $A=vw^t+wv^t$. The three nonzero coordinate pairs $(v_p,w_p)$
+partition the nonisolates, and exactly the cross pairs are selected.
+On any block meeting several parts the induced degrees are even
+precisely when its three part sizes have equal parity, counting zeros.
+
+Write the sorted part sizes as $a\le b\le c$. If $a=0$, each mixed
+block contributes a multiple of four cross pairs counting multiplicity,
+so $2bc$ is divisible by four, impossible. With $a=1$, each mixed
+block through $x$ uses odd numbers from both other parts. It cannot
+use all of either part. Otherwise for $p$ in its other part the
+second block through $x,p$ must meet the first in at least three
+points. This excludes $b=1$. At $b=2$ there are four mixed blocks
+through $x$, two for each $Y$-point. Each $Z$-point occurs in two
+of them using different $Y$-points, and each such pair of blocks
+has only one further common point besides $x$. Thus $c\le4$ and
+odd size $2+3c$ gives $c=3$. The four blocks could then use only
+one $Z$-point each, too few for $2c=6$ occurrences.
+
+Since $ab+bc+ca\le21$, $a\ge3$ and $a=1,b\ge4$ are impossible.
+At $a=2$, $b=2$ gives even size and $b\ge4$ exceeds the bound.
+The three remaining possibilities are as follows.
+
+\smallskip\noindent\emph{Sizes $(1,3,3)$.}
+Six mixed blocks through $x$ use one point each of $Y,Z$.
+The resulting cross pairs are distinct and give degree two on both
+sides, leaving a perfect matching, say $y_i z_i$. The remaining
+mixed blocks use two points of each part, so there are
+$(18-6)/4=3$ of them. Each point in $Y,Z$ has four remaining cross
+occurrences and lies on two such blocks. Both occurrences of every
+matched pair are needed there, forcing precisely the stated traces.
+Conversely they cover every selected pair twice and all induced
+degrees are even.
+
+\smallskip\noindent\emph{Sizes $(1,3,4)$.}
+Again six mixed blocks through $x$ use one $Y$-point each. The eight
+$Z$ occurrences force a unique block $H$ using three, the others
+using one. Let $y_1\in H$. The second block through $x,y_1$ uses the
+remaining $Z$-point. Each $z\in Z$ therefore occurs with $x,y_1$
+and with $x,y_i$ for one $i\in\{2,3\}$. The mixed blocks without $x$
+use two points from each part, since four from $Z$ would meet $H$
+in three. For fixed $z$ the remaining $Y$ occurrences are $y_1,y_i$
+once each and the third point twice. So $z$ occurs once more with
+$y_1$. The two mixed blocks without $x$ containing $y_1$ thus
+partition $Z$ into two pairs. One meets $H$ in $y_1$ and two
+$Z$-points, impossible.
+
+\smallskip\noindent\emph{Sizes $(2,3,3)$.}
+Call the parts $X,Y,Z$ in that order. Let $r,s,t,h$ count traces of
+types $111,131,113,133$. The other mixed traces use even counts only.
+Counting the three kinds of cross pairs modulo four yields
+\[
+ r+3s+t+3h\equiv0,\quad r+s+3t+3h\equiv0,\quad
+ r+3s+3t+h\equiv2 .
+\]
+Thus $s+h,t+h$ are odd and each is at most one because no two blocks
+share three points. If $h=1$, the second block on its $X$-point and
+a $Y$-point shares at least three points with it by the parity rule.
+Otherwise $s=t=1$, giving traces $\{x\}\cup Y\cup\{z\}$ and
+$\{x',y\}\cup Z$ with $x\ne x'$ since intersections have size two.
+The second block through $x,z$ cannot use $Y$, so has type $202$.
+It shares $x'$ and two $Z$-points with the latter block, impossible.
+\end{proof}
+
+\subsection{Twelve partners of a fixed block}
+
+Return to the notation of Lemma~\ref{Sign:tri}, with $E$ now a block
+distinct from $L$. Write $f=L\cap E$, $U=L\setminus E$ and
+$V=E\setminus L$. Suppose that $F_x^L$ for all $x\in V$ and $F_a^E$
+for all $a\in U$ consist entirely of triangles. The construction of
+the two affine planes and the classification of the five lines in the
+proof of that lemma use only these graphs. Indeed the triangles on
+$f$ give the bijection $r:U\to V$, and the remaining triangles are
+precisely the inverse images and images of stars under the pair
+bijection. The subsequent line count uses only the two planes and
+the disjointness of those triangles. Thus at least twelve points
+$x_p\in V$ correspond to pencils on $U$, with distinct centres $p$.
+Either all points of $U$ are centres or the omitted points form a line.
+
+Call $E$ an \emph{aligned partner} of $L$ if these triangle conditions
+hold and, for every such pencil, the triangle on $f$ in $F_{x_p}^L$
+has third vertex $p$. This last requirement is the additional
+hypothesis $r^{-1}(x_p)=p$.
+
+\begin{proposition}\label{Faces:partners}
+If a block has at least twelve distinct aligned partners, there is an
+odd 2-cycle of fifteen faces.
+\end{proposition}
+\begin{proof}
+For two triangles $A,B$ of $F_x^L$, choose edges $e\subset A$ and
+$f\subset B$. The blocks corresponding to $e,f$ intersect in $x$
+and a second point $y$ outside $L$, since the edges are disjoint.
+Call the choice an exchange if $F_y^L$ contains the two triangles
+\[
+ e\cup(B\setminus f),\qquad f\cup(A\setminus e).
+\]
+Two exchanges differing in both edges suffice. In fact label the
+triangles $\{a,b,c\},\{d,s,t\}$ so that the exchanges are $(ab,st)$
+and $(bc,ds)$. Their second points $y,z$ are distinct, since otherwise
+four blocks would contain $x,y$. In the cyclic order $a,b,c,t,s,d$
+the second intersections of successive edge blocks are
+$y,x,z,y,x,z$ at the six vertices. The first construction in
+Proposition~\ref{Sign:smallodd} gives the required cycle.
+
+Now fix one aligned partner $E$ and take a pencil point $x=x_p$.
+Its triangle $B$ on $f$ is $f\cup\{p\}$. Each other triangle $A$
+comes from a line $Q$ of this pencil by deleting one point.
+Since $p$ is already in $B$, necessarily $Q=A\cup\{p\}$.
+At least two points $i$ of $A$ are centres, as any line of omitted
+points avoids $p$ and meets $Q$ at most once. For each such $i$ the
+pencil at $i$ includes $Q$, so alignment gives triangles
+$Q\setminus\{i\}$ and $f\cup\{i\}$ in $F_{x_i}^L$.
+Consequently $(A\setminus\{i\},f)$ is an exchange with second point
+$x_i$. This supplies at least two choices in each other triangle.
+
+As $12\cdot12>154-18$, some $x$ is a pencil point for two partners.
+Their intersections with $L$ give distinct edges $f,g$ in $F_x^L$.
+If these belong to the same triangle, choose distinct exchange edges
+for them in any other triangle. Otherwise choose an exchange edge for
+$f$ in the triangle of $g$ avoiding the choice $g$, and one for $g$
+in the triangle of $f$ avoiding the choice $f$. In both cases the two
+exchanges on the same pair of triangles differ in both edges.
+\end{proof}
+\endgroup

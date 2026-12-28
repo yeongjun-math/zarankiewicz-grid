@@ -1,0 +1,226 @@
+\section{Incidence matrices, six-cycles and a restricted model}\label{sec:EarlyExtra}
+\begingroup
+This section records two independent ways to restrict the information
+in a board. The first uses integer matrices. The second represents
+marks by inclusion between sets in consecutive layers of a Boolean
+lattice. All dimensions in this section are local. Only the last
+interpretation, in terms of complex exponentials, requires a
+transcendence hypothesis.
+
+\subsection{What the Gram matrix detects}
+
+\begin{example}[Matching margins and Smith data]\label{EarlyExtra:smith}
+Even ordered row and column sums together with all Smith invariant
+factors fail to detect whether a board is admissible.
+\end{example}
+\begin{proof}
+Take the two boards
+\[
+ A=\begin{pmatrix}
+ 1&1&0&1&0\\0&1&0&0&1\\0&0&1&0&1\\0&0&0&1&0\\0&0&0&0&1
+ \end{pmatrix},\qquad
+ B=\begin{pmatrix}
+ 1&1&0&0&1\\0&1&0&0&1\\0&0&1&1&0\\0&0&0&1&0\\0&0&0&0&1
+ \end{pmatrix}.
+\]
+Both are unit upper triangular, so all Smith factors are one. Both
+have margins $(3,2,2,1,1)$ and $(1,2,1,2,3)$. Only the first three
+rows could contain a rectangle. Their pairwise intersections in $A$
+have sizes $1,0,1$, while the first two rows in $B$ share columns
+2 and 5. Recording instead a unit vector indexed by the column pair
+for every pair in each row detects every rectangle by repetition.
+For an admissible board the resulting matrix has distinct unit
+columns, so again all its nonzero Smith factors equal one.
+\end{proof}
+
+\begin{proposition}[Three-row minors]\label{EarlyExtra:gram}
+Let $A$ consist of two or three rows of an admissible board.
+Let $J(A)$ count choices of one marked cell per row with distinct
+columns, and $c_6(A)$ count unoriented simple six-cycles in its
+incidence graph. For a mark $e$ let $A_e$ negate just that entry
+and $c_6(A;e)$ count cycles through it. Then
+\begin{align*}
+ \det(AA^{\mathsf T})&=J(A)+2c_6(A),\\
+ \det(AA^{\mathsf T})-\det(A_eA_e^{\mathsf T})&=4c_6(A;e).
+\end{align*}
+\end{proposition}
+\begin{proof}
+By Cauchy--Binet the first determinant sums the squared maximal
+minors obtained by selecting as many columns as rows. A minor with
+zero or one perfect matching contributes its number of matchings
+even after a sign change. Two matchings differ on an alternating
+cycle, necessarily of length six since rectangles are forbidden.
+No extra edge can lie in that three by three minor, since any chord
+would give a four-cycle. Thus it has exactly two matchings, of the
+same parity, and contributes four before negation. Its contribution
+drops to zero precisely when the changed mark lies on the cycle.
+Summing proves both formulas.
+\end{proof}
+
+\begin{proposition}[Counting six-cycles on the whole board]\label{EarlyExtra:cycles}
+Suppose an admissible board has $m$ rows of sizes $r_i$, column sizes
+$s_j$, and row disjointness graph with degrees $d_i$, $b$ edges
+and $t$ triangles. Write $p_{ij}$ for the number of three-edge paths
+between a row and a column. Then
+\begin{align*}
+ c_6&=\binom m3-(m-2)b+\sum_i\binom{d_i}2-t-\sum_j\binom{s_j}3,\\
+ 3c_6&=\sum_{(i,j)\text{ empty}}\binom{p_{ij}}2,\qquad
+ \sum_{(i,j)\text{ empty}}p_{ij}
+ =\sum_{(i,j)\text{ marked}}(r_i-1)(s_j-1).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Count independent triples in the disjointness graph by
+inclusion-exclusion. Each edge lies in $m-2$ triples, each adjacent
+pair of edges in one, and only triangles enter the last term.
+A pairwise meeting triple either has a single common column or
+determines a unique six-cycle. This gives the first identity.
+Every three-edge path has nonadjacent ends, and two distinct such
+paths with the same ends have disjoint interiors by admissibility.
+They form a six-cycle, counted once for each of its three opposite
+vertex pairs. Counting single paths by the central edge finishes.
+\end{proof}
+
+\subsection{Incidence between consecutive layers}
+
+Select $p$ distinct $t$-sets as rows and $q$ distinct $(t+1)$-sets
+as columns on a finite ground set, marking all inclusions. Call the
+result a layer board. Two distinct rows can fit in at most one column,
+their union. The dimension and $t$ may vary. Let $B(n)$ be the largest
+number of marks in an $n$ by $n$ layer board.
+
+\begin{proposition}[A finite upper bound]\label{EarlyExtra:bound}
+Set $F(0,q)=F(p,0)=0$, and for $p,q>0$ let
+\[
+ F(p,q)=\max_{\substack{1\le a\le p\\1\le b\le q}}
+ \bigl(F(a,q-b)+F(p-a,b)+\min(a,b)\bigr).
+\]
+A layer board has at most $F(p,q)$ marks and
+$F(p,q)\le (p+q)\log_2(p+q)/2$ for $p+q>0$.
+In particular $B(n)=\Theta(n\log n)$.
+\end{proposition}
+\begin{proof}
+If a mark exists, split all sets according to the element added in
+that inclusion. There are $a$ rows without the element and $b$ columns
+with it. The two parts separately induce layer boards, and the only
+crossing edges add exactly this element, forming a matching. This proves
+the first bound by induction on $p+q$. For the second, the two parts
+have sizes $u=a+q-b$, $v=p-a+b$, both positive and smaller than
+$p+q$. The crossing term is at most $\min(u,v)$. Concavity of the
+binary entropy $H$ gives $H(x)\ge2\min(x,1-x)$ by its values at
+$0,1/2,1$. Applying this at $x=u/(u+v)$ proves the inductive step,
+since the difference between the asserted upper bound and the sum
+of the two smaller bounds is $(u+v)H(x)/2$.
+
+For the lower bound take all $t$-sets and $(t+1)$-sets on $2t+1$
+elements. Each side has size $s_t=\binom{2t+1}t$ and each vertex
+degree $t+1$. Choose $t$ maximal with $s_t\le n$. Since
+$s_{t+1}/s_t=2(2t+3)/(t+2)<4$, we have $s_t>n/4$.
+Also $s_t\le2^{2t+1}$ gives $t+1=\Omega(\log n)$. Add isolated
+vertices to fill the two sides, using fresh disjoint ground sets
+for their labels (taking $t\ge1$ for large $n$).
+\end{proof}
+
+For comparison, let $L(s)$ be the maximum induced edge count for
+$s$ vertices in two consecutive layers without a balance constraint.
+Axenovich and Sagdeev \cite[Theorem~1.1]{earlyLayers} obtain
+$L(s)=(1/4+o(1))s\log_2 s$ with finer error bounds.
+In fact $2L(n)\le B(n)\le L(2n)$.
+For the lower inequality take the disjoint union of an extremizer
+and its complement image, swapping the two layer sizes. Give each
+component a private element on both sides and pad the smaller set
+sizes with common elements within each component until the two
+components use the same levels. This creates no cross edges.
+Thus the leading constant for $B(n)/(n\log_2 n)$ is $1/2$ by the
+cited estimate. The finite recursion places no compatibility
+requirement on its two separate maximizing choices.
+
+\begin{proposition}[Two numerical comparisons]\label{EarlyExtra:values}
+We have $B(7)=18$ while $z(7)=21$, and $B(58)\le255$.
+\end{proposition}
+\begin{proof}
+The table in \texttt{certificates/EarlyExtra/bounds.json} gives
+$F(7,7)=18$ and $F(58,58)=255$. The checker in
+\texttt{code/EarlyExtra/run.py} verifies both zero axes and, at
+every positive entry, domination of every candidate and equality
+for at least one. Symmetry follows by swapping the arguments and
+the choices $a,b$. All indices on the right have smaller total,
+so these tests certify the unique table by induction.
+
+On five elements take the second and third layers and remove the
+rows $12,13,14$ and columns $123,124,134$, using digit strings for
+sets. From thirty marks remove nine on each side with six counted
+twice, leaving eighteen. For the unrestricted value take the seven
+translates of $\{0,1,3\}$ modulo seven, whose ordered nonzero
+differences are all distinct. At 22 marks the sum of column pair
+counts is at least $6\binom32+\binom42=24$ by balancing, exceeding
+$\binom72$.
+\end{proof}
+
+\subsection{A conditional exponential representation}
+Use the following explicit hypothesis on complex logarithms, as
+formulated in the first assertion of \cite[Corollary~1.3]{earlyLogs}.
+\begin{quote}
+\textup{(L)} Every finite rationally independent family of complex
+numbers whose exponentials are algebraic is algebraically independent
+over $\mathbb Q$.
+\end{quote}
+We prove only the implication from (L). No other result of this
+report uses it.
+
+\begin{theorem}[Representation under \textup{(L)}]\label{EarlyExtra:exp}
+Assume \textup{(L)}. Assign nonzero complex numbers $x_i$ to rows
+and $y_j$ to columns, with no rational ratio between two different
+labels on the same side. Mark exactly the cells where $\exp(x_i y_j)$
+is algebraic. The possible finite boards are exactly the layer boards.
+\end{theorem}
+\begin{proof}
+Choose a rational vector space basis among the products at marked
+cells. By (L) it is algebraically independent. Each such product
+is therefore represented by a nonzero rational linear form in
+indeterminates, and polynomial identities among the values hold for
+the forms. Give proportional forms the same color. On each cycle
+the products on alternate edges agree, since each vertex contributes
+its label once to either product. Unique factorization in the polynomial
+ring implies identical color multiplicities in the two products.
+
+Take one coordinate per color. Traverse an edge of color $a$ from
+row to column by adding the unit vector $e_a$ and in reverse by
+subtracting it. From a chosen root in each component the resulting
+integer vector at each vertex is path independent by the cycle
+condition (backtracking cancels). For a path, divide the product
+on odd steps by the product on even steps. Between vertices on the
+same side this is the ratio of their labels. Equal endpoint vectors
+would cancel all colors and make that ratio rational. Thus distinct
+vertices of the same side have distinct vectors within a component.
+From row $i$ to column $j$ the quotient is $x_i y_j$. When the
+displacement is $e_a$, cancellation gives a rational multiple of
+one log of a nonzero algebraic number. Its exponential is algebraic,
+as follows by clearing the rational denominator. This supplies all
+marks forced by the vectors.
+
+Translate each component to nonnegative coordinates and represent
+a coordinate of value $h$ by the first $h$ elements of a private
+ordered list for that coordinate. Within a nontrivial component
+row vector sums are constant, with column sums one larger, so
+inclusion is exactly displacement by a unit vector. Add component
+markers to all its sets and pad them uniformly to put the components
+on common consecutive levels. Isolates can be given sets of the
+required sizes using entirely fresh elements.
+
+Conversely assign distinct primes $p_a$ to ground elements and put
+\[
+ x_S=\Bigl(\prod_{a\in S}\log p_a\Bigr)^{-1},
+ \qquad y_T=\prod_{a\in T}\log p_a .
+\]
+Real prime logarithms are rationally independent by factorization,
+hence algebraically independent by (L). Ratios on a side are
+irrational, and inclusions give a single prime logarithm as product.
+For a noninclusion the product is a Laurent monomial with a negative
+exponent. It cannot be a rational linear combination of the logarithms,
+by clearing denominators and comparing distinct monomials. Yet if
+its exponential were algebraic, adjoining it to the family would give
+algebraic independence by (L), contradicting its Laurent monomial
+identity. This proves the converse.
+\end{proof}
+\endgroup

@@ -1,0 +1,915 @@
+\section{Supersaturation at general orders}\label{sec:Super}
+\begingroup
+
+Boards in this section may contain rectangles. Write $f_q(e)$ for the
+least number of rectangles among all boards of size $n$ with $e$ marks,
+and put $B(g)=\lfloor(g-2)^2/4\rfloor$. We extend the first steps in
+Corollary~\ref{Counts:small} by proving the lower bounds $B(7)=6$ and $B(8)=9$.
+The hypothesis excluding a regular admissible board is essential, as
+any $P+g\le kn$ marks of such a board give zero. We obtain two
+ranges, first by inequalities alone and then by an integer calculation.
+For upper bounds, existence of a projective plane will be a separate
+hypothesis.
+
+\subsection{Two reductions for long lines}
+
+Use the following parameters. The value $\tau$ is an upper bound
+on the actual number of rectangles. Each mark lies
+in at most $\rho$ rectangles.
+\[
+\begin{array}{cccc}
+ g& k\text{ at least}&\tau&\rho\\ \midrule
+ 7&65&5&1\\
+ 8&115&8&2
+\end{array}
+\]
+To prove each step it suffices to exclude such a board with $P+g$ marks
+when there is no regular board.
+Indeed, deletion of any one mark leaves at least $B(g-1)$ rectangles
+once the previous step is known, and $\tau-B(g-1)=\rho$. The order
+of application will always be $7$ followed by $8$.
+
+\begin{lemma}[Degree bound]\label{Super:long}
+On a board of $P+g$ marks subject to the table, every
+line and point has degree at most $k$, irrespective of the existence
+of a regular board. For this lemma alone we can take all $k\ge8$
+when $g=7$ and also include $(g,\tau,\rho)=(6,3,1)$ for $k\ge8$.
+\end{lemma}
+\begin{proof}
+Two lines or two points have at most $\rho+1$ common neighbours.
+If a line $L$ has degree $s>k$, erase one mark off $L$ from each
+rectangle. The other lines now meet $L$ at most once. Apply the first
+bound of \S\ref{ext:davies} to the transposed block off $L$ and its points
+(the empty block also satisfies the bound). This gives
+\[
+ P+g-\tau\le s+N+q(n-s)+q^2+1=P+3-(q-1)(s-k-1).
+\]
+Thus $s=k+1$. The outside block has $q^2$ points and at least
+$kq^2+g-\tau-2$ marks. After one point is removed the upper bound is
+$kq^2-q$, by \S\ref{ext:davies} at $m=q^2-1$. In the original board each
+outside point therefore has deficit at most $1$ for $g\le7$ and $3$ for
+$g=8$. Both conclusions hold dually.
+
+Let $m\ge l$ be the numbers of long lines and points after transposition
+if necessary. Assume $m>0$. Let $h$ count marks between these two
+sets, $a_p$ count long lines through $p$ and $I=\sum_p a_p(v_p)_+$,
+where $x_+=\max(x,0)$. Write $J$ for the dual sum and $d=k-g$ for
+the signed deficit on each axis. For a long line $L$, put
+\[
+ e_L=\sum_{j\ne L}(|L\cap j|-1)_+\ge k-2-\sum_{p\in L}v_p.
+\]
+Indeed the total intersection size is $(k+1)(k-1)-\sum_{p\in L}v_p$,
+with at most $N$ first meetings. Equality requires meeting every other
+line. For any two long lines, the sum of their $e_L$ is at most one
+plus the number of rectangles using at least one of them, since
+$2(a-1)_+\le\binom a2+1$ for their common intersection size $a$.
+Let $e_m,e_l$ denote sums over long lines and long points respectively.
+Then
+\begin{equation}\label{Super:longcost}
+ e_m\ge m(k-2)-I+h,\quad e_l\ge l(k-2)-J+h,\quad
+ e_m+e_l\le 2\tau+h .
+\end{equation}
+For the last bound a rectangle using $\alpha$ long lines and $\beta$
+long points has $\alpha+\beta\le 2+\alpha\beta/2$ for
+$0\le\alpha,\beta\le2$, and $\sum\alpha\beta\le\rho h$. In particular
+$I\le m(d+l)$ and its dual give
+\[
+ (g-2)(m+l)-2ml+h\le 2\tau.
+\]
+
+\emph{Long objects on both axes.}
+When $l=1$, this requires $m=1$ for $g\le7$ or $m\le2$ for $g=8$.
+For $m=l=1$ both long objects use at least $g-3+h$ rectangles and
+share at most $\rho h$, exceeding $\tau$ in total. For $g=8,m=2,l=1$
+we have $e_m\ge10+h>9$. At $g=8,l=2$, we need $m=2,h=0$, giving
+$e_m,e_l\ge8$. Each axis then requires at least seven rectangles and
+none can be shared. At $g=8,l=3$ the inequality gives $18+h\le16$.
+
+For the larger cases first bound $m$. Counting pairs of lines at
+each point and pairs of long lines separately gives
+\[
+ \sum_p\binom{k-v_p}{2}\le\binom n2+\tau,\qquad
+ \sum_p\binom{a_p}{2}\le\binom m2+\tau.
+\]
+Thus for $\bar a=(k+1)m/n$,
+\[
+ \sum v_p^2\le n+(2k-1)d+2\tau,\quad
+ \sum(a_p-\bar a)^2\le km+2\tau-(3k-1)m^2/n .
+\]
+As $e_m\le2\tau$ and $I-h=\sum v_pa_p$,
+\[
+ m^{-1}\sum v_p(a_p-\bar a)\ge
+ k-2-2\tau/m-(k+1)d/n .
+\]
+At $g=8$, if $m\ge4k$, then $(k+1)d<n$ and Cauchy--Schwarz give
+\[
+ k-4<k-3-16/m\le m^{-1}\sum v_p(a_p-\bar a)
+ \le\sqrt{3k^2/4+3}<k-4 ,
+\]
+where the last inequality holds for $k\ge115$. Thus $m<4k$.
+At $g\le7$ we have $m<4(k-3)$. Otherwise the lower bound is at
+least $k-3$ since $5n\le2(k-3)(4k+8)$, and
+\[
+ \frac{k}{m}+\frac{10}{m^2}\le\frac{k+1/2}{4(k-3)}
+ <\frac14+\frac3k,\qquad (3k-1)/n>3/k .
+\]
+The squared upper bound is thus less than
+$(3k^2-14k+14)/4<(k-3)^2$ for $k\ge8$.
+
+For $g\le7$ and $m,l\ge2$, we claim
+\[
+ I\le2(d+l)+(m-2)(k-4)+\mathbf1_{\{m=3,\ l\ge g-3\}}.
+\]
+The case $m=2$ follows from $a_p\le m$. If $m\ge3$ and the positive
+deficits are all one, use $a\le2+\binom a2/3$ for integers $a\ge0$
+and $\binom m2+5\le3(k-4)(m-2)$ by convexity at $3,4(k-3)$.
+Otherwise a point of deficit $v\ge2$ lies on all long lines by the
+outside bound. All other points lie on at most two of them, so replace
+$k-4$ in the estimate by $v\le\min(k-m,d+l)$. Only $m=3,l\ge g-3$
+could require the unit correction. The dual estimate follows with the
+same reasoning. At $g=7$ at most one correction occurs, so
+\eqref{Super:longcost} yields $11+2h\le10+h$.
+At $g=6$ we need $8+2h$ minus both corrections to be at most $6+h$,
+forcing $m=l=3$, $h=0$, $e_m=e_l=3$. Since the three rectangles must
+then use two long objects each, and these are on the same axis by
+$h=0$, the odd value of $e_m$ is impossible.
+
+For $g=8$ and $m,l\ge4$, if all $v_p\le3$, Cauchy--Schwarz applied to
+$(a_p-1)_+^2\le 2\binom{a_p}{2}$ gives
+\[
+ I\le d+l+\sqrt{3(d+l)(m(m-1)+16)}
+       \le k+m+3k(m+2)/8
+\]
+since $\sqrt{15k}\le3k/8$. This forces
+$e_m\ge(5m-14)k/8-3m>16$. Hence some point of deficit $v\ge4$
+lies on every long line. Each other point lies on at most three,
+giving $I\le3(d+l)+(m-3)(k-m)$. Consequently
+\[
+ e_m\ge m^2-5m+24-3l+h\ge (m-4)^2+8+h,
+\]
+so $m\le6$. Now $d+m\le k$, so the dual argument excluding all
+$u_i\le3$ applies. Adding the two bounds gives
+$16+(m-4)^2+(l-4)^2+2h\le16+h$. Thus $m=l=4,h=0$ with equality
+throughout. The exceptional line of deficit at least four must have
+deficit $k-4$, so it uses only the long points. It misses every long
+line, contradicting equality in the first-meeting count.
+
+\emph{One long line.}
+Now $l=0$. At $g=6$ we would need $e_L\ge4>\tau$.
+Since $e_L\ge g-2$ and $2(g-2)>\tau+1$, there is just
+one long line $L$. Call points on $L$ inside and the other $q^2$
+points outside. In all sums over rows below omit $L$. Write
+\[
+ h_r=|r\cap L|,\qquad C_r=r\setminus L,\qquad
+ w_r=q-|C_r|=u_r+h_r-1.
+\]
+Let $c$ be the outside deficit sum, $e'$ the number of rectangles
+avoiding $L$ as a row, and $z,a,b$ the numbers of rows with $h_r=0,2,3$,
+respectively. Summing the inside incidences and the rectangles gives
+\[
+ \sum u_r=q+2-g,\quad \sum w_r=q+c,\quad
+ a+2b=g-2+c+z,\quad c+z+b+e'\le \theta:=\tau-g+2 .
+\]
+Thus $\theta=0$ or $2$. For any row $i$ with $h_i\ge2$, remove from
+consideration the outside points of $C_i$ with positive deficit,
+those on a row with $h_r=0$, and those in a rectangle off $L$ using
+one inside and one outside point. The number removed is at most
+$c+z+e'$ because extra meetings of $i$ with rows missing $L$ use
+rectangles with two outside points. At each point left, $q+1$ rows
+use disjoint nonempty subsets of the $q+2$ inside points. Hence $h_i=2$
+and all other rows there have $h_r=1$. In particular $h_i=3$ would
+give $|C_i|\le2$, so $u_i\ge q-4>q+2-g$ when $g=8$. Thus $b=0$.
+
+Call the $D=g-2+c+z$ rows using pairs $Q_i$ of inside points special,
+and rows with $h_r=1$ ordinary. Each inside point $p$ occurs in
+$d_p\le\rho$ special rows by its mark on $L$. Write
+$V=\max_{p\in L}(v_p+d_p)$.
+For $Q_i=\{p,p'\}$ let $s$ count special rows containing the pair, and
+let $B,B'$ be the rows containing just the first, respectively just
+the second, of its two points. They have sizes $q-v_p-s,q-v_{p'}-s$.
+In the union of $C_i$ and the outside sets of $B,B'$ we may subtract
+one meeting per cross pair and at most $e'$ further meetings. Indeed
+a meeting within a group or with $i$ already has a common
+inside point, and meetings beyond the first across groups use
+rectangles entirely outside. The lower bound on the union, compared
+with $q^2$, gives
+\begin{equation}\label{Super:prod}
+ V^2\ge(v_p+s)(v_{p'}+s)
+ \ge\sum_{r\notin B\cup B'\cup\{i\}} w_r-c-e'
+ \ge\sum_{r:\,r\cap Q_i=\varnothing}u_r-\theta.
+\end{equation}
+The last step allows the $z$ possible losses of one. At $g=7$, the
+pairs are disjoint and any row meets at most one of them. Each of
+the four special rows avoiding $Q_i$ contributes an extra unit
+in the middle sum of \eqref{Super:prod}. At $g=8$
+a row meets at most three indices, since each of its two inside points
+occurs on at most one further special row. Averaging gives
+$V^2\ge4(q-5)/5+4=4q/5$ at $g=7$, and $V^2\ge(q-6)/2-2$ at $g=8$.
+
+For each special row $j$ missing $p$,
+\begin{equation}\label{Super:cover}
+ w_j\ge v_p+d_p-\theta .
+\end{equation}
+Indeed each outside point left in the preceding removal argument
+requires an ordinary row through $p$, with only $q-v_p-d_p$ choices.
+Repetitions use extra rectangles with two outside points involving
+$j$ and an ordinary row, distinct from the costs already charged.
+Thus $q-w_j\le q-v_p-d_p+c+z+e'$. Fix $p$ attaining $V$.
+At least four special rows miss it. Choose one of minimum $w_i=F$
+among these. Then $F\ge V-\theta$, giving $F\ge3$ at $g=7$ and
+$F\ge6$ at $g=8$.
+
+Remove from $C_i$ all deficient points, all points used by rectangles
+off $L$, and all points on rows missing $L$. At least
+$q-F-c-2e'-z$ remain, since after deleting rectangle points a row
+missing $L$ meets the remainder at most once. The positive parts
+of $w_r$ sum to at most $q+c+z$. Hence at most $q+c+z-4F$ ordinary
+rows have positive $w_r$, each meeting the remainder at most once.
+Since $3F>2(c+z+e')$, choose an outside point $x$ left on $i$ with
+the other $q$ rows there ordinary of $w_r=0$. Call their set
+$\mathcal R$. The outside points other than $x$ sharing no row with
+$x$ form a set $U$ of size $q^2-1-q(q-1)-(q-F-1)=F$. Remove deficient
+points and one point of $U$ from every rectangle using a point of $U$.
+The remaining $U'$ has size at least $F-\theta$. A pair from $U'$,
+or one point from $U'$ and one from outside $U$, has at most one
+common row.
+
+For $r\in\mathcal R$ write $p(r)$ for its inside point. The other
+rows (excluding $L$) avoiding $C_r$ and missing $p(r)$ form a set
+$\mathcal D_r$ covering $U'$. In fact each $y\in U'$ has $q+1$ rows,
+at most $q-1$ meeting $C_r$ since $x$ is unavailable, and at most
+one through $p(r)$. Counting the excluded rows by inclusion and
+exclusion gives $|\mathcal D_r|=1+\eta_r$, with
+\begin{align*}
+ \eta_r={}&v_{p(r)}+\sum_{y\in C_r}v_y+
+ \sum_{j\ne r}(|C_j\cap C_r|-1)_+\\
+ &+\#\{j\ne r:p(r)\in j,\ C_j\cap C_r\ne\varnothing\}.
+\end{align*}
+Here the $q$ outside points on $r$ contribute
+$q^2-\sum_{y\in C_r}v_y$ meetings and $p(r)$ contributes
+$q-v_{p(r)}-1$ other rows apart from $L$. The last two costs use
+rectangles off $L$ with two or one outside points, respectively.
+The inside points $p(r)$ are distinct and the outside sets disjoint
+apart from $x$. Consequently
+\[
+ \sum_{\mathcal R}\eta_r\le q+1-g+2e',\qquad
+ \sum_{\mathcal R}(\eta_r-v_{p(r)})\le c+2e'.
+\]
+Some $\eta_r$ is zero, so a single row $M$ missing $x$ covers $U'$.
+Whenever $\eta_r<F-\theta-1$ we have $M\in\mathcal D_r$, since
+any other row covers at most one point of $U'$. Thus $M$ avoids
+outside meetings with at least $q-(q+1-g+2e')/(F-\theta-1)$ rows
+through $x$. Conversely each point of $C_M\setminus U$ gives a row
+through $x$ meeting $M$, and repetitions cost at most $e'$. Hence
+at most $1+w_M+F+e'$ rows through $x$ avoid $M$ outside. Put
+$H=\sum_{r\ne i,M}(w_r)_+$. Comparing yields
+\[
+ 2F\le H\le q+c+z-w_M-F\le
+ 1+\theta+\frac{q+1-g+2e'}{F-\theta-1}.
+\]
+For $g=7$ this gives $q\ge 2F^2-3F+7$, whereas
+$F^2\ge V^2\ge4q/5$. This requires $3F^2-12F+28\le0$, impossible.
+
+For $g=8$, at least $q-(1+w_M+F+e')\ge H-3\ge9$ ordinary rows
+through $x$ meet $M$ outside, so have $\eta_r\ge F-3$. Since
+$c+2e'\le4$, at least five distinct inside points have deficit
+at least $F-3$. By \eqref{Super:cover} every special row has
+$w_j\ge F-5$. The sum $S_*$ of $\min(w_j,F)$ over special rows
+other than $M$ is at least $5F-10$ (at least three summands equal
+$F$), so $H\ge4F-10$.
+Choose a pair $Q_j$ missed by $M$. In \eqref{Super:prod} for this
+pair let $a_*=(d_p-s)+(d_{p'}-s)$ count special rows in $B\cup B'$.
+Both differences are zero or one. As $V\le F+2$, the product is at
+most $(F+2)^2-a_*F$. Its lower bound includes $w_M$ and all of $S_*$
+except at most $(a_*+1)F$, with negative terms and outside losses
+costing at most two. Hence
+\[
+ (F+2)^2\ge w_M+S_*-F-2
+ \ge q+3F-15-\frac{q-3}{F-3},\qquad q-3\ge(4F-13)(F-3).
+\]
+The right side of the first bound increases with $q$, so substitution
+gives $3F^2-30F+36\le0$. For $F=6,7,8$, the only remaining integers,
+$q\le3+(F^2+F+16)(F-3)/(F-4)$ gives $q\le90,99,113$ respectively,
+a contradiction.
+\end{proof}
+
+\subsection{Deleting rectangles and retaining the vacancy bounds}
+
+We use the completion theorem of Davies \cite[Theorem~3]{davies}
+in this subsection. Its hypotheses are $q\ge2$, $1\le m\le N$, and a
+rectangle-free $m\times N$ board with strictly more than
+$qm+q^2+1$ marks. We use the existence of a containing plane.
+This extra external input concerns supersaturation.
+
+\begin{lemma}[The effect of deletion]\label{Super:delete}
+Suppose that a regular board does not exist and a board as in the table
+has five rectangles when $g=7$ and at least seven when $g=8$. Transpose to make $R\ge S$.
+Let $E$ count deficient lines used by rectangles, $b=\lceil E/2\rceil$,
+and $b_p$ count deficient lines through $p$. Then
+\[
+ R+S\ge
+ \begin{cases}k-12+b&g=7,\\ k-25+b&g=8,\end{cases}
+ \qquad v_p+b_p\le U \quad(v_p>0),
+\]
+where $U=R+\tau-b$ except that $U=k$ when $g=8$ and $R\ge k-10$.
+\end{lemma}
+\begin{proof}
+All deficits are nonnegative by Lemma~\ref{Super:long}. Erase a
+selected mark from each rectangle, erasing repeated choices just once,
+and use primes for the resulting rectangle-free board. On each axis
+we may select endpoints independently. A deficient point of the
+original board remains deficient, with $v'_p+b'_p\ge v_p+b_p$ since
+each lost incidence raises $v_p$ by one.
+
+For $g=7$ the rectangles share no marks. The five row pairs are distinct, as are the column pairs. For either
+axis choose distinct endpoints for the first four pairs by Hall's
+theorem, since any $j\le4$ distinct pairs use at least $j$ endpoints.
+Now $\delta'=k-2$ and $R',S'\ge4$. By Proposition~\ref{Vacancy:auto} both
+vacancy inequalities hold, in particular $v'_p+b'_p\le R'$.
+For both uses of Proposition~\ref{Small:wide} in this proof,
+transpose the erased board if necessary to have $R'\ge S'$.
+Both vacancy inequalities hold when the proposition is applied,
+and the sum is unchanged. By Proposition~\ref{Small:wide}, $R'+S'\ge k-2$, since a smaller sum forces
+completion. Thus $R+S\ge k-12$ and $R\ge4$. Keep the column choices,
+and choose a deficient row whenever available. At least $b$ rectangles
+offer such a choice, so $R'\le R+5-b$. The new deletion still gives
+$R',S'\ge4$ and the two needed inequalities follow.
+
+For $g=8$ bundle the two largest original deficits on each axis
+into one class, with each other object in a singleton class.
+Choose at most four endpoints per class on each axis. Indeed, a family
+of rectangles touching two classes has at least eight available slots.
+One touching only a single class uses the fixed pair and has at most
+$\binom32=3$ members. Hall's theorem gives the choices.
+As every mark belongs to at most two rectangles, we erase at least
+four marks, giving $k-4\le\delta'\le k$.
+
+We first show that if $a=R'\le k-3$ and $v'_p+b'_p>a$, then
+$a\le9$ and some line has length at most ten. Delete $p$ and all
+$a$ deficient lines. For $m=n-a$ we have $1\le m\le N$ and
+\[
+ km-(k-v'_p-b'_p)=qm+q^2+1+v'_p+b'_p-a>qm+q^2+1 .
+\]
+Completion gives $a-1$ new lines and restores one point to each
+retained line previously using $p$. A deficient line $i$ has length
+$s\ge a-1$. For $s\ge a+1$ and $s\ge4$ it lies on one new line
+after discarding at most one point. Here is the rank argument, to
+specify its range at this larger deficit. If $p\in i$ all pairs of
+$i\setminus\{p\}$ use new lines, since a restored line already met
+$i$ at $p$. Otherwise pairs on $i$ joined by old lines must use their
+restored points. Such pairs intersect one another, since the
+corresponding lines were disjoint before restoration. They share a
+point or form the three sides of a triangle. In the latter case the
+incidence vectors on the new lines of the other $s-3$ points have
+pairwise inner product one and squared lengths at least three from the
+joins to the triangle. They are independent. The three vertex vectors
+are nonzero and orthogonal, and their two independent differences
+are orthogonal to those $s-3$ vectors. This would require $s-1\ge a$
+dimensions. In the other cases one discards at most one point leaving
+all pairs joined by new lines. Unless collinear, their Gram matrix
+is all ones plus a positive diagonal, again requiring at least $a$
+dimensions. For any $s\ge4$ at least $\binom{s-1}2$ pairs use new
+lines, since even the triangle loses at most $s-1$ pairs.
+
+If $a\ge10$, two lines assigned to the same new line have length
+sum at most $k+3$ but at least $2k-\delta'+a-2\ge k+a-2$.
+Thus some line $i$ has $s=a-1$ or $a$. The remaining deficits sum
+to at most $s$, so the other $a-1$ lines have deficit one except
+possibly one with deficit two in the case $s=a$. Their lengths are
+at least $k-2\ge a+1$, so they exhaust the new lines. The one
+assigned to $j$ contains at most $u'_j+2$ points of $i$ since it has
+at most $u'_j+1$ points off $j$. Consequently
+$\binom{a-2}2\le3(a-1)$ or $\binom{a-1}2\le3a$, both impossible
+for $a\ge10$.
+
+If $a\le9$ and all lengths exceed ten, two deficient lines must use the
+same new line (for $a=1$ there is no new line). They have combined
+deficit at least $k-3$ after and at least $k-11$ before deletion.
+They cannot be the bundled pair as its final deficit is at most $k-4$.
+Some bundled line outside the pair therefore has original deficit at
+most three, as all others together have at most
+$(k-8)-(k-11)=3$. The unbundled member of the pair then had deficit at
+most three, rising to at most seven. Its partner has deficit at least
+$k-10$, a contradiction. Notice that the bundle is used only for
+$a\le9$.
+
+Now suppose $R'+S'\le k-10$. If both vacancy inequalities hold,
+Proposition~\ref{Small:wide} gives an impossible regular completion. If one fails,
+the preceding argument, with transposition if needed, gives $R'\le9$
+and a line $i$ of length at most ten. If $S'\ge10$ the other vacancy
+inequality gives $S'\ge u'_i\ge k-10$, impossible. So $S'\le9$.
+Some point $p$ has $v'_p\ge(k-4)/9>12$. Off $i,p$ there are at least
+$P-k+3>qN+q^2+1$ marks. Completion with $m=N$ gives a plane missing
+at most $k-3$ incidences in this block. Every original mark there
+lies in the plane. Indeed, an extra mark would close at least three
+of the $k$ edge-disjoint three-step paths between a nonincident line
+and point in the plane, one via each point of the line. This violates
+$\rho=2$. But Theorem~\ref{Trees:load} now gives $g\le2\rho+3=7$, impossible.
+
+Thus $R'+S'\ge k-9$, initially giving $R\ge(k-25)/2>9$. Keep the
+column choices and change the row choices. Greedily take a rectangle
+with a participating deficient row still available, assign it that
+row and remove both its rows from consideration for the greedy step.
+Each step removes at most two of the $E$ rows, giving at least $b$
+distinct rectangles assigned distinct deficient rows. Keep $b$ of
+these assignments. With four slots per individual row the remaining
+rectangles have at least $8-b$ slots available to any nonempty
+subfamily, so Hall's theorem completes the choices. Since $R'>9$,
+the row bundle is no longer needed. We still have $R'+S'\ge k-9$,
+with $R'\le R+8-b$. For $R\le k-11$, $R'\le k-3$ and the proved
+vacancy bound applies. Otherwise $v_p+b_p\le k$ suffices.
+\end{proof}
+
+\subsection{Counting lines of small deficit}
+
+Suppose now that the preceding lower bound $f_q(P+g-1)\ge B(g-1)$
+holds, that a regular board does not exist, and that a counterexample
+with $P+g$ marks exists. Take one minimizing the rectangle count,
+then maximizing the sum of squared deficits on both axes. Orient it
+so $R\ge S$. Among these choices maximize $E$, then the number of
+deficient lines containing at least $g-3$ distinct points used in
+rectangles. A rectangle exists by the preceding bound. Deleting a mark
+of one shows there are at least $1+B(g-1)$ rectangles. Thus
+Lemma~\ref{Super:delete} applies, even if fewer than eight rectangles
+occur at $g=8$.
+
+Write $d=k-g$, $L$ for the number of lines with deficit one, and $M$
+for the number with deficit at least three. Put
+\[
+ U_s=\sum_i(u_i-s)_+,\qquad
+ U_1=d-R,\quad U_2=d-2R+L,\quad U_3=U_2-M.
+\]
+For $t=1,2,3$ we may preselect respectively
+$n_1=L$, $n_2=R-L-M$, $n_3=\max(0,M-U_3)$ lines of deficit $t$,
+since at most $U_3$ have deficit above three.
+Define
+\[
+ (a_0,a_1,C)=
+ \begin{cases}
+ (25,33,11)&g=7,\\
+ (36,49,17)&g=8.
+ \end{cases}
+\]
+We use $t=2,3$ only for $k-R\ge a_0$.
+For a deficient point assign the weight $v_p+2$. A line has weight
+$W_i=\ell+2J$ if its $J$ deficient points have total deficit $\ell$.
+
+\begin{lemma}[Available lines and their weights]\label{Super:weights}
+For $h\in\{1,2,3\}$ in the indicated range, among the preselected
+lines of deficits $1$ to $h$ all but at most
+\[
+ D_h= \begin{cases}
+ E+\min(1,L)+\lfloor S/(k-R-h+1-5)\rfloor &g=7,\\
+ 2b+7+\lfloor S/\max(2,k-R-h+1-8)\rfloor &g=8
+ \end{cases}
+\]
+can be retained so that they participate in no rectangle, and each
+retained line of deficit $t$ has weight at least $A_t$, where
+\begin{align*}
+ A_1&=k+g-4-\tau-C-\lfloor\min(4+U_1,8+U_2,12+U_3)/2\rfloor,\\
+ A_2&=k+g-10-\tau-2\mathbf1_{\{k-R<a_1\}}-\min(8+U_2,12+U_3),\\
+ A_3&=k+g-30-\lfloor3(\tau+U_3)/2\rfloor .
+\end{align*}
+\end{lemma}
+\begin{proof}
+\emph{Costs on a line.}
+Omit the $E$ participating lines. On another line $i$ of deficit $t$
+let $w$ count deficient lines avoiding it and $B$ be the sum of the
+deficits of other lines meeting it. The number of full lines avoiding
+$i$ is
+$m=1+(k-1)t+\ell-w$, since all meetings with $i$ are single.
+We have $B\le d-t-w$. For $p$ outside $i$ call a line through $p$
+meeting $i$ a connector. Write $j_p,r_p,f_p$ for the counts of
+connectors, full avoiding lines and deficient avoiding lines through
+$p$. Then
+\[
+ j_p\ge1,\qquad s_p=k-t-v_p-j_p=r_p+f_p-t .
+\]
+Indeed if insertion at $(i,p)$ cost zero rectangles we could erase a
+mark of an existing rectangle to contradict minimality. When $j_p=1$
+and $y$ is the unique connector, move $(y,p)$ to $(i,p)$. Only the
+one newly created rectangle can be lost, since a decrease in total
+would contradict minimality. Thus all original rectangles remain,
+and the change in squared deficits gives $2(u_y-t+1)\le0$.
+
+For $y\ne i$ meeting $i$, write $D_y$ for the number of rectangles
+using $y$ and an avoiding line, and $H_z$ for the number using a
+point $z$ off $i$ and a point on $i$ as columns. Then
+\begin{equation}\label{Super:connector}
+ \sum_{z\in y\setminus i}s_z\le1+\ell+tu_y+D_y,\qquad
+ (-s_z)_+\le\min(t,v_z+H_z).
+\end{equation}
+For the first inequality count avoiding lines on $y\setminus i$ with
+repetitions, at most $m+w+D_y$, then subtract $t(k-1-u_y)$.
+For the second, $j_z\le k-v_z$ and $j_z\le k-t+H_z$ since repeated
+joins to the same point give rectangles. Let $\tau_0$ count rectangles
+with both lines avoiding $i$, and put $\lambda=\tau-\tau_0$. Summing
+over the connectors at $p$ gives
+\begin{equation}\label{Super:onep}
+ j_p(s_p-1-\ell)\le t\sum_{y\text{ connector at }p}u_y+
+ d-\ell-v_p+t\lambda .
+\end{equation}
+Indeed at another outside point appearing $\mu>0$ times, allow
+$v_z+H_z+t(\mu-1)$ for negative terms. The $D_y$ use rectangles
+with just one line meeting $i$. The $H_z$ use two meeting lines and
+one point on $i$. Repetitions beyond the first use two meeting lines
+and both points $p,z$ off $i$. These three costs are disjoint. At
+$t=1$ we may subtract from $\lambda$ the number $Q$ of rectangles
+with just one meeting line, that line missing $p$.
+
+\emph{Excluding single connectors at deficit one.}
+If $t=1$ and $j_p=1$, then $y$ is full and the move preserves $R,S$.
+Maximality of $E$ ensures $y$ is not used in any rectangle.
+In \eqref{Super:connector} substitute $s_p=k-2-v_p$, $D_y=u_y=0$
+and bound negative terms at other points by $v_z+\min(1,H_z)$.
+At least $g-3$ distinct such points have $H_z>0$. They survive on
+$y$ after the move. By the last maximization $i$ itself therefore
+contains at least $g-3$ points used in rectangles.
+For $g=7$ only one such failing line is possible. At least four
+rectangles have both points in $i\cup y$. A different failing line
+meets each of $i,y$ at most once, and uses at most one point of
+the remaining rectangle. It cannot have four participating points.
+For $g=8$ omit all nonparticipating lines with at least five
+participating points. There are at most seven. If $l$ such lines each
+choose five, the sum of ordered pairs of occurrences of the same
+point is at least $(5l)^2/16-5l$ by Cauchy--Schwarz and at most
+$l(l-1)$ by single intersections. This proves the stated exceptional
+allowances and leaves $j_p\ge2$ for $t=1$.
+
+\emph{Choosing a full point.}
+For $z\in i$ let $\delta_z$ count rectangles using column $z$, plus
+rectangles with exactly one meeting line, meeting $i$ at $z$.
+The two types are disjoint and $\sum\delta_z\le\lambda$. Call a full
+point of $i$ ordinary if it lies on no other deficient line. First
+seek an ordinary $x$ with $\delta_x=0$, and set $\epsilon=0$ on
+success. At least $k-t-R+1+w-\tau$ points are available before testing
+fullness. If all are deficient they cannot be reused by another
+deficient line. This gives the floor term of $D_h$, except for the
+denominator two when $g=8,h=1$.
+
+For $g=8,t=1$, even without such an $x$ retain $i$ if it has at most
+one deficient point lying on no other deficient line. This gives
+the denominator two. In this case put $\epsilon=1$. There are at least
+$k-R+w-1\ge7+w$ ordinary points, each with $\delta_z\ge1$.
+Thus $w,\tau_0\le1$ and at least six have $\delta_z=1$.
+At most four points on $i$ participate in rectangles. Hence we can
+take an ordinary $x$ unused in rectangles with $\delta_x=1$.
+Also at least three distinct ordinary points are intersections with
+the single meeting line of a rectangle.
+
+In both cases $x$ misses exactly $t+1$ other points, forming a set
+$P_x$. This follows by counting all joins through $x$, with no
+repetitions. All but at most $\epsilon$ full avoiding lines meet
+$P_x$, since covering all their points by the $k-1$ lines through $x$
+other than $i$ requires a repeated meeting counted by $\delta_x$.
+Choose $p_1,p_2\in P_x$ with the two largest values $r_1\ge r_2$
+of $r_p$, using the same subscripts for other quantities. We have
+$\sum_{p\in P_x}r_p\ge m-\epsilon$.
+
+\emph{The second largest value at deficit one.}
+Suppose $t=1$ and write $B_0$ for the part of $B$ from lines missing
+$p_1$. Let $X=s_1-1-\ell$. If $X\le0$, then $r_1\le2+\ell$,
+so $B_0\le r_2+1-g+\epsilon$ using $r_1+r_2\ge k+\ell-w-\epsilon$.
+Otherwise \eqref{Super:onep} gives
+\[
+ j_1X\le B-B_0+X+j_1+2-g+\lambda-Q .
+\]
+Since $X\ge k-w-r_2-2+f_1-\epsilon$ and $B\le k-g-1-w$, we get
+\[
+ B_0\le r_2+5-2g+\lambda+\epsilon-f_1-(j_1-2)(X-1)-Q .
+\]
+At $g=7$ this proves
+$B_0\le\max(r_2-6,r_2-4-\tau_0)$, in particular $r_2\ge4$
+and $r_2\ge5$ if $\tau_0>0$.
+At $g=8$ we obtain $B_0\le r_2-2$ and
+$r_2\ge\min(7,3+\tau_0)$. To check the latter when $\epsilon=1$,
+if $r_2\le2+\tau_0$, then $w,\tau_0\le1$ imply $X>1$.
+For $j_1>2$ the right side is negative. For $j_1=2$, the connectors
+meet $i$ in at most two points, so one of the three distinct
+intersections above contributes to $Q$. This too is impossible.
+
+\emph{Full points on connectors.}
+Write $F_z=\sum_{y\ni z}u_y$. Let $Z_j$ consist of full points on $i$
+collinear with $p_j$, and put $N_j=|Z_j|$. For $z\in Z_j$,
+\[
+ F_z-t+\delta_z\ge h_j^* :=
+ \begin{cases}
+ \max(\lceil r_j/2\rceil,r_j-\tau_0)-t-1& g=7,\\
+ \max(\lceil r_j/3\rceil,\lceil(2r_j-\tau_0)/3\rceil,r_j-\tau_0)-t-1& g=8 .
+ \end{cases}
+\]
+Indeed $z$ misses at most $1+F_z$ points plus the first type in
+$\delta_z$ by counting repeated joins. Each of the $r_j$ full
+avoiding lines must use a missed point or consume one rectangle of
+the second type. Select one missed point per such line when possible.
+It differs from $p_j$ and occurs $c\le\rho+1$ times, with the
+sum of $\binom c2$ at most $\tau_0$. Use
+$\binom c2\ge c-1$ and $\binom c2\ge 2c-3$ to obtain the displayed
+bounds, allowing a distinct extra point for each second-type cost.
+Single intersections with $i$ imply $N_jh_j^*\le B+\lambda$,
+and for $t=1$,
+$|Z_2\setminus Z_1|h_2^*\le B_0+\lambda$.
+
+For $t=1$, both $h_j^*\ge1$ by the preceding lower bounds on $r_2$.
+We claim $N_1+N_2-\tau_0\le C$.
+At $g=7$, $B\le r_1+r_2-8$, so
+\[
+ N_1h_1^*\le2r_1-3-\tau_0
+ \le\min(2h_1^*+1+\tau_0,4h_1^*+5-\tau_0).
+\]
+Also $B_0+\lambda\le h_2^*+\max(1,3-\tau_0)<3h_2^*$ since
+$h_2^*\ge2$ for $\tau_0\le1$.
+Thus $N_1+N_2-\tau_0\le2\min(3+\tau_0,9-\tau_0)+2-\tau_0\le11$.
+At $g=8$, $B\le r_1+r_2-9+\epsilon$, giving
+$N_1h_1^*\le2r_1-\tau_0\le3h_1^*+6$,
+and $B_0+\lambda\le r_2+6-\tau_0\le h_2^*+8$.
+If $h_1^*=1$ then $h_2^*=1$ and $N_j\le9$ by
+$B+\lambda\le2r_1-\tau_0$ (at most six when $\tau_0=0$).
+Otherwise $N_1\le2+(4+\tau_0)/2$ and $N_2\le N_1+9$.
+Both imply the claim.
+
+For $t=2$, $r_1\le k$ gives $2r_2\ge k-1+\ell-w\ge k-R$.
+Then $N_jh_j^*\le2r_j-g-1+\lambda\le2h_j^*+5-g+\tau+\tau_0$.
+At $g=7$ we have $h_j^*\ge5$, and at $g=8$ we have $h_j^*\ge7$.
+This gives $N_j\le3$. For $k-R\ge a_1$ these bounds on $h_j^*$
+increase to nine and fourteen respectively, so $N_j\le2$.
+For $t=3$, $3r_2\ge 2k-2+\ell-w\ge2k-1-R$ gives $h_j^*>0$
+and
+\[
+ N_jh_j^*\le3r_j-k-1-\tau_0\le3h_j^*+11+2\tau_0-k<3h_j^* .
+\]
+
+\emph{Weighting two families of connectors.}
+For this step exchange the points if needed so that $a=j_1\le j_2=b'$.
+Use all connectors at $p_1$ with weights $\alpha_y=1/a$, and
+connectors at $p_2$ absent from the first family with weights $1/b'$.
+Summing \eqref{Super:connector}, the coefficients of $s_1,s_2$
+are at least one, and both terms are nonnegative by the bounds on
+$r_2$. Write $H=H_{p_1}+H_{p_2}$, $Z=d-\ell-v_{p_1}-v_{p_2}$
+and $\gamma_t=\max(1,t/2)$. For any $t\le s\le3$ we obtain
+\begin{equation}\label{Super:weighted}
+ s_1+s_2\le2+2\ell+Z+t(2s+U_s/2)+\gamma_t(\lambda-H).
+\end{equation}
+To see this, a remaining outside point $z$ with total coefficient
+$q_z=\sum_{y\ni z}\alpha_y$ costs at most
+$v_z+H_z+t(q_z-1)_+$ in negative terms. We may charge $\sum H_z$
+and $\sum\alpha_yD_y$ as in \eqref{Super:onep}, leaving the
+two-outside-point rectangles with both lines meeting $i$ for the
+last term.
+\begin{itemize}
+\item If $a\ge2$, then $\sum\alpha_y u_y\le2s+U_s/2$.
+For multiplicities $\mu_1,\mu_2$ at $z$ in the two families,
+$(q_z-1)_+\le(\mu_1-1)_+/a+(\mu_2-1)_+/b'$.
+Each extra occurrence uses a rectangle on $z$ and the corresponding
+$p_j$, with coefficient at most $t/2$.
+\item If $a=1<b'$, the first line has deficit at most $t-1$,
+saving at least $t$ in the deficit cost. Only its points can have
+$q_z>1$. One meeting per line of the second family costs at most $t$
+in total. Each further meeting gives a rectangle on outside points
+and costs $t/b'\le\gamma_t$.
+\item If $a=b'=1$, the saving is at least $2t$. Two distinct lines
+can meet at most three times outside. If they meet three times,
+the remaining cost $t\le3$ is covered by their three rectangles.
+A common connector is counted just once.
+\end{itemize}
+Repeated joins at $p_1,p_2$ give
+$j_1+j_2\le2J+N_1+N_2+H$.
+Substitute this and
+$s_1+s_2=2(k-t)-j_1-j_2-d+\ell+Z$ in
+\eqref{Super:weighted}. Since $H+\gamma_t(\lambda-H)\le\gamma_t\lambda$,
+\[
+ W_i\ge k+g-2t-2-N_1-N_2-\gamma_t\lambda
+        -t\min_{t\le s\le3}(2s+U_s/2).
+\]
+Using the bounds on $N_1,N_2$ and rounding upward gives $A_1,A_2,A_3$.
+\end{proof}
+
+\begin{lemma}[Weight bounds on a sample]\label{Super:sample}
+Take $m>0$ retained lines, each of weight at least $A$ and of total
+weight at least $W$. Put $T=d+2S$, $X=d-S$. Then $A\le T$.
+If $r$ is the greatest multiplicity of a deficient point on these
+lines and $I$ the total number of their incidences with deficient
+points, then
+\begin{align}
+ r&\le\min(m,U-1),\quad (r-1)(r-1+A-U-1)\le T-A
+       &&\text{if }r>0,\label{Super:quadratic}\\
+ W&\le3I+Xr,\quad I\le\min(rS,S+\tbinom m2,m+S\sqrt m),\label{Super:I}\\
+ I(I-S)&\le Sm(m-1),\qquad I(I-m)\le mS(S-1).\label{Super:CS}
+\end{align}
+For $(z,c)=(2,4),(3,3)$ we also have
+\begin{align}
+ W&\le cS+z\binom m2+\mu X,\label{Super:slope}\\
+ \mu&=\max\left(\{0\}\cup
+ \left\{j-\frac{c-3j+z\binom j2}{U-j-1}:1\le j\le\min(r,U-2)\right\}\right).
+ \notag
+\end{align}
+\end{lemma}
+\begin{proof}
+A point on $r>0$ selected lines has weight at most $U-r+2$ by
+Lemma~\ref{Super:delete}. These lines are disjoint elsewhere, so
+$rA\le T+(r-1)(U-r+2)$. This proves \eqref{Super:quadratic}.
+The weight $v_p+2=3+(v_p-1)$ gives the first part of \eqref{Super:I}.
+Each line pair and each point pair contribute at most once, so summing
+multiplicities beyond the first gives $I\le S+\binom m2$.
+Summing ordered pairs at each vertex and applying Cauchy--Schwarz
+on both sides gives \eqref{Super:CS}, whence $I\le m+S\sqrt m$.
+Finally $c-3j+z\binom j2\ge0$ for every integer $j\ge0$ by factoring
+as $(j-2)^2$ or $3(j-1)(j-2)/2$. For a deficient point of multiplicity
+$j$ and $x=v_p-1$, $0\le x\le U-j-1$, hence
+$(3+x)j\le c+z\binom j2+\mu x$, by checking both endpoints in $x$.
+Summing gives \eqref{Super:slope}.
+\end{proof}
+
+\subsection{Exclusion by inequalities}
+
+\begin{theorem}[Bounds without enumeration]\label{Super:hand}
+If there is no regular board, $f_q(P+7)\ge6$ for $q\ge127$ and
+$f_q(P+8)\ge9$ for $q\ge255$.
+\end{theorem}
+\begin{proof}
+We use Corollary~\ref{Counts:small} to start the two steps above. In a
+counterexample write $m$ for the number of retained lines selected
+and $A$ for a common lower bound on their weights. From
+\eqref{Super:I}, with $W=mA$, we have
+\begin{equation}\label{Super:analytic}
+ mA\le r_0d-(r_0-3)S+3\binom m2\quad(r\le r_0),\qquad
+ A\le3+\frac d m\max(r,3\sqrt m).
+\end{equation}
+Throughout, $L\ge2R-d$ and $n_1+n_2\ge(3R-d)/2$ by counting deficits.
+
+\emph{Seven extra marks, $k\ge128$.}
+Use $A=(k+R)/2-12$, a lower bound for $A_1$ by taking $4+U_1$
+in Lemma~\ref{Super:weights}. For $k-R\ge33$ we also have
+$A_2\ge2R-L-9$.
+
+If $R\le61k/100$, then $D_1,D_2\le E+2$. Either there are fifteen
+retained lines of deficit one, or $L\le E+16$.
+In the latter case $R\ge(k-12+E/2)/2$ gives
+\[
+ n_1+n_2-D_2\ge k/4-15/2-5E/8\ge15,\qquad
+ A_2-A\ge k/4-22-5E/8>0 .
+\]
+Set $m=15$. If $r\ge12$, take twelve lines through a point and
+bound its weight by $R+5-12+2$ as in \eqref{Super:quadratic}.
+Thus $12A\le k+13R-62$, or $5k\le7R+82$, impossible.
+With $r_0=11$ and $S\ge k-12-R$, \eqref{Super:analytic} yields
+$15A\le3k+8R+334$. This requires $(9k-R)/2\le514$, again impossible.
+
+If $61k/100<R\le3k/4$, then $D_1\le14$ and we may select at least
+$2R-k-7$ lines of deficit one. For $R\le13k/20$ take $m=18$.
+If $r\ge13$, then $13A\le k+14R-79$ by the same point count,
+or $11k/2\le15R/2+77$, which fails since $5k/8\ge80$.
+Using $r_0=12$ gives $18A\le3k+9R+483$, or $6k\le699$.
+For $R>13k/20$ take $m=25$. If $r\ge17$, then
+$17A\le k+18R-167$, or $15k/2\le19R/2+37$, contradicting
+$3k/8>37$. Hence $A\le3+16k/25$ by \eqref{Super:analytic}, whereas
+$A>33k/40-12$.
+
+If $R>3k/4$, take all retained deficit-one lines. Their number
+$m$ is at least $2R-k-4-R/(k-R-5)$.
+For $k-R\ge12$ this exceeds $11k/28-4$. Otherwise it is at least
+$k/2-41/2$. In both cases $m\ge3k/10$.
+Now $A-U-1\ge-16$ and $T-A\le17k/8+5$ in
+\eqref{Super:quadratic}, giving
+\[
+ r\le9+\sqrt{69+17k/8}<9k/40\le3m/4 .
+\]
+The strict inequality holds at $128$ and the left side divided by
+$k$ decreases. Also $3\sqrt m\le3m/4$. Thus $A\le3+3k/4$
+contradicts $A>7k/8-12$.
+
+\emph{Eight extra marks, $k\ge256$.}
+We have just proved the preceding step throughout this range.
+Use $A=(k+R)/2-29$, weaker than $A_1$, with $A_2\ge2R-L-10$
+when $k-R\ge49$.
+
+If $R\le3k/5$, then $D_1,D_2\le25$. If fewer than 25 retained
+lines have deficit one, then $L\le49$ and
+$A_2-A\ge 3R/2-k/2-30\ge k/4-195/4>0$.
+Moreover $(3R-d)/2-25\ge k/4-159/4>24$, so we may take $m=25$
+in either case. If $r\ge16$, \eqref{Super:quadratic} requires
+$15(k/5-23)\le7k/5+21$ since $U\le R+8$, impossible.
+Thus $25A\le75+15(k-8)$ by \eqref{Super:analytic}, contradicting
+$A\ge3k/4-141/4$.
+
+If $3k/5<R\le7k/10$, we have $D_1\le25$ and over $k/5-17$
+retained lines of deficit one. Take $m=34$. If $r\ge23$,
+\eqref{Super:quadratic} requires $22(3k/20-16)\le31k/20+21$,
+impossible. Thus $A\le3+22k/34$, whereas $A>4k/5-29$.
+
+If $R>7k/10$, take all retained lines of deficit one.
+For $R\le9k/10$ we have $D_1\le23+14$ and $m>2k/5-29$.
+For $R>9k/10$, $D_1\le23+R/2$ gives $m>7k/20-15$.
+Hence $m\ge7k/25$. Since $U\le R+10$, $A-U-1\ge-36$ and
+$T-A\le2k+21$, we get
+\[
+ r\le19+\sqrt{345+2k}<k/5\le5m/7 .
+\]
+Again check at $256$ and divide by $k$ for monotonicity. Also
+$3\sqrt m\le5m/7$. This gives $A\le3+5k/7$, contradicting
+$A>17k/20-29$.
+\end{proof}
+
+\subsection{The remaining finite intervals}
+
+\begin{theorem}[Finite extension]\label{Super:finite}
+In the absence of a regular board, $f_q(P+7)\ge6$ also for
+$64\le q\le126$, and $f_q(P+8)\ge9$ also for $114\le q\le254$.
+\end{theorem}
+\begin{proof}
+At $g=7$ use Corollary~\ref{Counts:small}. At $g=8$ use the $g=7$ conclusion
+here and Theorem~\ref{Super:hand}. The finite calculation uses the
+following tests for a proposed sample $(m,A,W)$ in
+Lemma~\ref{Super:sample}. Skip empty samples. Find the largest
+$1\le r\le\min(m,U-1)$ with
+$rA\le T+(r-1)(U-r+2)$, rejecting if there is none. This is a
+binary search since the left side minus the right is a convex
+quadratic and $A\le T$ whenever any actual sample exists. If the
+actual multiplicity is zero we may still use the positive upper bound
+one, since $U\ge2$ here. The least incidence count required by
+\eqref{Super:I} is
+\[
+ I_0=\max(0,\lceil(W-Xr)/3\rceil).
+\]
+Test $I_0\le rS$ and \eqref{Super:CS} at $I_0$. These tests are
+necessary since each quadratic inequality permits an initial interval
+of nonnegative values. Test \eqref{Super:slope} for both pairs $(z,c)$,
+clearing the positive denominators. Replacing $r$ by an upper bound
+can only enlarge the available set of slopes.
+
+For each $65\le k\le127$ at $g=7$ use all $E=0,\ldots,10$.
+For each $115\le k\le255$ at $g=8$ use all $b=0,\ldots,8$.
+In either case take all $1\le S\le R\le d$ satisfying the sum bound
+of Lemma~\ref{Super:delete}, with the corresponding $U$.
+\begin{enumerate}
+\item In increasing order take $L=\max(0,2R-d),\ldots,R$.
+For a preliminary sample use
+\[
+ A=k+g-6-\tau-C-\lfloor(d-R)/2\rfloor ,
+ \quad m=\max(0,L-D_1),\quad W=mA .
+\]
+This takes the first option for the minimum in $A_1$.
+On failure omit this and larger $L$, since a larger pool would still
+supply the same sample. Every $L$ passing this test satisfies
+$k-R\ge a_0$. The program stops with an error for any violation.
+\item For each such $L$ take
+$\mathbf1_{\{U_2>0\}}\le M\le\min(U_2,R-L)$.
+Indeed $U_2$ counts the total excess above deficit two, so its
+positivity requires $M>0$. Form the three multiplicities $n_t$ and
+bounds $A_t$ of Lemma~\ref{Super:weights}.
+For each $h$ with $n_h>0$ take a pool of $n_t$ copies of $A_t$ for
+$t\le h$. Remove the $D_h$ largest entries or all if fewer. Let $m$
+be the remaining size, $W$ the remaining sum and $A$ the original
+minimum for this pool. Retaining any $m$ eligible lines gives at
+least that sum and minimum. Reject the profile if any such sample
+fails.
+\end{enumerate}
+The program \texttt{code/Super/sieve.cpp} implements these bounded
+loops. There are no graph isomorphism assumptions or floating-point
+tests. For example, the deficient counts $R,S$ and the sample size $m$ are below 256,
+$|A_t|<1000$, $|W|<256000$ and $I_0<110000$. Even the quadratic
+and denominator-cleared products are below $10^{12}$ in magnitude,
+within signed 64-bit arithmetic. The numbers entering the second
+step and the numbers passing it are
+\[
+\begin{array}{cccc}
+g & k & \text{profiles tested} & \text{survivors}\\ \midrule
+7 &65\text{--}127&1\,774\,210&0\\
+8 &115\text{--}255&56\,530\,608&0
+\end{array}
+\]
+The tables \texttt{certificates/Super/g7.csv} and
+\texttt{certificates/Super/g8.csv} break the counts down by $k$ and
+$E$ or $b$. Running \texttt{python3 code/Super/run.py reproduce}
+from the repository root regenerates and compares all entries.
+Every counterexample chosen above produces a profile passing all
+tests, so the empty survivor sets prove both bounds.
+\end{proof}
+
+\begin{corollary}[Exact values in plane orders]\label{Super:families}
+Suppose that a regular board does not exist but a projective plane
+of order $q$ does. Then
+\[
+ f_q(P+g)=\left\lfloor(g-2)^2/4\right\rfloor
+ \quad\text{for }3\le g\le7,\ q\ge64,\qquad
+ f_q(P+8)=9\quad(q\ge114).
+\]
+Both assertions apply to powers of two and to square prime powers
+in the indicated ranges.
+\end{corollary}
+\begin{proof}
+Combine Corollary~\ref{Counts:small} and Theorems~\ref{Super:hand} and
+\ref{Super:finite} with the trivial lower bound for $g=3$.
+In Proposition~\ref{Rect:upper} take $a+b=g-1$ with
+$|a-b|\le1$. For the two families use the plane of one- and
+two-dimensional subspaces of the three-dimensional vector space over
+$\mathbb F_q$, with incidence by inclusion. If $q=2^a$ with $a\ge6$,
+Lemma~\ref{ext:det} would force $q+1=s^2$. The two powers of two
+$s-1,s+1$ must differ by two, forcing $q=8$. For an odd square prime
+power $q\equiv1\pmod4$ the same lemma would require the square $q-1$
+between consecutive squares. Thus neither family admits a regular
+board. In particular these arguments give the first range at $q=64$,
+and give both ranges at $q=121,128$. We make no assertion here at
+$P+8$ for $q=64$.
+\end{proof}
+\endgroup

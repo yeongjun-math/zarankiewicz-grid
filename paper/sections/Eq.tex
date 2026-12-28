@@ -1,0 +1,1452 @@
+\section{Equality in the four-cycle bounds}\label{sec:Eq}
+\begingroup
+For the boards with 470 and 471 marks, a description of the minimizers
+requires more information than the numerical minima. We will first
+recover a plane when the long rows and columns have no marks in common.
+This recovery works for general orders in a range around the two cases
+of interest. We then exclude all other equality cases at order seven by
+examining the graph on the long vertices and the neighbourhoods of the
+deficient vertices.
+
+\subsection{Endpoints and a plane completion lemma}
+
+An endpoint observation helps explain why a count of missing intersections
+is relevant even when four-cycles are allowed. It is a bipartite variant
+of the idea in Sun \cite[Lemma 3.2 and Proposition 3.3]{sun}, where the
+setting is an ordinary graph on $q^2+q$ vertices. We use no numerical
+bounds from that work.
+
+\begin{lemma}[Opposite vertices]\label{Eq:endpoint}
+Consider a finite simple bipartite graph, with an integer target degree $k>0$.
+For a vertex $i$, let $D_i$ consist of the other vertices in its class
+with no common neighbour with $i$. Write $Z$ for the vertices of
+degree $k$ on no four-cycle. If $i,j$ in the same class have $c\ge2$
+common neighbours, then
+\[
+ (k-\deg i+c-1)|N(j)\cap Z|\le |D_i|.
+\]
+For any real $a>0$, mark a vertex $i$ if $\deg i>k$,
+$|D_i|\ge a(k-\deg i+1)$ or $|N(i)\cap Z|<a$.
+Each four-cycle has an edge with both ends marked.
+\end{lemma}
+\begin{proof}
+A vertex $p\in N(j)\cap Z$ is not adjacent to $i$, since two common
+neighbours of $i,j$ including $p$ would put $p$ on a four-cycle.
+The $k$ neighbours of $p$ have at most $\deg i$ intersections in total
+with $N(i)$, as each vertex in $N(i)$ can witness at most one of them.
+The neighbour $j$ accounts for $c$ of these intersections. Thus at least
+$k-\deg i+c-1$ neighbours belong to $D_i$. Two choices of $p$ cannot
+count the same vertex of $D_i$, by the four-cycle through that vertex
+and $j$. This proves the estimate. By the estimate every opposite pair
+on a four-cycle has a marked end. Choosing one from each pair gives
+the required edge.
+\end{proof}
+
+We will need the following elementary recovery argument on a board of
+side $N$ itself. In this section, $q\ge3$ and $k=q+1$.
+
+\begin{lemma}[Small deficit on the plane board]\label{Eq:small}
+An admissible $N\times N$ board of maximum degree at most $k$
+in both directions, with $P-d$ marks and $3d<k$, extends to a
+projective plane of order $q$.
+\end{lemma}
+\begin{proof}
+Every full row misses precisely the sum of the deficits on its columns,
+by counting other rows using those columns. Two full rows must meet.
+Otherwise each column on the first misses some column on the second,
+as it can meet the latter row through at most $q$ other rows. Hence
+every column of the first row is deficient or touches a deficient row,
+by the dual counting formula. There are at most $d$ of each kind on
+that row, since another row meets it at most once. This contradicts
+$k>2d$. Full columns also meet pairwise.
+
+Each deficient row $x$ has a full column $p_x$ containing no other
+deficient row. Indeed $x$ has at least $k-d$ neighbours, at most $d$
+of them deficient and at most $d-1$ meeting other deficient rows.
+For a deficient column $j$ choose a full row $r_j$ dually.
+If $r_j$ misses $x$, any full column on $x$ misses some column on $r_j$
+by counting the rows on that full column. The only possibility is $j$.
+In particular $p_x$ misses $j$. The transposed implication proves the
+converse, and also shows that in this event every full row on $j$
+misses $x$.
+
+Insert $(x,j)$ precisely when $r_j$ misses $x$. These positions were
+empty. By the first count and its dual this fills exactly both deficits.
+For any originally full row $r$ that missed $x$, the column $p_x$
+missed some column $j$ on $r$, necessarily deficient. Hence $(x,j)$
+was inserted. Each originally full row now meets all other rows,
+necessarily once by counting, and the same holds for each originally
+full column. If any row $y$ still misses $x$, the $k$ columns of $y$
+must all meet $p_x$ outside $x$. Yet the $q$ other rows on $p_x$ were
+originally full, so each meets $y$ just once. This is impossible.
+Counting $N\binom{k}{2}=\binom{N}{2}$ now proves the plane property.
+\end{proof}
+
+\subsection{Disjoint long rows and columns}
+
+For this subsection write $m,n$ for the numbers of long rows and columns.
+A vertex is short if its degree is at most $k$. Use
+$C(x)=x(x-1)/2$ and $E(x)=1-x+C(x)$.
+Write $t$ for the number of rectangles, $h$ for the number of marks
+between long vertices and $D=e-k(N+1)$.
+
+\begin{theorem}[No marks between long vertices]\label{Eq:disjoint}
+Assume $h=0$. For an integer $c\ge0$ put
+\[
+ D=q-c,\qquad e=P+2q+1-c,\qquad W=2\lfloor(c-1)^2/4\rfloor.
+\]
+If $c\le2$ take any $q\ge3$. If $c\ge3$ assume $q\ge10(W+c+2)$.
+Then
+\[
+ t\ge G=(q-1)D+W/2=\lfloor(2q-1-c)^2/4\rfloor .
+\]
+At equality one can delete a row and a column to obtain an incidence
+matrix of a plane of order $q$ with at most $(c-1)_+$ flags omitted.
+For $c=0,1$ the deleted axes have a marked corner, meeting respectively
+$q-c$ old points and $q$ old lines up to transposition, with no
+incidences between these two selections. Whenever a plane exists, the
+bound is attained.
+\end{theorem}
+\begin{proof}
+Write $U,V$ for the positive deficit sums. Long degrees are $q+2+r_i$
+and $q+2+s_j$, with $r=\sum r_i$, $s=\sum s_j$, so
+$m=D+U-r$, $n=D+V-s$. Both counts are positive. A deficient row has
+deficit $u$ and $b$ long neighbours, and a deficient column has
+parameters $v,a$. The number of rectangles through long row $i$ is
+\[
+ T_i=q-1+qr_i-v_i^*+\Delta_i,\qquad
+ \Delta_i=\sum_{i'\ne i}E(c_{ii'}),
+\]
+where $c_{ii'}$ counts common columns and $v_i^*$ totals deficient
+neighbour deficits. Indeed $\sum_{i'\ne i}c_{ii'}=q(q+2+r_i)-v_i^*$.
+Let $\Delta$ sum these errors over long vertices of both classes.
+Let $N_{ab}$ count rectangles on $a$ long rows and $b$ long columns.
+Since $h=0$, no rectangle contains both kinds. Summing $T_i$ and its
+dual gives
+\begin{align}
+ 2t-2(q-1)D={}&r+s+\sum u(q-1-b)+\sum v(q-1-a)\notag\\
+ &+\Delta+N_{10}+N_{01}+2N_{00}.\label{Eq:identity}
+\end{align}
+The only negative row term is $-1$ for $u=1,b=q$. Such a row misses all
+$m$ long rows, contributing $m$ to $\Delta$. All these charges and
+their duals are disjoint. This proves $t\ge(q-1)D$ for any $D>0$.
+In the range of the theorem assume $t\le G$. Thus $r+s\le W$.
+
+\paragraph{The three smallest values of \(c\).}
+Here $W=0$, so $r=s=0$. The exceptional negative term would have
+$m=D+U\ge2$ and give a strictly positive net contribution.
+Consequently every term vanishes. Every long vertex meets every other
+vertex in its class once or twice. It meets a short vertex exactly
+once because only types $20,02$ occur. Any deficient row has
+$b=q-1$ and needs a short neighbour to meet long rows. Thus $u=1$
+and its sole short neighbour meets all $m$ long rows, so $m\le q$.
+Without a deficient row we also have $m=D\le q$. Dually $n\le q$.
+
+When $c=0$ this gives $U=V=0$, $m=n=q$. Each long row contributes
+$q-1$ rectangles and therefore meets every other long row twice.
+The dual holds as well. Among the $q^2+2$ short rows, the counts $b_i$
+of long neighbours satisfy
+\[
+ \sum b_i=q(q+2),\qquad \sum C(b_i)=2C(q).
+\]
+If all $b_i\ge1$, summing $C(b_i)\le q(b_i-1)/2$ gives equality,
+so some $b_i=q$. If $b_i=0$, that row lies on no rectangle and meets
+$q(q+1)$ different rows, missing just one. Every long column meets
+its $k$ columns once each and thus uses the missed row for its remaining
+neighbour. Again a row $R$ meets all $q$ long columns. Its one short
+column $K$ must meet every long row. Deleting $R,K$ destroys all
+rectangles and leaves all degrees $k$, giving the plane by pair counting.
+
+For $c=1$ we have $U,V\le1$. If both vanish, a long row needs $q-1$
+rectangles from only $q-2$ partners. If both equal one, the deficient
+row meets $q-1$ long columns. The sole short neighbour of the deficient
+column meets all $q$ long columns and is thus another row. The first
+$q-1$ columns already meet one another twice, using their full $q-2$
+rectangles apiece. The remaining column needs $q-1$ and has no partner.
+Hence, up to transposition, $U=1,V=0$. The deficient row $R$ meets
+all $q-1$ long columns and its short neighbour $K$ meets all $q$ long
+rows. Deleting these axes again leaves a plane.
+
+For $c=2$ we have $U,V\le2$. Both cannot vanish by the same partner
+count, and a deficient vertex needs $q-1$ long neighbours, forcing
+both deficits positive. If $U=2$, two deficient rows have distinct
+short neighbours since each such neighbour already meets $q$ long
+rows. Each long row therefore makes at least $q-1$ rectangles. But a
+long row on a deficient column has $T_i\le q-2$. By duality $U=V=1$.
+The deficient row and column each meet all opposite long vertices.
+Deleting them destroys every rectangle and leaves maximum degree $k$
+and $P$ or $P-1$ marks according as their corner was marked or empty.
+Lemma~\ref{Eq:small} applies even at $q=3$.
+
+\paragraph{Deficit bounds for \(c\ge3\).}
+Deleting $\ell$ deficient rows of total deficit $F$, denote the
+remaining column degrees by $b'_j$. Count repeated row pairs in columns
+using $C(b')=C(k)+q(b'-k)+C(b'-q)$ to obtain
+\[
+ t\ge\sum_j C(b'_j)-C(N+1-\ell)
+ \ge qD-(N+1)/2+qF+\ell-C(\ell).
+\]
+If $U\ge q$, stop as soon as $F\ge q$. Then $\ell\le q$, and
+$\ell-C(\ell)\ge q-C(q)$, so this bound exceeds $G$ by at least
+$2q-c-1-W/2>0$. Thus $U,V<q$ and $m,n<2q$. Both $m,n$ are at least
+$q-c-W>W+1$. A deficient row using only long columns would now cost
+more than $W$ even after allowing a negative term. Hence every
+deficient row satisfies
+\[
+ 0\le\varepsilon=q-1-b\le W,\qquad u\le1+\varepsilon ,
+ \qquad \sum\varepsilon\le W.
+\]
+If there are $\ell$ deficient rows, counting common neighbours of pairs
+of long columns gives
+\[
+ \ell C(q-1-W)\le C(n)+t<3q^2,
+\]
+since $x\le1+C(x)$ for integers $x\ge0$. As $q-1-W\ge0.9q$ and
+$q\ge70$, this implies $\ell\le8$ and $U,V\le W+8$. Three deficient
+rows would have at least $3(q-1-W)-2n\ge q-5W-19>W+1$ common long
+columns, every pair of which contributes to $\Delta$, a contradiction.
+There are at most two deficient vertices on each side and $U,V\le W+2$.
+
+Since $C(x)\le1+2E(x)$ at nonnegative integers, a long row with
+$r_i>0$ would satisfy
+\[
+ 2q-1-V\le T_i\le m-1+2\Delta_i+N_{10}\le q+3W+1,
+\]
+contrary to the assumed range. Thus $r=s=0$. Since
+$\Delta+N_{10}\le W<m$, some long row contributes no error and
+belongs to no rectangle of type $10$. For this row
+$q-1-V\le T_i\le m-1$. Hence
+\[
+ z=U+V-c\ge0,\qquad m=q-V+z,\quad n=q-U+z.
+\]
+
+\paragraph{Balancing the deficits.}
+Write $F_U=\sum u(n-b)$ and $F_V=\sum v(m-a)$. The two deficient
+sums in \eqref{Eq:identity} total
+$A=U(U-1-z)+V(V-1-z)+F_U+F_V\le W$. With $\pi=c\bmod2$,
+\begin{equation}\label{Eq:balance}
+ 2(A-W)=(U-V)^2-z^2-2z-\pi+2(F_U+F_V).
+\end{equation}
+Suppose $z>0$. We claim
+\[
+ 2F_U\ge z^2-(z-U)_+^2.
+\]
+This holds for $U=0$. For a single deficient row, $b\le q-U$
+gives $F_U\ge Uz$. For two such rows let $x\ge y>0$ be their deficits,
+$\ell_x,\ell_y$ the numbers of long columns missed. They have at least
+$2(q-1-W)-n>W$ common long columns, one with zero error and thus
+$q-1-U$ rectangles. Each other common long column gives one rectangle
+with it, so there are at most $q-U$ common long columns. Consequently
+\[
+ \ell_x+\ell_y\ge z,\qquad
+ \ell_x\ge(z-y)_+,\qquad \ell_y\ge(z-x)_+ ,
+\]
+where the last two follow from the need for a short neighbour.
+Hence $F_U\ge yz+(x-y)(z-y)_+$. For $y\ge z$ this is at least $z^2$.
+For $y<z\le U$ it is $x(z-y)+y^2\ge (z-y)^2+y^2\ge z^2/2$.
+When $U<z$, the individual bounds give
+$F_U\ge zU-2xy\ge zU-U^2/2$, proving the claim.
+
+If $U,V<z$, then $z>c$. Applying both bounds yields
+\[
+ A\ge (U^2+V^2)/2-(U+V)
+ \ge (c+z)^2/4-(c+z)>W,
+\]
+where the last inequality already holds at $z=c+1$.
+Otherwise $(U-V)^2\ge (z-U)_+^2+(z-V)_+^2$, so \eqref{Eq:balance}
+implies $2(A-W)\ge z^2-2z-\pi$, excluding $z\ge3$.
+If $z=2$, $U+V\ge5$. A side below two forces the other to be at
+least four, making $(U-V)^2-(2-U)_+^2-(2-V)_+^2>\pi$.
+If both are at least two, one is at least three, forcing its $F$
+to be at least three by the single-row bound or
+$2y+(x-y)(2-y)_+$. The other $F$ is at least two. Again $A>W$.
+
+For $z=1$ a zero side contradicts \eqref{Eq:balance} since $U+V\ge4$.
+Both $F$'s are at least one, so $A\le W$ forces
+$U=V\ge2$, $\pi=1$, $F_U=F_V=1$ and $A=W$. All other terms of
+\eqref{Eq:identity} vanish. There must be two deficient rows, one using
+all long columns and one missing just one of them. Their $n-1=q-U$
+common long columns meet each other twice, exhausting their
+$q-1-U$ rectangles apiece. The last long column requires at least
+$q-1-U>0$ rectangles and has no available partner.
+
+It follows that $z=0$. Now $U+V=c$ and
+$U(U-1)+V(V-1)\ge W$, with equality exactly when $|U-V|\le1$.
+Thus $t=G$ and $F_U=F_V=\Delta=N_{10}=N_{01}=N_{00}=0$.
+Every deficient vertex meets all opposite long vertices. Remove any
+deficient row $R$ and column $K$. Each rectangle uses a pair of long
+vertices meeting twice and losing one intersection in this deletion.
+The remaining matrix has maximum degree $k$ and $P-d$ marks, where
+\[
+ d=1+U-u_R+V-v_K-\mathbf1_{\{(R,K)\text{ marked}\}}\le c-1 .
+\]
+Lemma~\ref{Eq:small} gives the desired recovery.
+
+For sharpness, take $U=\lfloor c/2\rfloor$, $V=\lceil c/2\rceil$ and
+a flag $(L,X)$ in a plane. Add a row on $q-U$ points of $L$ other than
+$X$ and a column on $q-V$ lines through $X$ other than $L$. Mark the
+corner. There is no incidence between these selections, so $h=0$ and
+the rectangle count is $C(q-U)+C(q-V)=G$.
+\end{proof}
+
+\begin{corollary}[All minimizers with \(h=0\)]\label{Eq:models}
+Under the hypotheses of Theorem~\ref{Eq:disjoint}, the equality boards
+are exactly the following constructions, up to reordering. In a plane
+choose nonnegative integers $U,V$ with $U+V=c$ and $|U-V|\le1$.
+Choose $q-U$ points $A_0$ and $q-V$ lines $B_0$ with no incidences
+between them. Adjoin a row $R$ on $A_0$ and a column $K$ on $B_0$.
+\begin{enumerate}
+\item Mark the corner. One may also select $a\le (U-1)_+$ further points
+$A_1$ on $R$ and $b\le(V-1)_+$ further lines $B_1$ on $K$.
+There must be no incidence between the enlarged selections.
+If $a>0$, all selected points must lie on a line $L$ and one deletes
+the flags between $L$ and $A_1$. Dually, if $b>0$, all selected lines
+pass through a point $X$ and one deletes their $B_1$ flags at $X$.
+\item Leave the corner empty. Here $U,V\ge1$, all points in $A_0$
+lie on a line $L$ and all lines in $B_0$ pass through a point $X\in L$,
+with $X\notin A_0$ and $L\notin B_0$. Add $X$ to $R$ and $L$ to $K$,
+and delete the old flag $(L,X)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The preceding proof gives the first form with no extras for $c=0,1$.
+For $c\ge2$ it gives at most two deficient vertices per class, each
+meeting all opposite long vertices, and the same deficit balance.
+Each class has at least two long vertices. Two deficient rows cannot
+share a short column, since that column would then meet a long column
+twice. The dual holds. Choose an incident deficient pair $R,K$ if one
+exists, and otherwise any deficient pair. After deletion and completion,
+the old long columns and rows are respectively $A_0,B_0$ and have
+gained no flags, since their degrees were already $k$ after deletion.
+
+Each other short column $p$ on $R$ was full and gains one flag in
+completion. Its join with each $z\in A_0$ must use that flag, since
+$p,z$ formerly met just on $R$. All such $p$ therefore lie on the same
+line as $A_0$. If there is a second deficient row $R'$, it is this line,
+as it contains $A_0$. The dual statement holds on $K$.
+
+With a marked corner there are $a=U-u_R$ such $p$, using precisely
+the deficit of $R'$ if $a>0$. Dually $b=V-v_K$. The new flags
+are disjoint and account for $a+b=d$. The enlarged selections formerly
+had no incidence, as a corner rectangle with $R,K$ cannot have two long
+rows or two long columns. Completion adds none between them since $R'$
+does not meet $K$, and dually. For an empty corner, no deficient pair is
+incident. A second deficient row would have to gain $u_{R'}+1$ flags
+on the short neighbours of $R$, which exceeds its deficit. Dually
+there is just one deficient column. Only one flag is restored, joining
+the unique short neighbours of $R,K$, giving the second form.
+Conversely, both constructions leave just the listed $A_0,B_0$ long,
+have the stated mark count and have rectangles only from pairs within
+$A_0$ or within $B_0$, giving $G$.
+\end{proof}
+
+\begin{proposition}[One further mark]\label{Eq:next}
+If $q\ge4$, $e=P+2q+2$ and $h=0$, then $t\ge q^2$.
+\end{proposition}
+\begin{proof}
+Here $D=q+1$, and \eqref{Eq:identity} gives $t\ge q^2-1$.
+At equality $r=s=0$ and every other term vanishes as in the
+$W=0$ argument. A deficient row would have to meet at least $q+2$
+long rows through one short neighbour. Hence $U=V=0$, $m=n=q+1$.
+Each long column makes $q-1$ rectangles and meets all the others twice
+except one partner met once. If a short row meets no long column, its
+unique missed row must meet all $q+1$ long columns, leaving it unable
+to meet any long row. If a short row meets just one long column, it lies
+on no rectangle and meets every other row exactly once, by counting
+$qk+1=N$ intersections. The partner of that long column meets each
+of its $k$ columns once, yet all $q+2$ rows on the partner must meet
+it. This is impossible. Thus each short row has at least two long
+neighbours, contradicting $(q+1)(q+2)<2(q^2+1)$.
+\end{proof}
+
+\subsection{The remaining graphs at 471 marks}
+
+Return to the notation of Section~\ref{sec:High}. In particular $B$
+has $m$ long rows and $n$ long columns, $d_i$ is the degree of long
+row $i$ in $B$, and $Q,P_0$ list the deficient profiles. We analyze
+the case $D=7$, $t=T=42$, with each mark on at most five rectangles.
+The test in Lemma~\ref{High:sieve} separates the case $h=0$ and the cubic
+$7$ by $7$ case. In every remaining record $r=s=0$, so all long
+vertices have total degree nine.
+
+\begin{lemma}[Placement test]\label{Eq:assign}
+Among the remaining records just described, the only possibility
+has $m=8,n=7$. Its only deficient vertex is a row of deficit one with
+six long neighbours. The five edges of $B$ form a star centred at a
+column.
+\end{lemma}
+\begin{proof}
+For every entry $(u,b)$ of $Q$ assign a $b$-subset $S_u$ of the
+long columns. Here the subscript indexes the entry, even if the same
+deficit occurs several times. Write $B_i$ for the long neighbours of
+a long row. Deleting all deficient rows in \eqref{High:eqdel} gives
+the necessary condition
+\begin{align*}
+ &\sum_{u<u'} C(|S_u\cap S_{u'}|)+ n-|\bigcup_u S_u|
+ +\sum_{(v,a)\in P_0} C(v) \\
+ &\hspace{20mm}+\sum_{u,i} C(|S_u\cap B_i|)
+ \le 22-7U-|Q|+C(|Q|).
+\end{align*}
+Indeed $42-7D+29=22$. The first and last sums count disjoint sets
+of lost rectangles. Each untouched long column still contributes at
+least one to the residual degree term. Each deficient column has new
+degree at most $8-v$ and contributes at least $C(v)$.
+Use the dual test independently.
+
+Fix selected long rows $A$ and columns $F$. Start with
+$\sum_{i\in A}(6+d_i)$ and its dual. Subtract the number of supported
+pairs in these sets. The resulting sum, after the adjustments below,
+must be at most $84$ by \eqref{High:eqsupport}.
+For the deficient row with data $(u,b,S_u)$, subtract
+$u|S_u\cap F|$ to account for the deficits on selected columns.
+For every $i\in A$ set $k_i=|S_u\cap B_i|$ and add
+$C((k_i-1)_+)$, the forced part of the intersection error.
+If $a$ of these $k_i$ vanish, add $(a-7(8-u-b))_+$ since each
+short neighbour of this deficient row can reach at most seven other
+rows. This counts unavoidable misses only among the zero terms.
+
+Finally consider the rectangles determined by $S_u$ and another row,
+either long or a preceding deficient row, using two common long columns.
+If there are $k'$ common long columns of which $\ell$ are outside $F$,
+the loss term $(2-\alpha-\beta)_+$ in \eqref{High:eqsupport} contributes
+$C(\ell)$ when the other row belongs to $A$, and $\ell(k'-1)$
+otherwise. In the latter case each outside column charges once for
+each possible partner. Add these amounts and repeat all adjustments
+in the dual orientation. The two sets of rectangles are disjoint,
+since the dual witnesses use two long rows. The intersection errors
+reserved here involve a deficient partner, so none was spent bounding
+the supported long pairs.
+
+For each side, order the long vertices by decreasing $B$-degree,
+breaking ties by input order. Remove any initial segment consisting
+of vertices of degree at least two, independently in the two classes.
+Also test all long vertices on one side against just the isolates on
+the other, in both orientations. These are necessary tests for every
+realization. The program \path{code/Eq/run.py} uses the 41 records of
+\path{certificates/High/471.txt}. It enumerates all labelled subsets of
+the required sizes on each side, skipping a partial cost only when the
+nonnegative deletion terms already exceed the bound. For each surviving
+row assignment a bit set initially contains every surviving column
+assignment. A bit is cleared exactly when a tested selection violates
+the adjusted bound. The deletion test eliminates 12 records and these
+selection tests eliminate 28. The final record has row masks
+$(1,1,1,1,1,0,0,0)$ with the profile in the statement.
+The tally is in \path{certificates/Eq/placements.txt}.
+\end{proof}
+
+\begin{lemma}[Two forbidden long graphs]\label{Eq:graphs}
+With $471$ marks and $42$ rectangles, the following long graphs
+are impossible.
+\begin{enumerate}
+\item Eight long rows and seven long columns, all of total degree
+nine, a single deficient row of deficit one with six long neighbours,
+no deficient columns, and five edges all on one column.
+\item Any cubic $7$ by $7$ long graph with $U=V=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Here $\Delta$ denotes the total of $E(c_{ij})$ over long vertices
+and their same-class partners on both sides. Since $r=s=0$, the
+rectangle count through a long row equals
+$6+d_i-v_i^*+\sum_{i'\ne i}E(c_{ii'})$, and dually for columns.
+
+\paragraph{The star.}
+Write $j$ for the centre. Total long participation is
+$84+10+\Delta$. At most three long vertices occur in a rectangle.
+Those with three use $j$ and two of its five long neighbours. For
+each of the ten pairs of these neighbours write $x$ for its total
+number of common columns, including $j$. We obtain
+\[
+ 10+\Delta\le\sum(x-1)\le\sum(1+2E(x))\le10+\Delta.
+\]
+The difference $1+2E(x)-(x-1)$ is $(x-2)^2$.
+Thus all ten pairs meet twice, $\Delta=0$, and no rectangle has
+fewer than two long vertices. The deficient row must meet $j$,
+since otherwise one short column must link it to all eight long rows.
+Now $j$ participates $6+5-1=10$ times, exhausted by those ten pairs.
+A rectangle with just one long row must also contain $j$ and would
+supply an additional participation. Thus the total participation of
+long rows is even, contradicting $8\cdot6+5=53$.
+
+\paragraph{The cubic graph.}
+There are $21$ edges. Applying \eqref{High:eqsupport} to all long
+vertices forces at least $2\cdot21=42$ supported pairs, the maximum.
+Since $7C(3)=21$ in each class, every pair has exactly one common
+long neighbour. In particular $B$ has no rectangle. Total long
+participation is $126+\Delta\le3\cdot42$, so $\Delta=0$ and every
+rectangle has three long vertices. Each contains a unique same-class
+long pair, and no such pair meets more than twice. All 42 pairs
+therefore meet twice, with one short common neighbour apiece.
+
+Let $b$ count long columns on a short row. No three of them can share
+a long row, since it would meet this short row at least three times.
+Fixing one of the $b$ columns when $b>0$, the others use distinct
+ones of its three long rows to meet it, so $b\le4$. If $b=4$,
+the six pairs use six distinct long rows. Each of the four columns
+has used its three long rows. The remaining long row is therefore
+incident with the complementary three columns. Two such four-sets
+have at least two columns in common, since the complementary triples
+intersect. Thus at most one short row has $b=4$, by uniqueness of
+the short neighbour of a pair. The dual holds as well.
+
+Write $x_a$ for the number of short rows of value $a$. Then
+\[
+ \sum x_a=51,\qquad \sum a x_a=42,\qquad \sum C(a)x_a=21 .
+\]
+Consequently $x_0=30-x_3-3x_4\ge22$, since
+$x_3+2x_4\le7$ and $x_4\le1$. A short row of value $b$ contributes
+$C(b)$ rectangles, one from each pair of its long columns. No two
+short rows meet twice. As its total intersections number $56+b$, this
+row misses $1-b+C(b)$ other rows. Every long row meets it.
+The rows with $b>0$ thus miss at most $x_3+3x_4\le8$ rows counted
+with multiplicity. At least 14 rows of value zero miss another such row.
+
+Take one such row $i$ and write $a_1,\ldots,a_8$ for the long row
+counts on its columns. Every long row meets $i$ once, hence
+$\sum a_\nu=7$. The nine rows of each long column $j$ all meet $i$
+once, since the only row missed by $i$ uses no long column and $i$
+is on no rectangle. Column $j$ meets every column of $i$ by
+$\Delta=0$, hence meets one of them twice. Both meeting rows are long
+since the resulting rectangle has three long vertices. Conversely,
+each pair counted by $C(a_\nu)$ has just one common long column.
+Thus $\sum C(a_\nu)=7$. With all $a_\nu\le3$ that sum is at most
+$C(3)+C(3)+C(1)=6$ by concentrating the seven units.
+All 14 or more rows in question must therefore use a short column
+with four long rows. At most one exists and it has only four short
+neighbours. This is a contradiction.
+\end{proof}
+
+\begin{theorem}[Equality at 470 and 471 marks]\label{Eq:class}
+On the $58\times58$ board the minimizers for $e=470,471$ have,
+respectively, $36,42$ rectangles. Up to transposition and independent
+permutations, all arise from a full plane of order seven by adding a row
+on $e-464$ old points, a column on seven old lines and a marked corner.
+There are no incidences between the selected points and lines.
+Conversely all such choices work.
+\end{theorem}
+\begin{proof}
+The minima here follow directly from Proposition~\ref{High:hand},
+the first two rows of Lemma~\ref{High:sieve} and the upper bounds in
+Proposition~\ref{Rect:upper}. Indeed the respective putative upper
+limits $35$ and $41$ give loads at most $35-30=5$ and $41-36=5$
+by deletion, successively. This establishes both values independently
+of the argument at $472$ marks. For $470$ marks, deleting
+one mark leaves at least $30$ rectangles by Proposition~\ref{High:hand}. Thus each mark has load at
+most six. The case $D=6,T=36,p=6$ of Lemma~\ref{High:sieve} leaves
+only $h=0$, so Theorem~\ref{Eq:disjoint} with $c=1$ applies.
+
+For $471$ marks, deletion gives a maximum load of six. If a mark has
+load six, deleting it leaves a $470$-mark minimizer. Reinserting it
+inside the plane at a non-flag produces at least eight rectangles,
+one per join to the eight points of the old line. Adding to the new
+column creates at least seven, one per selected line already there.
+Thus the only possibility is extending the six-point row. This creates
+six rectangles with the selected points and a further one for every
+selected line through the new point. Exactly six requires no such line.
+If all loads are at most five, the corresponding case of
+Lemma~\ref{High:sieve} and Lemmas~\ref{Eq:assign} and~\ref{Eq:graphs}
+leave only $h=0$, covered by Theorem~\ref{Eq:disjoint} with $c=0$.
+In the converse direction pairs of selected points and pairs of selected
+lines give all rectangles, by the nonincidence condition. The
+description gives no count of isomorphism classes.
+\end{proof}
+
+\begin{corollary}\label{Eq:48}
+In any $58\times58$ board with $472$ marks and $48$ rectangles, every
+mark has load at most five and $h>0$.
+\end{corollary}
+\begin{proof}
+A load at least six would give a $471$-mark minimizer upon deletion.
+By Theorem~\ref{Eq:class} its corner is already marked. An old
+nonincidence creates at least eight rectangles, one for each old
+point of its line. A new mark on an added axis creates at least
+seven, one for each old neighbour already on that axis. Both
+contradict the required load of exactly six.
+The remaining assertion follows from Proposition~\ref{Eq:next}.
+\end{proof}
+
+\begin{proposition}[A necessary condition at 48 rectangles]\label{Eq:range}
+Suppose a $58\times58$ board has $472$ marks and exactly $48$
+rectangles. Then $U,V\le2$ and $10\le h\le28$.
+\end{proposition}
+\begin{proof}
+By Corollary~\ref{Eq:48} take $p=5$ and $h>0$. We apply the
+enumeration of Lemma~\ref{High:sieve} with $D=8$, $T=48$ and
+$H=21$. Lemma~\ref{High:delete} gives $U,V\le3$ since four or
+more units among at most four vertices would cost at least 26.
+The long counts are thus at most eleven. Only degree lists violating
+the proposed conclusion need to be considered after the two lists
+are joined.
+
+\paragraph{Two additional tests.}
+For $l$ deficient rows, if $l=3$ then all three have deficit one and
+the residual deletion budget in \eqref{High:eqbudget} is zero.
+The actual long neighbour sets must cover all long columns, with
+each pair sharing at most one. Each long row therefore meets at most
+three long columns and the sum of the three set sizes is at most $n+3$.
+
+For $l=1,2$ write $b,c$ for the long neighbour counts, with $c=0$
+when $l=1$. For each integer $\max(0,b+c-n)\le z\le\min(b,c)$
+regarded as the common long neighbour count, put $o=n-b-c+z$.
+Let $S_a$ denote the sum of the $a$ smallest long column degrees
+in $B$. Use $D_b(a)$ of Lemma~\ref{High:repeat} for the minimum
+sum of $C$ when distributing $a$ units among $b$ parts. We require
+at least one $z$ with
+\[
+ D_{lm}(S_z+S_{n-o})\le 20-7U-C(z)-o-\sum_{P_0} C(v).
+\]
+Indeed the total number of common long columns, summed over all
+pairs consisting of one deficient and one long row, counts the
+degrees in the union plus the degrees in the intersection, at least
+$S_{n-o}+S_z$. Balancing the total gives the cost on the left.
+The other contributions are the common-neighbour rectangles of
+the two deficient rows, the untouched long columns and the deficient
+columns. The same test is applied after transposition.
+
+During graph realization use Lemma~\ref{High:repeat}. For each
+same-class pair of long vertices with $b$ common neighbours already
+recorded in $B$, its contribution to $W$ there is at least
+$C((b-1)_+)$. Sum these bounds on both sides to obtain $W_0$.
+After each row require
+\[
+ 3(2h+w)+3W_0\le\sum_i C(d_i)+\sum_j C(d'_j)+96 .
+\]
+This weakens the lemma by dropping nonnegative terms.
+All other tests, including projections and permutation restrictions,
+are those proved in Lemma~\ref{High:sieve}.
+
+\paragraph{Finite output.}
+The standalone check in \path{code/Eq/range.cpp} starts from the three
+constants above. It records $1\,864$ bases and $6\,825\,074$ joins.
+Among the joins under consideration after $h=0$ is discarded,
+none with $U$ or $V$ equal to three survives the suffix and additional
+deletion tests. The $1\,706$ remaining pairs outside the proposed
+interval give $8\,373\,871$ leaves after the partial graph tests.
+After projection the 17 records in \path{certificates/Eq/range.txt}
+all have the following form, interchanging the axes if needed.
+All long degrees are nine, all deficiencies have profile $(1,6)$,
+and $B$ is a star on $h=5$ or $6$ edges centred at a column $Y$.
+Thus $m=8+U,n=8+V$. Each of these assertions is checked on output.
+The larger masks use eleven bits, the extra-degree sum on either
+side is at most ten and the deficit weight at most 21. This changes
+no arithmetic bound needed for the integer implementation. Every
+recursion fixes a new vertex or a positive part. The test makes no
+inference about realization of degrees inside the stated interval.
+
+\paragraph{Excluding both stars.}
+For $h=5$ the total long participation is $96+10+\Delta$,
+with $\Delta$ as in Lemma~\ref{Eq:graphs}. The ten-pair argument
+there gives $\Delta=0$, all ten pairs meeting twice and every
+rectangle containing at least two long vertices. A deficient column
+would have to meet all $7+V$ long columns other than $Y$ through
+its sole short row. That row would have degree at least $8+V>8$.
+Thus $V=0$. Every deficient row meets $Y$, or its one short
+neighbour would have to meet at least eight long rows. If $U>0$,
+then $T_Y=11-U\le10$ is exhausted by the ten pairs. Every rectangle
+using one long row would require $Y$, so long row participation
+would be even, contradicting $6m+5$. Hence $U=0$.
+Now $6m+5=53$ is still odd. A rectangle with just one long row
+must therefore exist. It needs a long column, necessarily $Y$,
+and no second long column is incident with that row. This rectangle
+of type $(1,1)$ is additional to the ten of type $(2,1)$ on $Y$.
+Together they exhaust $T_Y=11$. In particular no rectangle uses
+both $Y$ and an isolated long column.
+
+For $h=6$ select all long rows and all long columns except $Y$.
+There are no edges between the selections, so participation is at
+most $96$. Let $\epsilon$ count deficient rows on $Y$. The full
+long participation before intersection errors is $96+12$, of which
+$12-\epsilon$ comes from $Y$. Thus $\epsilon=0$, all selected
+intersection errors vanish and each rectangle uses exactly two
+selected vertices. As above, a deficient row would have to meet $Y$,
+and a deficient column could not meet all the other long columns.
+Again $U=V=0$. A rectangle using $Y$ and an isolated long column
+would have only one selected vertex and is impossible.
+
+In either case the seven long columns other than $Y$ each have
+participation six, always with another of the seven. No long row meets
+an isolated long column. For $h=5$ the centre is exhausted and two
+long vertices are required. For $h=6$ a second selected vertex is required. Their errors
+vanish, so they meet one another twice and all other columns once.
+For the 50 short rows let $b_i$ count neighbours among these seven.
+Then
+\[
+ \sum b_i=63,\qquad \sum C(b_i)=42,\qquad b_i\le6
+\]
+by the load bound. If $b_i=0$ and the row misses $Y$, it lies on
+no rectangle and misses just one other row. Each of the seven
+columns meets its eight columns once apiece and so uses that missed
+row, contradicting $b_i\le6$ for the latter. Thus all zero rows in
+this count are on $Y$, at most $9-h\le4$ of them. Consequently
+$\sum(b_i-1)_+\le17$.
+
+If all $b_i\le5$, summing $(5-b_i)(b_i-1)$ over positive $b_i$
+gives at most $85-84=1$. Hence all positive values are one or
+five, impossible since $42$ is not divisible by ten.
+A six followed only by values at most four gives
+$\sum C(b_i)\le15+2(17-5)=39$.
+A six and a five share at least four columns, so every further
+row uses at most one of these four, hence at most four of the
+seven. This gives $15+10+2(17-5-4)=41$ as an upper bound.
+Finally two sixes share at least five columns, leaving at most
+three per further row and giving $30+3(17-10)/2<42$.
+These contradictions exclude every record.
+\end{proof}
+
+\subsection{Equality when the old board is contained in a plane}
+
+We now allow marks between long vertices but assume a plane embedding
+of the old part. This provides a different, purely geometric assertion.
+Here $u=e-P$ and $G(u)=\lfloor(u-2)^2/4\rfloor$.
+
+\begin{theorem}[Embedded equality]\label{Eq:embedded}
+Suppose $q\ge7$ and a board is obtained from a plane of order $q$ by
+deleting $d$ flags and adjoining one row and one column. Assume
+$q=7$, or $d\le3$, or $q\ge4d^2$. For $u=2q-1,2q$, the boards with
+$t=G(u)$ have the following descriptions, allowing a new choice of
+axes and transposition.
+\begin{enumerate}
+\item For $u=2q-1$, start with a complete plane, a marked corner and
+$q-1$ selected points on the new row, $q-1$ selected lines on the new
+column. At most one extra point and at most one extra line may be
+selected. If there is an extra point, all selected points lie on a
+line $L$ and its flag at the extra point is deleted. Dually, an extra
+line requires concurrence of the selected lines and deletion of its
+flag at their centre. No selected point is incident with a selected
+line in the plane. Every empty cell costs at least $q-1$ rectangles
+to fill.
+\item For $u=2q$ one retains an entire plane, with a marked corner,
+$q-1$ selected points and $q$ selected lines, again mutually nonincident.
+\end{enumerate}
+Both constructions suffice.
+\end{theorem}
+\begin{proof}
+For clarity, the selected points and lines are the old neighbours of
+the new row and new column, respectively. Let $\eta$ indicate the
+corner. In the graph of deleted flags on their endpoints and all
+selected vertices, each component contributes its number of selected
+vertices minus its edges to $u-\eta$. This is at most one, with equality
+exactly for an entirely selected tree, including an isolated selected
+vertex. Call these components positive. Deleting one mark and using
+Theorem~\ref{Trees:min} bounds every load by
+$\rho=G(u)-G(u-1)$, equal to $q-2$ and $q-1$ in the two cases.
+
+\paragraph{Reduction for an empty corner.}
+Choose any $u$ positive components, with $x$ isolated points, $y$
+isolated lines and $s=u-x-y$ nontrivial trees. Then $x,y\le\rho+1$
+and $C(x)+C(y)\le t$, forcing $s\ge1$. Write $a,b$ for point and
+line counts in the nontrivial trees and $l=a+b-s$ for their edge
+count. Among the chosen vertices let $d_z,h_z$ count deleted and
+retained flags through $z$. For a retained flag $zw$ we have
+$h_z+h_w\le\rho+2$ by counting rectangles through that flag in each
+direction. Moreover $\sum C(h_z)\le t$, since retained neighbour pairs
+create rectangles with the new axes and an old join or meet is unique.
+
+Let $K$ count same-class pairs from different chosen components. A pair
+failing to produce a rectangle loses exactly one of its two flags to
+the common join or meet. It thus identifies a deleted and a retained
+edge at a vertex of a nontrivial tree. Summing gives
+\begin{align}
+ C(x)+C(y)+xa+yb+(s-1)l\le K\le t+\sum_* d_z h_z,
+ \label{Eq:trees}
+\end{align}
+where the star limits the sum to nontrivial trees. The lower bound
+uses $a_i a_j\ge a_i+a_j-1$ for their point counts and likewise for
+their line counts. We prove $s=1$.
+
+For $q\ge8$ suppose $s\ge2$. There are $u+l$ chosen vertices.
+Inside a tree of $l_i$ edges there are at most $C(l_i)$ same-class
+pairs, by concentrating vertices on one side. Concentrating the
+$l_i$ subject to $l_i\ge1$ gives
+\[
+ K\ge \left\lfloor (u+l-1)^2/4\right\rfloor-C(l-s+1)
+ \ge t+(l+1)(q-1)+\lfloor l^2/4\rfloor-C(l-s+1).
+\]
+The first floor is the minimum for a balanced split into two sides.
+The second inequality follows by substituting either value of $u$.
+For the upper bound, incidences of the $b$ tree lines with isolated
+points number at most $x+C(b)$, charging repetitions to pairs of lines.
+Apply also the dual estimate, and use $h_z\le q-1$ when $d_z\ge2$
+and $\sum_*(d_z-1)=l-s$ to get
+\begin{align*}
+ K&\le t+x+y+C(a)+C(b)+2(ab-l)+(l-s)(q-1)\\
+ &\le t+(2+l-s)q+3l^2-4l ,
+\end{align*}
+since $a,b\le l$ and $x+y\le2q-s$. Comparing gives
+$(s-1)q\le3l^2-3l+1+C(l-s+1)-\lfloor l^2/4\rfloor<4l^2$,
+impossible for $q\ge4d^2$.
+
+If $d\le3$, only three cases need consideration. For $s=l=2$,
+the upper bound is $t+u+4$, below the lower bound $t+3q-2$.
+For $s=l=3$, three points and three lines support at most six flags
+by the same pair argument. Thus $ab-l$ can be replaced by three,
+giving $K\le t+u+9<t+4q-2$. For $s=2,l=3$ assume $a=3,b=2$.
+One line loses two points, the other loses one and can meet at most
+one of the first two points. Hence there are at most two retained
+internal edges. This gives $K\le t+u+q+5$, strictly below the first
+floor bound $t+2u-1$ for $q\ge8$.
+
+\paragraph{The small order, without a deletion bound.}
+For $q=7$ each isolated point $z$ has $h_z\ge s-(\rho+1-x)=7-y$.
+Indeed its new-row mark already participates $x-1$ times and gains
+another rectangle for each nontrivial tree with no retained edge to
+that point. Apply the dual argument to obtain
+\[
+ \sum_* C(h_z)\le W'=t-xC(7-y)-yC(7-x).
+\]
+For $1\le d\le8$, $0\le h\le8-d$, one has
+\[
+ dh\le C(h)/2+3/2+17(d-1)/4,\qquad
+ dh\le C(h)/3+2+5(d-1).
+\]
+For example, the minimum slacks after multiplying by four and three,
+respectively, for $d=1,\ldots,8$ are
+$(0,3,0,5,20,45,80,125)$ and $(0,0,1,9,24,46,75,111)$.
+These follow by taking the integer minimizer of each quadratic in
+$h$, truncating at $8-d$.
+
+With the first bound in \eqref{Eq:trees}, the coefficients of $a,b$
+on the upper side are $23/4$ and those on the lower side are at
+least six. Hence replacing $a,b$ by $s$ gives the necessary condition
+\[
+ 2C(u-y)+2C(u-x)-2t-W'-6s\le0.
+\]
+Take $0\le x\le y$ by transposition. For $0\le x\le\min(y,5)$,
+the left side is minimized at $x=\min(y,5)$, by subtracting successive
+values. Its minima for $y=0,\ldots,6$ at $u=13$ are
+$144,138,116,84,48,14,2$. For $y=0,\ldots,7$ at $u=14$ they are
+$172,162,136,100,60,22,8,1$. Thus $x\ge6$. The bounds on $x,y$
+leave only $(6,6)$ at $u=13$ and $(6,6),(6,7)$ at $u=14$.
+
+Only $u=14,x=y=6$ could give $s\ge2$. Then $s=2$ and the second
+inequality with $v=a+b$ gives
+\[
+ 28+7v\le K\le36+36/3+2v+5(v-4)=28+7v .
+\]
+Equality forces $(d_z,h_z)=(1,3),(1,4)$ or $(2,6)$ throughout the
+two nontrivial trees, by the quadratic slack above. They are paths.
+Their four leaves contribute three or six each to $\sum_*C(h_z)=36$.
+Each internal vertex contributes 15, so there is exactly one.
+Take this vertex to be a line $L$ by duality. Its six retained neighbours
+must be isolated points since every nontrivial vertex has $h_z\ge3$
+and $6+3>\rho+2$. They and the two deleted points lie on $L$.
+The line in the other path, a single deleted edge, can therefore
+have at most one retained neighbour, a contradiction.
+
+\paragraph{Changing the axes.}
+Since every choice of $u$ positive components has exactly one
+nontrivial tree, there are exactly $u$ positive components. An extra
+one could replace a component of different kind. Their isolated
+points and lines $A_0,B_0$ have sizes $q-1,q-1$ or $q-1,q$ up to
+transposition, by $x+y=u-1$ and $C(x)+C(y)\le G(u)$. They account
+for every rectangle. Every other component has contribution zero,
+so it is a tree with one unselected vertex or a unicyclic graph with
+all vertices selected.
+
+By duality take a point leaf of the positive nontrivial tree.
+Its deleted neighbour $L$ must contain every point of $A_0$ since
+no additional rectangle is possible. Every selected point leaf has
+this same neighbour. If there are no selected line leaves, the positive
+tree is a star at $L$. To see this, every leaf is adjacent to $L$,
+so a vertex farthest from $L$ has distance one. No other nontrivial
+tree is possible since it has a selected leaf. Any other component
+with an edge must be a simple cycle. A point of the cycle off $L$
+would need at least $q-1$ deleted joins to $A_0$. With all its points
+on $L$, the cycle would require distinct joining lines for pairs on $L$.
+
+If there is a selected line leaf, its unique deleted neighbour $X$
+lies on all lines of $B_0$. Consider the deletion graph induced by
+selected points off $L$ other than $X$ and selected lines missing $X$
+other than $L$. Every such point loses at least $q-1$ distinct flags
+at joins to $A_0$. At most one of the lines is unselected and at most
+one passes through $X$. The dual argument applies to the lines.
+A nonempty induced graph would therefore have minimum degree at least
+$q-3>2$, impossible with at most one cycle per component. Nor can $X$
+be selected and off $L$, since its joins to $A_0$ would include at least
+$2(q-1)-(q+1)>0$ lines in $B_0$ whose flags are intact.
+In all cases the selected points lie on $L$. Interchange the new row
+and $L$. The corner is now marked, as $L$ belonged to the positive
+tree, and the old block remains a subset of the plane. The following
+argument requires no bound on the revised number of deletions.
+
+\paragraph{Marked corner.}
+Choose one representative from each of the $c'$ positive components
+of this representation. If $j$ are points then
+$t\ge C(j)+C(c'-j)$. Indeed a missing rectangle from a same-class
+pair is compensated by a corner rectangle using the retained flag
+at its join or meet. This flag has just one representative endpoint.
+The other endpoint identifies the component of the second representative,
+so two losses never use the same compensation.
+As $c'\ge u-1$, the bound forces $c'=u-1$. For $u=2q-1$ every choice
+has $j=q-1$, so there is no nontrivial positive tree. For $u=2q$
+the possible values are $q-1,q$, allowing at most one such tree.
+If there were one, we would have $q-1$ isolates of each class.
+A tree point paired with those isolated points and a tree line paired
+with those isolated lines give $2(q-1)$ further rectangles, including
+compensations with distinct kinds of isolated endpoint. Then
+$t\ge2C(q-1)+2(q-1)>(q-1)^2$.
+
+Thus the isolated sets alone account for $t$. No retained flag joins
+two selected vertices. Any extra selected point must lose the flags
+on all its joins to the isolated points. Those joins must be unselected
+since their flags at the isolates are retained. There is at most one
+unselected vertex in its component, forcing collinearity on a common
+line $L$. Dually extra lines must lose the flags at a common centre $X$.
+These two kinds of extra selections cannot occur in one component,
+since they require different unselected vertices. Components containing
+no selected vertices would contribute negatively and hence do not
+occur. It follows that all deletions are exactly those specified at
+$L$ or $X$, and the two selections had no incidences even before
+deletion. With an extra point all selected points are on $L$ and a
+selected line must avoid them, so there are at most $q$ such points.
+The dual bound is identical.
+
+For $u=2q$, arrange that $q$ lines are selected. No extra line is
+possible. If there is an extra point, the $q$ selected lines are
+precisely the lines other than $L$ through the unique unselected
+point $Y$ on $L$. Take $L,Y$ as the new axes. The previously added
+row and column now replace $L,Y$ in an intact plane, including their
+marked corner. In this representation $L$ selects the $q-1$ original
+isolated points and $Y$ the $q$ lines. This proves the two descriptions.
+Conversely the indicated deletions suppress all pairs involving extras,
+leaving just the required rectangle count.
+
+For $u=2q-1$, insertion at an old nonincidence retains at least
+$q-1$ of the $q+1$ edge-disjoint three-edge paths of the plane,
+as at most two flags are deleted. Restoring a deleted flag gives a
+rectangle for each of the $q-1$ isolates of its class. Adding a point
+on the new row likewise gives all joins to the isolated points. A
+missing flag on this point could only be on an extra selected line,
+which avoids the isolated points. Apply duality for the other axis.
+\end{proof}
+
+\begin{corollary}[Old nonincidences allowed]\label{Eq:robust}
+Fix a plane of order $q\ge7$. Among boards with $P+2q$ marks having
+at least $P-3$ flags of that plane in the old block, with arbitrary
+additional marks allowed, the minimum is $(q-1)^2$.
+\end{corollary}
+\begin{proof}
+Write $j$ for the number of added old nonincidences. Each supplies at
+least $q-2$ rectangles whose other three marks are original flags,
+by disjointness of the $q+1$ paths. For $j\ge2q$ this suffices.
+For $j=0$ apply Theorem~\ref{Trees:min}. For $j=1$ the same result after
+deletion gives at least $G(2q-1)$. A strict inequality suffices, and at
+equality Theorem~\ref{Eq:embedded} gives the stronger insertion cost.
+For $2\le j<2q$ the lower bound becomes
+\[
+ j(q-2)+G(2q-j)=(q-1)^2+\lfloor j^2/4\rfloor-j.
+\]
+Only $j=2,3$ leave a gap, of one. To miss the target, each added mark
+must lose paths to three different deletions, and no rectangle may
+use two added marks.
+
+Consider two added marks $(L,P_1),(M,P_2)$. If their rows and columns
+both differ, a path $L,Y,H,P_1$ sharing a flag with a path from $M$
+to $P_2$ must have $Y=L\cap M$ or $H=P_1P_2$. Indeed a shared first
+flag forces $Y$ on $M$ or equal to $P_2$, and a shared last flag
+forces $H=M$ or $P_2$ on $H$. A shared middle flag forces $H=M$,
+$Y=P_2$, or both $Y$ on $M$ and $P_2$ on $H$. Each alternative gives
+one of those two paths. Three paths cannot all be hit on both sides.
+If $L=M$, the join $P_1P_2$ forms a rectangle with the two marks unless
+one of its two flags is deleted. That flag cannot belong to a path for
+the other mark, since the deleted point is outside $L$. Equal columns
+are dual. This closes the gap. The intact construction of
+Theorem~\ref{Eq:embedded} attains the bound, taking $q-1$ points on
+a line and the $q$ other lines through an unselected point of it.
+\end{proof}
+
+\subsection{Excluding 48 rectangles at 472 marks}
+
+\begin{proposition}[The remaining obstruction at 472 marks]\label{Eq:exclude}
+No $58$ by $58$ board with $472$ marks has exactly $48$ rectangles.
+\end{proposition}
+\begin{proof}
+Assume that such a board exists. By Corollary~\ref{Eq:48} and
+Proposition~\ref{Eq:range} we have $p=5$, $10\le h\le28$ and
+$U,V\le2$. We give a finite proof with six final cases. The program
+\path{code/FortyNine/run.py} generates the inputs from integers and
+checks the hypotheses of the six cases. We give the contradictions
+below. No plane is assumed to be present in the board.
+
+\paragraph{A loss identity.}
+Use the notation of Section~\ref{sec:High}, with $T=t=48$ and $D=8$.
+A sum over vertices or pairs in the rest of this proof includes both
+axes unless one is specified. For all long vertices put
+\[
+ K=2h+w,\quad
+ A=\sum_i a_i-96=K+\sum_i r_i d_i+\sum_j s_jd'_j+\sum_i e_i,\quad
+ \Delta=\sum_i(T_i-a_i).
+\]
+Here the two excess sums in the middle expression refer to rows and
+columns respectively. We may use zero or any proved lower bound for
+the contribution $e_i$ from deficient partners. For a pair of long
+vertices on one side, let $b$ and $c$ be the numbers of common long
+and total neighbours and put $x=c-b$. Call the pair supported if
+$b>0$. Let $P_B$ count supported pairs, let $Z$ count rectangles of
+$B$, and write
+\[
+ E=\sum_{\rm pairs} C((b-1)_+),\qquad W=\sum_i C(d_i).
+\]
+Here $W$ counts paths, unlike the error sum in Lemma~\ref{High:repeat}.
+The identities $\sum b=W$ and $\sum C(b)=2Z$ give
+$P_B=W-2Z+E$. If $\delta_{\rm ext}$ sums $\delta(c)$ over pairs with
+one long and one short vertex, then
+\begin{equation}\label{Eq:loss}
+\begin{aligned}
+ P_B-A={}&\sum_{b>0} L_b(x)+2\sum_{b=0}\delta(c)
+       +\delta_{\rm ext}-\sum_i e_i\\
+ &+N_{10}+N_{01}+2N_{00},\\
+ L_b(x)={}&1-C(b)-bx+2\delta(b+x).
+\end{aligned}
+\end{equation}
+Indeed $\Delta=2\sum_{\rm pairs}\delta(c)+\delta_{\rm ext}-\sum e_i$.
+A supported pair contributes $C(b)+bx$ rectangles with at least one
+long opposite vertex. These counts give the positive part of the
+number of long vertices minus two in each rectangle, counting an
+internal rectangle twice. This proves the identity.
+
+Every loss is nonnegative. In fact $L_1(x)=(x-1)^2$ and
+$L_2(x)=x(x-1)$. For $b\ge3$ the initial value is $C(b-2)$ and
+the successive increments are $b-2+2x$. In particular zero loss at
+$b=2$ permits $c=3$, with $\delta(c)=1$.
+
+\paragraph{A bound for the shortfall at each vertex.}
+For a supported pair let $c_0=\max(2,b)$. Give vertex $i$ credit
+$B_i^*$ equal to the sum of $c_0-1$ over its supported partners,
+plus one for each pair of its long neighbours whose only common long
+neighbour is $i$. Then
+\begin{align}
+ \sum_i(a_i-B_i^*)_+&\le 2(48+Z-A-2E),\label{Eq:credit}\\
+ \sum_i(a_i-B_i^*)_++3E&\le96+W-3A.\label{Eq:cheap}
+\end{align}
+Let $D_*=\sum_\square(3-\alpha-\beta)_+$ with all long vertices
+selected. Counting the long vertices on each rectangle gives
+$D_*+\Delta=48+Z-A$, and $\Delta\ge2E$.
+At a long row $i$, first count every rectangle with a supported
+row partner. After removing the corresponding $\delta(c)$ from
+$C(c)$, this contributes $c-1$. Next count those with a short
+partner and two long columns, contributing $c-b$ per such column
+pair. Their baseline is $c_0-b=[b=1]$. All remaining rectangles
+at $i$ have at most two long vertices. Summed also over columns,
+these remaining contributions are at most $2D_*$.
+The possible increases over the two credits for one supported pair
+total at most
+\[
+ (2+b)(c-c_0)_+\le4\bigl(\delta(c)-C((b-1)_+)\bigr).
+\]
+For $b=1,2$ this follows by substitution. For $b\ge3$ each increment
+of $c$ increases the right side by $4(c-1)\ge2+b$.
+The supported pairs use at most $\Delta$ in twice their errors.
+This proves \eqref{Eq:credit}. Substitute $2Z\le W+E-A$ from
+\eqref{Eq:loss} to obtain \eqref{Eq:cheap}.
+
+\paragraph{Enumerating the degree records.}
+We spell out the implementation, since its reductions differ slightly
+from those in the preceding two searches. The file
+\path{code/FortyNine/reduction.cpp} uses $U\ge V$ and the larger
+initial bound three on both deficits. It loops over $1\le m\le8+U$,
+$1\le n\le8+V$ and every sorted multiset $Q,P_0$ as in
+Lemma~\ref{High:sieve}. The deletion budget is $H=21$.
+Use \eqref{High:eqbudget} first without the sum over long rows,
+then charge that sum as the row degrees are added. Apply the dual
+test too. Also impose $2w\le\min(m,n)$ and
+$2h+w\le C(m)+C(n)$, from Lemmas~\ref{High:cost}
+and~\ref{High:support}.
+
+Generate degrees in nondecreasing order, including zero. For a
+row of degree $d_i$ store, for $\lambda=0,1,2$, the minimum of
+\[
+ g_m^{(5)}(d_i,6+d_i+e_i+7\rho-v)+2e_i+2\rho d_i-\lambda v
+\]
+over $0\le\rho\le10$, $0\le v\le V$. The choice
+$(r_i,v_i^*)$ is available. For $\lambda=0$ this minimum is at
+least $d_i-1$ by the proof of Lemma~\ref{High:cost}. Thus the
+partial sum of these minima plus $1-d_i$ per assigned row must be
+at most $m-2w$. For a full list add back $\lambda I$ to the minima
+and use the upper bound $h-2w$ from \eqref{High:eqfull}.
+
+Join row and column lists of the same sum $h$. Apply the support
+bound to the full lists and also to the $k$ smallest row degrees
+with all columns. If these $k$ rows have sum $a$, with $p_0$ positive
+degrees, and $p_1$ columns have positive degree, the support is at most
+\[
+ \min\{C(p_0),\textstyle\sum_j C(d'_j)\}
+ +\min\{C(\min(a,p_1)),\textstyle\sum_{i\le k}C(d_i)\}.
+\]
+From $K$ subtract at most
+$6(m-k)+h-a-(I-kV)_++r(7-d_{k+1})_+$ for the omitted rows,
+omitting the last term at $k=m$. This follows by retaining each unit
+of extra degree either on a selected row or through its adjacent
+columns, as in the suffix test of Lemma~\ref{High:sieve}.
+
+For the mixed cost, use the five threshold counts of that lemma
+on the $k$ smallest rows. In the program each opposite degree
+$d'_j$ supplies at most $\min(k,d'_j)$ slots. Pairing the smallest
+row degrees with the largest slots realizes the lower bound
+simultaneously at all five thresholds, since the rows and slots
+eligible at each threshold form initial segments in these orders.
+Missing slots are charged as degree one. Add $2\sum_{i\le k}e_i$
+and the dual error sum doubled, and use the stored minima on the
+remaining rows with $\lambda(I-kV)_+$ restored. The total must be
+at most $h-2w$. The implementation uses the pure edge test for all
+lists and the intermediate mixed tests when $r=s=0$. All stated
+one-sided tests can also be transposed.
+
+When $r=s=0$, a vertex of degree $d$ has
+$5d-\ell_i\le2T_i\le12+2d+2\sum\delta(c)$, with $\ell_i$ the
+incident edge shortfall. Sum over vertices of degree at least five
+on both axes. If their counts are $a,b$, subtract $5ab$ for possible
+double counting of edge shortfalls. The resulting bound
+$\sum(3d-12)_+-5ab\le h-2w$ follows from the identity in the proof
+of Lemma~\ref{High:cost} with $e_i=0$.
+
+Finally apply the deletion tests of Proposition~\ref{Eq:range}.
+For one or two deficient rows we use both balanced lower bounds
+separately, distributing $(d_i-o)_+$ over the deficient rows for each
+$i$ and distributing the aggregate lower bound over all pairs.
+The following are counts of records, before identifying transposes.
+The zero-edge case is already excluded by Corollary~\ref{Eq:48}.
+\[
+\begin{array}{lrr}
+ \toprule
+ h&\text{Before final deletion tests}&\text{After}\\\midrule
+ 1\text{--}9&25&18\\
+ 10\text{--}28&1\,156\,513&285\,462\\
+ 29\text{ and above}&48\,636&2\,106\\\midrule
+ h>0&1\,205\,174&287\,586\\\bottomrule
+\end{array}
+\]
+The initial count $1\,205\,181$ also includes seven records at zero.
+Only the middle row requires further work here. Its records have
+$m,n\le10$ and $r,s\le2$, checked before graph generation.
+
+\paragraph{From degrees to graphs.}
+In \path{code/FortyNine/third.cpp} a side is encoded by its deficient
+list followed by its increasing degree string. At equal deficits
+keep the lexicographically smaller orientation. The driver checks
+closure under transposition and counts $182\,755$ retained records.
+For convenience the side with fewer vertices of degree at least two
+can then be used as the rows. On each side arrange degrees in
+decreasing order. A row is a binary mask, starting at bit zero.
+Within equal-degree classes minimize the tuple of row masks
+lexicographically over both sets of permutations. Thus equal-degree
+rows have nondecreasing masks. Of two equal-degree columns, the
+lower bit must be used first at their first difference, since a
+swap would otherwise reduce the tuple. These two tests preserve at
+least one representative. At each row try all masks of the required
+size subject to these tests. A column with residual demand zero is
+unavailable, one needing every remaining positive row is forced,
+and greater demands are impossible. Zero rows are empty.
+
+For clarity we list the bounds used to stop this recursion.
+Write $t_i=6+d_i+e_i$ with the preliminary deficient-partner
+bound of Section~\ref{sec:High}. Use
+\[
+ A_0=K+r\min_i d_i+s\min_j d'_j+\sum_i e_i\le A.
+\]
+\begin{enumerate}
+\item Minimize $g_m^{(5)}$ over $t_i-V\le a_i\le t_i+7r+s$.
+On assigned rows take the larger of this minimum and $F_i$, using
+the final degree of every column. By \eqref{High:eqcost} their sum,
+including the minima on unassigned rows, is at most $5h-2A_0$.
+\item Both $2Z-E=\sum(b-1)_+$ and $E$ increase weakly as marks
+are added. Require $2Z-E\le W-A_0$ on partial graphs. When adding
+a row, let $b_i$ count its common neighbours with each earlier row,
+$z=\sum C(b_i)$, and let $u$ count distinct pairs of its columns
+already together in a row. Then $Z$ increases by $z$ and $E$ by
+$\sum C((b_i-1)_+)+z-u$. Indeed a column pair already together
+$p'>0$ times contributes $p'-1$ to the latter increment.
+\item For a row with neighbourhood $B_i$ the credit can be written
+\[
+ \begin{aligned}
+ B_i^*={}&C(d_i)+\sum_{j\in B_i}(d'_j-1)
+ -\#\{l\ne i:b_{il}\ge2\}\\
+ &-\#\{\{j,l\}\subset B_i:b'_{jl}\ge2\}.
+ \end{aligned}
+\]
+The subtractions correct the two path counts to the definition of
+credit. Subtracting only repetitions visible upon inserting the row
+gives an upper bound. On unassigned rows and all columns use the
+largest possible opposite degrees without subtractions. Insert these
+upper bounds and $a_i\ge t_i-V$ in \eqref{Eq:cheap}, using partial
+$E$ and $A_0$.
+\item On complete graphs recompute credits. With $u_i=t_i-B_i^*$,
+the row shortfall is at least
+$\max\{\sum(u_i-V)_+,\sum(u_i)_+-I\}$. Use this and the dual bound
+in \eqref{Eq:credit}. Delete independently an initial segment of the
+vertices of degree at least two on either side, allowing an empty
+segment. Apply \eqref{High:eqsupport} and \eqref{High:eqcost} to the
+retained sets in both orientations. For $l$ retained rows subtract at
+most $\min(lV,I)$, valuing each row excess unit at the minimum of
+seven and the retained column counts of the omitted rows.
+Use the preceding interval for $a_i$ term by term in $g$.
+\end{enumerate}
+There are $41\,277\,106$ leaves before the final tests and $2\,107$
+records afterwards. The supplied list \path{certificates/FortyNine/graphs.txt}
+is compared with the complete regenerated multiset.
+
+\paragraph{Placing deficits and excesses.}
+The file \path{code/FortyNine/placements.cpp} enumerates all weak
+compositions of each total excess among the long vertices on its
+side. For each deficient row $D$ of type $(u,b)$ try every $b$-set
+$X_D$ of long columns. Try the corresponding sets for deficient
+columns independently. The order of equal entries and the order
+among identical neighbourhoods impose no restrictions in this count.
+
+For $k$ deficient rows and $t_j=\#\{D:j\in X_D\}$ require
+\begin{equation}\label{Eq:actualD}
+\begin{aligned}
+ &\sum_{D<D'}C(|X_D\cap X_{D'}|)
+  +\sum_{D,i} C(|X_D\cap B_i|)\\
+ &\quad+\sum_j C(2+s_j-t_j)+\sum_{P_0}C(v)
+ \le21-7U-k+C(k).
+\end{aligned}
+\end{equation}
+This is the deletion count of Lemma~\ref{High:delete} with actual
+intersections. Here $i,j$ run over long rows and columns. For
+$k\le2$ one can first omit the excesses, then add
+$s_j(2-t_j)+C(s_j)$, which is nonnegative. The transposed test
+uses the other assignment.
+
+For each $D$ put $t_D=8-u-|X_D|$. With $b_i=|X_D\cap B_i|$,
+use $C((b_i-1)_+)+[b_i=0,\ t_D=0]$ as its contribution to $e_i$.
+Update the baselines with actual excesses and actual incident
+deficits. Require \eqref{Eq:loss} with nonnegative right side
+and impose \eqref{Eq:credit}. There is a separate test for any long
+column $Y\notin X_D$. The number of long rows on $Y$ with $b_i=0$
+is at most
+\[
+ 2t_D+P_B-K-\sum_i r_i d_i-\sum_j s_jd'_j.
+\]
+Indeed those missing $D$ altogether cost one each in
+$\delta_{\rm ext}$. Assign each other such row to one common short
+column $L$. Beyond two assignments to $L$, each extra one is covered
+by $\delta(c_{YL})$. These column charges are disjoint from the
+row charges. Use \eqref{Eq:loss} with all $e_i=0$ for this test,
+taking the maximum over choices, never their sum.
+
+Apply \eqref{High:eqsupport} and \eqref{High:eqcost} in both
+orientations to combinations of the following selections on each
+side. Keep all vertices, keep only isolates, omit a single positive
+vertex, or omit a prefix of vertices of degree at least two.
+In the support inequality include $(2-\alpha-\beta)_+$ on rectangles
+forced by two common long columns of a deficient row and a long or
+earlier deficient row. The dual rectangles have both rows long, so
+the charges are disjoint. If $a$ selected rows have $b_i=0$, at
+least $(a-7t_D)_+$ miss $D$ altogether. Add this error when $t_D>0$,
+since each short column accommodates at most seven other rows.
+For $t_D=0$ the cost is already in $e_i$.
+
+\paragraph{Output of the finite test.}
+The weaker deletion test leaves choices on both sides of $394$
+graphs. After the preliminary costs there are $1\,736\,876$
+combinations, of which $186\,334$ pass the joint loss and credit
+tests. The final selections leave $179$ placements on $13$ records.
+The table gives every record number in the distributed order.
+It records multiplicities of placements and the hypotheses checked
+by the function \texttt{classify}. All have $r=s=0$. For the rest of
+the proof set $e_i=0$ so that $A=K$.
+\[
+\begin{array}{lrrrcc}
+\toprule
+ \text{Case}& h &\text{Records}&\text{Placements}&(P_B,K)&Z\\\midrule
+ 10\mathrm{A}&10&11&6&(21,19)&0\\
+ 10\mathrm{B}&10&132&100&(20,20)&0\\
+ 11&11&138&63&(25,22)&1\\
+ 21&21&1&1&(42,42)&0\\
+ 24&24&2\text{--}9&8&(48,48)&0\\
+ 26&26&10&1&(52,52)&6\\\bottomrule
+\end{array}
+\]
+The two further archived graph lists have $1\,522$ and $1\,545$
+entries. The same unrestricted placement test on each gives $174$
+placements on eight records, with three records in case 24 instead
+of eight. Different label choices can yield the same case. The
+proof uses the regenerated $2\,107$-entry list alone. Neither these
+lists nor the terminal multiplicities count isomorphism classes of
+the original boards.
+
+The loops are finite. Degrees range from zero to eleven and their
+sum on one side is at most $121$. The profile search uses at most
+$1\,864\binom{22}{11}^2<2^{50}$ list pairs even without matching
+sums. The graph search uses ten-bit masks and at most $45$ pair bits.
+Each added row is uniquely specified by its mask and each search node
+lies on a path of length at most ten. The reported node count is
+$1\,213\,160\,656$. On the $2\,107$ graphs the number of labelled
+assignments is bounded by $2\,107\binom{10}{5}^4\binom{11}{2}^2<2^{55}$.
+Counts use 64-bit integers. Scalar costs use at least 32 bits, with
+at most $22$ vertices, $121$ edges, and pair counts of at most $55$
+per pair of vertices. The final arguments are invariant under
+transposition, so we choose an orientation separately in each case.
+
+\paragraph{Case 10A.}
+There are nine long rows and eight long columns. Two columns $Y,Z$
+each meet five long rows and share just one of them. The remaining
+six long columns are isolated in $B$. The sole deficient row $D$
+meets both centres and five isolates. There are no deficient columns.
+For each centre, say $Y$, counting first rectangles with another
+long column and then those with a short column gives
+\[
+\begin{aligned}
+ 10={}&\sum_{L\ne Y\ {\rm long}}(c_{YL}-1)
+   +\sum_{\{i,j\}\subset B_Y}(c_{ij}-1)\\
+ &+N_{11,Y}+N_{01,Y}-\sum_{L\ {\rm short}}\delta(c_{YL}).
+\end{aligned}
+\]
+Indeed $T_Y=10+\sum_{L\ne Y}\delta(c_{YL})$, and the only common
+long column of a pair in the second sum is $Y$. Subscripts after
+the comma restrict the rectangle counts to those using $Y$.
+The other centre contributes at least one in the first sum because
+of $D$ and the common long row. The second sum has ten terms with
+baseline one. The two centres together must therefore save at least
+two units.
+
+A supported row pair meeting only once saves one in just one sum
+and costs one in \eqref{Eq:loss}. An error at a short column costs
+one per unit saved. A disjoint centre and isolated column save one
+at cost two. These exhaust the possible savings, and $P_B-K=2$.
+Consequently there is no positive offset, including a repeated
+intersection of a centre with an isolate. Also $N_{01}=0$ and no
+two isolates meet three times. The isolated column missed by $D$
+requires participation at least six. It can use only the other five
+isolates, at most once each.
+
+\paragraph{Case 10B.}
+Both sides have nine long vertices. The graph consists of disjoint
+five-edge stars centred at a row $X$ and a column $Y$, with three
+isolates on each side. On each side the one deficient vertex meets
+the opposite centre, two leaves and three isolates, with one short
+neighbour left. By \eqref{Eq:loss} all supported pairs meet twice
+since $b=1$. All other pairs involving a long vertex meet once or
+twice. Every rectangle has at least two long vertices. The centres
+each use all ten participations on the pairs of their leaves.
+
+Each leaf row has four participations with other leaves. It cannot
+repeat with $X$ or use a rectangle of type $(1,1)$ through $Y$.
+The required participations with isolated rows thus total
+$2+2+3+3+3=13$. The three isolates have total participation $15$,
+so just one pair of them repeats. The same holds for the columns.
+But the deficient column already meets $Y$ on two leaf rows. Its
+only short row cannot meet $Y$, hence differs from the deficient
+row. It must meet all three isolated columns, since the deficient
+column must meet them and none of its long rows can do so. These
+three columns also share the deficient row, giving three repeated
+pairs.
+
+\paragraph{Case 11.}
+There are nine long vertices per side. The two nonisolated rows
+$X,Y$ have degrees six and five in $B$ and share two long columns.
+The sole deficient row $D$ shares four long columns with $X$ and
+two with $Y$. The sole deficient column contains $Y$ and five
+isolated long rows and misses $X$.
+The error $\delta(c_{XD})\ge3$ consumes $P_B-K=3$, forcing
+$c_{XD}=4$ and every other loss in \eqref{Eq:loss} to vanish.
+In particular every supported column pair meets at least twice,
+and every rectangle has at least two long vertices.
+
+Let $x$ count common short columns of $X,Y$. Since $L_2(x)=0$,
+both zero and one must be considered. We have
+\[
+ T_X=15+\delta(2+x),\qquad T_Y=10+\delta(2+x).
+\]
+Each of the $15$ long column pairs on $X$ gives a rectangle.
+If $x=1$, the common short column together with either of the
+two common long columns gives two more on $X,Y$. These are distinct
+from the preceding fifteen. This gives $17\le T_X=16$. Thus $x=0$,
+and both centres are saturated by pairs of their long columns.
+An isolated long row can occur only with another isolated long row.
+The sum of their participations is $5\cdot5+2\cdot6=37$, whereas
+each such rectangle contributes two.
+
+\paragraph{Case 21.}
+Here and in the last two cases there are eight long vertices per
+side and no deficiencies. Each side has seven vertices of degree
+three and one isolate in $B$. Since $Z=0$ and $P_B=K$, every
+supported pair meets twice and all errors at long vertices vanish.
+Each nonisolated row uses six participations with the six other
+nonisolated rows and three from pairs of its long columns. No
+rectangle is counted in both groups since $Z=0$. These nine exhaust
+its participation. An isolated row needs six rectangles but can use
+no long column and has no available long row partner.
+
+\paragraph{Case 24.}
+The graph is cubic, $Z=0$ and $P_B=K=48$. Again every supported
+pair meets twice and all long-vertex errors vanish. Since $D_*=0$,
+every rectangle uses exactly three long vertices. Each long column
+meets six other long columns twice and one once.
+For a short row $x$ let $b=b_x$ count its long columns, and define
+$b_y$ similarly for every row. Use the degree for a self-intersection.
+Counting triples through $x$ gives
+\[
+ 64+14b\le\sum_{l\sim x}\sum_{j\ {\rm long}}c_{lj}
+ =\sum_y b_y c_{xy}\le72+7b+3\min\{8,C(b)\}.
+\]
+On the left a short column contributes at least eight and a long
+one contributes $9+12+1=22$. On the right $\sum b_y=72$, with an
+extra $7b$ for $x$. No other short row can meet $x$ twice. A long
+row meeting it twice uses two long columns, and no two such rows
+can use the same pair because $Z=0$. Each contributes three extra
+units. For $b=2,3,4$ the lower bounds $92,106,120$ exceed the upper
+bounds $89,102,118$. For $b\ge5$ use $7b>32$. Thus every short row
+meets at most one long column. Yet a supported column pair needs
+a second common row, necessarily short.
+
+\paragraph{Case 26.}
+We have $Z=6$ and a long row $x$ whose unique long neighbour $Y$
+has degree five in $B$. Now $D_*+\Delta=48+6-52=2$. Since
+$T_x\ge7$ and $xY$ has load at most five, at least two rectangles
+on $x$ use no long column. Each consumes at least one unit of $D_*$.
+Thus exactly two do so and $\Delta=0$. Every rectangle on $xY$
+needs a second long row. There are only four possible rows, each
+giving at most one rectangle since its intersection with $x$ is at
+most two. Hence $T_x\le2+4=6$. This completes the exclusion.
+\end{proof}
+
+\subsection{Nineteen distinct minimizers}
+
+\begin{corollary}[A lower bound on the number of classes]\label{Eq:many}
+At $472$ marks on the $58$ by $58$ board there are at least nineteen
+isomorphism classes of minimizers, allowing independent row and column
+permutations and transposition.
+\end{corollary}
+\begin{proof}
+For a board $M$ let $H_R(j)$ count unordered pairs of rows with
+$j$ common columns, and define $H_C$ dually. The unordered pair of
+histograms, retaining multiplicity, is invariant under all the
+allowed operations. The file \path{certificates/FortyNine/boards.txt}
+specifies nineteen matrices as binary rows, labelled B01 through B19.
+For each matrix the verifier counts $472$ marks. On both axes it
+checks
+\[
+ \sum_j H(j)=1\,653,\qquad \sum_j C(j)H(j)=49 .
+\]
+It also enumerates the rectangles by recording each pair of columns
+on successive rows, matching the $931$ coordinate quadruples in
+\path{certificates/FortyNine/rectangles.csv}. Theorem~\ref{High:exact}
+gives optimality.
+
+In the first eighteen examples one histogram is $(14,1590,49)$,
+indexed from zero and padded by zeros. The following table gives
+the other one. Column labels give the intersection size.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{\qquad}lrrrrr@{}}
+\toprule
+ &0&1&2&3&4&&0&1&2&3&4\\\midrule
+ B01&5&1615&28&3&2&B10&8&1608&31&6&0\\
+ B02&5&1616&25&6&1&B11&9&1604&37&2&1\\
+ B03&6&1612&31&2&2&B12&9&1605&34&5&0\\
+ B04&6&1613&28&5&1&B13&10&1601&40&1&1\\
+ B05&7&1609&34&1&2&B14&10&1602&37&4&0\\
+ B06&7&1610&31&4&1&B15&11&1598&43&0&1\\
+ B07&7&1611&28&7&0&B16&11&1599&40&3&0\\
+ B08&8&1606&37&0&2&B17&12&1596&43&2&0\\
+ B09&8&1607&34&3&1&B18&14&1590&49&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For B19 both histograms equal $(4,1614,34,0,0,0,1)$. Thus all
+nineteen invariant values differ. The invariant need not distinguish
+arbitrary boards, and the total number of classes is undetermined.
+\end{proof}
+\endgroup

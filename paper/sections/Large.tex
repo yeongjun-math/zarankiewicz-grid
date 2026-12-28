@@ -1,0 +1,616 @@
+\section{Insertion or exchange when \texorpdfstring{\(R+S\ge k\)}{R + S is at least k}}
+\label{sec:Large}
+
+A line of deficit one is a \emph{unit line}. In the range \(R+S\ge k\)
+there are at least three such lines once the board is oriented with
+\(R\ge S\). Our aim is to find an insertion or a move that fills one
+unit deficit at the expense of an already deficient object. The key is
+to examine which points a full point on a unit line fails to see.
+Under the assumption that both moves are impossible, the same two
+points recur along the line. Comparing the resulting sets for three
+unit lines will give the contradiction.
+
+Throughout this section the board is admissible, both degree bounds
+are \(k\), and
+\[
+ k\ge8,\qquad 1\le\delta\le d=k-3,\qquad \sigma=d-\delta.
+\]
+We impose the orientation and the bound on \(R+S\) only where stated.
+Write
+\[
+ E_i=\sum_{z\in i}v_z,\qquad F_p=\sum_{h\ni p}u_h.
+\]
+For a fixed line \(i\) use \(t=u_i\), \(J=J_i\), \(E=E_i\). Let
+\(w\) count the deficient lines avoiding \(i\), and let \(B_i\) be
+the sum of deficits of the other lines meeting \(i\). In particular
+\(B_i\le d-t-w\). The number of full lines avoiding \(i\) is
+\[
+ M_i=1+(k-1)t+E-w .
+\]
+Indeed, the other lines meeting \(i\) number \((k-t)(k-1)-E\).
+Dually, the set \(P_x\) of other points noncollinear with \(x\) has
+size \(1+(k-1)v_x+F_x\), extending the count in
+Lemma~\ref{base:local}. A full point \(x\) on a deficient \(i\) is
+\emph{ordinary} on \(i\) if it lies on no other deficient line.
+We call the members of \(P_x\) its \emph{partners}.
+
+\subsection{Counting through a connector}
+
+For \(p\notin i\), a connector is a line through \(p\) meeting \(i\).
+Write \(j=\kappa(i,p)\) for their number and \(f,r\) for the numbers
+of deficient and full lines, respectively, through \(p\) avoiding \(i\).
+Thus
+\[
+ r=k-v_p-j-f,\qquad c=k-r=v_p+j+f.
+\]
+We use a subscript \(p\) on these counts, or write \(r(i,p)\), when
+the choice of point matters.
+
+\begin{lemma}[Connector inequalities]\label{Large:counts}
+If a connector \(y\) meets \(i\) at \(z\), then
+\begin{align}
+ \sum_{b\in y\setminus i}\bigl(k-t-v_b-\kappa(i,b)\bigr)
+ &\le 1+E+t u_y, \label{Large:eq:line}\\
+ v_pv_z &\ge 2+\sigma-v_p-j+
+             \sum_{h:\,p,z\notin h} u_h, \label{Large:eq:dual}\\
+ r(1+v_z)&\le 1+(k-1)v_z+F_z. \label{Large:eq:meet}
+\end{align}
+For a full \(p\) with \(j>0\) we have \(j\ge2+\sigma\).
+For such a full \(p\), equality \(j=2\) forces \(\delta=d\) and every deficient line
+other than \(i\) to pass through \(p\).
+For any ordinary \(x\) on \(i\),
+\begin{equation}\label{Large:eq:cover}
+ |P_x|=t+1,\qquad M_i\le \sum_{p\in P_x}r(i,p).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each \(b\in y\setminus i\) lies on \(k-v_b-\kappa(i,b)\) lines
+avoiding \(i\). None is counted twice because each meets \(y\)
+only at \(b\). Subtracting \(t(k-1-u_y)\) from the total upper
+bound \(1+(k-1)t+E\) proves \eqref{Large:eq:line}.
+Every summand is at least \(-\min(t,v_b)\), since
+\(\kappa(i,b)\le\min(k-t,k-v_b)\).
+
+Apply \eqref{Large:eq:line} with the roles of lines and points
+interchanged, taking \(p\) as the reference line and \(z\) as the
+connector. Isolating the term for \(i\) gives
+\[
+ k-t-v_p-j\le 1+F_p+v_pv_z+
+ \sum_{\substack{h\ni z,\;p\notin h\\ h\ne i}}\min(v_p,u_h).
+\]
+The lines in the sum are disjoint as a family of indices from
+those contributing to \(F_p\). Bounding by \(u_h\) gives
+\eqref{Large:eq:dual}. If \(v_p=0\), the sum vanishes and
+\(k-t-j\le1+F_p\le1+\delta-t\), proving both assertions for a full point.
+
+On each full line through \(p\) avoiding \(i\), at most \(k-v_z-1\)
+points are collinear with \(z\), since \(i\) itself is unavailable.
+The remaining points are distinct across these lines, as they exclude
+\(p\). This proves \eqref{Large:eq:meet}. Finally \(F_x=t\) at an
+ordinary point. Its \(k-1\) lines other than \(i\) cannot cover all
+\(k\) points of any full line avoiding \(i\). Each such line therefore
+contains a partner of \(x\), proving \eqref{Large:eq:cover}.
+\end{proof}
+
+\subsection{Obtaining an ordinary point}
+
+We use the vacancy condition only to obtain the following local
+hypothesis, denoted by \textup{(H)}. For every deficient line \(i\)
+without an ordinary point assume that
+\[
+ u_i+J_i+v_x\le k-2\qquad (x\in i\cap Y).
+\]
+Indeed, \(v_x\le d-S+1\) for \(x\in Y\), so \(u_i+J_i\le S\)
+implies the displayed bound.
+
+\begin{lemma}[Ordinary points]\label{Large:ordinary}
+Under \textup{(H)}, every deficient line has an ordinary point.
+\end{lemma}
+
+\begin{proof}
+First consider a deficient line that already has an ordinary point
+and has \(E>0\). At that point choose a partner maximizing \(r\).
+By \eqref{Large:eq:cover},
+\[
+ (t+1)(r-t-1)\ge M_i-(t+1)^2
+ =t(d-t)+E-w\ge tB_i+E .
+\]
+Consequently \(r>t+1+B_i/2\). Each full point \(z\) at which a
+connector of this partner meets \(i\) contributes
+\(F_z-t\ge r-1-t>B_i/2\) by \eqref{Large:eq:meet}. There can be
+at most one such point, since the contributions sum to at most \(B_i\).
+This observation is symmetric in the two axes and uses no vacancy
+assumption.
+
+Now suppose \(i\) is deficient and has no ordinary point. Write
+\(L=k-t-J\) for its number of full points. Partition the other
+deficient lines into \(\mathcal F\), those meeting \(i\) at a full
+point, and the remaining family \(\mathcal O\). Write \(b_x\) for
+the number of other deficient lines through \(x\in i\cap Y\). Then
+\[
+ |\mathcal F|\ge L,\qquad
+ B:=\sum_{x\in i\cap Y} b_x
+ \le C:=\sum_{y\in\mathcal O}u_y\le d-t-L=J-3.
+\]
+In particular \(J\ge3\). For each \(x\in i\cap Y\), at least
+\[
+ k-v_x-1-b_x-(d-E)=2+E-v_x-b_x\ge4
+\]
+full lines through \(x\) contain no other deficient point. Here the
+deficient points off \(i\) lie on at most \(d-E\) of the lines through \(x\),
+and \(E-v_x\ge J-1\). Thus \(x\), regarded as a line after
+transposition, has an ordinary point. Its corresponding deficit sum
+is \(F_x\ge t>0\). The previous observation now gives a line \(y\)
+missing \(x\) such that at most one full line through \(x\) meets
+\(y\). Choose one such \(y\) for each \(x\). Then
+\(\kappa(y,x)\le b_x+2\), with at most \(b_x+1\) connectors other
+than \(i\).
+
+The chosen \(y\) must be deficient. Otherwise counting its avoiders
+through \(x\) gives
+\[
+ k-v_x-(b_x+2)\le1+E_y\le1+d-v_x-(J-2),
+\]
+because \(y\) misses at least \(J-2\) other deficient points on \(i\).
+This implies \(b_x+2\ge J\), contradicting \(B\le J-3\).
+Call \(x\) exceptional if \(y\in\mathcal F\). Then \(z=i\cap y\)
+is full. At least \(L-1+B-b_x\) deficient lines miss both \(x,z\),
+by counting one for each other full point of \(i\) and all those
+counted by \(b_{x'}\) for \(x'\ne x\). Use \eqref{Large:eq:dual}
+with reference line \(y\), point \(x\), and connector \(i\). We get
+\[
+ L-2\ge v_x\ge 2+\sigma-\kappa(y,x)+L-1+B-b_x
+       \ge L-1+B-2b_x .
+\]
+The first inequality is precisely \textup{(H)}. Thus \(2b_x>B\),
+and the number \(m\) of exceptional points is at most one.
+
+Assign each remaining \(x\) to its chosen \(y\in\mathcal O\).
+For each \(y\), let \(j_y\) be the number assigned, \(B_y\) the sum
+of their \(b_x\), and \(h_y=\max(0,j_y-u_y)\). Counting the lines
+through the assigned points that avoid \(y\), excluding \(i\) from the
+outset, avoids any double counting. Also \(y\) contains none of the
+assigned points and at most one other point of \(i\). Hence
+\begin{align*}
+ j_y(k-2)-\sum_{x\mapsto y}v_x-B_y &\le1+(k-1)u_y+E_y,\\
+ E_y&\le d-\sum_{x\mapsto y}v_x-J+j_y+1.
+\end{align*}
+If \(h_y>0\), this gives \(h_yd\le d-J+B_y+2u_y+2\), so that
+\(h_y(J-2)\le B_y+2u_y\), using \(d\ge J\) and \(h_y\ge1\).
+Writing \(H=\sum_y h_y\) we have
+\[
+ 3-m\le J-m-C\le H,\qquad
+ H(J-2)\le B+2C\le 3(J-3)<3(J-2).
+\]
+It follows that \(m=1\) and \(H=2\). For the exceptional point write
+\(b=b_x\). Among the \(b\) lines of \(\mathcal O\) through it, at
+most two have positive \(h_y\). Summing only over the positive terms
+therefore gives
+\[
+ 2(J-2)\le B-b+2\bigl(J-3-\max(0,b-2)\bigr).
+\]
+But \(B\le2b-1\) makes this imply
+\(2\le b-1-2\max(0,b-2)\le1\), a contradiction.
+\end{proof}
+
+\subsection{What the absence of a unit exchange implies}
+
+Call a board saturated when no insertion preserves admissibility,
+so every empty cell has a connector. If \(j=1\), write \(i,z,y,p\)
+for the unique path. A \emph{unit exchange} inserts \((i,p)\) and
+removes \((y,p)\) if \(u_i=1,\ u_y>0\), or removes \((i,z)\) if
+\(v_p=1,\ v_z>0\). The absence of such an exchange is the condition \textup{(U)}
+\[
+ u_i=1\ \Longrightarrow\ u_y=0,\qquad
+ v_p=1\ \Longrightarrow\ v_z=0\qquad(j=1).
+\]
+Both implications will be needed.
+
+\begin{lemma}[Unit endpoints]\label{Large:single}
+In a saturated board satisfying \textup{(U)}, an empty cell with
+\(v_p=1\) or \(u_i=1\) has at least two connectors.
+\end{lemma}
+
+\begin{proof}
+Suppose \(v_p=1\) and \(j=1\), so \(z\) is full by \textup{(U)}.
+Let \(\mathcal H\) be the \(k-2\) lines through \(z\) other than \(i,y\).
+The points noncollinear with \(p\) counted on \(i\) and on these lines
+are all distinct, since \(z\) is collinear with \(p\). We have
+\begin{align*}
+ k+F_p=|P_p|
+ &\ge k-u_i-1+\sum_{h\in\mathcal H}(1-u_h)\\
+ &\ge k-u_i-1+(k-2)-(d-u_i-F_p)=k+F_p .
+\end{align*}
+In the first step we used \(\kappa(h,p)\le k-1\).
+Equality throughout forces every deficient line to contain \(p\)
+or \(z\), and every \(h\in\mathcal H\) to meet all \(k-1\) lines
+through \(p\). In particular \(u_h\le1\). We will also use this
+equality argument in the transposed orientation.
+
+Some \(h\in\mathcal H\) has \(E_h=0\), as there are at most \(k-3\)
+deficient points and the lines of \(\mathcal H\) share only the
+full point \(z\). Every other deficient line meets \(h\).
+If \(h\) is full, it contains exactly one point \(x\) noncollinear
+with \(p\). No deficient line passes through \(x\), so \(P_x=\{p\}\).
+The unique line avoiding \(h\) is full. The other \(k-1\) lines
+through \(x\) cannot cover it, so it contains \(p\), a contradiction.
+
+Thus \(u_h=1\). Each line \(\lambda\) through \(p\) other than \(y\)
+contains \(p\) and meets the \(k-2\) members of \(\mathcal H\) at
+distinct points, giving \(u_\lambda\le1\). One such \(\lambda\)
+is full since \(k-2>d\). Its intersection with \(h\) is ordinary
+on \(h\), as any other deficient line would have to pass through
+\(p\) or \(z\). All \(k\) lines avoiding \(h\) are full, so by
+\eqref{Large:eq:cover} some partner \(b\) of this ordinary point has
+\(r(h,b)\ge k/2\). At every connector intersection \(a\) on \(h\)
+for \(b\) we have \(1+F_a\ge k/2\) by \eqref{Large:eq:meet}.
+Yet each \(a\ne z\) on \(h\) lies on one of the lines \(\lambda\)
+and has \(F_a\le2\). Since \(k/2>3\), saturation gives a unique
+connector \(L\), meeting \(h\) at \(z\).
+
+Apply the transposed equality argument to \((h,b)\), using \(u_h=1\)
+and the other implication in \textup{(U)}. Every deficient point
+lies on \(h\) or \(L\), hence on \(L\) since \(E_h=0\).
+As \(p,z\in L\), we have \(L=y\). Now every line of \(\mathcal H\)
+has deficit sum zero over its points, and some such line is full.
+This is the case already excluded. Transposition proves the assertion
+for \(u_i=1\) as well.
+\end{proof}
+
+\begin{lemma}[A deficient point on a unit line]\label{Large:touch}
+If the board is saturated and satisfies \textup{(U)}, each unit line
+contains a deficient point.
+\end{lemma}
+
+\begin{proof}
+Suppose \(i\) is a unit line with \(E=0\).
+Put \(m=M_i=k-w\ge4\), so \(B_i\le m-4\). All connector
+intersections on \(i\) are full. By \eqref{Large:eq:meet},
+\(j(r-2)\le B_i\), since the sum of \(F_z-1\) over these intersections
+is at most \(B_i\). Lemma~\ref{Large:single} gives \(j\ge2\),
+hence \(r\le m/2\). There is an ordinary point on \(i\) because
+at most \(d-1\) other deficient lines meet its \(k-1\) full points.
+For any such point, denote its partners by \(p,b\). By
+\eqref{Large:eq:cover} both have \(r=m/2\), forcing \(B_i=m-4\)
+and \(\delta=d\).
+
+If \(m>4\), equality forces \(j_p=j_b=2\). On each of the two
+connectors of \(p\), its own term in \eqref{Large:eq:line} is
+\(d-v_p=r_p+f_p-1>0\), and likewise for \(b\).
+Sum \eqref{Large:eq:line} over the union of the two connector families.
+A shared line is used once and contributes both positive terms.
+Any other point occurs at most twice, since within a family the
+lines share only its defining partner. Thus
+\[
+ 4d-2(v_p+v_b)\le 4+B_i+2(d-v_p-v_b).
+\]
+This gives \(2d\le m\le k\), impossible for \(k\ge8\).
+
+If \(m=4\), all other deficient lines are unit lines avoiding \(i\).
+Every point of \(i\) is ordinary. A point \(b\) appearing as a
+partner lies on two of the four full lines avoiding \(i\), so there
+are at most six possible partners. Its multiplicity is
+\(k-1-j_b=1+v_b+f_b\), since precisely the \(j_b\) connector
+intersections on \(i\) are collinear with it. All its connectors
+are full. On each its own term in \eqref{Large:eq:line} is \(1+f_b\).
+Summing, using each other point at most once, gives
+\[
+ j_b f_b\le d-v_b=j_b+f_b-1 .
+\]
+Thus \(f_b\le1\). If \(f_b=1\), equality requires every other
+deficient point to contribute a negative term. Such a term must
+equal \(-1\), meaning the point lies on no line avoiding \(i\),
+so it cannot be a partner. If any full partner has \(f_b=1\),
+all partners are full and their total multiplicity is at most \(12\).
+Otherwise at most one partner has \(f_b=1\), and the total is at
+most \(6+d+1\). Both bounds fall short of \(2(k-1)\).
+\end{proof}
+
+\subsection{Common partners}
+
+\begin{lemma}[Partners with many full lines]\label{Large:common}
+Assume saturation, \textup{(U)} and \(R\ge4\).
+For each ordinary point on a deficient line \(i\), at least \(t\)
+partners satisfy
+\[
+ r>t+1+B_i/2 .
+\]
+Each such partner belongs to \(P_x\) for every ordinary \(x\) on \(i\).
+Its connectors meet \(i\) in at most one full point and
+\(j\le J+1\).
+\end{lemma}
+
+\begin{proof}
+For any \(p\notin i\), we have \(c\ge3\). Indeed, when \(v_p\)
+is positive this follows from saturation and Lemma~\ref{Large:single}.
+When \(v_p=0\), the only remaining possibility with \(c<3\) is
+\(j=2\) and \(f=0\). By Lemma~\ref{Large:counts}, every other
+deficient line then passes through \(p\), and \(f=0\) makes them
+all connectors. This contradicts \(R-1\ge3\).
+
+Thus \(r\le k-3\). If two partners failed the strict inequality,
+the right side of \eqref{Large:eq:cover} would be at most
+\((t-1)(k-3)+2(t+1)+B_i\). Subtracting this from \(M_i\) gives
+\[
+ k-4+E-w-B_i\ge t-1+E>0,
+\]
+where Lemma~\ref{Large:touch} gives strictness for \(t=1\).
+A partner with the stated lower bound lies on more than \(t+1\)
+full lines avoiding \(i\). Each such line must contain a member of
+\(P_x\) for every ordinary \(x\) on \(i\). These \(t+1\) points
+cannot meet all the lines unless they include the partner itself.
+Finally, at a full connector intersection \(z\),
+\(F_z-t\ge r-1-t>B_i/2\) by \eqref{Large:eq:meet}, allowing
+at most one such intersection.
+\end{proof}
+
+\begin{lemma}[The two partners of a unit line]\label{Large:pair}
+Assume saturation, \textup{(U)} and \(R\ge4\).
+If a unit line \(i\) has an ordinary point, then all its ordinary
+points have the same partner set \(P_i^*=\{p,b\}\). With
+\(r_p\ge r_b\), we have \(r_p\ge3,\ r_b\ge2\). The connectors
+of these two partners together meet \(i\) in at most one full point,
+so \(2\le j_p,j_b\le J+1\).
+\end{lemma}
+
+\begin{proof}
+Start with the two partners of one ordinary point. By
+Lemma~\ref{Large:touch}, \(E>0\), so \(r_p+r_b\ge M_i=k+E-w\ge5\).
+In particular \(r_p\ge3\), and Lemma~\ref{Large:common} applies to
+\(p\) as it maximizes \(r\). Write
+\[
+ \rho=M_i-r_p=E+c_p-w\le r_b .
+\]
+We shall show that at least two full lines avoiding \(i\) miss \(p\).
+Let \(B_0\) be the part of \(B_i\) from lines missing \(p\), and put
+\[
+ W=d-1-w-B_i,\qquad X_0=k-2-v_p-j_p-E .
+\]
+Here \(W\ge0\) is \(\sigma\) plus the excess over one in the deficits
+of the \(w\) deficient lines avoiding \(i\). Let \(N_-\) count
+negative terms on the left of \eqref{Large:eq:line}, summed over
+the connectors of \(p\). The term for \(p\) is \(r_p+f_p-1>0\).
+Every negative term is \(-1\) and comes from a distinct deficient
+point off \(i\) other than \(p\), since the connectors share only \(p\). Thus \(\gamma=d-E-v_p-N_-\ge0\).
+The sum of the connector inequalities gives
+\[
+ j_pX_0\le B_i-B_0+N_-,\qquad N_-=X_0+j_p-1-\gamma .
+\]
+Equivalently \((j_p-1)(X_0-1)\le B_i-B_0-\gamma\).
+Substituting \(X_0-1=B_i+1+W+f_p-\rho\) once yields
+\[
+ B_0+\gamma+W+f_p+(j_p-2)(X_0-1)\le\rho-1 .
+\]
+
+If \(w>0\), at least one of \(\gamma,W,f_p\) is positive. Otherwise
+every deficient line avoiding \(i\) would be a unit line missing \(p\),
+and every deficient point off \(i\) other than \(p\) would have
+contributed a negative term. Such a point is on no line avoiding \(i\),
+contrary to Lemma~\ref{Large:touch}. Consequently
+\begin{equation}\label{Large:eq:rho}
+ B_0\le\rho-1-\mathbf 1_{\{w>0\}} .
+\end{equation}
+For \(X_0\ge1\) this follows from the last inequality and
+\(j_p\ge2\). For \(X_0\le0\) use
+\(B_0\le B_i=X_0+\rho-2-W-f_p\le\rho-2\).
+If \(w=0\), then \(\rho=E+c_p\ge4\), since \(c_p\ge3\)
+as in Lemma~\ref{Large:common}. Thus always \(\rho\ge2\).
+The two full lines avoiding \(i\) and missing \(p\) that we may now
+choose must both contain the other partner of every ordinary point.
+Their unique intersection fixes \(b\).
+
+If \(p\) and \(b\) use distinct full intersections \(z,z'\)
+on \(i\), then \eqref{Large:eq:meet} gives
+\[
+ k+E-w\le r_p+r_b\le 2+F_z+F_{z'}\le4+B_i\le k-w ,
+\]
+impossible. Since \(p\) uses at most one full intersection, the only
+remaining way to use two is for \(b\) to use both and \(p\) neither.
+Each such full intersection \(z\) is collinear with \(b\) and hence
+cannot be ordinary. Thus \(F_z-1\ge\max(1,\rho-2)\) by
+\eqref{Large:eq:meet}. These other deficient lines through \(z\)
+miss \(p\), and their deficits contribute to \(B_0\) without
+repetition across the two points. This gives
+\[
+ 2\max(1,\rho-2)\le B_0\le\rho-1-\mathbf 1_{\{w>0\}} .
+\]
+For \(\rho=2,3\) we have \(w>0\), and for \(\rho\ge4\) we have
+\(2(\rho-2)>\rho-1\). Both are contradictions. The lower bounds
+on \(j_p,j_b\) follow from Lemma~\ref{Large:single}.
+\end{proof}
+
+\subsection{Clean lines and intersections of partner sets}
+
+At an ordinary point \(x\) on \(i\) put \(T_x=i\cup P_x\).
+Removing \(x\) from each of the \(k-1\) other lines through \(x\)
+partitions the complement of \(T_x\) into sets of size \(k-1\).
+Consequently the number of clean lines through \(x\) is at least
+\begin{equation}\label{Large:eq:clean}
+ k-1-S+J+|P_x\cap Y|.
+\end{equation}
+For any line \(M\) missing \(x\), the number of those \(k-1\) lines
+that avoid \(M\), whether clean or not, is exactly
+\begin{equation}\label{Large:eq:lambda}
+ \lambda_x(M)=k-1-|M\setminus T_x|=u_M-1+|M\cap T_x|.
+\end{equation}
+Indeed each point of \(M\setminus T_x\) accounts for a different
+line through \(x\). The unique line avoiding a clean line will be
+called its mate. For a clean line through \(x\), its mate contains
+every full partner of \(x\). The \(k\) lines through such a partner
+cannot all meet the clean line, since only its \(k-1\) points other
+than \(x\) are available.
+
+\begin{lemma}[Full partners]\label{Large:full}
+Assume saturation, \textup{(U)}, \(R\ge S\) and \(R\ge4\).
+An ordinary point on any deficient line has at most one full partner.
+\end{lemma}
+
+\begin{proof}
+Let \(A=d-R\). If \(x\) on \(i\) has two or more full partners,
+one of them satisfies the strict inequality of Lemma~\ref{Large:common}.
+By Lemma~\ref{Large:counts}, \(J+1\ge j\ge2\).
+We have \(J+|P_x\cap Y|\ge2\). Otherwise \(J=1\) and all partners
+are full. For \(t\ge2\), Lemma~\ref{Large:common} gives two full
+partners with \(j=2\), and for \(t=1\), Lemma~\ref{Large:pair}
+does so. These two points would both lie on all \(R-1\) other
+deficient lines, violating admissibility.
+
+By \eqref{Large:eq:clean} at least \(k+1-S\ge A+4\) clean lines
+pass through \(x\). Their mates all contain the same two full
+partners, so must be a single line \(M\). But \(M\) misses \(x\),
+and \eqref{Large:eq:lambda} gives
+\(\lambda_x(M)\le u_M+t+1\le A+3\).
+In the last bound, if \(M\) is deficient reserve one deficit for
+each of the \(R-2\) other deficient lines besides \(i,M\).
+If \(M\) is full use \(t\le A+1\). This is a contradiction.
+\end{proof}
+
+\begin{lemma}[Overlap]\label{Large:overlap}
+For collinear ordinary points \(x,z\) on distinct deficient lines
+\(i,M\), respectively, we have \(|T_x\cap T_z|\le2\).
+\end{lemma}
+
+\begin{proof}
+Their common line is full. Each of the complements has cardinality
+\((k-1)^2\) by the partition above. Their common part has \(k-2\)
+points on the common line and at most \((k-2)^2\) points elsewhere,
+by intersecting the remaining \(k-2\) lines in each partition
+pairwise across the two families. Thus
+\[
+ |T_x\cap T_z|\le n-2(k-1)^2+(k-2)+(k-2)^2=2 .
+\]
+\end{proof}
+
+\subsection{The large sum step}
+
+\begin{theorem}[Insertion or unit exchange]\label{Large:step}
+Let \(k\ge8\) and \(n=k(k-1)+2\). Let an admissible \(n\times n\)
+board have maximum degree at most \(k\) on both axes, \(1\le\delta\le k-3\),
+\(R\ge S\), and \(R+S\ge k\). Suppose that
+\(u_i+J_i\le S\) for every deficient line, or more generally that
+\textup{(H)} holds. If the board is unsaturated, an insertion
+is possible at deficient endpoints. If saturated, it admits a
+unit exchange. The exchange preserves admissibility, the degree
+bounds and \(\delta\), and decreases \(R+S\) by one.
+\end{theorem}
+
+\begin{proof}
+If \(\kappa(i,p)=0\) and \(p\) is full, all points on \(i\) are
+noncollinear with \(p\), so \(k-u_i\le1+F_p\le1+\delta-u_i\),
+a contradiction. The dual argument applies to \(i\).
+For a unit exchange, deleting the specified mark breaks the sole
+obstructing path before the insertion. The unit deficit disappears,
+while the object losing a mark was already deficient. Degrees on
+the other axis are unchanged. This proves the claimed properties.
+
+Assume now saturation and the absence of a unit exchange, so
+\textup{(U)} holds. Every deficient line has an ordinary point by
+Lemma~\ref{Large:ordinary}. Write \(U\) for the number of unit lines
+and \(A=d-R\). Each other deficient line uses at least one extra
+deficit, so
+\[
+ R-U\le A,\qquad U\ge R-A\ge R-S+3\ge3 .
+\]
+We have \(R\ge4\). Lemmas~\ref{Large:pair} and \ref{Large:full}
+give each unit line \(i\) a fixed pair \(P_i^*\) with at most one
+full partner. Set
+\[
+ T_i^*=i\cup P_i^*,\qquad Y_i^*=T_i^*\cap Y .
+\]
+
+\emph{Which lines can be mates?}
+A full partner \(p\) of a unit line cannot itself be ordinary on
+any deficient line. Indeed the other partner is deficient, so
+\(J_i\le S-1\). Of the \(k-1-J_i\) full points of \(i\), at most
+one is collinear with \(p\). Thus \(p\) has at least
+\(k-2-J_i\ge k-1-S\ge2\) full points in \(P_p\), contradicting
+Lemma~\ref{Large:full} if \(p\) were ordinary.
+It follows that any ordinary \(x\) on the unit line \(i\) is
+collinear with every ordinary \(z\) on any other deficient line \(M\).
+In particular, for distinct unit lines,
+\begin{equation}\label{Large:eq:unitoverlap}
+ |T_i^*\cap T_M^*|\le2
+\end{equation}
+by Lemma~\ref{Large:overlap}.
+
+For each unit line \(i\), fix an ordinary point \(x\) on it. If a clean line through \(x\) has a deficient
+mate \(M\), take an ordinary \(z\) on \(M\). Since \(M\) avoids
+the clean line, at least one point on that line is noncollinear
+with \(z\). It is full, hence the unique full partner of \(z\).
+It differs from \(x\) by the collinearity just proved. Thus
+each deficient mate is used by at most one clean line through \(x\),
+and a unit mate must have a full partner lying on that clean line.
+
+\emph{A unit line with a full partner.}
+Suppose \(P_i^*=\{p,b\}\) with \(p\) full. Then
+\[
+ 1+F_p=|P_p|\ge k-1-j_p,\qquad F_p\ge d-J_i .
+\]
+By \eqref{Large:eq:clean}, at least \(k-S+J_i\ge A+3+J_i\)
+clean lines pass through \(x\), and their mates contain \(p\).
+Nonunit deficient mates account for at most \(R-U\le A\) of
+these lines. For full mates \(M\), \eqref{Large:eq:lambda}
+gives
+\[
+ \lambda_x(M)=\mathbf 1_{\{M\cap i\ne\varnothing\}}
+                +\mathbf 1_{\{b\in M\}} .
+\]
+Summing over such \(M\) gives at most \(j_p+1\le J_i+2\),
+because all contain \(p\) and at most one contains \(b\) as well.
+Thus some clean line \(L\) through \(x\) has a unit mate \(M\).
+The full partner \(p'\) of \(M\) belongs to \(L\). It differs from \(p\)
+since \(p\in M\), and from \(x\) since a full partner cannot be
+ordinary. Hence \(p'\notin i\), as \(L\cap i=\{x\}\).
+
+Neither \(p\) nor \(p'\) is on \(i\), and at most one line, of
+deficit at most \(A+1\), can contain both. Therefore
+\[
+ 2d-J_i-J_M\le F_p+F_{p'}\le(\delta-1)+(A+1)\le d+A.
+\]
+It follows that \(J_i+J_M\ge R\). Yet the full point \(p\)
+already occupies one place in \eqref{Large:eq:unitoverlap},
+giving \(|Y_i^*\cap Y_M^*|\le1\). As \(|Y_i^*|=J_i+1\) and
+\(|Y_M^*|=J_M+1\), this gives \(J_i+J_M\le S-1\), a contradiction.
+
+\emph{Two deficient partners on every unit line.}
+Choose a unit line \(i\) minimizing \(J=J_i\).
+Now \(|Y_M^*|\ge J+2\) on every unit line \(M\). Using
+\eqref{Large:eq:unitoverlap} for two and then three such lines,
+we obtain
+\[
+ S\ge 2(J+2)-2=2J+2,\qquad
+ S\ge 3(J+2)-6=3J.
+\]
+Write \(P_i^*=\{p,b\}\), \(D_i=Y\setminus T_i^*\), and
+\(h=|D_i|=S-J-2\ge J\). Let \(\ell_p,\ell_b\) count the
+full connectors of the respective partners. There are at least
+\(k-1-h\) clean lines through \(x\), of which at most \(R-U\)
+have deficient mates, since no unit mate is possible.
+By \eqref{Large:eq:lambda} a full mate meeting \(i\) can be used
+at most once per partner it contains. A full mate avoiding \(i\)
+must contain both partners and can be used just once, so the latter
+case accounts for at most one clean line in total. Consequently
+\[
+ \ell_p+\ell_b\ge k-2-h-(R-U)=A+U+1-h
+                  \ge R+1-h\ge J+3 .
+\]
+Put \(g=d-E-v_p-v_b=\sigma+\sum_{z\in D_i}v_z\ge h\).
+On a full connector of \(p\) the term for \(p\) in
+\eqref{Large:eq:line} is \(s_p=k-1-v_p-j_p=r_p+f_p-1>0\).
+The analogous term for \(b\), if present, is also positive.
+All negative terms are \(-1\) and come from \(D_i\).
+The connector therefore contains at least
+\[
+ s_p-1-E=g+v_b+1-j_p\ge h-J+1
+\]
+points of \(D_i\), by Lemma~\ref{Large:pair}. These points are
+distinct over the full connectors through \(p\), and the same
+bound applies separately to \(b\). Hence
+\[
+ (J+3)(h-J+1)\le(\ell_p+\ell_b)(h-J+1)\le2h,
+ \qquad (J+1)(h-J)\le J-3 .
+\]
+Since \(h-J\) is a nonnegative integer, \(h=J\) and \(J\ge3\).
+Then \(S=2J+2<3J\), the final contradiction.
+\end{proof}

@@ -1,0 +1,943 @@
+\section{Arithmetic tensor geometry and path selection}\label{sec:Alg}
+\begingroup
+\newcommand{\agD}{\mathsf{D}}
+\newcommand{\agR}{\operatorname{rank}}
+\newcommand{\agF}{\mathcal{F}}
+\newcommand{\agI}{\mathbf{1}}
+\newcommand{\agE}{\mathbb{E}}
+\newcommand{\agZ}{\mathbb{Z}}
+\newcommand{\agH}{\mathcal{H}}
+\newcommand{\agW}{\mathsf{W}}
+\newcommand{\agA}{\mathcal{A}}
+\newcommand{\agB}{\mathcal{B}}
+\newcommand{\agC}{\mathcal{C}}
+\newcommand{\agU}{\mathcal{U}}
+
+This appendix can be read separately. It compares three ways of retaining
+information about walks of length three in a bipartite graph. A central
+vertex can store both ends and reduce an arithmetic comparison to a
+transport problem. Separating the two internal vertices imposes several
+rank constraints at once. Even then, the cost of deleting individual walks
+can differ exponentially from the cost of making their sum vanish.
+None of the completion theorems in the main text needs this appendix.
+
+\subsection{A central index on a line}
+
+For a nonempty set of positions $I$ put
+$\agD_I(t)=\sum_{j=1}^t\bigotimes_{v\in I}e_j$, with $t$ a positive
+integer. A product means a tensor product, grouping factors at each
+position. Use natural logarithms in this subsection. We use the axioms
+of \cite[Definitions 1.1--1.2]{AlgAdelic} on nonzero tensors with rational
+coordinates. A value adds on products, cannot increase under pointwise
+integer linear maps, and takes the value $-\nu(c)$ on a nonzero scalar
+$c$, where $\nu=0$ for the geometric value $H$, or
+$\nu(c)=\lambda\ln(p)\operatorname{ord}_p(c)$ for the local value
+$P_{p,\lambda}$, with $p$ prime and $\lambda>0$. On a direct sum, with
+distinct blocks at every position of $I$, the value is
+$\Delta\ln\sum_j\exp(v_j/\Delta)$, for summand values $v_j$ and
+$\Delta>0$ half the perimeter of the convex hull, counting a segment
+twice. At width zero use the maximum. Hence $\agD_I(t)$ has value
+$\Delta\ln t$ by taking the direct sum of $t$ unit scalars. Only these
+axioms are used below. The existence statement in
+\cite[Theorem 1.3]{AlgAdelic} supplies functionals in a more general setting.
+
+\begin{theorem}[Central pair labels]\label{Alg:value}
+Let $x,z,y$ in this order on a line have successive distances $d_1,d_2>0$.
+For a nonzero integral matrix $B$, set
+$T_B=\sum_{i,j} B_{ij} e_i\otimes e_{ij}\otimes e_j$ at these positions.
+Write $H_s(\mu)=-\sum_{\mu_a>0}\mu_a\ln\mu_a$. The value for either
+valuation above equals
+\[
+ \max_{\pi}\left\{d_1 H_s(\pi_1)+d_2 H_s(\pi_2)
+                 -\sum_{ij\in\operatorname{supp}B}\pi_{ij}\nu(B_{ij})\right\},
+\]
+where $\pi$ ranges over probability distributions on the support of
+$B$ and $\pi_1,\pi_2$ are its marginals.
+\end{theorem}
+\begin{proof}
+Partition $T_B^{\otimes m}$ at the centre by the joint frequencies $\pi$
+of the two index words. In one part all coefficients equal
+$c=\prod_{ij\in\operatorname{supp} B} B_{ij}^{m\pi_{ij}}$.
+The graph of permitted word pairs has, say, $L$ and $R$ vertices on
+the two sides. It is biregular since simultaneous coordinate permutations
+act transitively on each side. Projecting the central labels of
+$c\,\agD_{xz}(L)\otimes\agD_{zy}(R)$ onto the allowed pairs bounds the
+value above by $d_1\ln L+d_2\ln R-\nu(c)$.
+
+For equality, multiply the part by $\agD_{xz}(R)\otimes\agD_{zy}(L)$.
+Every edge now gives a complete bipartite graph on its two groups of
+copies. Both sides have $LR$ vertices and constant positive degree, the
+same on both sides by counting edges. Such a graph has a perfect matching.
+Indeed any subset on one side has at least as many neighbours by degree
+counting. In general this condition ensures a matching saturating that side.
+If a maximum matching misses a vertex, follow alternately unused and used
+edges from it. Reaching a free vertex would enlarge the matching, and
+otherwise the reached vertices on the starting side outnumber their
+neighbours. Project onto a matching at the centre and rename the end
+labels. The result $c\,\agD_{xzy}(LR)$ has value
+$(d_1+d_2)\ln(LR)-\nu(c)$. Subtracting the two auxiliary values gives the
+claimed reverse bound without dividing by $c$.
+
+The value of the power lies between the maximum part value and that
+maximum plus $(d_1+d_2)|\operatorname{supp}B|\ln(m+1)$. Indeed we can
+project onto any part and we can recover the power by adding the blocks
+of their direct sum. Each marginal word count is a multinomial coefficient.
+Summing $\ln j$ between the corresponding lower and upper integrals
+gives $\ln(a!)=a\ln a-a+O(\ln(a+1))$ for $a\ge1$, so
+$\ln L=mH_s(\pi_1)+O(\ln(m+1))$, uniformly in the type, and likewise for
+$R$. Divide by $m$. Every distribution on the finite support is approached
+by such types by rounding down the counts and distributing the remainder.
+Continuity, including $0\ln0=0$, proves the assertion.
+\end{proof}
+
+\begin{corollary}[Prime losses and assignment]\label{Alg:loss}
+For any geometric maximizer $\pi^*$,
+\[
+ \sum_p\big(H(T_B)-P_{p,\lambda}(T_B)\big)
+ \le \lambda\sum_{ij}\pi^*_{ij}\ln|B_{ij}|
+ \le \lambda\big(\ln\|B\|_F-\tfrac12 H_s(\pi^*)\big),
+\]
+where the middle sum omits zero masses. If $B_{ij}=2^{C_{ij}}$ for a
+nonnegative integer $b\times b$ matrix $C$, $b\ge1$, then
+\[
+ \lim_{\lambda\downarrow0}
+ \frac{H(T_B)-P_{2,\lambda}(T_B)}{\lambda\ln 2}
+ =\frac{1}{b}\min_{\sigma\in\mathfrak S_b}\sum_i C_{i,\sigma(i)} .
+\]
+For each fixed positive $\lambda$, the loss vanishes exactly when the
+minimum on the right is zero.
+\end{corollary}
+\begin{proof}
+Evaluate every local objective at $\pi^*$ and factor the nonzero integers
+into primes. Only finitely many primes contribute. Concavity of the
+logarithm applied to $|B_{ij}|^2/\pi^*_{ij}$ with weights $\pi^*_{ij}$
+gives the second inequality. In the square case full support permits
+uniform marginals. Each marginal entropy is at most $\ln b$, with
+equality precisely for uniform marginals by the same concavity.
+Let $c_*$ be the minimum mean cost under this restriction. Multiplying
+an admissible coupling by $b$ gives a doubly stochastic matrix. Its
+support admits a perfect matching by the neighbour count in the preceding
+proof, now using row and column sums. Subtract the smallest weight along
+that matching from all its edges and repeat on the residual matrix,
+whose row and column sums remain equal. Each step removes an edge.
+This proves the permutation formula for $c_*$. For a local maximizer
+$\pi_\lambda$ the displayed quotient lies between its mean cost and
+$c_*$. Its geometric objective is therefore within
+$\lambda\ln(2)c_*$ of the geometric maximum. Every limit point as
+$\lambda\downarrow0$ has uniform marginals, proving the limit. Equality
+of the two values at a fixed scale requires both uniform marginals and
+zero mean cost, which are also sufficient.
+\end{proof}
+
+\begin{proposition}[Encoding the completion test]\label{Alg:test}
+Take a rectangle-free square binary matrix $A$ of size $n=k(k-1)+2$
+with degrees at most $k$, $k\ge3$, and deficit $1\le d=kn-\sum A_{ij}\le k-2$.
+Let $\agU$ consist of all empty cells that can individually be added
+without creating a rectangle. Put $M=A+\agI_{\agU}$ and for $e=(i,j)\in\agU$
+write
+\[
+ h_e=(MM^{\mathsf T}M)_{ij}-\deg_M(i)-\deg_M(j)+1
+\]
+using row and column degrees respectively. Form a square cost matrix of
+size $b=d+|\agU|$. On the left take one token per unit of row deficit
+and a copy of $\agU$, on the right a copy of $\agU$ and one token per
+unit of column deficit. Set the cost from a token of row $i$ to the right
+copy of $e$, and from the left copy of $e$ to a token of column $j$, to
+$h_e$. All other costs are one. The limit in Corollary~\ref{Alg:loss}
+is zero for a regular rectangle-free completion and at least $1/b$ if
+there is none.
+\end{proposition}
+\begin{proof}
+In a regular completion each row meets $k(k-1)$ other rows, hence misses
+one. Every unmarked position has at least $k-1$ walks of length three
+joining its ends. They share no edge, since a repeated intermediate
+vertex would give a rectangle. Deleting $d$ marks leaves at least one
+walk at each such position. Thus the added marks in any completion
+must be exactly $\agU$. The product in $h_e$ counts walks, of which
+$\deg_M(i)+\deg_M(j)-1$ backtrack. The rest count rectangles containing
+$e$. A matching of zero cost uses each new cell once at each end,
+fills every deficit, and has $h_e=0$ for every new cell. Every new
+rectangle would contain one of those cells. Conversely a completion
+pairs the new cells with the tokens at their ends at cost zero.
+Integrality and Corollary~\ref{Alg:loss} finish the proof.
+\end{proof}
+
+\begin{example}[What the central index forgets]\label{Alg:small}
+Number rows and columns from zero. Let $Q(s,D)$ mark
+$(i,i+d\bmod s)$ for $d\in D$. Write $Q=Q(14,\{0,1,4,6\})$.
+From $Q(13,\{0,1,3,9\})$ delete $(0,0),(1,1),(12,2)$ and append row
+13 on columns $0,1,2$ and column 13 on rows $0,1,12$ to obtain $F$.
+Let the three boards in order be
+\[
+ Q-\{(0,0),(7,7)\},\quad F-\{(3,6)\},\quad
+ (F-\{(12,13),(4,4)\})\cup\{(4,13)\}.
+\]
+Each is admissible, with two degree-three vertices per side and the
+remaining degrees four. In descending order of the deficient indices,
+the corresponding submatrices of $AA^{\mathsf T}A$ are
+\[
+ \begin{pmatrix}0&3\\3&0\end{pmatrix},\qquad
+ \begin{pmatrix}3&3\\3&0\end{pmatrix},\qquad
+ \begin{pmatrix}3&1\\1&2\end{pmatrix}.
+\]
+The first two matrices give the same values in Theorem~\ref{Alg:value}, since
+both allow uniform marginals on the antidiagonal and every nonzero
+coefficient is three. Keeping a separate central label for each walk
+instead gives equal values for all three boards. For each nonempty
+block one can both select a representative and expand it to all the
+labels by integer maps. The completion test gives $0,1/3,1$ respectively.
+\end{example}
+\begin{proof}
+For each pair of rows check that their intersection has size at most
+one. At each position $(i,j)$ sum $|A_i\cap A_h|$ over rows $h$ through
+$j$. The empty positions with sum zero are the two deleted cells in the
+first board, $(3,6)$ alone in the second, and none in the third. The
+cost matrices have orders $4,3,2$ and minimum costs $0,1,2$, obtained
+by trying the $24,6,2$ permutations respectively. The exact enumeration
+is included in \texttt{code/Alg/run.py}.
+\end{proof}
+
+\begin{example}[Degree, Smith and walk data together]\label{Alg:smith}
+Even the degree multisets on both sides, the Smith invariant factors
+and the histogram of three-walk counts on empty cells together need
+not identify regular completability. For each row of the following
+table take a pair of boards starting at the indicated cyclic board.
+\begingroup\small
+\[
+\begin{array}{c|l|l}
+ &\text{deletions on the first board}&\text{changes on the second board}\\
+\hline
+ Q(8,\{0,1,3\}) & (0,3),(6,1),(7,0)&
+   \begin{array}{l}-(0,0),(0,1),(1,2),(2,3)\\ +(0,2)\end{array}\\
+ Q & (0,0),(0,1),(1,7),(5,5)&
+   \begin{array}{l}-(0,0),(0,4),(9,1),(9,9),(13,13)\\ +(0,13)\end{array}
+\end{array}
+\]
+\endgroup
+A leading minus sign applies to the whole list on that line.
+\end{example}
+\begin{proof}
+The pairwise intersections, degrees and walk counts can be computed as in
+Example~\ref{Alg:small}. Both members in each pair are admissible with
+matching degree multisets and histograms $(4,20,15,4)$ and
+$(4,7,36,63,34)$ respectively, starting at zero. The determinants
+are $-6$ and $1104$ for the two pairs. For size eight, omitting
+$(\text{row},\text{column})=(0,0),(0,2)$ gives minors $(-3,2)$ and
+$(-2,3)$ for the two boards. For size fourteen the omissions
+$(2,13),(10,7)$ give $(-19,-40)$ and $(32,3)$. These are coprime
+within each board. The gcd of minors of a given order is preserved by
+integer elementary row and column operations by multilinearity and
+reversibility. On a Smith diagonal the gcd at order $n-1$ is the product
+of the first $n-1$ factors, so all except the last factor are one.
+The first boards complete to their starting boards, which are regular
+and admissible by distinct ordered differences in the indicated sets.
+In the second boards, even adding all individually admissible cells
+leaves column 3 short for size eight and columns 1 and 4 short for
+size fourteen. The verifier checks determinants by exact elimination.
+These two deficits exceed the range of Proposition~\ref{Alg:test}.
+\end{proof}
+
+\subsection{Simultaneous cuts of a quadrilateral}
+
+Henceforth costs are in bits. Place four positions in strictly convex
+cyclic order $x,u,v,y$, with successive side lengths $a,b,c,d$ and
+diagonals $e=|xv|$, $f=|uy|$. Each two-position shared index $\agD_I(t)$
+is a wire of dimension $t$. Its cost is its length times $\log_2 t$.
+The comparison cost of any product $W$ of shared indices is the sum
+of $\Delta(I)\log_2 t$ over its factors. A term $Z_j$ is a product of
+wires followed by an arbitrary complex linear map at each position.
+The wire sets and dimensions may vary by term. Each cut is identified
+with either of its two nonempty sides. Write $D_{j,C}$ for the product
+of the input dimensions crossing cut $C$, and $r_C$ for the corresponding
+product in $W$. Grouping the factors on either side gives a matrix
+called the flattening. Its rank for $W$ equals $r_C$, since each crossing
+factor has an identity block of its full dimension, and noncrossing
+factors have rank one. Local maps cannot increase this rank.
+
+\begin{lemma}[Six weights]\label{Alg:cuts}
+Write $\agH=\{x,u,v,y,xu,uv\}$ and let $z^\pm$ be the neighbours of $z$.
+The comparison cost of $W$ is $\sum_{C\in\agH}\lambda_C\log_2 r_C$ with
+\[
+ 2\lambda_z=|z^-z|+|zz^+|-|z^-z^+|,\quad
+ 2\lambda_{xu}=e+f-a-c,\quad 2\lambda_{uv}=e+f-b-d .
+\]
+All these weights are positive.
+\end{lemma}
+\begin{proof}
+For the last two inequalities split both diagonals at their intersection
+and use the strict triangle inequalities. Each pair of vertices is
+separated by weights summing to its distance. For $xu$ the sum is
+$\lambda_x+\lambda_u+\lambda_{uv}=a$, and for $xv$ it is
+$\lambda_x+\lambda_v+\lambda_{xu}+\lambda_{uv}=e$. Rotating these proves
+all cases. On a cyclic tour of any subset of at least three vertices,
+each separating cut in $\agH$ is crossed twice because both sides are
+cyclic intervals. Taking half the tour length proves the formula for one
+index and addition proves it for products.
+\end{proof}
+
+Fix $m\ge1$. Our error model, as in \cite[Theorems 1.1 and 2.1]{AlgATG},
+is
+\[
+ W^{\otimes m}=Z+G+L,\quad Z=\sum_{j=1}^M Z_j,\quad
+ Z\in 2^{-\beta}\agZ,\quad G\in 2^h\agZ
+\]
+entrywise, where $\beta\ge0$ and $h\ge1$ are integers. Put
+\[
+ \epsilon=\|L\|_F/\|W\|_F^m<1,\qquad
+ \agF=(1-\epsilon^2)
+ \frac{h-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{h+\beta}.
+\]
+Only the sum $Z$ has a denominator restriction. The single-cut estimate
+and the general asymptotic bound for the largest term cost are in
+\cite[Theorem 2.1 and Corollary 1.2]{AlgATG}. Our question is whether
+a single term carries prescribed dimensions across several cuts.
+
+We recall the identity-matrix case of the single-cut argument, used
+repeatedly below. If the target is $I_N$, then $s=\agR(I_N-L)\ge
+(1-\epsilon^2)N$, by summing squared errors on an orthonormal basis of
+its kernel. Put $r=\agR Z$. For $r<s$, each nonzero $s$-minor of $Z+G$
+has absolute value at least $2^{h(s-r)-\beta r}$. In the column expansion,
+summands with more than $r$ columns of $Z$ vanish and every other summand
+is an integer multiple of that power. The geometric mean of the singular
+values is bounded by their root mean square, giving the upper bound
+$(1+\epsilon\sqrt{N/s})^s$. Comparing yields $r\ge \agF N$.
+If $r\ge s$ or $\agF\le0$ the conclusion follows directly.
+
+\begin{theorem}[Nested cuts]\label{Alg:path}
+For any ordering of the four positions, let $\mathcal P$ be the cuts
+after its first, second and third positions. Then
+\[
+ \sum_j\min_{C\in\mathcal P} D_{j,C}/r_C^m\ \ge\ \agF .
+\]
+The same assertion holds with three positions and two cuts. For wire
+products using only consecutive pairs of this order, the least cost
+of one exact term for $W$ is
+$\sum_{C\in\mathcal P}d_C\log_2 r_C$, where $d_C$ is the corresponding
+consecutive distance.
+\end{theorem}
+\begin{proof}
+Group identical copies into single labels. Remove each singleton factor
+by choosing a coordinate projection. Averaging over the label shows that
+one choice does not increase the relative squared error. Put $B$ equal
+to the product of the remaining label dimensions. Multiply both sides
+by one auxiliary wire of dimension $B/r_C^m$ across each consecutive
+gap $C$, so the active label space across each gap has dimension $B$.
+Here a label is active from its first appearance to its last, also when
+omitted at an intervening vertex.
+
+At each internal position the bundles of ending and starting labels
+have equal dimension $K$, by cancelling the continuing labels from both
+adjacent products. Choose independently at each such position a uniform
+bijection between the ending and starting assignments. Contract by
+retaining only local coordinates satisfying the bijection and giving
+each such complete local coordinate an independent fair sign. Propagating
+the active labels from the first position determines the entire word
+and is reversible. Thus the target becomes a signed permutation matrix
+of size $B$. If $K_*$ is the product of the internal $K$'s, the enlarged
+target had squared norm $BK_*$, by counting labels at their first appearance.
+Every set of internal coordinates survives with probability $1/K_*$,
+and independent signs kill cross terms in the squared error. Some choice
+has error squared at most $\epsilon^2 B$. Undoing the signed permutation
+preserves both lattices. Each contracted term has rank at most
+$D_{j,C}B/r_C^m$ for every gap because each separates the endpoints.
+The identity estimate and subadditivity give the claim.
+
+In an exact single term the dimensions at every gap must reach the
+target ranks. To attain them, carry each label through its full interval,
+test equality of its two copies at internal positions and output the
+label only at its required positions. A singleton is generated locally.
+\end{proof}
+
+\begin{theorem}[Two independent indices]\label{Alg:either}
+For $W_0=\agD_{xu}(R)\otimes\agD_{vy}(S)$ and positive $R,S$,
+\[
+ \sum_j\min_{C\in\agH} D_{j,C}/r_C^m\ge\agF .
+\]
+One may also replace $uv$ by $xv$ in $\agH$.
+\end{theorem}
+\begin{proof}
+Write $U=R^m,V=S^m$. Across $uv\mid xy$, after reordering, the target
+is $I_{UV}$. The rank of a term in this flattening is bounded by
+\[
+ \min\{V D_{j,x},V D_{j,u},U D_{j,v},U D_{j,y},UV D_{j,xu},D_{j,uv}\}.
+\]
+Indeed its support at $x$ has dimension at most $D_{j,x}$, hence its
+support on the $xy$ side at most $V D_{j,x}$. The other singleton bounds
+follow by the same tensor-product rule. The fifth bound uses
+$D_{j,xu}\ge1$ and the last is the cut bound itself. Divide by $UV$ and
+apply the identity estimate to the sum. Interchanging $x$ and $u$
+gives the other assertion.
+\end{proof}
+
+\begin{theorem}[Failure with the alternating cut]\label{Alg:seven}
+For $R,S\ge2$ put $\theta=\sqrt{2}/16+\sqrt{3}/2<1$.
+There is an exact two-term expression for $W_0^{\otimes m}$ in which
+one term has $D_{j,uv}$ and the other $D_{j,xv}$ at most
+$(RS)^m\theta^{\lfloor m/4\rfloor}$.
+\end{theorem}
+\begin{proof}
+First suppose $R=S=t$. Viewed across $xv\mid uy$, the target for one
+copy is the identity and $A=\agD_{xy}(t)\otimes\agD_{uv}(t)$ is the
+swap. The difference has rank $\binom t2$ because it is twice the
+projection onto the alternating subspace. The $uv$ rank of $A$ is one.
+
+For general sizes group four copies. Interchange the two independent
+pairs if necessary so that the $xu$ dimension is $p=\min(R^4,S^4)$ and
+the other is $q=\max(R^4,S^4)$. This interchange can be made by
+$(x\,v)(u\,y)$, preserving both cuts up to complements. Split the
+$q$ labels into blocks of size $p$ and a possible smaller last block.
+In each block of size $l$ use the swap on the first $l$ labels of
+the smaller alphabet and all labels of this block. Extend by zero and
+sum the swaps to form $A$. Denote the remainder of the target by $B$.
+Each swap has rank one across $uv$. Across $xv$ the blocks are disjoint,
+with $B$ equal on each to the difference above and an identity of size
+$(p-l)l$. Consequently
+\[
+ \agR_{uv}A\le\lceil q/p\rceil,\qquad
+ \agR_{xv}B=pq-\tfrac12\sum_l l(l+1)\le 3pq/4,
+\]
+since the full blocks cover at least half of $q$. Both other ranks are
+at most $pq$. The sum over $A,B$ of the geometric means of their two
+ranks normalized by $pq$ is at most $\sqrt2/p+\sqrt3/2\le\theta$.
+
+Expand the product of blocks, assigning each word to its smaller
+normalized rank. By multiplicativity the sum of these smaller ratios is
+at most $\theta^{\lfloor m/4\rfloor}$. Combine all words assigned to
+each cut and multiply by any leftover copies. Subadditivity gives
+the required ranks. A nonzero tensor of rank $r$ at a two-against-two
+cut can be realized with just one crossing wire of dimension $r$.
+Use a rank decomposition and send its summand label across the cut.
+On each side send the second output coordinate along an internal wire,
+and let the vertex receiving the crossing label supply the two-output
+coefficient for that label. This realizes the required dimensions
+without restricting the internal cost. A zero term uses dimension one,
+which fits the bound since $(RS)^4\theta>1$.
+\end{proof}
+
+\subsection{Four copies of the same index}
+
+For $W_1=\agD_{xuvy}(t)$, put $N=t^m$ and $P_*=\sum_j\min_C D_{j,C}$,
+where all seven cuts are used. A partition product is a product of two
+tensors on complementary nonempty sets of positions. The minimum number
+needed in a sum over a specified field is the partition rank. Expanding
+each $Z_j$ across a minimizing cut gives at most $P_*$ such products
+over $\mathbb C$.
+
+\begin{proposition}[Two separate estimates]\label{Alg:diag}
+If $G=0$, without any lattice hypothesis on $Z$, then
+$P_*\ge N(1-3\epsilon^{2/3})$. With both lattice hypotheses one has
+$P_*\ge N(1-4^\beta\epsilon^2)$.
+\end{proposition}
+\begin{proof}
+For the first estimate, contract out two positions successively.
+At each step, if $l$ products split off that position alone, project a
+standard complex Gaussian onto the orthogonal complement of their single
+factors and contract with the conjugate transpose of the projected
+vector $g$. The $l$ products vanish and the others are still partition
+products, possibly zero. The covariance is the projection matrix, whose
+diagonal $c_i$ has $0\le c_i\le1$ and $\sum(1-c_i)\le l$. For
+$0<\tau\le1$, integration of the density
+$\exp(-|z|^2/c_i)/(\pi c_i)$ for $c_i>0$ gives
+\[
+ \Pr(|g_i|<\tau)\le\min(1,\tau^2/c_i)\le 1-c_i+\tau^2,
+\]
+with the middle expression one at $c_i=0$. For $c_i\ge\tau^2$
+the second inequality is equivalent to $(1-c_i)(c_i-\tau^2)\ge0$.
+The expected squared norm of the contracted error does not increase,
+since the covariance is bounded by the identity.
+
+Apply these estimates conditionally at the second step. If $l_1,l_2$
+products were killed and $J$ is the set of coordinates meeting the
+threshold twice, then $\agE(l_1+l_2+|J|)\ge N(1-2\tau^2)$.
+On $J$ the contracted target is diagonal with moduli at least $\tau^2$.
+For error $L'$ the remaining products have total rank at least
+$|J|-\|L'\|_F^2/\tau^4$ by the kernel estimate. They are each of rank
+at most one. Taking expectations gives $P_*\ge N(1-2\tau^2-\epsilon^2/\tau^4)$.
+Use $\tau=\epsilon^{1/3}$ or let $\tau$ decrease to zero if $\epsilon=0$.
+
+With the two lattices, $L$ has at most $s=4^\beta\epsilon^2 N$ nonzero
+entries, so $Z+L$ uses at most $P_*+s$ products. Its integral coefficients
+are those of the diagonal modulo two. Substitute one common variable
+vector $X$ at the first three positions. The resulting cubics $f_i$
+at the last position satisfy $f_i\equiv X_i^3\bmod 2$. Every monomial
+of degree $2N+1$ is divisible by some $X_i^3$. Hence multiplying the
+$f_i$ by all monomials of degree $2N-2$ gives a coefficient matrix of
+full output rank modulo two, and therefore over $\mathbb C$ by an odd
+maximal minor. The ideal of the cubics thus contains $X_i^{2N+1}$ for
+every $i$. It is contained in the ideal generated by the factors of the
+partition products on the side away from the last position, evaluated
+at $X$. All these factors are homogeneous of positive degree or zero,
+so the latter ideal is proper, with radical $(X_1,\ldots,X_N)$ of height
+at least $N$ by the chain of coordinate ideals. The height bound
+\cite[Lemma 10.60.12(1)]{AlgStacks} in the Noetherian polynomial ring
+gives $P_*+s\ge N$. Only the integral sum was reduced modulo two.
+\end{proof}
+
+\begin{lemma}[A bounded contraction]\label{Alg:entropy}
+Suppose $h\ge32$, $0\le\beta\le h/32$, and a rational subspace
+$U\subseteq\mathbb Q^N$ has codimension at most $r\le N/2^{14}$.
+There is an integer $1\le B\le 2^{h/8}$ and a random integral vector $a$
+with $\|a\|_\infty\le B$, congruent modulo $2^{h+\beta}$ to an integral
+vector in $U$, such that
+\[
+ \agE\#\{i:|a_i|<B/16\}\le N/4,\qquad
+ \agE\|E(a)\|_F^2\le B^2\|E\|_F^2
+\]
+for every fixed tensor $E$ contracted on an axis of size $N$.
+\end{lemma}
+\begin{proof}
+Use binary entropy in this proof. Put $K=\lfloor h/32\rfloor\ge h/64$
+and choose $X$ uniformly on $\{0,\ldots,16^K-1\}^N$. Record its residue
+$Q$ modulo $(U\cap\agZ^N)+2^{h+\beta}\agZ^N$. The quotient of $\agZ^N$
+by $U\cap\agZ^N$ is torsion-free, since any integer vector with a
+nonzero multiple in $U$ lies in $U$. It has rank at most $r$ by
+clearing denominators in a rational basis. Thus it is free abelian of
+rank at most $r$, and $Q$ carries at most $(h+\beta)r$ bits.
+
+Read the $K$ vectors of hexadecimal digits from high to low. The sum
+of their conditional entropies given $Q$ and the previous vectors is
+at least $4KN-(h+\beta)r$ by the chain rule. At one position the digit
+vector $D$, conditioned on this information $Y$, satisfies
+$H_2(D\mid Y)\ge4N-128r$. If $k'$ digits remain including this one,
+put $B=16^{k'}\le2^{h/8}$. Conditional on $Y$, draw $X'$ independently
+with the conditional law of $X$ and set $a=X-X'$. Equal higher digits
+and residues give the support and congruence claims.
+
+Write $v_i(Y)$ for the total variation distance from uniform of the law
+of $D_i$ given $Y$. For a probability vector $p$ on 16 symbols and
+uniform $u$, we have $2\|p-u\|_{\rm TV}^2\le(\ln 2)(4-H_2(p))$.
+Indeed group the symbols with $p_i>u_i$ and their complement. Convexity
+of $s\ln s$ shows this grouping can only decrease
+$\sum p_i\ln(p_i/u_i)$. In the two-symbol case the expression as a
+function of the first mass $t$ has second derivative $1/(t(1-t))\ge4$
+and minimum zero at the uniform-law group mass, proving the assertion
+by integration and continuity. Subadditivity of conditional entropy
+and Cauchy--Schwarz imply
+\[
+ \sum_i\agE v_i(Y)
+ \le\sqrt{N(\ln2)(4N-H_2(D\mid Y))/2}\le N/16 .
+\]
+If $|a_i|<B/16$ the two current digits differ by at most one. Given
+$Y,X'$, this has probability at most $3/16+v_i(Y)$, as required.
+
+Finally the low $k'$ digits of $X$ and of $X'$ are each marginally
+uniform product vectors. After centring them let the results be $V,V'$.
+Both covariances equal $(B^2-1)I/12$. Since $a=V-V'$, twice the sum
+of the two expected squared contraction norms is an upper bound for
+$\agE\|E(a)\|_F^2$, giving the result even with dependent $V,V'$.
+\end{proof}
+
+\begin{theorem}[Seven cuts for a shared index]\label{Alg:mixed}
+Under the two lattice conditions, $\beta/h\le1/32$ and
+$\epsilon\le2^{-10}$ imply $P_*\ge N/(21\cdot2^{14})$.
+\end{theorem}
+\begin{proof}
+For $h<32$ we have $\beta=0$ and Proposition~\ref{Alg:diag} applies.
+Now regard the rational tensor $Z$ as a four-linear form on
+$(\mathbb Q^N)^4$. Its geometric rank is the codimension of the locus
+where contracting the first three arguments gives the zero form.
+It is at most $P_*$. Indeed, in the complex partition decomposition
+annihilate one factor per product, choosing the factor avoiding the last
+position. Their common zero set contains the origin and has codimension
+at most their number by \cite[Lemma 10.60.12(1)]{AlgStacks}. Codimension
+here is unchanged by extending scalars from $\mathbb Q$ to $\mathbb C$,
+as the homogeneous equations in each degree span spaces of the same
+rank over both fields. By \cite[Theorem 2.3(1)]{AlgBL} over the infinite
+field $\mathbb Q$, with degree four and field parameter
+$1+\operatorname{trdeg}_{\mathbb Q}\mathbb Q=1$, the rational partition
+rank $r$ is at most $(2^3-1)3P_*=21P_*$.
+
+Suppose $r\le N/2^{14}$, and fix a rational decomposition of length $r$.
+Let $U$ annihilate all factors splitting off the first position alone.
+Use Lemma~\ref{Alg:entropy} and for each draw $a$ choose a congruent
+integral $u\in U$. After contraction by $u$, repeat on the second position
+for the remaining products, obtaining $a',u'$. The second distribution
+and bound $B_2$ may depend on the first draw and its bound $B_1$.
+Each annihilator has codimension at most $r$. Every surviving product
+now gives a matrix of rank at most one. Thus $Z'=Z(u,u')$ has rank at
+most $r$ and entries in $2^{-\beta}\agZ$. Using the two congruences,
+\[
+ A=\operatorname{diag}(a_i a'_i)-L(a,a')=Z'+G',\qquad G'\in 2^h\agZ
+ \quad\text{entrywise}.
+\]
+There is no size requirement on $u,u'$. For $D=B_1B_2\le2^{h/4}$,
+take $J$ where both draws reach their respective thresholds.
+Conditional expectation gives $\agE|J|\ge N/2$ and
+$\agE[\|L(a,a')\|_F^2/D^2]\le\epsilon^2 N$.
+Some draw then has $|J|-16^4\|L(a,a')\|_F^2/D^2\ge N/4$.
+On this principal submatrix the diagonal moduli are at least $D/16^2$,
+so the kernel estimate gives $s=\agR A\ge N/4$.
+Also $\|A\|_F\le2D\sqrt N$. The same two minor estimates as before give
+\[
+ 2^{h(s-r)-\beta r}\le (4D)^s\le 2^{hs/2}.
+\]
+Hence $r\ge hs/(2(h+\beta))\ge N/16$, a contradiction.
+\end{proof}
+
+\begin{corollary}[Cost consequences]\label{Alg:cost}
+For fixed target dimensions, as $m\to\infty$, suppose
+$\beta/h\to0$, $\epsilon\to0$ and $M=2^{o(m)}$. For $W_0$ some term has
+$D_{j,C}\ge r_C^m2^{-o(m)}$ simultaneously on $\agH$, and for $W_1$
+some term has this property on all seven cuts. With only the three
+consecutive wires $xu,uv,vy$, a term for $W_1$ costs at least
+$m(a+b+c)\log_2 t-o(m)$, giving an asymptotic lower bound per copy of $(a+b+c-d)\log_2(t)/2$ on the excess over the comparison cost.
+\end{corollary}
+\begin{proof}
+The largest minimum normalized dimension is at least the average.
+The bounds of Theorems~\ref{Alg:either} and~\ref{Alg:mixed} on the
+sums are bounded away from zero since $\agF\to1$. With three consecutive
+wires, each nested cut meets just one wire. The comparison cost uses
+half the perimeter. For $W_0$ the analogous six-weight sum in
+Lemma~\ref{Alg:cuts} gives the unrestricted lower bound
+$m(a\log_2 R+c\log_2 S)-o(m)$.
+\end{proof}
+
+\subsection{Walk tensors and separated weights}
+
+For a binary array $A$ and nonempty selected row and column sets $X,Y$,
+form the tensor
+\[
+ T=\sum_{i\in X,\,z\in Y}\sum_{s,j} A_{is}A_{js}A_{jz}
+              e_i\otimes e_{is}\otimes e_{jz}\otimes e_z .
+\]
+The local labels at $x,u,v,y$ are respectively $i,(i,s),(j,z),z$.
+At marked endpoint pairs this includes backtracking walks.
+For $m$ copies the labels below are words, and no independence between
+coordinates of a local map is assumed.
+
+\begin{proposition}[Exact path dimensions]\label{Alg:walk}
+If every selected pair admits a walk, the least three wire dimensions
+for one exact term on $xu,uv,vy$ are simultaneously $|X|,\rho,|Y|$,
+where $\rho$ is the rational rank of $A$ restricted to rows meeting
+$Y$ and columns meeting $X$.
+\end{proposition}
+\begin{proof}
+The two endpoint flattenings have disjoint nonempty supports for
+distinct labels. The middle flattening repeats rows and columns of the
+indicated submatrix or adds zeros. It contains each retained row and
+column at least once, giving the three lower bounds. Factor that
+submatrix as $A_{js}=\sum_{\nu=1}^\rho C_{s\nu}D_{\nu j}$.
+At $u$ map $(i,\nu)$ to $\sum_s A_{is} C_{s\nu}e_{is}$ and at $v$ map
+$(\nu,z)$ to $\sum_jD_{\nu j} A_{jz} e_{jz}$. This produces $T$.
+\end{proof}
+
+We now allow a weight
+\[
+ H(i,s,j,z)=\sum_{\ell'=1}^M \alpha_{\ell'}(i,s)\beta_{\ell'}(j,z)
+\]
+on valid walks. After dropping $s,j$ the coefficient is the sum of
+weights for the given endpoints. For prescribed individual weights the
+least $M$ is the least complex rank of any matrix on the two internal
+labels agreeing with those weights on valid walks. This follows by
+factoring a matrix of minimum rank in one direction and evaluating the
+formula at all pairs of labels in the other. An extra wire on $uv$
+can carry the summand number at cost $b\log_2 M$. We measure this
+particular operation only.
+
+Consider a regular rectangle-free board $A_0$ of size $k(k-1)+2$
+and degree $k\ge8$. Fix a hole $(L,p)$ with exactly $k-1$ walks
+$L,s_j,j,p$. Split their indices into $\agA,\agB,\agC$, of sizes
+$r,\ell,c$ with $r,\ell\ge1$. Delete respectively $(j,p),(L,s_j),(j,s_j)$
+and add $(L,p)$. The walks are edge-disjoint, and each is broken, so
+the modified board is admissible and each degree is at most $k$.
+Use its deficient rows and columns, namely
+\[
+ X=\agA\cup\agC\ \text{with }L\text{ added if }\ell>1,\qquad
+ Y=S_{\agB}\cup S_{\agC}\ \text{with }p\text{ added if }r>1 ,
+\]
+where $S_{\mathcal D}=\{s_j:j\in\mathcal D\}$. In $X\times Y$ the marked
+pairs are exactly the available members of
+$\agC\times\{p\}$, $\{L\}\times S_{\agC}$ and $\{(L,p)\}$.
+Write $E$ for the remaining pairs.
+
+\begin{lemma}[One representative per pair]\label{Alg:filter}
+On this whole block a single product of zero-one weights selects
+exactly one walk at each pair, including the marked pairs.
+\end{lemma}
+\begin{proof}
+In $A_0$ the unique disjoint row and unique noncollinear column give
+involutory matchings $M,N$ on rows and columns. With $J$ all ones,
+\[
+ A_0 A_0^{\mathsf T}=(k-1)I+J-M,\qquad
+ A_0^{\mathsf T} A_0=(k-1)I+J-N.
+\]
+Associativity and regularity give $MA_0=A_0N$. The mate $T_0$ of $L$
+is through $p$ since exactly one of the $k$ rows there misses $L$.
+Thus the mate $p'$ of $p$ lies on $L$, and all mates of rows through
+$p$ pass through $p'$. For $j\in\agB$ choose any $J_j$ through $s_j$
+other than $L,j$. It misses $p$ by linearity and misses $p'$ because
+$s_j\ne p'$ and both points lie on $L$. Hence $J_j$ meets every original
+row through $p$, including each row in $\agA$, and these latter
+intersections survive the deletions.
+
+On the left allow all points for a row of $\agA$ and only $p$ otherwise.
+On the right allow only $L$ at $p$ or $S_{\agC}$, and exactly $j,J_j$
+at $s_j\in S_{\agB}$. In the first group of columns each row of
+$\agA$ meets $L$ in its original point, and the other rows use $p$.
+At $s_j$ a row of $\agA$ has lost its only intersection with $j$
+and meets $J_j$ once. The other rows use $p$ through $j$ only.
+\end{proof}
+
+\begin{theorem}[Eliminating individual walks]\label{Alg:strict}
+Require coefficient one on $E^m$ and weight zero on \emph{every} walk
+outside $E^m$. For every $m\ge1$ the minimum number of products is
+\[
+ M_m=
+ \begin{cases}
+  1 & r=\ell=1\ \text{or }(\min(r,\ell)=1,\ c=0),\\
+  2^m & \min(r,\ell)=1,\ \max(r,\ell)>1,\ c>0,\\
+  m+1 & r,\ell\ge2,\ c=0,\\
+  (m+2)2^{m-1}& r,\ell\ge2,\ c>0 .
+ \end{cases}
+\]
+Zero-one factors suffice to select a single walk at each desired pair.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{Alg:filter} coordinate by coordinate. In the first case
+all pairs are empty. For $\ell=1<r$, split the left words by the positions
+of rows in $\agC$ and forbid $p$ there on the right. For $r=1<\ell$
+use the positions of $L$ instead and forbid $S_{\agC}$ there. This
+proves the second bound.
+
+For $r,\ell\ge2$, one product is indexed by a set $U$ of positions of
+$\agC$ and a count $h$ of occurrences of $L$. Check these data on the
+left. On the right forbid $p$ on $U$ and count, outside $U$, coordinates
+with $z=s_j\in S_{\agB}$ and internal row $j$. Require this count to
+equal $h$. Among the selected walks outside $U$ that tag occurs precisely
+for an $L$ paired with $S_{\agB}$. Thus every $L$ goes to such a column
+and all marked pairs are removed. For $c=0$ only $U=\varnothing$ occurs.
+Otherwise the number of products is $\sum_{U\subseteq[m]}(m-|U|+1)$,
+as claimed.
+
+For the lower bound take one index $i\in\agA$, one $j\in\agB$ and,
+if possible, $t\in\agC$. Use the following pairs of internal labels.
+\[
+ \begin{array}{c|cc|c}
+  \text{letter}&\text{left}&\text{right}&\text{condition}\\\hline
+  \mathsf A&(i,s_i)&(L,p)&r>1\\
+  \mathsf C&(t,p)&(L,s_t)&c>0\\
+  \mathsf L&(L,p)&(j,s_j)&\ell>1
+ \end{array}
+\]
+Each diagonal entry represents the unique walk at a deleted mark.
+A walk there must use the new mark, since restoring the old mark in
+the original board created no rectangle. Its position in the walk
+is forced by the endpoints, and the other two edges are forced by
+linearity. All pairs strictly below the diagonal are valid walks at
+marked endpoints. The only possibly invalid pairing is a left
+$\mathsf A$ with a right $\mathsf L$.
+
+Use all words on the available letters in which removing $\mathsf C$
+leaves all $\mathsf A$'s before all $\mathsf L$'s. Order by decreasing
+position of the last $\mathsf A$ (zero if absent), then lexicographically
+in the table order. In a later left word and an earlier right word no
+left $\mathsf A$ meets a right $\mathsf L$. At the earlier word's last
+$\mathsf A$ if these positions differ, or at the first different letter
+otherwise, the local pair is strictly below the diagonal. Thus the
+weight matrix on these words is upper triangular with unit diagonal.
+Its order is one for a single letter, $2^m$ with just $\mathsf C$ and
+one other letter, $m+1$ without $\mathsf C$ but with both other letters,
+and $\sum_U(m-|U|+1)$ with all three. Rank gives the matching lower bound.
+\end{proof}
+
+\begin{theorem}[Cancellation after summation]\label{Alg:loose}
+If only the coefficient at each endpoint pair must equal $\agI_{E^m}$,
+one product with factors in $\{-1,0,1\}$ suffices for every $m\ge1$.
+\end{theorem}
+\begin{proof}
+Start with the two indicators of Lemma~\ref{Alg:filter}. If $L\in X$,
+choose $h\in\agA$ and add the left weight $-1$ at $(L,s_h)$. If $p\in Y$,
+assign alternating signs $\gamma_i$ on $\agC$, and on the right add
+weights $\gamma_i$ at $(i,p)$ and $-\sum_i\gamma_i$ at $(T_0,p)$.
+For $i\in\agC$ add the left weight $-\gamma_i$ at $(i,w_i)$ where $w_i$
+is a remaining point other than $p$ on $i$ outside every $J_j$.
+Indeed $k-2$ points are available and each $J_j$ removes at most one,
+while $\ell\le k-4$ if $r\ge2$ and $c>0$.
+
+No new left point contributes to $S_{\agB}$, since $s_h$ avoids $j,J_j$
+and $w_i$ avoids $J_j$ and meets no such $j$ off $p$.
+At $S_{\agC}$ only $L$ is used on the right. No $w_i$ lies on $L$ and
+the two contributions from row $L$ cancel. At $p$ each $\agA$ row avoids
+all newly allowed rows since their only original intersection was $p$.
+For all other rows the contributions via $p$ sum to one. In row $L$
+the $s_h$ contribution is $-1$ via $L$ alone, and in row $i\in\agC$
+the $w_i$ contribution is $-\gamma_i^2$ via $i$ alone. This cancels
+exactly at marked endpoints. Tensor powers give the result. Empty pairs
+exist, so zero products cannot suffice.
+\end{proof}
+
+\begin{proposition}[Unconditional local realization]\label{Alg:gadget}
+For every $k\ge8$, $r,\ell\ge1$, $c\ge0$, $r+\ell+c=k-1$, a designated
+block of a rectangle-free board of size $k(k-1)+2$ and maximum degree at
+most $k$ realizes both conclusions, without requiring a regular board.
+\end{proposition}
+\begin{proof}
+Use a row $L$ with $k-1$ points $s_j$, rows $j$ on $\{p,s_j\}$ and
+$T_0$ on $\{p\}$. Add a private point $w_i$ to each row $i\in\agC$.
+For each $j\in\agB$ add a row $J_j$ through $s_j$ and new distinct
+points $z_{ij}$ for $i\in\agA$, placing $z_{ij}$ also on row $i$.
+There are $k+1+\ell$ rows and $k+c+r\ell$ points, both within the
+specified size since $r\ell\le(k-1)^2/4$. Pad with isolated vertices.
+Each added row meets an old row in at most one point by construction,
+and different added rows are disjoint. All degrees are at most $k$,
+including $2+\ell\le k$ for an $\agA$ row. Make the same deletions
+and insertion as before. The $k-1$ indicated walks were all the walks
+at $(L,p)$, so the result stays admissible. Use exactly the designated
+sets $X,Y$ given above, irrespective of other deficient vertices.
+The intersections of $\agA$ with the rows $J_j$ are the points
+$z_{ij}$, and $J_j$ avoids $p$. These are the only features for which
+Lemma~\ref{Alg:filter} needed a regular board. The added $w_i$ already
+have the required avoidance, and the unique walks and triangular entries
+in Theorem~\ref{Alg:strict} use only the stated incidences.
+\end{proof}
+
+\begin{example}[A common diagonal restriction]\label{Alg:controls}
+Selecting two walks with incompatible crossed labels can give the same
+$\agD_{xuvy}(2)$ from a completable board and from a saturated board.
+For the first board of Example~\ref{Alg:small} take the deficient sides
+$X=Y=\{0,7\}$. At $(0,7)$ use $(s,j)=(1,1)$, and at $(7,0)$ use $(8,8)$.
+The two other endpoint pairs have no walks.
+
+For a saturated example take the projective plane over the field of
+eleven elements. Choose distinct points $A_1,A_2,C$ on a line $L$,
+a point $B$ off $L$, and write $M_i=BA_i$, $H=BC$. Delete $A_1,A_2$
+from $L$, delete $B$ from $M_1,M_2$, and delete $C$ from $H$. Add a
+row $U$ on $\{A_1,A_2,B,C\}$ and a column $V$ on $\{L,M_1,M_2,H\}$.
+The deficient rows are $U,L$ and the deficient columns $V,B$. The holes
+$(U,V)$ and $(L,B)$ have four and eleven walks respectively. Use
+$(A_1,M_1)$ at $(U,V)$ and $(D,BD)$ at $(L,B)$ for any
+$D\in L\setminus\{A_1,A_2,C\}$. In both examples, the selected left
+and right labels alone give the common diagonal after relabelling.
+The respective middle matrix ranks $\rho$ are six and fourteen.
+\end{example}
+\begin{proof}
+In the first board $1$ misses row 8 and $8$ misses row 1. In the
+second, $A_1$ misses $BD$ and $D$ misses $M_1$. Thus both undesired
+crossed weights vanish. For the second board the first hole sees
+$C,A_1,A_2,B$ via $L,M_1,M_2,H$. The second sees $V$ via $H$ and
+the ten remaining points of $L\setminus\{A_1,A_2,C\}$ via their
+joins with $B$. The verifier constructs the plane from affine slope,
+intercept and vertical lines over $\mathbb Z/11\mathbb Z$, completed
+by their direction points and line at infinity. It checks all row
+intersections, walks at every hole, and both restricted ranks by
+rational elimination. The first example has two walk-free holes, so
+the hypothesis of Proposition~\ref{Alg:walk} does not apply to it.
+\end{proof}
+
+\subsection{A saturated example with an exponential separation cost}
+
+\begin{example}[A nine-cell certificate]\label{Alg:pattern}
+There is an admissible $134\times134$ matrix with $1129$ marks,
+all degrees between six and twelve, $133$ deficient rows and $134$
+deficient columns relative to $k=12$, with no individually admissible
+insertion. The first three rows and columns give an empty block whose
+complete lists of internal pairs $(s,j)$, using zero-based indices, are
+\[
+\begin{array}{c|ccc}
+ &0&1&2\\\hline
+0&(3,3),(4,4)&(3,3)&(4,4)\\
+1&(5,3)&(5,3)&(48,33),(83,11)\\
+2&(6,4)&(6,48),(105,73)&(6,4)
+\end{array}
+\]
+The deficit is $479$, well beyond the range of the stability results.
+\end{example}
+\begin{proof}
+The witness is \texttt{certificates/Alg/board134.txt}, one increasing
+neighbour list per row. The verifier \texttt{code/Alg/run.py} checks
+the dimensions and indices before counting. It rejects repeated column
+pairs in all rows together, which is equivalent to admissibility.
+For each row $i$ it visits every $s$ on $i$, every row $j$ through
+$s$, and every point $z$ on $j$. This enumerates every ordered walk
+exactly once. Each of the $134^2-1129$ holes occurs among its endpoints
+and the nine lists are as displayed. Row and column sums give the
+remaining counts. All loops are bounded by the supplied dimensions,
+and use exact integer arithmetic.
+\end{proof}
+
+\begin{theorem}[Seven or nine cells]\label{Alg:nine}
+Use the displayed walk lists on all nine pairs or on the seven pairs
+omitting $(1,2),(2,1)$. On words of length $m\ge1$ of these pairs,
+require the sum of walk weights to be one, with no condition outside
+these words. Let $M_{\mathbb C}(m)$ be the minimum number of products,
+and $M_{\rm rep}(m)$ the minimum when precisely one walk must have
+weight one and all others zero at each requested pair. Then
+\[
+ M_{\mathbb C}(m)=\lceil(3/2)^m\rceil\le M_{\rm rep}(m)
+ \le N_m\le 2(3/2)^m-1,\qquad
+ N_0=1,\quad N_{m+1}=\lceil3N_m/2\rceil .
+\]
+Both exponential rates, including that for nonnegative weights, are
+therefore $\log_2(3/2)$ bits per copy.
+\end{theorem}
+\begin{proof}
+For $h=1,2$ the square $\{0,h\}^2$ supports a walk of type $h$ at
+each pair $(i,z)$, with $s=2+h+2\agI_{i=h}$ and $j=2+h$.
+For each type word $\sigma$ form a matrix $F_\sigma$ on the $3^m$
+row and column words by entering the corresponding weights on the
+product of the squares and zeros elsewhere. Its rank is at most $M$,
+since the allowed set is rectangular and each side knows its own
+internal label given $\sigma$. These walks are exactly the ones on the
+seven pairs, so
+\[
+ \sum_\sigma F_\sigma=
+ \begin{pmatrix}1&1&1\\1&1&0\\1&0&1\end{pmatrix}^{\otimes m}.
+\]
+The base determinant is $-1$, hence $3^m\le 2^m M$ even for complex
+weights. This argument depends only on the displayed lists.
+
+Write the base matrix as $Q_1+Q_2-Q_0$ for the two square indicators
+and their singleton overlap $Q_0$. In its tensor power assign each of
+the $3^m$ signed rectangles to a type word matching all its nonzero
+letters. Equal fractional distribution among eligible words puts load
+$(3/2)^m$ on each word. Thus every collection of rectangles has at
+least its cardinality in neighbouring slots if each word has
+$\lceil(3/2)^m\rceil$ slots. The matching argument of
+Theorem~\ref{Alg:value} gives an integral assignment. Put the sign
+on the row indicator. The left input reads the type from
+$s\in\{3,5\}$ or $\{4,6\}$ and the right from $j=3$ or $4$.
+Thus a single product for each slot number can use its own type's
+rectangle on both sides, with zero for unused slots. This attains the
+lower bound.
+
+For representatives, start from the empty word and partition each
+current rectangle in its next coordinate into
+$\{0,h\}^2$, $\{g\}\times\{0,g\}$ and $\{0\}\times\{g\}$,
+where $\{h,g\}=\{1,2\}$. Give the first piece type $h$ and the others
+type $g$. Within each type prefix with $L$ rectangles take $h=1$ in
+$\lfloor L/2\rfloor$ and $h=2$ in the others. Each child has at most
+$\lceil3L/2\rceil$ pieces. The partition remains disjoint, so the same
+slot rule selects one walk. The last upper bound follows by induction
+from $N_{m+1}+1\le 3(N_m+1)/2$.
+
+To extend to nine pairs, give $(83,11)$ and $(105,73)$ two further
+types, discernible on both sides. Set the right factors to zero whenever
+$j=33$ or $48$, taking care that $s=6$ also occurs on retained walks.
+Fixing the positions and labels of the extra types fixes the endpoints
+there. Apply either construction on the remaining coordinates and
+reuse the slot numbers, since both bounds are nondecreasing.
+\end{proof}
+
+\begin{corollary}[One unrestricted local map per vertex]\label{Alg:single}
+For any walk tensor with exactly the nine displayed lists of Example~\ref{Alg:pattern}, restricted to those pairs,
+no single complex local restriction of its $m$th power gives
+$W_0^{\otimes m}$ with $R=S=3$, for any $m\ge1$.
+\end{corollary}
+\begin{proof}
+Both endpoint maps must be invertible since their output flattenings
+have full rank $3^m$. Compose them with their inverses, compensating
+at the two adjacent positions by the transposes of the original maps.
+This preserves the two shared indices since
+$(D^{-1}\otimes D^{\mathsf T})\agD_{xu}(3^m)=\agD_{xu}(3^m)$ for any
+invertible $D$, and likewise at $v,y$. With the endpoint maps now
+identities, the coefficients whose inner outputs agree with the two
+ends must be obtained by a single product of the corresponding local
+matrix entries. This contradicts Theorem~\ref{Alg:nine}.
+\end{proof}
+
+The lower bound on separated weights extends to demands on every empty
+pair by restriction. The upper bounds refer only to the indicated
+blocks. Neither the separated-weight bounds nor the single-restriction
+obstruction control sums of general local maps with cancellation between
+different output labels.
+\endgroup

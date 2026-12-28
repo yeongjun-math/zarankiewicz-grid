@@ -1,0 +1,287 @@
+\section{The completion criterion and the sharp boundary}\label{sec:Core}
+\subsection{A test using degrees alone}
+
+\begin{theorem}[Degree criterion]\label{core:criterion}
+For an admissible board with $e\ge P+3$, regular completion is equivalent to
+\[
+ \max_i|i|\le k,\qquad \max_p\deg(p)\le k,\qquad RS\ge\delta .
+\]
+If it exists, the completion is unique and consists of the original
+marks and all singly addable blanks. Under both degree bounds and
+$1\le\delta\le k-3$, the following are equivalent to completion:
+\begin{enumerate}[label=(\roman*)]
+\item the board is unsaturated,
+\item after orienting so that $R\ge S$, condition \textup{(D)} holds,
+\item $(\delta,R,S)$ is neither $(k-3,1,1)$ nor $(k-3,2,2)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Any completion respects both bounds and puts $\delta$ new marks
+in $X\times Y$. Assume the bounds from now on. They give
+$0\le\delta\le k-3$. For $\delta=0$ the board is already regular.
+With positive deficit, orient it by $R\ge S$. By
+Theorem~\ref{Exceptions:shape}, (D) is equivalent both to $RS\ge\delta$
+and to avoiding the two exceptional triples. Either exception is
+saturated by the explicit structure in \ref{Exceptions:restore}.
+A completion with positive deficit necessarily supplies an addable cell.
+
+We prove sufficiency outside the two exceptions by strong induction
+on $\delta+R+S$, choosing the orientation afresh at each step.
+For $R+S<k$ use Theorem~\ref{Small:step}. Suppose $R+S\ge k$ and
+apply Theorem~\ref{Large:step} in the current orientation. An
+insertion at deficient endpoints lowers $\delta$ by one and lowers
+$R+S$ by at most two. The new sum is at least $k-2>4$.
+Thus induction gives a completion containing the original board.
+
+In the saturated case the exchange can be in either direction.
+Only now, if necessary, transpose so that the unique path at a blank
+$(i,p)$ is $i$--$z$--$y$--$p$ with $u_i=1$ and $u_y>0$.
+Replacing $(y,p)$ by $(i,p)$ leaves $\delta$ unchanged and lowers
+$R+S$ by one. The sum is still at least $k-1>4$. The induction hypothesis
+therefore gives a regular completion of the exchanged board.
+At the deleted cell $(y,p)$ the exchanged board has exactly one
+path. It must use the newly added flag since otherwise the original
+would contain a rectangle. Its other point has to be $z$, the unique
+old intersection of $i$ and $y$. The cell cannot be filled in the
+completion. But an unfilled blank must have had at least
+$k-1-\delta\ge2$ paths by Lemma~\ref{base:force}. This contradiction
+rules out the saturated branch altogether. In particular we have never
+assumed that a completion automatically respects an erased flag.
+Lemma~\ref{base:force} gives the asserted description.
+\end{proof}
+
+\begin{corollary}[Equality of the sum]\label{core:equality}
+For an admissible board with both maximum degrees at most $k$, $e\ge P+3$ and $R+S=k$, completion is automatic.
+On either axis, each line $i$ has $H_i\ge k-\delta$ ordinary points
+and the points added to it in the completion are given by $C_i$ of
+Lemma~\ref{Small:recovery}.
+\end{corollary}
+\begin{proof}
+Here $\delta>0$ and both counts are positive. Thus
+$RS\ge R+S-1=k-1>\delta$. Apply Theorem~\ref{core:criterion} and
+the cited recovery lemma.
+\end{proof}
+
+\subsection{Excluding long objects}\label{ext:davies}
+We isolate the external input from Davies
+\cite[Theorems 1 and 2, pp.~1 and 3]{davies}. For integers $q\ge2$,
+$N=q^2+q+1$, put $T_m=qm+q^2+1$. For $1\le m\le N$ one has
+\[
+ z(m,N)\le\max\{(q+1)m,T_m\}.
+\]
+For $2\le m<q^2$, equality $z(m,N)=T_m$ holds precisely when
+$s=q^2+1-m$ satisfies $s^2=q$ and an order-$q$ plane contains an
+order-$s$ subplane. In particular
+\[
+ z(q^2-1,N)\le q(q^2-1)+q^2\qquad(q\ge7),
+\]
+because $s=2$ would force $q=4$. At $q=7$ the improved bound
+$z(m,57)\le7m+49$ holds throughout $2\le m<49$ since $7$ is not a square.
+The equality theorem is never applied at $m=q^2$.
+
+\begin{lemma}[Length bound]\label{core:long}
+If an admissible board has a line of length $h\ge q+2$, then
+\[
+ e\le P+3-(q-1)(h-q-2).
+\]
+The same bound applies to a point of degree $h$.
+\end{lemma}
+\begin{proof}
+Call the line $L$. The $N$ other lines contribute at most $N$ marks
+on $L$. Outside $L$ transpose their entries to form a block with
+$m=n-h\le q^2$ rows and $N$ columns. Davies' first bound gives at most
+$T_m$ marks there, also a valid upper bound when $m=0$ by emptiness.
+Adding $h+N+T_m$ gives the formula. Transposition treats the other axis.
+\end{proof}
+
+\begin{theorem}[Theorem A]\label{core:A}
+Every admissible board with $e\ge P+4$ has a unique regular completion.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{core:long} supplies both degree bounds. Then $\delta\le k-4$,
+so neither exception in Theorem~\ref{core:criterion} is possible.
+\end{proof}
+
+\subsection{Recovering the plane from a long line}
+
+\begin{lemma}[The square left by the long objects]\label{core:square}
+In an admissible board at $e=P+3$, a long line forces a unique long line $L$ and a unique
+long point $T$, both of degree $q+2$, with $T\notin L$.
+Remove $L$ and the lines through $T$, and remove $T$ and the points
+of $L$. What remains is $q$-regular of side $q^2-1$.
+\end{lemma}
+\begin{proof}
+All bounds in Lemma~\ref{core:long} are equalities, so $h=q+2$ and
+each other line meets $L$. The transposed block has $q^2$ rows and
+$kq^2+1$ marks. Deleting any row leaves at most $kq^2-q$ marks
+by the improved estimate in \S\ref{ext:davies}. Thus the lengths
+are all $k$ except for a single $k+1$, on the row corresponding to $T$.
+
+In this block each column belongs to at most $q+1$ rows, since
+each uses at least $q$ of the other $N-1=q(q+1)$ columns, disjointly.
+Equality would require all $q+1$ rows to have length $k$ and cover the
+other columns. The exceptional row, avoiding that column, could then
+have at most $q+1$ entries. Hence every column has degree at most $q$.
+The sum of shortages from $q$ is $qN-(kq^2+1)=q-1$. On the
+exceptional row alone it is at least $(q+2)(q-1)-(q^2-1)=q-1$.
+Consequently all other rows meet it once and all columns off it
+have degree $q$.
+
+Back in the original board, the $q+2$ lines through $T$ meet $L$
+in distinct points, exhausting $L$. The columns of the block show
+that each line other than $L$ has length at most $q+1$. Each point on
+$L$ lies on at most $q-1$ further lines besides $L$ and its line through
+$T$. Their $q$-element traces outside $L$ are disjoint, inside the
+$q^2-1$ points outside $L\cup\{T\}$. All other points except $T$
+have degree $k$ by the block row count. After the stated removals every
+retained line has its $q$ points and every retained point loses just one
+line. This also proves uniqueness.
+\end{proof}
+
+\begin{lemma}[Merging the classes]\label{core:merge}
+In the remaining square $C$, group rows according to their old
+intersection with $L$. These $q+2$ classes refine a partition into
+$q+1$ classes of $r=q-1$ mutually avoiding rows. There is a parallel
+partition of the columns into $q+1$ classes of size $r$, with empty
+diagonal blocks and perfect matchings off the diagonal.
+\end{lemma}
+\begin{proof}
+A row avoids $(q^2-2)-q(q-1)=r-1$ others. The dual count is identical.
+Thus each of the initial classes $B_i$ has at most $r$ rows. Put
+$b_i=r-|B_i|$. Then $\sum_i b_i=r$, and if $s$ classes are short,
+there are $f=q+2-s\ge3$ full classes.
+
+A full $B_h$ leaves $r$ uncovered columns $Y_h$. Every row outside
+$B_h$ meets each row of $B_h$ and hence uses exactly one column of
+$Y_h$. Each column in $Y_h$ therefore has its entire quota of $r-1$
+noncollinear partners there. Different $Y_h$ are disjoint, since an
+overlap forces identity and a row of one class meets the other
+uncovered set.
+
+Suppose $s\ge2$. Fix $x$ in a short $B_i$. For any full $B_h$, the
+$q$ rows through $a=x\cap Y_h$ lie in distinct classes. They omit $B_h$
+and one further class $B_j$, necessarily short, since every other full
+class covers $a$. There are $b_i>0$ rows outside $B_i$ avoiding $x$.
+Let $y$ be one. It lies outside $B_h$ and uses a different column of
+$Y_h$. Its other $q-1$ columns are joined to $a$ by distinct rows.
+Among the rows through $a$, only $x$ can avoid $y$. If the class of
+$y$ covered $a$, its row through $a$ would also avoid $y$. Hence all
+such $y$ are in $B_j$, and fixing just one shows that $j$ is independent
+of $h$.
+
+If $s\ge3$, fix three distinct short classes $B_j,B_i,B_\ell$.
+In each $Y_h$ exactly $b_j$ columns miss $B_j$. These are covered once
+each by $B_i$ and by $B_\ell$. Thus $b_j$ rows of each of these two
+classes omit index $j$ in the sense above. Fix such a row in $B_i$.
+For each $h$ it meets one of these $b_j$ rows of $B_\ell$ inside
+$Y_h$, and never the same row twice. This gives
+$f\le b_j\le r-(s-1)=f-2$, impossible.
+
+If $s=2$, the two short classes together have $r$ rows, and every
+one avoids all the others since it meets every row in every full
+class. Merge them. If $s=1$ the short class is empty and can be
+discarded. Call the resulting classes $X_i$. Their uncovered sets
+$Y_i$ are disjoint by the preceding full-class argument, and have
+total size $(q+1)r=q^2-1$. Each row of $X_i$ meets each $Y_j$ for
+$j\ne i$ once and these meetings are disjoint within $X_i$.
+\end{proof}
+
+\begin{theorem}[Split construction]\label{core:split}
+All admissible boards of size $P+3$ with a long object arise, up to
+relabelling and duality, by the following operations on an order-$q$
+plane. Choose a line $L'$ and a point $T'$ off it. Remove $L'$ and
+the pencil on $T'$, and delete $T'$ and the points of $L'$. Index
+the surviving row classes $X_i$ by the intersection with $L'$ and
+the column classes $Y_i$ by the intersection of the join to $T'$
+with $L'$.
+
+Partition the rows and columns into $q+2$ paired pieces $(B_h,A_h)$,
+allowing empty pieces, each piece contained in a single class on its
+axis, with $C[B_h,A_h]$ empty. Give the rows of $B_h$ a new point
+$x_h$. Add lines
+\[
+ D_h=A_h\cup\{x_h,T\}\quad (1\le h\le q+2),
+ \qquad L=\{x_1,\ldots,x_{q+2}\},
+\]
+where $T$ is one further new point. The possible partitions start
+with the $k$ pairs $(X_i,Y_i)$ and either
+\begin{enumerate}[label=(\alph*)]
+\item split both members of one pair into two corresponding pieces,
+allowing empties, or
+\item replace two distinct pairs $i,j$ by
+$(X_i\setminus U,Y_i)$, $(X_j,Y_j\setminus V)$ and $(U,V)$,
+where $\varnothing\ne U\subset X_i$ and
+$\varnothing\ne V\subset Y_j$ have no matching edge between them.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+To reconstruct a plane from Lemma~\ref{core:merge}, give all rows in
+$X_i$ the point $x'_i$ and adjoin $Y_i\cup\{x'_i,T'\}$ for each $i$,
+together with $L'=\{x'_i:1\le i\le k\}$. Two old rows meet exactly
+once, either in their new point or in the old square. An old row
+meets $L'$ and each new line once by the matching property, and the
+remaining intersections are $T'$ or $x'_i$. Apply Lemma~\ref{base:plane}
+to the $N$ lines of size $k$ on $N$ points. Conversely deletion in any
+such plane gives the specified classes, since the pencil on $T'$
+partitions the other points and each retained row meets every pencil
+line exactly once.
+
+In the original board each line on $T$ was paired with a different
+$x_h\in L$. Its surviving points $A_h$ belong to one column class
+because they are pairwise noncollinear in $C$, and those classes
+account for every such pair. These sets partition the columns by the
+one lost line in Lemma~\ref{core:square}. The analogous row pieces
+$B_h$ come from the intersections with $L$. An incidence between
+$B_h$ and $A_h$ makes a rectangle with $D_h,x_h$. Conversely, with
+no such incidence, two retained rows sharing a new point were disjoint
+beforehand. Each meets $D_h$ at most once, either at $x_h$ or in $A_h$,
+since $A_h$ lies in a single class. The $D_h$ meet one another only
+at $T$ and meet $L$ only at $x_h$. The total is
+$(q^2-1)(q+2)+3(q+2)=P+3$.
+
+Finally, on each axis there is either one split class or one empty
+piece. An intact class can pair only with its own class or an empty
+piece by the perfect matchings. If there is an empty piece on each
+axis, either they pair together or their opposite classes must have
+the same index. If just one axis splits, its two pieces must pair
+with the corresponding intact class and the empty piece. If both
+split, the same index gives (a). Different indices force all intact
+common pairs to stay together, leaving precisely (b).
+\end{proof}
+
+\begin{theorem}[Boundary classification]\label{core:boundary}
+At $e=P+3$ an admissible board belongs to exactly one of the following
+three families.
+\begin{enumerate}[label=(\roman*)]
+\item A regular board with $k-3$ arbitrary marks erased.
+\item A split board from Theorem~\ref{core:split}.
+\item A bounded modification of a plane as in \ref{Exceptions:restore}.
+\end{enumerate}
+Only the first family completes.
+\end{theorem}
+\begin{proof}
+A long object characterizes (ii). Otherwise apply
+Theorem~\ref{core:criterion}. Failure of the test gives (iii)
+by the two-way reconstruction in \ref{Exceptions:restore}.
+Success gives (i) since the deficit is $k-3$. The reverse
+constructions preserve admissibility, and in (iii) the product
+$RS$ is at most four, less than $k-3$.
+\end{proof}
+
+\begin{theorem}[Theorem B]\label{core:B}
+Let $D(q)$ be the largest nonnegative integer $d$ for which every
+admissible board of size at least $kn-d$ has a regular completion.
+Then
+\[
+ D(q)\ge q-3,\qquad
+ D(q)=q-3\ \Longleftrightarrow\
+ \text{a projective plane of order }q\text{ exists}.
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{core:A} supplies $d=k-4=q-3$. Taking $k+1$ marks on
+a single line shows finiteness. Equality means there is a failure
+at the next threshold, necessarily of size $P+3$. Both failure
+families in Theorem~\ref{core:boundary} yield a plane. Conversely
+a plane provides the noncompletable board of Lemma~\ref{base:plane}.
+\end{proof}

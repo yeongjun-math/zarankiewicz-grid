@@ -1,0 +1,8 @@
+{
+  "q": 7,
+  "one_direction_including_empty": 16377,
+  "two_directions": 33712,
+  "all_splits": 50089,
+  "single_insertions": 480192,
+  "paired_insertions": 1134144
+}

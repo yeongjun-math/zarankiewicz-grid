@@ -1,0 +1,651 @@
+\section{Omitting lines in six parallel classes}\label{sec:Omit}
+
+Work on a fixed set of 144 labelled points. A determining set for an
+affine plane is a collection of its lines contained in exactly one such
+plane, where we identify planes by their sets of lines. Fix six directions
+$F$ and a further direction $D$. In each class in $F$ keep ten lines,
+leaving 24 points to be partitioned into two missing lines.
+Each visible line of another direction meets these 24 points twice.
+Join the two points by an edge. In every completion this graph is
+bipartite with the missing lines as its parts. If it is connected, its
+bipartition is unique up to interchange. We can restore both lines and
+use them in the next graph. This process only adds edges, so whenever
+an order of successful restorations exists, restoring any available
+connected pair first also works. Disjointness of distinct lines identifies
+parallelism even if no grouping is supplied.
+
+We prove a deletion result that works for any $F,D$ with just one given
+line of $D$. Its conclusion concerns recovery of $F$. The separate
+determination result in Theorem~\ref{Affine:three} will then give
+63-line determining sets.
+
+\subsection{When one extra line suffices}
+
+For $i\in F$ call its twelve lines rows. Between two rows $X,Y$ the
+lines of the five other directions in $F$ give five edge-disjoint
+perfect matchings. Write $G$ for their union. Call $XY$ \emph{admissible
+for deletion} if adding all twelve edges of $D$ gives a connected
+graph. Let $H_i$ have the twelve rows as vertices and these admissible
+pairs as edges, let $E_i$ be its complement and let $q_i=|E(H_i)|$.
+
+\begin{lemma}\label{Omit:one}
+If $G$ is disconnected, it consists of two copies of $K_{6,6}$, each
+with a perfect matching removed. All twelve missing internal edges
+come from one direction. Thus adding any one line of $D$ suffices for
+connectivity exactly when $XY\in H_i$.
+\end{lemma}
+
+\begin{proof}
+Every component is balanced with at least five vertices on each side,
+so the side sizes are $5+7$ or $6+6$. In the former case the smaller
+component is complete. For $p$ off both rows let $s(p)$ count the lines
+through $p$ underlying its 25 edges. From $p$ each of the five directions
+sees zero or two of the ten vertices, and the other seven directions
+apart from $i$ see at most one each. Hence $2\le s(p)\le5$. Counting
+incidences and intersections away from the two rows gives
+\[
+ \sum_p s(p)=250,\qquad
+ \sum_p\binom{s(p)}2=\binom52\cdot25-10\binom52=150 .
+\]
+Over 120 points the integers $s(p)-2$ lie in $[0,3]$ with sum 10 and
+sum of squares 30. Equality in $x^2\le3x$ forces them all to lie in
+$\{0,3\}$, contradicting their sum.
+
+In the second case give the components opposite signs and give each
+of the 60 lines the sign of its edge. The signed sum of their point
+indicators has squared norm $5\cdot12^2=720$, since each direction
+is balanced and different directions give zero cross term. On the
+rows the values are $\pm5$, using 600. Each of the 120 remaining entries
+is odd and hence must be $\pm1$. On a line joining a missing internal
+edge the sum of the entries is zero, by balance in each of the five
+directions. The ten entries off the rows must therefore all have the
+sign opposite to that of the endpoints. Lines joining missing edges
+of opposite signs cannot meet, on or off the rows. Both signs occur,
+so all twelve lines are parallel. Every line of any other available
+direction must cross between the components.
+\end{proof}
+
+\begin{corollary}\label{Omit:five}
+For two fixed rows of direction $i$ and fixed $D\ne i$, at most
+21 of the $\binom{11}5$ choices of five directions avoiding $i,D$
+give a disconnected union of matchings.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{Omit:one} each disconnected choice extends to six
+directions giving two complete bipartite components. Its complementary
+six directions also give two such components. There are at most
+three exceptional splits by Lemma~\ref{Affine:split}. The side
+containing $D$ gives one five-set avoiding $D$, and the opposite
+side gives six.
+\end{proof}
+
+\begin{lemma}\label{Omit:local}
+Each $H_i$ has a cycle of length at least four and has no vertex of
+degree one. Each vertex of degree two lies on a four-cycle, and deleting
+a vertex cannot leave a component of order two.
+\end{lemma}
+
+\begin{proof}
+Suppose all 66 pairs lie in $E_i$. For each pair $e$ its six matchings
+form two copies of $K_{6,6}$. Sign the components oppositely. At a fixed
+row $X$, two distinct points have $6\cdot5=30$ common neighbours across
+the other rows, by intersecting lines of different matching directions
+through them. Each other row contributes six or zero according as their
+signs for that pair agree or differ. Thus six of the eleven incident
+signs differ. Give a line $L$ in any matching direction the sign
+$h_e(L)$ common to its endpoints for $e$. Lines $L,M$ of different
+matching directions meet the same point in one row and different
+points in the other eleven. Hence they differ in $11\cdot6/2=33$
+signs, counting at both ends of each edge. The products of all 66
+signs would have to be pairwise opposite for three lines of three
+different directions. This proves $q_i>0$.
+
+We record an identity also useful for five matchings. For $d=5,6$ take
+the other five directions of $F$, including $D$ as well if $d=6$.
+Map the real zero-sum point space of $X$ isometrically into the direct
+sum of the $d$ zero-sum line spaces by the $d$ point-to-line
+permutations stacked and divided by $\sqrt d$. Call this map $U_X$.
+Then $\sum_X U_XU_X^{\mathsf T}=(12/d)I$. Its diagonal blocks are
+$(12/d)I$ and each off-diagonal block vanishes because every pair of
+lines in different directions meets once. Consequently
+\[
+ M=(U_X^{\mathsf T}U_Y)_{X,Y}-I,\qquad
+ M^2=(12/d-2)M+(12/d-1)I .
+\]
+Its diagonal blocks vanish. Each off-diagonal block $B_{XY}$ is the
+bipartite adjacency matrix divided by $d$ on the zero-sum spaces.
+
+Take $d=6$, so $M^2=I$. Each $B_{XY}$ has squared Frobenius norm
+$72/36-1=1$ after removing the constant direction. On $E_i$ it is
+the outer product of the two unit component-sign vectors. On $H_i$
+it has rank at least two, since equality in the norm bound for
+neighbour averaging requires constancy on each neighbourhood, hence
+constancy on a whole side by connectivity. In
+$\sum_{Y\ne X}B_{XY}B_{YX}=I$, every rank-one term is an orthogonal
+projection. Testing on its unit vector shows that all other images
+at $X$ are perpendicular to it. Thus at a vertex of degree $r$ in
+$H_i$ the remaining images lie in a space of dimension
+$11-(11-r)=r$. This excludes degree one.
+
+If $V$ has neighbours $X,Y$ only, the images of $B_{VX},B_{VY}$
+are the same two-dimensional space. Hence $B_{XV}B_{VY}\ne0$.
+The zero block $(M^2)_{XY}$ requires a second nonzero product
+$B_{XW}B_{WY}$. Both edges must be in $H_i$ by orthogonality at
+$W$. This proves the four-cycle assertion. In particular two
+degree-two vertices cannot be adjacent with a common neighbour,
+since the four-cycle through one could not use the other. This
+excludes a two-vertex component after one deletion. Finally, the
+endpoint of a longest path in a nontrivial component has all its
+neighbours on the path. A neighbour at distance at least three
+gives the required cycle, and otherwise the endpoint has degree two.
+\end{proof}
+
+\begin{lemma}\label{Omit:sparse}
+If $q_i,q_j\le15$ for distinct $i,j\in F$, then $q_k\ge60$
+for every $k\in F\setminus\{i,j\}$.
+\end{lemma}
+
+\begin{proof}
+For $q_i\le15$, $E_i$ is connected. A disconnection with no singleton
+requires at least $2\cdot10$ edges in $H_i$, while a singleton gives
+a vertex of degree eleven in $H_i$ and at least six more edges by
+Lemma~\ref{Omit:local}. Also some edge $XY$ of $E_i$ has at least
+seven common neighbours in $E_i$. Indeed we seek nonadjacent vertices
+in $H_i$ whose neighbourhoods have union of size at most three.
+An isolated vertex can be paired with another of degree at most three.
+Otherwise the degree sum is at most 30 and at least six vertices have
+degree two. Two of these sharing a neighbour work by
+Lemma~\ref{Omit:local}. If their neighbourhoods are pairwise disjoint,
+there are exactly six of degree two and the other six have degree three.
+Use a degree-two vertex and its opposite on a four-cycle. They share
+the two neighbours of the first vertex, so their neighbourhoods
+together have size at most three.
+
+For any $e=XY\in E_i$ use the component signs $h_e$ of the previous
+proof on lines in $(F\cup\{D\})\setminus\{i\}$. Let $w_e$ have
+the component signs on $X,Y$ and be zero elsewhere. The signed sum
+of the 72 line indicators equals $6w_e$, since its squared norm
+$6\cdot12^2$ is exhausted on $X,Y$. Reversing the sign on $Y$ in
+$w_e$ gives $u_e$, orthogonal to every line of $F\cup\{D\}$ by
+balance on the rows and cancellation on other lines. Hence for a
+pair $f=LM$ in the complementary graph of another direction,
+\[
+ 0=w_e\cdot u_f
+   =(h_e(L)-h_e(M))(h_f(X)+h_f(Y)).
+\]
+Interchanging $e,f$ shows $h_e(L)h_e(M)=h_f(X)h_f(Y)$. Multiplying
+around any triangle $XYW$ in $E_i$ shows that
+$h_{XY}h_{XW}h_{YW}$ is constant on each component of that other
+complementary graph.
+
+Choose $XY$ as above and take any $LM\in E_k$. Let $a,b$ be the
+$j$-lines through the intersections of $L,M$ with $X$, respectively,
+and $c,d$ those through their intersections with $Y$. For each
+common neighbour $W$ the triangle product agrees at $L,M$ and at
+$c,d$, the latter by connectivity of $E_j$. In comparing these
+products the factors on $XY,YW$ can be read on $Y$ and cancel.
+Reading the remaining factors on $X$ gives
+\[
+ h_{XW}(a)h_{XW}(b)=h_{XW}(c)h_{XW}(d).
+\]
+This relation holds also for $h_{XY}$ and the constant sign.
+These are at least nine mutually orthogonal sign columns on the
+twelve $j$-lines, by the orthogonality at $X$.
+
+If all four positions were distinct they would admit just four
+patterns up to global sign. Aligning three columns with a common
+pattern and adding them would use the entire squared norm 36 in
+those four positions, although each other entry is odd. If there
+were three positions, all columns would agree at the two unpaired
+positions. Bessel's inequality on the sum of the two coordinate
+vectors would require $9\cdot4/12\le2$. Hence
+$\{a,b\}=\{c,d\}$. Since $a\ne c$ and $b\ne d$, we get $a=d$.
+Given $L$, following $a$ from $X$ to $Y$ now fixes the $k$-line
+$M$. Thus $E_k$ is a matching and $q_k\ge66-6$.
+\end{proof}
+
+\subsection{Cuts during sequential recovery}
+
+\begin{lemma}\label{Omit:cuts}
+Independently in each class of $F$, choose a pair of lines to omit.
+Fix an order of restoration. In each class let the probability of
+omitting a specified line be at most $t$, and of omitting a specified
+pair at most $p\le1/2$ in the classes after the first. Keep at least
+one specified line of $D$.
+The probability of encountering a first failure at an admissible
+pair is at most
+\[
+ 4t^4+8t^5+5p+254p^3 .
+\]
+In this estimate the $5p$ counts five stages separately, using only
+the remaining classes at each stage. Each of the 254 terms uses three
+distinct remaining classes and admits the product of their individual
+pair bounds.
+\end{lemma}
+
+\begin{proof}
+At a proposed failure stage put back all lines of earlier classes,
+without conditioning on success at those stages. This covers a first
+failure and preserves independence. Fix the current admissible pair
+except when averaging over isolated vertices below. If the graph $G$
+of five matchings is connected, failure requires the deletion of a
+whole nonempty cut boundary. Otherwise the given line of $D$ connects
+its two components by Lemma~\ref{Omit:one}. Failure then requires
+a cut inside one original component. Extend this cut to $G$ by
+placing the entire other component opposite the smaller piece.
+In either case count unordered cuts of positive boundary, with the
+smaller piece containing $a,b$ vertices on the two sides, $a\ge b$,
+$a+b\le12$. In each matching the boundary has size $a-b$ plus
+twice the number of edges leaving the $b$-set towards the complement
+of the $a$-set. At most two boundary edges per matching can be lost.
+
+\emph{Odd boundaries.}
+All five sizes must then be one, so only the first stage is possible
+and $a=b+1$. For $b=0$ the isolated point must lose its line in
+every class of $F$, including the current class. If $t_i(P)$ is
+the probability of losing the line of class $i$ at $P$, then
+$\sum_P t_1(P)t_2(P)=4$, since two independently omitted pairs from
+distinct directions give four intersections. Averaging over all
+choices, the contribution is at most $4t^4$.
+
+For $b>0$, the neighbourhood of the $b$-set lies entirely in the
+$a$-set. Thus $a\ge5$ and $b=4$ or 5. This requires connected $G$
+since a cut within a component has $a+b\le6$.
+In a connected regular bipartite graph a nonempty proper subset of
+a side has strictly more neighbours than its size, by counting
+degrees and excluding a separate component. Hence $a=b+1$ is
+attained and the larger set is fixed by the smaller one.
+For $b=4$ all four vertices have identical neighbourhoods, with no
+fifth such vertex. Distinct groups of four have disjoint neighbourhoods
+by degree five, so there are at most two groups on a side.
+For $b=5$ let two distinct candidate sets $B,C$ overlap. The strict
+neighbour bound on $B\cup C$ and $B\cap C$, together with
+$|N(B)|+|N(C)|=12$, forces equality in the bound
+$|N(S)|\ge |S|+1$ for both. Hence $|B\cap C|=4$. Its five neighbours
+each have just one edge left, yet each of the two vertices in the
+symmetric difference needs at least four of these edges. Thus the
+sets are disjoint and there are at most two per side again.
+Allowing either side, the total contribution is at most $8t^5$.
+
+\emph{Even boundaries.}
+Let $h>0$ matchings have boundary two, the rest zero. The $h$
+matchings belong to the $n$ still unrestored classes other than
+the current one. Each requires one exact deleted pair. If $h\le3$,
+then $a=b=r$ and $2r(5-r)\le2h$ by counting internal edges.
+Thus $5\le r\le6$, $G$ is connected and each cut part has between
+five and seven vertices per side.
+
+For two distinct cuts with $h\le2$, at least one matching is
+uncut by both. The four intersections of their parts are therefore
+balanced. If all four are nonempty, at least two have side size at
+most four and each of those has boundary at least eight by the same
+internal edge bound. The other two have positive boundary. But the
+total is at most twice the sum of the two cut boundaries, at most
+16. Thus some part is strictly contained in another. Their difference
+has side size one or two and boundary at most eight. The bound
+$2r(5-r)$ forces size one and both cuts to have $h=2$. One cut
+must split the side sizes as $5+7$, the other as $6+6$, precluding
+a third. There is therefore at most one cut with $h=1$ and no other
+with $h\le2$, or at most two with $h=2$. This costs at most
+$\max(p,2p^2)=p$ per stage with $n\ge1$.
+
+For $h=3$, fix the two uncut matchings. For any two such cuts every
+nonempty intersection has side size at least two. If all four were
+nonempty, at least three would have side size at most four, with
+boundary at least eight each. The fourth adds a positive amount,
+exceeding the budget 24. In the containment case the difference
+has side size exactly two, so the two cuts split as $5+7$ with
+disjoint smaller parts. Again at most two cuts occur per choice of
+matchings.
+
+For $h=4$, fix the affected matchings and expose the deletion in
+one of them. Along this matching and the uncut one we know whether
+each edge crosses the cut. For $h=5$ instead expose two deletions,
+which also handles $a-b=2$. The two matchings form cycles of length
+at least four, at most six cycles altogether. Each component has at
+most two consistent assignments, giving at most $2^5=32$ cuts up
+to global reversal. Three exact pairs are still required independently.
+
+As $n$ goes from 5 to 0 the total coefficient of three-pair costs is
+\[
+ \sum_{n=0}^{5}\left(2\binom n3+32\binom n4+32\binom n5\right)=254 .
+\]
+Adding the odd, one-pair and three-pair estimates proves the result.
+\end{proof}
+
+\begin{theorem}[Simultaneous omissions]\label{Omit:deletion}
+In any affine plane of order 12 fix any six directions $F$, a further
+direction $D$ and any nonempty collection of its lines designated
+as belonging to $D$.
+There are at least $108\,192$ ways to omit two lines in each class
+of $F$ so that the remaining lines and the specified lines of $D$
+force all six classes by sequential bipartition.
+\end{theorem}
+
+\begin{proof}
+Order the directions by $q_1\le\cdots\le q_6$ and choose independently
+and uniformly from suitable edge sets of $H_i$. We keep line probability
+at most $1/2$. A cycle from Lemma~\ref{Omit:local} provides at least
+four edges with this property. For $q_i\ge60$ all edges work by the
+degree bound eleven.
+
+For $q_i\ge16$ we can use at least fourteen edges. If the maximum
+degree $d$ is at most $q_i/2$, use all edges. Otherwise remove a
+vertex of degree $d$. For $d\le9$ at least seven edges remain.
+For $d\ge10$ all its neighbours are still nonisolated, and each
+nontrivial component has at least three vertices by
+Lemma~\ref{Omit:local}. Hence at least $2d/3$ edges remain, again
+at least seven. Select seven of them and seven incident with the
+removed vertex, avoiding the possible vertex incident with all
+seven already selected. This is possible since $d\ge9$. Maximum
+degree in the selection is at most seven.
+
+Restore in the given order. Every selected pair is admissible.
+If $q_2\ge16$, Lemma~\ref{Omit:cuts} with $p=1/14$ for the later
+choices gives failure probability at most
+\[
+ \tfrac12+\tfrac5{14}+\tfrac{254}{14^3}=\tfrac{1303}{1372}.
+\]
+If $q_2\le15$, then $q_3,\ldots,q_6\ge60$ by Lemma~\ref{Omit:sparse}.
+Only at the first stage can the one-pair cost reach $1/4$, and in
+each three-pair cost at most one factor needs this bound. Thus failure
+probability is at most
+\[
+ \tfrac12+\tfrac14+\tfrac4{60}+\tfrac{254}{4\cdot60^2}
+ =\tfrac{6007}{7200}.
+\]
+The uniform sample spaces have sizes at least $4\cdot14^5$ and
+$16\cdot60^4$, respectively. Multiplying by the guaranteed success
+fractions gives $108\,192$ and $34\,358\,400$ choices.
+\end{proof}
+
+\begin{theorem}[Selected sets of 63 lines]\label{Omit:sixtythree}
+For any affine plane of order 12, any direction $D$ and any split
+of the other twelve directions into two sets of six, one side admits
+a choice of ten lines in each of its six classes and three lines
+of $D$ which together determine the plane. At least 924 of the
+$\binom{13}6$ six-sets work for some $D$.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{Affine:three} to choose a side and three lines,
+then Theorem~\ref{Omit:deletion} to that side. Two six-sets failing
+for every $D$ cannot be disjoint since the remaining direction
+would give the required split. In any cyclic ordering of the
+thirteen directions, intervals of length six whose starts differ
+by six are disjoint. Step six generates one cycle of length thirteen,
+so at most six of the thirteen intervals fail. Averaging over orders,
+at most $\binom{13}6\cdot6/13=792$ six-sets fail.
+\end{proof}
+
+\begin{corollary}[Number of determining sets]\label{Omit:count}
+For every affine plane of order twelve there are at least $32\,126\,812\,828\,704$ determining
+sets of the stated form for each $D$, hence at least
+$417\,648\,566\,773\,152$ in total.
+\end{corollary}
+
+\begin{proof}
+Fix $D$ and for each of $\binom{12}6/2=462$ unordered splits fix
+one successful side $F$ and three specified lines as in
+Theorem~\ref{Affine:three}. Put
+$b(F,D)=\sum_{i\in F}(66-q_i)$. For any direction $i\ne D$
+and two rows of $i$, the six matching directions that give a
+disconnected graph must be one side of a split exceptional for
+that row pair. By Lemma~\ref{Affine:split} there are at most three
+such splits of the directions other than $i$. In each, the side
+containing $D$ is specified, and replacing $D$ by $i$ fixes $F$.
+Thus $\sum_F b(F,D)\le12\cdot66\cdot3$.
+
+For each selected $F$, choose omissions independently and uniformly
+from all $66^6$ possibilities. An inadmissible choice costs at most
+$b(F,D)/66$ in probability. Without conditioning on admissibility,
+Lemma~\ref{Omit:cuts} bounds the other failures by
+\[
+ \epsilon=\frac4{6^4}+\frac8{6^5}+\frac5{66}
+     +\frac{254}{66^3}=\frac{104477}{1293732}.
+\]
+We obtain at least $(462(1-\epsilon)-36)66^6$ successful inputs
+for this $D$. Disjointness recovers the classes from each input.
+The size-three class identifies $D$, the other classes identify
+the selected side and hence the split, and the original plane fixes
+the omissions. No set was counted twice, even across the thirteen
+choices of $D$.
+\end{proof}
+
+These are conditional counts within each plane on labelled points.
+Indeed, in any such plane one could also choose 63 lines avoiding
+two fixed points, since only $2\cdot13-1$ lines meet this point pair.
+Interchanging the two labels preserves those 63 lines and changes
+the plane. A line through just one of the points is sent to a
+different set sharing eleven of its points, which cannot be a line
+of the original plane. The choice of the determining set matters.
+The recovery algorithm in
+\texttt{code/Omit/} distinguishes a stalled restoration from a
+successful restoration followed by an empty set of completions.
+
+\begin{proposition}[Enumerating completions after recovery]\label{Omit:algorithm}
+Suppose six groups of ten disjoint lines and a further group of three
+disjoint lines on 144 points, each line of size twelve, have unit
+intersections across groups. If sequential bipartition recovers all
+six classes, one can list all completions exactly once by enumerating
+transversals and exact covers.
+\end{proposition}
+
+\begin{proof}
+First list the transversals of the restored six classes. Select
+one point on each line of the first class, excluding any point
+that repeats a line already met in another class. Each possible
+transversal follows a unique branch, since the next line is chosen
+deterministically and the transversal prescribes its one point.
+Then cover the points off the three specified lines exactly once
+by these transversals, always taking the next line through a
+deterministically chosen uncovered point. Each cover supplies a
+candidate class $D$. In any actual completion, all transversals of
+the resulting seven classes must be lines by
+Theorem~\ref{Affine:G}. Hence exactly 72 must remain after imposing
+intersection one with each line of $D$. Check that the resulting
+156 lines form thirteen classes of twelve disjoint lines with unit
+intersections across classes. This suffices, since each point pair
+is used at most once and $156\binom{12}2=\binom{144}2$. Both
+searches terminate by the decrease in the number of unprocessed
+lines or uncovered points. No quotient by relabellings is taken.
+\end{proof}
+
+
+\subsection{A conditional reduction to 62 lines}
+
+We now assume that the six full classes of $F$ together with three
+specified lines of $D$ determine the plane. For each class in $F$
+and triple of its rows consider partitions of their 36 points into
+three twelve-sets, each meeting every line of the other five classes
+and each specified line once. Call the triple rigid if the original
+partition is the only one up to permutation. Write $g$ for the number
+of rigid triples out of $6\binom{12}3=1320$, and $b=b(F,D)$.
+
+\begin{proposition}\label{Omit:conditional}
+If $b\le5$ and $g\ge71$, one can keep nine lines of one class,
+ten of each of the other five classes and the three specified
+lines, and still determine the plane. The same conclusion holds
+if $b\le5$ and one fixed class has at least 58 rigid triples.
+\end{proposition}
+
+\begin{proof}
+Choose the triple class $i$ uniformly, then a uniform triple there.
+Choose independent uniform omitted pairs in the other five classes.
+Restore the five pairs in random order, then the triple. With
+$p=g/1320$, the probability that the triple is rigid and all pairs
+are admissible is at least $p(1-b/66)$, by conditioning only on
+the triple and taking a union bound. As in Lemma~\ref{Omit:cuts},
+estimate each stage with earlier classes fully restored. We bound
+failures at an admissible pair in intersection with rigidity, dropping
+the latter requirement where needed.
+
+\emph{Even boundaries.} The triple matching can still have only
+zero or two boundary edges. For $h\le2$ first consider cuts for which
+this matching is affected. Given a pair class $j\ne i$ at a particular
+stage and its deleted pair, $i$ is uniform among five other directions.
+The five-matchings graph at $j$ is independent of which is $i$. A
+given pair of lines lies in the triple with probability $10/220$.
+For $h=1$ this costs at most $1/(5\cdot22)$ per stage, and for
+$h=2$ at most $4/(5\cdot22\cdot66)$ by the two-cut bound. They
+are mutually exclusive for the same graph, giving $1/22$ in total
+without a rigidity restriction.
+
+If the triple matching is unaffected, fix a rigid triple. For each
+of the five classes, an $h=1$ cut requires the affected class to come
+later and the designated pair to be omitted, costing $1/132$.
+Two $h=2$ cuts cost at most $2/66^2$ even without using the order.
+Thus this part costs at most $5p/132$. For $h=3$ at least two exact
+pairs are needed, giving at most $30p/66^2$ by the cut count
+in Lemma~\ref{Omit:cuts}, since $2\sum_{n=1}^5\binom n3=30$.
+For $h=4,5$ expose the triple first if affected. Its two crossing
+edges can be any of three pairs. The two-matching argument still
+leaves three exact pairs required, giving at most
+$3\cdot224p/66^3$ since $32\sum_{n=1}^5(\binom n4+\binom n5)=224$.
+
+\emph{Odd boundaries.} These require the first stage. Use $a\ge c$
+for the side sizes in the smaller piece of the cut. Then $a=c+1$.
+Isolated vertices must belong to the 36 omitted points of the
+triple. Their total cost is at most $36p/6^5=p/216$. If the triple
+matching crosses once, the eight larger cuts of
+Lemma~\ref{Omit:cuts} cost at most $8p/6^4$.
+
+Suppose the triple matching crosses three times. For the two sets
+$A,C$ of sizes $a,c$, exactly one edge leaves $C$ away from $A$.
+Thus $c=4$ or 5, since for $c=1$ four neighbours cannot lie in $A$,
+and for $c\ge2$ some vertex needs all five there. We may assume
+every vertex of $A$ meets $C$, since otherwise its five edges are
+all lost and we charged its isolation. Now $N(C)=A\cup\{z\}$
+where $z$ has one neighbour in $C$.
+
+For $c=4$, nineteen edges land in $A$, so at least four vertices
+there have all of $C$ as neighbours among their five neighbours.
+Choosing one such vertex and four of its neighbours counts each
+$C$ at least four times. There are at most $12\cdot5/4=15$ choices.
+Only one of the six neighbours can have degree one into $C$,
+since $2+4\cdot4<20$, so $A$ is determined.
+For $c=5$, if some vertex has neighbourhood $C$, there are at most
+twelve choices of $C$ and two choices of $z$ since $3+4\cdot5<25$.
+Otherwise the six vertices in $A$ each have four neighbours in
+$C$. Select one, four of its neighbours and one of its seven
+non-neighbours. This gives at most $12\cdot5\cdot7/6=70$ choices,
+and $z$ is unique. Allowing either side gives $2(15+24+70)=218$
+cuts. Each specifies the entire triple and one line from each of
+four classes, so the cost is at most $218/(220\cdot6^4)$ without
+requiring rigidity.
+
+Combining the estimates for $b\le5$, success has probability at least
+\[
+ p\left(1-\frac5{66}-\frac5{132}-\frac{30}{66^2}
+ -\frac{672}{66^3}-\frac1{216}-\frac8{6^4}\right)
+ -\frac1{22}-\frac{218}{220\cdot6^4}.
+\]
+This is positive for $g>52619754/747205$. If the class is fixed,
+replace $p$ by its rigid fraction and the cost $1/22$ by $5/22$,
+since the affected triple matching is no longer uniform among
+five. Positivity then needs more than $43269479/747205$ rigid
+triples in that class. After recovering the pairs, rigidity restores
+the triple and the assumed determining property applies.
+\end{proof}
+
+\begin{proposition}[A common-neighbour criterion]\label{Omit:moment}
+For each $i\in F$ and rows $X,Y$ of $i$ let $a_{XY}(u,v)$ count
+common neighbours on $Y$ of distinct points $u,v$ of $X$ in the
+five matchings. Use ordered pairs in
+\[
+ s_i=\frac1{132}\sum_{X\ne Y}
+ \left(\frac{300+\sum_{u\ne v}a_{XY}(u,v)^2}{625}-1\right),
+ \qquad s_*=\frac16\sum_{i\in F}s_i .
+\]
+Then
+\[
+ g\ge1320\left(1-\frac{623}{2400}-\frac{89}{60}s_*\right)-5b .
+\]
+Thus $b\le5$ and $s_*\le17627/39160$ suffice for the 62-line
+conclusion. For $b=0$ the latter threshold becomes $18127/39160$.
+\end{proposition}
+
+\begin{proof}
+Use the matrix $M$ of Lemma~\ref{Omit:local} for $d=5$. Put
+$A_{XY}=B_{XY}B_{YX}$ for distinct rows. Its trace is $7/5$ and
+$\operatorname{tr}(A_{XY}^2)$ is the summand in $s_i$, by squaring
+the common-neighbour matrix, dividing by $5^4$ and removing the
+constant component. The diagonal contributes $12\cdot5^2=300$.
+For three rows let $R$ be the corresponding principal block of $M$,
+and $m$ the multiplicity of $-1$ in $R$. By the Gram construction
+$m$ counts independent functions on the 36 points with zero sums
+on the three rows and on every line of the five directions.
+
+A second partition gives such functions by centring each colour
+indicator separately on each row. The subtracted row averages
+sum to one along each of the five-direction lines. If no row is
+preserved, at least two independent functions result. Otherwise a
+nonconstant function of the three colours would be constant on each
+row, and a value occurring on a single colour would pick out a
+whole row. If a row is preserved in the second partition we still
+have $m\ge1$ and the other two rows must be inadmissible by
+Lemma~\ref{Omit:one}. Hence nonrigidity has indicator at most
+$m/2$ plus $1/2$ for triples containing an inadmissible pair.
+At most $10b$ triples require this extra term.
+
+For completeness let $T_h$ be the average trace of $R^h$ over the
+220 triples for the current direction. With $s=s_i$ we have
+\[
+ (T_0,T_1,T_2,T_3,T_4,T_5)=
+ \left(33,0,\frac{42}5,\frac{42}{125},
+       \frac{294}{125}+\frac{24}5s,\frac65s\right).
+\]
+Indeed, $M^2=(2M+7I)/5$ gives
+$\sum_Z B_{YZ}B_{ZX}=2B_{YX}/5$ for $X\ne Y$, with zero diagonal
+blocks. At lengths two and three there are six ordered walks each,
+with contributions $7/5$ and $(2/5)(7/5)/10$ per walk on average.
+At length four six alternating walks contribute $6s$. The other
+twelve contribute $12((7/5)^2-s)/10$ using
+$\sum_{Z\ne X,Y}A_{XZ}=7I/5-A_{XY}$. At length five the thirty
+walks are the rotations of $X,Y,X,Y,Z,X$ for ordered distinct
+$X,Y,Z$. Summing the last two factors over $Z$ and dividing by
+ten gives $\operatorname{tr}(A_{XY}^2)/25$ per walk on average.
+
+The spectrum lies in $[-1,7/5]$ by restriction of the quadratic
+form of $M$. On this interval the polynomial
+\[
+ \frac{7-5x}{12}\left(\frac{6x^2-x-1}{6}\right)^2
+\]
+is nonnegative and takes value one at $-1$. Inserting the six
+moments into its average trace gives
+$\overline m\le623/1200+(89/30)s$. Summing the nonrigidity bounds
+over all classes and triples gives the result by
+Proposition~\ref{Omit:conditional}.
+\end{proof}
+
+\begin{lemma}[Unconditional directional mean]\label{Omit:mean}
+Fix $i$ and choose the other five directions uniformly from the
+remaining twelve. For $X,Y,u,v$ as above map a direction $d\ne i$
+to the direction from $v$ to the point of $Y$ reached from $u$
+along $d$. Write $\bar t_i$ for the mean number of two-cycles of
+these permutations over all ordered choices. Then
+$\mathbb E s_i=203/625+(56/1875)\bar t_i$.
+\end{lemma}
+
+\begin{proof}
+Each of the maps from $u$ or $v$ identifies the twelve directions
+bijectively with $Y$. Their comparison has no fixed point, since
+the line through $u,v$ is $X$. Common neighbours count directed
+arrows with both ends chosen. With $t$ two-cycles, ordered pairs
+of arrows (allowing repetition) involve two, three and four
+endpoints in respectively $12+2t$, $24-4t$ and $108+2t$ cases.
+Indeed identical and reversed arrows use two endpoints. At each
+vertex the incoming and outgoing arrows in both orders contribute
+two cases, except at vertices of two-cycles. The remaining cases
+use four endpoints. Weighting by $\binom5j/\binom{12}j$ for $j$
+endpoints gives $\mathbb E a_{XY}(u,v)^2=4+14t/99$.
+Substitution yields the displayed mean.
+\end{proof}
+
+The mean precedes any selection of a determining side.
+The count in Corollary~\ref{Omit:count} gives a side with $b\le5$
+for each $D$, since $36\cdot66/462<6$. No simultaneous bound on
+$g$ or $s_*$ for this side is asserted. The arithmetic of this
+section can be checked using \texttt{code/Omit/run.py}. All local
+inequalities here have proofs independent of this arithmetic check.

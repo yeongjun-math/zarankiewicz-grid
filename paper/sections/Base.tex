@@ -1,0 +1,103 @@
+\section{Boards, planes and missing incidences}\label{sec:Base}
+
+An $m$ by $s$ board is a subset of the Cartesian product of two labelled
+sets of sizes $m,s$. Its elements are \emph{marks} or \emph{flags}.
+A rectangle consists of the four marks on two rows and two columns.
+An \emph{admissible} board contains no rectangle. Equivalently its
+bipartite incidence graph has no $4$-cycle. Write $z(m,s)$ for the largest
+size of an admissible board and $z(s)=z(s,s)$. A row is a line, identified
+with its set of points (columns). In an admissible board two distinct lines meet at most once.
+Two lines that do not meet \emph{avoid} one another. Duality interchanges
+points and lines by transposing the board.
+
+Throughout the first part let
+\[
+ q\in\mathbb Z,\quad q\ge7,\qquad k=q+1,\quad N=q^2+q+1,\qquad
+ n=N+1=k(k-1)+2,\quad P=kN .
+\]
+Our boards are square of side $n$ unless sizes are specified. Denote the
+number of marks by $e$ and put $\delta=kn-e$. A \emph{regular} board is
+admissible with all degrees $k$. A regular completion on the same labels
+contains every original mark. We call degree $k$ full, a smaller degree
+deficient and a larger degree long. Let $X,Y$ be the sets of deficient
+lines and points, $R=|X|$, $S=|Y|$.
+When both maximum degrees are at most $k$ we use the nonnegative deficits
+\[
+ u_i=k-|i|,\qquad v_p=k-\deg(p),\qquad
+ \sum_i u_i=\sum_p v_p=\delta.
+\]
+Without this bound $\delta$ is a signed integer. Set
+\[
+ J_i=|i\cap Y|,\qquad a_p=|\{i\in X:p\in i\}|,\qquad
+ E_i=\sum_{p\in i} v_p,\qquad F_p=\sum_{i\ni p}u_i .
+\]
+Since new marks can only lie in $X\times Y$, completion requires
+\[
+ u_i+J_i\le S\qquad(i\in X). \tag{D}
+\]
+We use this one-sided vacancy condition after orienting the board so
+that $R\ge S$.
+
+\begin{lemma}[Counting at a vertex]\label{base:local}
+In an admissible board with both degrees bounded by $k$, a full line $i$
+avoids exactly $1+E_i$ other lines. A full point $p$ is noncollinear
+with $1+F_p$ other points. In particular, a clean line (a full line
+containing only full points) has a unique avoiding line.
+\end{lemma}
+\begin{proof}
+Each of the $k$ points of $i$ accounts for $k-1-v_p$ other lines
+meeting $i$. No line is counted twice. Subtract $k(k-1)-E_i$ from
+$n-1$. Transposition gives the point count.
+\end{proof}
+
+For a blank $(i,p)$ denote by $\kappa(i,p)$ the number of paths
+$i$--$z$--$y$--$p$ of length three, with $z$ a point on $i$ and $y$ a
+line through $p$ and $z$. Each path makes one rectangle upon insertion.
+In an admissible board a blank is singly addable precisely when its path count is zero. An admissible
+board with no such blank is \emph{saturated}.
+
+\begin{lemma}[Forced cells]\label{base:force}
+In an admissible board the triples of marks of distinct paths at a
+fixed blank are disjoint. In a regular board the count at any blank
+is at least $k-1$. If a board has a regular completion and
+$0\le\delta\le k-2$, the added marks are precisely the originally
+singly addable cells. Every other blank has at least $k-1-\delta$ paths.
+\end{lemma}
+\begin{proof}
+A common first mark would give two lines joining $z$ to $p$, a common
+last mark two intersections of $i$ and $y$. The middle mark already
+specifies the path. Marks in different positions cannot coincide.
+In a regular board at most one of the $k$ lines on $p$ avoids $i$ by
+Lemma~\ref{base:local}. Erasing $\delta$ marks destroys at most that
+many paths at a surviving blank. An erased mark has no path in the
+original board, since that path would already make a rectangle in the
+completion. This proves the assertion, including uniqueness and the
+validity of filling all these blanks together.
+\end{proof}
+
+\begin{lemma}[Planes and an extension by three marks]\label{base:plane}
+A family of $N$ lines of size $k$ on $N$ points with pairwise intersections
+of size at most one is a projective plane of order $q$.
+A plane gives an admissible board of side $n$ and size $P+3$ with a long
+line and a long point.
+\end{lemma}
+\begin{proof}
+Since $N\binom{k}{2}=\binom N2$, every point pair occurs once. The lines
+on each point partition the other $N-1$ points into sets of size $q$,
+giving degree $k$. The dual count now forces all line intersections.
+Taking two points on each of two lines away from their intersection
+gives four points with no three collinear.
+
+Choose an old line $a$ and an old point $b\notin a$. Adjoin a line
+$\alpha$ and a point $\beta$, marking $(a,\beta),(\alpha,b)$ and
+$(\alpha,\beta)$. A rectangle using a new label would require the
+missing flag $(a,b)$. Both $a$ and $b$ have degree $k+1$.
+\end{proof}
+
+\paragraph{Plan of the proof.}
+First a violation of (D) will force a specific modification of a
+plane. When (D) holds, we use ordinary points if $R+S<k$. For $R+S\ge k$
+we use an insertion or an exchange. These two alternatives reduce a
+single integer measure. A different argument treats long objects by
+extracting a square on $q^2-1$ labels and reconstructing the missing
+classes. The two branches meet in the classification at $P+3$.

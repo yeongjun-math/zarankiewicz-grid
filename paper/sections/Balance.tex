@@ -1,0 +1,303 @@
+\section{Necessary conditions at 89 nonconstant blocks}\label{sec:Balance}
+\begingroup
+We examine the next possible equality case in the setting of
+Section~\ref{sec:Sign}. If restriction to some 65 blocks has nonzero
+kernel, switches make all those columns constant for a nonzero
+homogeneous class. By Theorem~\ref{Sign:66}, the minimum number $D$ of
+nonconstant vertices, over switching and both choices of side, is then
+exactly 89. We derive necessary conditions at this minimum. We do not
+decide injectivity for 65 blocks.
+
+Use a representative attaining $D=89$ on the block side of the
+symmetric $2$-$(154,18,2)$ design. Let $Y$ denote the 89 nonconstant
+blocks. Make all other blocks positive and let each $L\in Y$ have
+$b_L\le9$ negatives. Write $z_L=9-b_L$, call $L$ balanced if $z_L=0$,
+and put $d_x=d_Y(x)$, counting blocks of $Y$ through $x$.
+A point is active if it carries a negative. There are $H\ge89$ active
+points by the two-sided minimization.
+
+Recall that two blocks cross when the two common points have opposite
+signs on either block, hence on both. Write $F_L$ for the other
+members of $Y$ not crossing $L$, and $R_L$ for $F_L$ with $L$ adjoined
+when $b_L$ is even. The counting argument of Lemma~\ref{Sign:cross}
+works unchanged at 89. Indeed opposite pairs on $L$ give distinct
+crossings. A singleton negative would have $d=18$, so switching its
+point would decrease $D$. Thus
+\[
+ 2\le b_L\le9,\qquad |F_L|=7+z_L^2,\qquad
+ d_{F_L}(x)=d_x-10+\epsilon_{xL}z_L\quad(x\in L)
+\]
+for flag sign $\epsilon_{xL}$. In particular $d_x\ge19-b_L$ at a negative.
+The complement $Y\setminus R_L$ is the binary sum of the incidence rows
+of the negative points on $L$. The binary row space is self-orthogonal, so $d_{R_L}(x)\equiv d_x\bmod2$ at every point. Since $|Y|$ is
+odd, any two lists $R_L,R_M$ meet oddly. Membership is symmetric.
+Two distinct balanced lists have intersection one and symmetric
+difference of size twelve. Indeed each list has size seven and any
+nonempty difference covers points evenly, hence has size at least ten
+by covering the 18 points on one block twice.
+
+For $d_i=11$, let $\mathcal P$ consist of the eleven members of $Y$
+through $i$. For each $M\in Y\setminus\mathcal P$ set
+\[
+ S_M=\{L\in\mathcal P:M\in R_L\},\qquad
+ e_M=|S_M|-1,\qquad E=\sum_M e_M .
+\]
+By symmetry $|S_M|$ is odd. Orient balanced blocks positively at $i$
+for this local count. A negative block there has $b=8$, crosses the
+other ten and has only itself on its internal list
+$R_L\cap\mathcal P$. It contributes eight outside entries. A positive
+block with $b$ negatives contributes $78-b(17-b)=6+z(z-1)$, since
+$b$ of its crossings are internal. Subtract 78 from the sum of outside
+counts to obtain $E$. If a negative block $D'$ occurs at $i$, then
+\[
+ \sum_{M:D'\in S_M}e_M\ge10,
+\]
+since its list must meet each of the other ten outside $\mathcal P$.
+
+\begin{proposition}[Degrees on balanced blocks]\label{Balance:degree}
+On every balanced block all points satisfy $d_x\le15$. Consequently
+blocks with two or three negatives cross no balanced block. If a
+balanced block exists, there are at most seven such blocks of minority
+size two or three combined, and at most one if two balanced lists differ.
+\end{proposition}
+\begin{proof}
+Fix a balanced $J$, let $W=R_J$, and view its seven members as edges
+on $J$ via their two intersections. This graph is simple and each edge
+is within one of the two sign sets. Its degrees are $d_x-10$.
+For two distinct balanced lists let $F$ be their symmetric difference.
+For $L\in F$,
+\[
+ \sum_{x\in L}(d_F(x)-2)=2\cdot11-18=4 .
+\]
+All terms are even and nonnegative. Thus $d_F\le6$, and any block of
+$F$ through a point of degree six has degree two at every other point.
+
+Suppose $d_x\ge16$ on $J$. At least six edges meet $x$ and at least
+four of its neighbours have graph degree one. Take such a neighbour $i$
+and let $X$ represent the edge $xi$. The opposite sign set has maximum
+degree one with at most two vertices of degree one. The block $X$
+cannot be balanced. Its list would differ from $W$ since $X\in W$, and
+the difference at $x$ would have degree at least $6+6-2=10$ since
+both lists have degree $d_x-10$ there and share only one entry.
+As $X$ misses a crossing with $J$ at $i$, it is positive at $i$ and $x$.
+
+In $\mathcal P\setminus\{X\}$ at $i$ let $m$ be the number of balanced
+blocks, $r$ the number of negative blocks and $n$ the remaining number.
+Each of the latter crosses $J$ and is negative at its second meeting,
+on the opposite side. These distinct meetings have $d\le11$, so the
+blocks have $b_L=8$ and $n\le2$. Writing $b=b_X$, we have $r\le b$
+by crossings with $X$. Therefore
+\[
+ 0\le E=60+2r-b(17-b)\le60-15b+b^2 .
+\]
+When $r>0$ we have $E\ge10$, whereas the upper bound is at most six
+for $6\le b\le8$. When $r=0$ the middle expression already
+excludes $b\ge6$. Thus $b\le5$ in either case, for each of at least
+four edges at $x$.
+
+If a balanced block $K$ has a different list, $F=W\triangle R_K$ has
+$d_F(x)\ge5$, hence six. Also $x\notin K$ by the same degree-ten
+contradiction. Choose one of the four edges $X$ outside $R_K$.
+It crosses $K$ at a negative $y$ of $X$, different from $x$.
+Now $d_F(y)=2$, with one occurrence from $X$, so $d_{R_K}(y)\le2$
+including the possible common list entry. Thus $d_y\le12$, against
+$d_y\ge19-b_X\ge14$.
+
+All balanced lists are therefore $W$. Its six outside entries at $i$
+each occur at least $m$ times and oddly, giving
+\[
+ E\ge6(m-1)+6[m\text{ even}],\qquad m=10-r-n\ge8-b .
+\]
+For $b=2,3,4,5$ the lower bounds are $36,24,24,12$ against
+$34,24,16,10$. Equality for $b=3$ requires $r=3,m=5,n=2$.
+All six outside entries would occur only on the five balanced lists,
+yet a negative block must meet $W$ outside. This proves the degree
+bound. A crossing with a block of type two or three would give a point
+of degree at least 16. Hence all such blocks belong to every balanced
+list, proving the counts.
+\end{proof}
+
+\begin{theorem}[Both kinds of block are necessary]\label{Balance:both}
+At the stated minimum $D=89$, at least one block is balanced and at
+least one block has between two and five negatives.
+\end{theorem}
+\begin{proof}
+The finite checks in this proof use \path{code/Balance/run.py}.
+We give all tests and coefficients.
+
+\smallskip\noindent\emph{An active point of degree ten or eleven.}
+Suppose all active points have degree at least twelve. Write $H=89+r$,
+$t=d-12$ on active points, $v=d-8$ on the rest, and $A=\sum t$.
+Since $\sum d=1602$ and $\sum d^2=89(16+178)$, expansion gives
+\[
+ \sum v=14-4r-A,\qquad
+ \sum t(t-1)+\sum v(v-1)=52-12r-8A .
+\]
+Thus $A\le6$ and $d=0$ is impossible. A block with $b\le6$ requires
+$A\ge b(7-b)$, forcing $b=6$ and exhausting $A$ at its six negatives.
+At most one such block exists, since two cannot share six points.
+An inactive point with $d\le7$ would lie only on such blocks of $Y$
+by the positive degree bound $d\ge1+b$. This is impossible as it
+would need at least seven such blocks. Each of the 65
+blocks outside $Y$ has degree sum 178 by pair intersections, thus at
+most eight active points since all degrees are at least eight.
+But they contain $6H-A\ge528>65\cdot8$ active incidences. This proves
+the assertion since negatives require degree at least ten.
+
+\smallskip\noindent\emph{Propagation under either contrary hypothesis.}
+Suppose there is no balanced block, or every member of $Y$ has $b\ge6$.
+At a point $i$ of degree eleven with a negative unbalanced block $D'$,
+orient as in the local count. Let the $k\le10$ positive blocks have
+parameters $z_1,\ldots,z_k$. Their internal noncrossing graph has
+degrees $1+z_j$, and
+\begin{align*}
+ E&=10-2k+\sum_j z_j(z_j-1),\\
+ \sum_j(1+z_j)&\le16,\qquad E\ge10+2\max(0,\sum_j z_j-6).
+\end{align*}
+Indeed $\sum_{x\in D'}d_{F_{D'}}(x)=16$. At the second meeting with
+positive block $j$, the latter is negative and $D'$ positive, using
+at least $1+z_j$ units. Of the other $10-k$ positives of $D'$, at
+least $\sum z_j-6$ therefore have degree nine. Each such point meets
+all eleven lists oddly with only nine incident members of $Y$. The
+two internal blocks there are negative at $i$, each occurring only
+on its own internal list. Hence some outside $M$ there has $e_M\ge2$.
+It crosses $D'$ since $d_{F_{D'}}=0$ there. It accounts for only one
+such positive point and was absent from the earlier lower bound ten.
+
+In every graph test, sort the degrees $a$ in decreasing order and
+require even sum and
+$\sum_{j\le s}a_j\le s(s-1)+\sum_{j>s}\min(s,a_j)$ for each $s$
+by counting internal and external incidences. For each $k=0,\ldots,10$
+try all multisets of $k$ integers from zero to seven with the above
+tests. The counts are $1,0,0,0,0,0,2,4,5,5,2$. Each nonempty survivor
+contains both zero and an entry at least four, violating either
+contrary hypothesis. Hence $k=0$.
+
+Now $E=10$. Every $M$ with $e_M>0$ must occur on all eleven lists
+since each needs the entire excess. There is exactly one such $T_i$.
+The eleven lists of size nine are disjoint off $T_i$. Any degree-nine
+point must lie on $T_i$ to meet all eleven lists, so none lies on $D'$
+where it would have $d_{F_{D'}}=0$. The ten positives of $D'$ use
+at least ten of its sixteen units. Thus one of the seven remaining
+negatives has degree eleven, say $h$. By the same argument $k=0$
+at $h$ as well.
+
+We have $T_i=T_h$. Otherwise, for either point the ten lists other
+than $R_{D'}$ partition $Y\setminus R_{D'}$ into ten sets of eight,
+meeting $R_{D'}$ only at the respective common element. The $10^2$
+pairwise intersections between the two groups would need disjoint
+nonempty subsets of those 80 entries. Two such points share at most
+one member of $Y$, since two shared blocks would be negative at both
+points yet cross. Repeating the choice of $h$ for all eleven blocks
+at $i$ gives twelve distinct points with common $T_i$. Their incident
+members of $Y$ all belong to $F_{T_i}$ by symmetry and avoidance of these points by
+$T_i$. Counting the union by pair intersections gives a contradiction since
+$12\cdot11-\binom{12}{2}=66>7+7^2$.
+
+Hence no unbalanced block can be negative at degree at most eleven
+under either contrary hypothesis. The low-degree active point forces
+a balanced block. It remains to exclude $b\ge6$ throughout $Y$.
+
+\smallskip\noindent\emph{Seven edges on a balanced block.}
+Let $u$ count balanced blocks and $u_x$ those through $x$.
+On a balanced $B$ use the two nine-vertex graphs as before with
+degrees $m_x=d_x-10$. Opposite vertices of degrees at most one have
+a balanced companion block, since it crosses $B$ and must have a
+negative at one of them. Thus for $m_x\le1$ require $u_x$ at least
+one plus the number of opposite vertices of degree at most one.
+For $m_x=0$ exclude $u_x=9$, since the sole unbalanced block would
+be positive there and cross nine others. Indeed every balanced block
+there has no noncrossing neighbour through that point, and a positive
+unbalanced block has at most eight crossings there.
+
+At a vertex $i$ with $m_i=1$ all eleven blocks can be taken positive
+there. In $\mathcal P$ let $X$ be the sole noncrossing neighbour of $B$.
+Its internal list has size $1+z_X+[z_X\text{ odd}]$, while that of $B$
+is $\{X\}$. Thus
+\[
+ E=\sum_{L\in\mathcal P}z_L(z_L-1)-12
+ \ge\sum_{M:B\in S_M}e_M
+ \ge10-z_X-[z_X\text{ odd}]\ge6 .
+\]
+The last count requires an outside meeting with each other list
+missing $X$, using symmetry. Try $z_X=0,\ldots,3$ and $z_B=0$.
+The nine other blocks cross $B$ at distinct opposite points $y$ where
+they are negative. Try each $z$ from zero to $\min(3,m_y)$.
+Test the displayed bound and the noncrossing degrees $1+z_L$.
+The number of zeros gives $u_i$.
+
+Generate each side's degree lists from nine zeros by incrementing
+any two distinct positions for each edge and sorting. This keeps all
+simple graphs since relabelling preserves all choices of the next two
+endpoints. Repeated edges are harmless in the relaxation. Applying the
+graph tests at the end leaves $1,1,2,5,9,16,27,42$ lists for zero
+through seven edges. The degree-one test has no solution opposite
+at most three edges. Pair lists with seven edges in total, placing
+the smaller edge count first, and require a successful test for each
+side having a degree one. Thirteen pairs survive.
+
+When $E\le10$, two balanced blocks at $i$ cannot have the same internal
+neighbour. If their lists differ they cannot meet again outside, yet
+each needs at least six excess units on its outside entries. If equal
+they need at least two units at each of six repeated entries.
+This eliminates two pairs, writing only positive degrees.
+\begin{itemize}
+\item For $11,222222$ all trials have $E=6$ and more zeros than
+threes. Each balanced block needs a distinct neighbour with $z=3$.
+\item For $1111,3322$ all trials have $E\le10$ and at least six zeros,
+so two balanced blocks must be neighbours. Each needs ten units,
+forcing $E=10$. Every repeated outside entry contains both in its
+membership set. Each must meet the ten other lists outside exactly
+once, so there is one repeated entry shared by all eleven lists.
+Thus any two internal lists meet evenly. The sole neighbour
+$X$ of any balanced block $L$ must itself be balanced. Otherwise
+$R_X$ contains a member of $\mathcal P$ other than $L$, whose internal
+list then meets $\{X\}$ in one entry. At $E=10$ the positive
+$z$ values are $3,3,3,2,2$. Each block with $z=3$ now has all five of
+these blocks on its internal list, since all four neighbours are now
+unbalanced and it includes itself. Two such lists meet in five entries,
+contradicting even intersection.
+\end{itemize}
+
+\smallskip\noindent\emph{Cost check.}
+The product of the two counts of vertices of degree at most one is
+at least 18 in every surviving pair, so $19\le u\le89$.
+Extend $m=d-10$ to all points. Then $\sum m=62,\sum m^2=626$.
+For $W=R_B$ the sum of $2d_W-d_W^2$ is $252-210=42$.
+Since $m\equiv d_W\bmod2$ and $m=d_W$ on $B$, the number of odd entries
+is at least $42+\sum_{x\in B}(m_x^2-2m_x+[m_x\text{ odd}])$.
+The added sum takes only the values $0,8,16$ on the eleven pairs.
+According to its maximum over balanced blocks use $o=42,50,58$
+respectively, retaining all pairs with sum at most $o-42$.
+
+For $f(m)=a+bm+cm^2+e[m\text{ odd}]$ use the following vectors
+$(a,b,c,e)$, the first two always and the others only as indicated.
+\[
+\begin{array}{c|l}
+\text{all}&(4,4,1,-1),\ (1,0,0,-1)\\
+50&(160,8,1,-145)\\
+58&(3024,172,43,-2895),\ (249,32,4,-189),\\
+  &(8756,2316,193,-2001)
+\end{array}
+\]
+Check $f\ge0$ on integers from $-10$ through $8$. Each covered point
+contributes exactly $f(m_x)$ after division by its multiplicity, so since
+$e\le0$ we have
+\[
+ \sum_{B\text{ balanced}}\sum_{x\in B} f(m_x)/u_x
+ \le154a+62b+626c+oe .
+\]
+For each retained pair minimize the inner sum subject to
+$\sum_{x\in B}u_x=16+2u$ by pair intersections. Allow $1\le u_x\le10+m_x$
+with the earlier restrictions at zero and one, including the possible
+zero counts at one. Starting at sum and cost zero, append each position
+by trying all allowed $u_x$, adding it to the sum and adding
+$\operatorname{lcm}(1,\ldots,14) f(m_x)/u_x$ to the scaled cost.
+All entries of the retained pairs are at most four, so every division is
+exact. Keep the least cost per sum, which suffices as future choices depend
+only on the remaining positions. For the three groups with $2,7,11$
+pairs respectively, each of the 71 choices of $u$ has a vector for which
+every reachable minimum times $u$ strictly exceeds the scaled upper
+bound. This contradicts the inequality and completes the proof.
+\end{proof}
+\endgroup

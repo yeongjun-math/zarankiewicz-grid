@@ -1,0 +1,355 @@
+\section{Ternary relations on four directions}\label{sec:Four}
+
+Assume an affine plane of order twelve and use the notation of
+Proposition~\ref{Transfer:kernel}. For a four-element direction set
+\(S\), we study the subspace \(R_S\) of relations supported on \(S\).
+Represent such a relation by labelling each line \(L\) of direction
+\(i\in S\) with a value \(f_i(L)\in\mathbb F_3\). Its twelve labels
+sum to zero in each direction. At an affine point the sum of its four
+labels is constant across points. Adding a separate constant in each
+direction preserves the represented relation. We call the three
+multiplicities of a label function, sorted in decreasing order, its
+\emph{profile}. Our main result, Theorem~\ref{Four:relation}, gives
+\(\ell(S)\le2\). We isolate the part of the argument that requires
+finite enumeration.
+
+\subsection{Label distributions}
+
+\begin{lemma}[Profiles]\label{Four:profiles}
+Every nonzero relation on four directions has one of the following
+two forms.
+\begin{enumerate}
+\item Three profiles are \((4,4,4)\). The other is one of
+\((12,0,0),(9,3,0),(6,6,0),(6,3,3)\).
+\item All four profiles are \((6,3,3)\).
+\end{enumerate}
+The second case is equivalent to vanishing of all four component
+norms \(q_i=\sum_L f_i(L)^2\). In this case translating each direction
+to mode zero makes the pointwise sum zero.
+\end{lemma}
+
+\begin{proof}
+The \(q_i\) are independent of the choice of constants, and
+\(\sum_i q_i=0\) by self-orthogonality. Choose constants giving
+pointwise sum zero. For \(\omega=\exp(2\pi\mathrm i/3)\), put
+\(z_i=\sum_L\omega^{f_i(L)}\). At a uniform point, the lines in
+any two given directions are independent and uniform. Taking the
+mean of \(\omega^{f_i+f_j}=\overline{\omega^{f_k+f_l}}\) gives
+\(z_i z_j=\overline{z_k z_l}\) for every partition into pairs.
+Thus either at least three \(z_i\) vanish or all four have equal
+nonzero magnitude and their product is positive real. A translation
+changing the pointwise sum to \(t\) multiplies this product by
+\(\omega^t\).
+
+The three counts \(a\ge b\ge c\) are congruent modulo three by
+the direction sum condition and \(a+b+c=12\). Using
+\(|z_i|^2=a^2+b^2+c^2-ab-bc-ca\) and \(q_i=12-a\) in the field gives
+the following exhaustive table.
+\begingroup\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|rrrrrrrrr}
+(a,b,c)&(12,0,0)&(10,1,1)&(9,3,0)&(8,2,2)&(7,4,1)&(6,6,0)&
+ (6,3,3)&(5,5,2)&(4,4,4)\\ \hline
+|z_i|^2&144&81&63&36&27&36&9&9&0\\
+q_i&0&-1&0&1&-1&0&0&1&-1
+\end{array}
+\]
+\endgroup
+Three zero character sums force the fourth norm to be zero, giving
+the first form. Otherwise squared magnitudes 81 and 27 violate the
+norm sum, and 144 gives the zero relation. For 36 or 9 the number
+of norms equal to one must be zero or three. Up to a power of
+\(\omega\) the sums in the two columns for 36 are \(6,-6\), and
+for 9 they are \(3,-3\). A mixture in ratio three to one cannot
+have positive real product.
+
+If all profiles are \((9,3,0)\), translate each mode to zero.
+The four sums \(9+3\omega^{\pm1}\) have arguments of absolute
+value \(\arctan(\sqrt3/5)<\pi/6\), forcing the new product to have
+argument zero and hence \(t=0\). But a line of nonzero label meets
+only nine such lines of other directions, leaving a point where only
+its own label is nonzero. For \((6,6,0)\) translate the two labels
+to \(1,-1\). Then every sum is \(-6\), again forcing \(t=0\).
+Four signs adding to zero modulo three must add to zero as integers.
+Pairwise independence instead gives variance four for their sum.
+The remaining possibility is \((6,3,3)\). Translating its modes
+to zero makes each character sum three, giving \(t=0\) as claimed.
+\end{proof}
+
+\begin{corollary}[A relation on three directions]\label{Four:triple}
+On three directions \(A,B,C\) the relation space has dimension at
+most one. If nonzero, choose labels \(a,b,c\) with \(a+b+c=0\).
+Each of the nine cells indexed by \(a,b\) has 16 points. Every
+line \(L\) in another direction meets these cells in numbers
+\(x_L(a-b)\) for a triple \(x_L\) of nonnegative integers summing
+to four. If \(N_{uvw}\) counts these lines by decreasing rearrangements
+of \(x_L\), then
+\[
+ 5N_{400}+2N_{310}+N_{220}=24,\qquad N_{211}\ge96 .
+\]
+A second nonzero relation on \(A,B,D\), \(D\ne C\) a fourth direction,
+cannot be proportional modulo constants to the first on both \(A\)
+and \(B\), even allowing different scalars.
+\end{corollary}
+\begin{proof}
+Extend the relation by zero on a fourth direction. By
+Lemma~\ref{Four:profiles} all three profiles are uniform. Two
+independent relations would therefore give a pair of labels in
+direction \(A\) with every nonzero linear combination uniform.
+The joint distribution would be uniform on nine values, impossible
+on twelve lines. Here and below the Fourier inversion used on
+\(\mathbb F_3^j\) follows by multiplying character sums by
+\(\omega^{-v\cdot x}\), summing over \(v\), and using
+\(\sum_v\omega^{v\cdot(y-x)}=3^j\mathbf 1_{\{x=y\}}\).
+
+Each cell has \(4\cdot4\) points. On \(L\) the distributions of
+\(a,b,a+b\) are all uniform. Thus the Fourier coefficients of the
+cell counts vanish at all nonzero multiples of \((1,0),(0,1),(1,1)\),
+leaving a function of \(a-b\) alone, with the asserted sum.
+At each fixed \(t=a-b\), count in a single corresponding cell.
+The 120 other lines give
+\[
+ \sum_Lx_L(t)=160,\qquad
+ \sum_Lx_L(t)(x_L(t)-1)=16\cdot15-3\cdot4\cdot4\cdot3=96 ,
+\]
+by counting incidences and ordered pairs. Thus \(\sum_{L,t}x_L(t)^2=768\).
+The four possible triples \(400,310,220,211\) have squared lengths
+\(16,10,8,6\), giving the displayed constraints.
+Finally, two proportionalities would make \(a+b\) or \(a-b\)
+a function of direction \(D\). The first contradicts independence
+of \(C,D\). In the second, on a line outside the four directions
+each value would occur \(3x_L(t)=4\) times, impossible.
+\end{proof}
+
+\begin{lemma}[Dimension before enumeration]\label{Four:dimension}
+On \(R_S\) one can write \(q_i=-\lambda_i^2\) with \(\lambda_i\)
+linear. For \(\lambda=(\lambda_i)_{i\in S}\), write
+\(H=\ker\lambda\), \(h=\dim H\) and \(d=\dim\lambda(R_S)\).
+Then \(d\le2,\ h\le3\), and \(h\le1\) if \(d>0\).
+Thus \(\ell(S)\le3\) and \(r(S)\ge42\).
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{Four:profiles} each quadratic form takes values
+only \(0,-1\). Diagonalizing over \(\mathbb F_3\), two nonzero
+diagonal entries would each be \(-1\) and give \(1\) when added.
+Thus each form is a negative square. Every nonzero image under
+\(\lambda\) has weight three, so projection onto any two coordinates
+is injective.
+
+In a fixed direction collect the labels of a basis of \(H\)
+into \(X(L)\in\mathbb F_3^h\) and let \(\mu(x)\) be their
+multiplicities. Each nontrivial character sum has magnitude three
+by the second profile type. Expanding the squares and summing
+characters gives
+\[
+ \sum_x\mu(x)^2=\frac{144+9(3^h-1)}{3^h}=9+135/3^h.
+\]
+Integrality forces \(h\le3\). When \(d>0\), choose a direction
+\(i\) and a relation \(g\) with \(\lambda_i(g)\ne0\). In that
+direction \(g_i+v\cdot X\) has uniform profile for every \(v\).
+Consequently every Fourier coefficient of the function
+\(x\mapsto\sum_{L:X(L)=x}\omega^{g_i(L)}\) vanishes. Each fiber
+therefore has size divisible by three. At \(h=2,3\) the sum
+of squares above is \(24,14\), respectively, neither divisible by
+nine. Finally \(\ell=h+d\) and \(r=45-\ell\).
+\end{proof}
+
+\subsection{The incidence pattern of a relation in the kernel}
+
+\begin{lemma}[Signed lines]\label{Four:signs}
+For a nonzero member of \(H\) translate the modes to zero and read
+the labels as \(0,+1,-1\). Up to permutations and simultaneous
+reversal of the signs, the point types and counts are
+\[
+\begin{array}{c|rrrr}
+\text{type}&0000&{+}{-}00&{+}{+}{+}0&{+}{+}{-}{-}\\ \hline
+\text{points}&22&84&32&6 .
+\end{array}
+\]
+Call the last type a quartet. Every signed line contains one
+quartet, four points with three signed lines, and seven with two.
+Every pair of directions occurs exactly once as the positive pair
+of a quartet.
+\end{lemma}
+\begin{proof}
+The sum of the four signs, allowing zeros, is divisible by three.
+The table lists every possibility. Its mean square is \(4/2=2\)
+by pairwise independence, and only a point of the third type
+contributes nine. Hence there are 32 such points. There are 288
+signed incidences and \(6\cdot6^2=216\) pairs of signed lines in
+different directions. Subtracting the contributions of the 32
+points gives \(2n_2+4n_4=192,\ n_2+6n_4=120\) for the numbers
+with two and four signs, proving the counts.
+
+On a signed line the nine same-sign lines of other directions
+are met in twos at triples and singly at quartets. Each line
+thus has an odd number of quartets. The total \(6\cdot4=24\)
+forces exactly one on each of the 24 lines and determines the
+other two counts. There are \(12\cdot4/3=16\) positive triples.
+Each direction occurs in twelve of them and is missing from
+four. Thus a given pair occurs together in eight positive triples,
+leaving one of its nine positive intersections for a quartet.
+\end{proof}
+
+Number the directions \(0,1,2,3\). In each sign, name the three
+lines of direction \(i\) by \((i,j)\) with \(j\ne i\), recording
+the direction of the same-sign partner in their quartet. The
+positive pair \((i,j),(j,i)\) meets the negative pair \((k,l),(l,k)\)
+where \(\{k,l\}\) is complementary to \(\{i,j\}\). In either sign
+the remaining 48 pairs across directions must decompose into
+16 triangles. The enumerator takes one uncovered edge, tries each
+common neighbor connected by two uncovered edges, and removes
+the resulting three edges. This lists every decomposition once,
+giving 40 possibilities for each sign. Opposite signs give
+\(12\cdot9-6\cdot4=84\) pairs still to be joined. Each of these
+needs two zero lines and each triangle needs one, always in the
+missing directions. Even lines with identical labels are distinct.
+
+\subsection{Two finite obstructions}
+
+\begin{lemma}[Two kernel relations]\label{Four:two}
+The space \(H\) has dimension at most one.
+\end{lemma}
+\begin{proof}
+Suppose independent relations in \(H\) give labels \(a,b\),
+both with mode zero. Every nonzero combination has the second
+profile of Lemma~\ref{Four:profiles}. In direction \(i\) let \(r_i,s_i\)
+be the modes of \(a-b,-a-b\), respectively. They satisfy
+\(\sum_i r_i=\sum_i s_i=0\), since subtracting modes preserves
+the zero point sum. The joint multiplicity of a label pair is
+\[
+ n_i(a,b)=[a=0]+[b=0]+[a-b=r_i]+[-a-b=s_i].
+\]
+Indeed this sum of four line indicators on the label plane has the
+required projections. In each projection one line contributes three
+copies of the mode and the other three contribute one copy of each
+value. These four projections determine all Fourier coefficients.
+Thus all possibilities are covered by sorting the four mode pairs
+lexicographically and requiring sum zero.
+
+Use \(a\) for the signed pattern above. Assign the \(b\) values
+within each signed group by all distinct permutations prescribed by
+\(n_i\). Keep assignments with zero \(b\)-sum on every quartet. For
+each pair of triangle decompositions the missing \(b\) values at
+triples are determined by zero sum. We impose the following
+necessary conditions on these 38 points and the later choices.
+\begin{enumerate}
+\item For each of \(b,a-b-r_i,-a-b-s_i\), a quartet cannot repeat
+a positive direction pair, nor can a signed line be in two quartets
+of that projection. These tests use Lemma~\ref{Four:signs} for
+each normalized projection.
+\item On each signed line the available occurrences of zero lines
+of direction \(i\) with second label \(b\) are bounded by \(n_i(0,b)\)
+for each other direction \(i\), since two lines meet at most once.
+\end{enumerate}
+At each remaining opposite-sign pair try all three choices of
+\(b\) on the first missing direction. The other value follows
+by zero sum. For each signed line the program considers all
+simultaneous choices at its seven remaining points subject to
+the two tests above. A choice with no such local extension is
+impossible. The search then branches on an unassigned pair with
+fewest legal choices, consuming the corresponding capacities and
+quartet positions. It tries all surviving choices and stops a
+branch if none remains.
+
+For each complete labelling, give the six zero lines in each direction
+distinct names. Equal-label lines may be numbered in order of their
+intersections with a fixed signed line of the next direction cyclically.
+Those intersections occur among the 116 triangles and opposite-sign
+pairs already labelled, and determine a bijection, so this restriction
+only fixes the names.
+Now make an exact cover instance on the \(6\cdot12^2=864\) pairs
+of lines in different directions. Its possible rows are the six
+quartets, all choices of actual zero lines with the required labels
+at the 116 points, and every choice of four zero lines in different
+directions with second labels summing to zero. A row covers the six
+pairs at that point. A plane would select a cover. For an uncovered
+pair try every still compatible row containing it and delete the rows
+sharing any covered pair. Each step covers six new pairs, so the
+depth is at most 144.
+
+The complete run of \texttt{code/Four/four.cpp} gives
+\[
+\begin{array}{lr}
+\text{Sorted mode lists}&55\\
+\text{Signed assignments satisfying quartet sums}&11\,397\\
+\text{Patterns passing both tests on the 38 points}&239\,685\\
+\text{Complete labellings sent to exact cover}&9\,024\\
+\text{Exact cover search calls}&453\,932\\
+\text{Covers found}&0 .
+\end{array}
+\]
+The execution and independent checks on the first two counts are
+described in \texttt{docs/Four.md}. This excludes the proposed pair.
+\end{proof}
+
+\begin{lemma}[One kernel relation and two independent images]\label{Four:mixed}
+It is impossible to have \(h=1\) and \(d=2\).
+\end{lemma}
+\begin{proof}
+Take a basis of \(R_S\) whose last member spans \(H\). Denote its
+labels by \(s_i\), with modes zero, and those of the first two members
+by \(X_i\in\mathbb F_3^2\). At every point \(\sum_i s_i=0\) and
+\(\sum_i X_i=t\) for a fixed vector \(t\). Write \(w_i\) for the
+two coefficients of \(\lambda_i\) on the first two basis vectors.
+Any two \(w_i\) are independent by the weight-three property. Thus,
+after ordering the directions, they span the four kernels of
+\[
+ p_0(x,y)=x,\quad p_1(x,y)=y,\quad
+ p_2(x,y)=x-y,\quad p_3(x,y)=-x-y .
+\]
+For \(u\cdot w_i\ne0\) every \(u\cdot X_i+a s_i\) is uniform in
+direction \(i\), whatever \(a\in\mathbb F_3\). Hence the joint
+multiplicity function on the three coordinates has nonzero Fourier
+coefficients only at characters trivial on \((w_i,0)\). It is
+invariant under translation by that vector. At either nonzero sign
+the three labels \(X_i\) therefore run once through a fiber
+\(p_i(X_i)=c_i^\pm\). At sign zero the six labels run through two
+fibers, allowing repetition.
+
+Translate the \(X_i\) separately so that \(c_i^++c_i^-=0\), possible
+since two is invertible. A common change \(X_i\mapsto X_i+s_iW\)
+can then make \(c_0^+=c_1^+=0\), by choosing the two coordinates of
+\(W\). Subtract from directions zero and one the values of \(X_i\)
+on the positive lines of their joint quartet. These translations
+lie in the corresponding kernels, preserving the normalized fibers.
+Thus \(c^+=(0,0,u,v)\), \(c^-=-c^+\), and the positive lines
+\((0,1),(1,0)\) have label zero. These choices leave \(t\) unrestricted.
+
+For each \(u,v\) enumerate all permutations of the three labels
+within each signed group subject to the two fixed positive labels.
+There are \(2^2 6^2\) positive and \(6^4\) negative assignments
+before testing. Keep the cases in which the six quartet sums agree,
+taking this common sum for \(t\). For each choice of the two
+triangle decompositions subtract the three signed labels of each
+triangle from \(t\) to obtain the missing label. Try every unordered
+pair of zero fibers per direction, with repetition, containing all
+the required labels. A triangle then receives one actual zero line
+with that label. An opposite-sign pair receives any two actual zero
+lines in the two remaining directions giving total \(t\) with its
+signed lines. The search branches on a point with fewest available
+choices, rejecting any repeated line pair.
+
+This second run in the same program gives 288 signed assignments
+passing the quartet test, \(2\,448\) choices including the two
+decompositions admitting the required fibers, and \(4\,464\) choices
+including the fibers. None admits even the 116 required assignments
+of zero lines. The 22 points of type \(0000\) are unnecessary in
+this exclusion.
+\end{proof}
+
+\begin{theorem}[Four-direction rank]\label{Four:relation}
+For every four directions \(S\) in an affine plane of order twelve,
+\(\ell(S)\le2\) and their ternary rank satisfies \(r(S)\ge43\).
+At rank 43 some relation has uniform profile \((4,4,4)\) on three
+directions. If every relation has all four component norms zero then
+\(\ell(S)\le1\).
+\end{theorem}
+\begin{proof}
+By Lemmas~\ref{Four:dimension} and \ref{Four:two}, dimension three
+requires \((h,d)=(1,2)\), excluded by Lemma~\ref{Four:mixed}.
+If dimension is two, at least one relation has nonzero image
+under \(\lambda\), so Lemma~\ref{Four:profiles} gives the assertion.
+If all norms vanish then the entire relation space is \(H\).
+The rank formula is Proposition~\ref{Transfer:kernel}.
+\end{proof}

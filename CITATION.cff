@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Review copy. Software is Apache-2.0, report CC BY 4.0, original certificates CC0 1.0. See LICENSE.md. Cite the manuscript version and statement numbers. For calculations, also give the module and command."
+type: software
+license: Apache-2.0
+title: "Computational materials for Completion, Stability, and Supersaturation in the Zarankiewicz Problem and Finite Projective Planes"
+version: "2.0.0"
+authors:
+  - family-names: Kim
+    given-names: Yeongjun
+    affiliation: "Department of Mathematics Education, Seoul National University"
+    orcid: "https://orcid.org/0000-0001-8809-2154"
+keywords:
+  - Zarankiewicz problem
+  - extremal combinatorics
+  - finite projective planes
+  - supersaturation
+  - computational certificates
+preferred-citation:
+  type: report
+  license: CC-BY-4.0
+  title: "Completion, Stability, and Supersaturation in the Zarankiewicz Problem and Finite Projective Planes"
+  authors:
+    - family-names: Kim
+      given-names: Yeongjun
+      affiliation: "Department of Mathematics Education, Seoul National University"
+      orcid: "https://orcid.org/0000-0001-8809-2154"
+  year: 2026
+  version: "2.0.0"

@@ -1,0 +1,25 @@
+\section{A check at the lower threshold}\label{sec:Margin}
+
+\begin{example}[One mark below the criterion]\label{core:439}
+In an order-seven plane take the bounded modification of
+Theorem~\ref{Exceptions:restore} with $a=3$. The deficient lines
+have sizes $5,6$ and the deficient points have degrees $5,6$.
+Exactly two incidences lie between the two deficient lines and the
+two deficient points, one on each. Thus
+$459-11-11+2=439$ marks have two full endpoints.
+Deleting any one gives $e=458=P+2$, $\delta=6$ and $R=S=3$.
+The product condition and the two degree bounds hold.
+Only the deleted mark is addable, since all old blanks had at least
+two disjoint paths. Replacing it gives a saturated nonregular board.
+None of these deletions admits a completion.
+\end{example}
+
+The independent check in \path{code/Core/run.py} realizes the example
+in the prime field, tests each deletion and audits both kinds of split
+in Theorem~\ref{core:split} for fixed classes at order seven. With a
+specified class pair there are $2^6\cdot2^6$ ordered splits. For
+specified distinct indices the six matching edges each have three
+states (neither end, left only, right only), with both selected sets
+required to be nonempty. This gives $3^6-2\cdot2^6+1=602$ cases.
+These are checks of labelled choices, with no assertion about
+isomorphism classes. The proof of the criterion does not depend on them.

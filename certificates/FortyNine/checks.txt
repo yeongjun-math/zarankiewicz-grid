@@ -1,0 +1,30 @@
+main input=1522 graphs=1522 weakD=345 nominal=38119292605 placed=1724106 budget=186056 leaves=174
+ original-order diagnostic weakD=345 placed=2837 budget=182 leaves=8
+  line=1 case=21 multiplicity=1
+  line=2 case=24 multiplicity=1
+  line=3 case=24 multiplicity=1
+  line=4 case=24 multiplicity=1
+  line=5 case=26 multiplicity=1
+  line=6 case=10A multiplicity=6
+  line=116 case=10B multiplicity=100
+  line=117 case=11 multiplicity=63
+cross input=1545 graphs=1545 weakD=350 nominal=38122291237 placed=1717517 budget=186329 leaves=174
+ original-order diagnostic weakD=350 placed=2785 budget=184 leaves=8
+  line=1 case=10A multiplicity=6
+  line=7 case=10B multiplicity=100
+  line=46 case=11 multiplicity=63
+  line=698 case=21 multiplicity=1
+  line=1286 case=24 multiplicity=1
+  line=1287 case=24 multiplicity=1
+  line=1288 case=24 multiplicity=1
+  line=1504 case=26 multiplicity=1
+direct h=10 input=190 graphs=7324 weakD=5028 nominal=2491964136142 placed=837586 budget=2381 leaves=520
+ auxiliary original-order diagnostic graphs=141 slack=107 pairs=468922 D=2621 S=18 cover=5
+  line=24 case=10A multiplicity=420
+  line=66 case=10B multiplicity=100
+direct h=11 input=260 graphs=9522 weakD=7254 nominal=1816945445502 placed=75128166 budget=5611894 leaves=4410
+ auxiliary original-order diagnostic graphs=190 slack=206 pairs=4781462 D=9595 S=15 cover=15
+  line=113 case=11 multiplicity=2205
+  line=143 case=11 multiplicity=2205
+direct h=12 input=257 graphs=16850 weakD=12946 nominal=3082514636315 placed=117710051 budget=5788169 leaves=0
+ auxiliary original-order diagnostic graphs=290 slack=691 pairs=3407825 D=18571 S=3 cover=3

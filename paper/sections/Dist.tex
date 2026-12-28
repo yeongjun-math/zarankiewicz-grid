@@ -1,0 +1,1085 @@
+\section{Distances and the number of labelled completions}\label{sec:Dist}
+\begingroup
+
+This section keeps every row and column label, even on a completely
+erased row or column. For comparison, the plane completion convention
+in \cite[Section~1]{davies} allows permutations of newly supplied
+rows and columns. Here the erasures are individual incidences and
+different assignments of labels can account for the entire list of
+solutions.
+
+Write $v=k(k-1)+1+\epsilon$ for the side of a board in this section.
+Unless specified otherwise $k\ge8$ and $\epsilon\in\{0,1\}$.
+A regular board is admissible with all degrees $k$. Thus $\epsilon=0$
+gives the plane parameters and $\epsilon=1$ gives $v=n$.
+The distance between regular boards is
+$d(B,C)=|B\setminus C|=|C\setminus B|$, half the Hamming distance.
+Equivalence means independent row and column permutations, with no
+interchange of the two parts. Let $L_{k,\epsilon}(h)$ be the maximum
+number of labelled regular supersets of any board with $vk-h$ marks.
+
+\begin{theorem}[Maximum list size]\label{Dist:factorial}
+Let $h\ge0$ be an integer satisfying at least one row of the following table.
+\[
+\begin{array}{cc}
+ \toprule
+ \text{Degree} & \text{Erasures}\\
+ \midrule
+ k\ge8   & h\le4k-9\\
+ k\ge12  & h\le4k-5\\
+ k\ge8   & 32h<3k(k-1)\\
+ k\ge120 & 8h<k(k-1)\\
+ \bottomrule
+\end{array}
+\]
+All completions of a given input are equivalent. If a regular board
+exists, then for $c=\lfloor h/(k-1)\rfloor$ one has
+\[
+                   L_{k,\epsilon}(h)=c!.
+\]
+In the absence of a regular board the maximum is zero.
+\end{theorem}
+
+The lower bound is common to the four ranges. In a regular board choose
+$c$ rows through a single column and erase all their marks off that
+column. Here $c\le k$. The $c!$ permutations give distinct completions,
+since two rows have at most one mark in common. Erasing a further
+$h-c(k-1)$ marks cannot destroy these completions. In particular,
+$4k-4$ erasures allow at least $24$ completions whenever a regular
+board exists. For $k=13$ the first three possible maxima are $1,2,6$
+on $0$--$23$, $24$--$35$, $36$--$47$ erasures, respectively, subject
+to this existence hypothesis. For $k=128$, $\epsilon=0$, a plane is
+obtained by taking the one- and two-dimensional subspaces of
+$\mathbb F_{127}^3$ with inclusion. Each part has $127^2+127+1$
+members by counting nonzero vectors up to scale, dually for the
+second part. Each line has $128$ points and pairs span a unique line.
+Hence $1905\le h\le2031$ gives the maximum $15!$.
+
+We prove the first two upper bounds by classifying small changes, and
+the other two by recovering a large common subarray. We then study a
+different comparison, between a bounded partial board and a regular
+one, both with fixed labels and after optimal relabelling.
+
+\subsection{Small changes on two labelled boards}
+
+Every row avoids exactly $\epsilon$ others, since its $k$ columns
+lead to $k(k-1)$ distinct other rows. The dual assertion holds too.
+For regular boards $B,C$ write $\rho,\sigma$ for the numbers of
+changed rows and columns. In a changed row $i$ write $t_i$ for the
+number of marks lost, equal to the number gained. Put $d=d(B,C)$.
+
+\begin{lemma}\label{Dist:counts}
+If $\rho\le k-2$, then $C$ is a row permutation of $B$.
+For every changed row with $t_i=t$ one has
+\[
+ \rho\ge 1+t(k-1)+tk-\binom t2-2t^2-2 .
+\]
+Both assertions have column versions.
+\end{lemma}
+\begin{proof}
+Every changed row has at least $k-(\rho-1)\ge3$ columns belonging to
+no other changed row in $B$. Each of these columns still has just one
+incidence in the changed rows of $C$. They have no pairwise meetings
+in the unchanged rows. If they split between two or more rows, a
+column in a smallest group would avoid at least two others. All
+therefore go together, and any remaining column of the old row must
+go to the same row, since otherwise it avoids the entire group.
+The row size now forces equality. Every old row is recovered and the
+rows are distinct.
+
+For the bound, consider the other rows of $B$ meeting the lost columns
+and those meeting the gained columns, forming sets $H$ and $K$.
+Then $|H|=t(k-1)$, $|K|\ge tk-\binom t2$, and
+$|H\cap K|\le t^2$, by counting intersections of two columns.
+An unchanged member of $H\setminus K$ avoids $i$ in $C$, as it
+already met $i$ in $B$ at a lost column. An unchanged member of
+$K\setminus H$ avoids $i$ in $B$, since a retained intersection
+would give two in $C$. Each difference thus loses at most one row.
+Include $i$ to obtain the claim.
+\end{proof}
+
+\begin{theorem}[Short distances]\label{Dist:short}
+For $0<d\le4k-9$, the change is a transposition or a three-cycle on
+one side. For $k\ge12$ and $0<d\le4k-5$, the only further possibility
+is the product of a row transposition and a column transposition.
+The minimum distance of such a mixed change is $4k-8$. A single
+transposition costs $2k-2$ or $2k$ according as the two objects meet
+or avoid one another. Given any regular board, the least positive
+distance and the least distance beyond single transpositions are
+$2k-2$ and $3k-3$, respectively. Thus for $0<d\le3k-4$ the
+change is always a single transposition.
+\end{theorem}
+\begin{proof}
+A one-sided permutation costs at least $k-1$ per moved label.
+Lemma~\ref{Dist:counts} settles the case $\min(\rho,\sigma)\le k-2$,
+so assume both counts are at least $k-1$. The least positive $t_i$
+is at most three, since $d<4(k-1)$. For $t=2,3$ the lemma gives
+$\rho\ge4k-12,6k-25$, respectively. Either value as the minimum
+would force $d\ge t\rho>4k-5$. Thus there is a simple row, meaning
+$t_i=1$, and $\rho\ge2k-4$. Likewise $\sigma\ge2k-4$.
+
+Let $s$ count the simple rows and let $m$ count the distinct columns
+in their directed moves $a\to b$. In each such column at least $k-2$
+rows of $B$ are changed. Indeed, aside from the possible common row
+of $a,b$, at most one unchanged row can contain $a$ alone and at most
+one can contain $b$ alone, by the avoidance bound in $C$ and $B$
+respectively. Hence for $1\le j\le m$,
+\begin{equation}\label{Dist:union}
+ \rho\ge j(k-2)-\binom j2,\qquad
+ \rho\ge\frac{j(k-2)^2}{k+j-3}.
+\end{equation}
+For the second inequality keep $k-2$ changed rows per chosen column.
+Their multiplicities have sum $j(k-2)$ and sum of squares at most
+$j(k-2)+j(j-1)$ by pair counting. Apply Cauchy--Schwarz.
+If $D$ is the total loss in nonsimple changed rows, every changed
+column needs a loss, so
+\[
+ \sigma\le m+D,\qquad D\le2(d-\rho).
+\]
+
+Suppose $m\ge5$. Then $\rho\ge5k-20$. In the first range
+$m\ge\sigma-2(d-\rho)\ge4k-26\ge6$, giving
+$\rho\ge6k-27$, $k\le9$ and $m\ge6k-40\ge8$.
+The second bound in \eqref{Dist:union} at $j=8$ gives $\rho\ge28$
+for $k=9$, impossible, and $\rho\ge23$ for $k=8$.
+In the latter case $\rho=d=23$, hence $m\ge\sigma\ge12$,
+and $j=12$ gives $\rho>23$. In the second range $m\ge4k-34\ge6$
+gives $\rho\ge6k-27>4k-5$. Consequently $m\le4$.
+
+A row losing two marks now gives $\rho\ge4k-12$ and
+$\sigma\le4+2(d-\rho)\le10$ or $18$ in the respective ranges.
+Both contradict $\sigma\ge2k-4$. This exclusion applies also when
+$m=2$. Thus
+\[
+ D\le\tfrac32(d-\rho),\qquad s\ge(3\rho-d)/2.
+\]
+For $m=2,3,4$ respectively use
+$\rho\ge2k-4,3k-9,4k-14$ to get $s>2,6,12$, respectively.
+Some directed move $a\to b$ occurs twice. An unchanged row containing
+just one of $a,b$ would avoid both of these rows in one of the boards.
+Thus $\rho\ge2k-2$, and the entire argument transposes to give
+$\sigma\ge2k-2$.
+
+For $m\ge3$ a third column adds at least $k-4$ changed rows, so
+$\rho\ge3k-6$. The first range gives
+$\sigma\le4+3(k-3)/2<2k-2$. In the second range $m=4$ adds another
+$k-5$ rows, giving $\rho\ge4k-11$ and $\sigma\le4+9$.
+If $m=3$, the third column participates in a move with $a$ or $b$.
+Outside their union it has at most one unchanged row and hence adds
+at least $k-3$ changed rows. Thus $\rho\ge3k-5$ and
+$\sigma\le3+3k/2<2k-2$.
+
+Only $m=2$ remains. Interchanging $a,b$ in $B$ fixes all simple
+rows and leaves every unchanged row intact. At most
+$(d-\rho)/2\le k-3/2$ rows remain to change, so
+Lemma~\ref{Dist:counts} supplies a row permutation. For its support
+size $l$ we have
+\[
+ d\ge(l+2)(k-1)-2l.
+\]
+Indeed, compare the row-permuted $B$ with the column-swapped $B$.
+Their Hamming differences from $B$ overlap in at most $2l$ cells and
+each overlap cancels two differences. Now $l=0$ would give
+$\sigma=2$ and $l\ge3$ would cost at least $5k-11>4k-5$.
+Thus $l=2$, costing at least $4k-8$.
+
+To attain this mixed cost take meeting rows and one column exclusive
+to each relative to the pair, with the two columns meeting. This is
+possible since each column avoids at most one other column. Swap both
+pairs. All four cells in the intersection change twice. At least
+$2k-4$ rows and as many columns change outside the intersection, so
+no one-sided permutation on at most three labels does this. The
+transposition costs follow by intersection counting. Cycling three
+rows through one column costs $3(k-1)$ and cannot be a column swap,
+which would change at least $2k-2$ rows.
+\end{proof}
+
+\paragraph{List bound for the first two ranges.}
+Any two completions have distance at most $h$. Suppose no pair
+is mixed. From a fixed completion the others must all use the same
+side. Otherwise a row permutation and a column permutation, each
+moving two or three labels, give two completions differing in at least
+$2k-2-3$ rows and as many columns. Indeed a transposition or a
+three-cycle changes every row in the symmetric difference of any
+two moved columns, and dually. This contradicts
+Theorem~\ref{Dist:short} without a mixed pair. Each row that can move,
+in the row case, contains at most one input mark since it can be
+replaced by a distinct row. Thus their union has size at most $c$,
+giving at most $c!$ permutations.
+
+If a mixed pair exists, $k\ge12$ and $h\ge4k-8$. Fix its first board.
+Its losses to the second lie on two rows and two columns. If a third
+completion moves a different row by a row permutation, at most one
+old mark on that row agrees before any column swap and at most two
+more agree afterwards. At least $k-5$ losses on that row lie off the
+original two columns and are additional to the first losses. This
+forces $h\ge4k-8+k-5>4k-5$. The same holds for columns, leaving at
+most four choices, within $c!=6$. This proves both linear ranges.
+
+\subsection{Recovering an unlabelled part of a completion}
+
+The next two results work for $k\ge4$. Reject an input $M$ with
+a rectangle or a degree exceeding $k$. For a positive integer $r$,
+take $A,B$ to be the sets of rows and columns of deficit at least
+$r$ with sizes $a,b$, and let $I,J$ be their complements.
+Form $Q$ on $I\times J$ from the given marks and all cells there
+which are individually admissible in the \emph{whole} input.
+
+\begin{lemma}[Recovery from the restriction]\label{Dist:lift}
+If $a+b\le k-2$, the restriction of a regular completion to
+$I\times J$ determines the entire board up to permutations within
+$A$ and within $B$. The unlabelled reconstruction takes polynomial
+time and the two permutations from any fixed labelling are unique.
+\end{lemma}
+\begin{proof}
+Among columns in $J$ of restricted degree $k-1$, join two if
+they do not meet in the restriction. Each needs a single missing
+row. Columns requiring the same row form a clique of size at least
+$k-b-(a-1)\ge3$, since each other missing row meets it at most once.
+Edges between cliques are pairs disjoint even in the completion,
+hence a matching. They cannot belong to a triangle, which would
+require two such edges incident at one vertex. Keeping the edges
+on triangles recovers the cliques exactly. Any other column of $J$
+belongs to a missing row precisely when it misses at least two
+columns of its clique in the restriction. Membership forces it to
+miss them all. In the absence of membership it cannot meet a clique
+column in a missing row and can miss at most one in the completion.
+This recovers $A\times J$ up to labels, and dually $I\times B$.
+
+An empty cell of a regular board has at least $k-1$ paths of length
+three between its endpoints, mutually disjoint internally. Each row
+through the endpoint column, except possibly one, meets the endpoint
+row, and no two can do so at the same column. For a cell in $A\times B$
+at most $(a-1)+(b-1)$ paths are lost by requiring internal vertices
+in $I,J$. Thus mark it precisely when there is no such path.
+Every missing label has its own nonempty clique, so its assignment
+is unique once the labelled completion is specified. The same rules
+work with either missing set empty.
+\end{proof}
+
+\begin{proposition}[Two list algorithms]\label{Dist:alg}
+The following procedures find every labelled completion.
+\begin{enumerate}
+\item For $r=\lceil k/4\rceil$ and $a+b\le k-2$, an enumeration takes
+$O(4^F a!b!\,\mathrm{poly}(v))$ time, where
+$F=\left\lfloor\binom h2/\binom{\lfloor k/2\rfloor}2\right\rfloor$.
+For $h\le Ck$ this gives a fixed-parameter algorithm in the positive
+integer $C$, using exhaustive search for $k<8C+2$.
+\item For arbitrary $r$, if some integer $j$ satisfies
+\begin{equation}\label{Dist:threshold}
+ 1\le j\le k-1-a-b,\qquad h<j(k+1-2r)-\binom j2,
+\end{equation}
+all completions agree on a polynomial-time recoverable restriction.
+Only the $a!b!$ labellings in Lemma~\ref{Dist:lift} remain to test.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Fix a completion $T$. The restriction is contained in $Q$. A false
+cell of $Q$, one outside $T$, requires breaking all its paths in $T$.
+Endpoint erasures break at most $2(r-1)$, so at least $k+1-2r$
+middle marks must be erased. Two distinct middle marks along these
+paths determine both endpoints, as the unique common row of their
+columns and the unique common column of their rows. Thus two false
+cells share at most one of their required middle erasures.
+
+For the first algorithm $k+1-2r\ge\lfloor k/2\rfloor$ and counting
+pairs of erasures bounds the false cells by $F$. Branch on a
+rectangle of $Q$, deleting one of its unprescribed marks. Require
+earlier choices in a fixed order to stay when choosing a later one.
+Stop at depth $F$ or at a rectangle-free node and discard nodes still
+containing a rectangle at the limit. Every $T$ has a unique branch,
+always deleting the first false mark of the rectangle. At its leaf
+no false mark remains, as each has at least $k-1-a-b\ge1$ paths of
+$T$ inside the restriction. Apply Lemma~\ref{Dist:lift} and test each
+labelling for containment of the original marks, correct degrees and
+admissibility, discarding failed reconstructions. When $k\ge8C+2$,
+$a,b\le4C$ and $F\le6C^2$. For the latter use
+$k^2\le6\lfloor k/2\rfloor(\lfloor k/2\rfloor-1)$ for $k\ge12$
+by splitting into even and odd $k$. For $k=10,11$, $C=1$ and
+$F\le4,5$, respectively. Smaller $k$ than $8C+2$ bound $v$ by a
+function of $C$ alone.
+
+For the second algorithm any $j$ false cells would require at least
+$j(k+1-2r)-\binom j2$ distinct erasures. Thus there are fewer than
+$j$. In $Q$ test each cell for $j$ internally disjoint length-three
+paths joining its endpoints and avoiding that cell. This is a bipartite
+matching test between their other neighbours. A false cell passes
+by the paths in $T$ remaining within the restriction. For a true cell
+each path requires a different false cell, so the test fails. Delete
+all passing cells simultaneously. This also works with the first
+algorithm's parameters if $k-1-a-b>F$, by taking $j=F+1$ in the path
+test. One may alternatively discard paths with internal row in $A$
+in counting middle erasures, decreasing $k+1-2r$ by $a$ and $h$ by
+the total deficits of $A$ in \eqref{Dist:threshold}, or use the dual
+modification. These are separate bounds.
+
+For completeness, a polynomial matching algorithm starts with the
+empty matching and repeatedly augments along an alternating path
+between unmatched vertices. Such a path can be found by searching
+from unmatched left vertices along unmatched edges to the right and
+matched edges to the left. When no augmentation exists, the unreached
+left and reached right vertices cover all edges and contain exactly
+one endpoint per matched edge, with no unmatched vertices. This
+proves optimality and also the matching--cover equality used below.
+There are at most $v$ augmentations.
+\end{proof}
+
+\begin{lemma}[Uniform recovery]\label{Dist:uniform}
+The third and fourth ranges of Theorem~\ref{Dist:factorial}
+satisfy \eqref{Dist:threshold} whenever a completion exists.
+\end{lemma}
+\begin{proof}
+First choose $r=\lceil k/4\rceil$ and $j=\lfloor k/4\rfloor$.
+Both $r(k-j)/2$ and $j(k+1-2r)-\binom j2$ are at least $3k(k-1)/32$.
+Indeed for $k=4j+s$, the two differences multiplied by $32$ are
+$12j,60j$ at $s=0$, and for $s=1,2,3$ they are
+$(60-8s)j+19s-3s^2$ and $(8s-4)j-3s(s-1)$, both nonnegative
+as $j\ge2$. Now $(a+b)r\le2h<r(k-j)$.
+
+For $k\ge120$ choose $r=\lceil2k/9\rceil$, $j=\lfloor k/3\rfloor$,
+$s=k-j$. In any admissible $x$ by $y$ subarray, row degrees $d_i$
+satisfy $\sum d_i(d_i-1)\le y(y-1)$ and
+$\sum(d_i-1)_+\le y\sqrt{x}$ by Cauchy--Schwarz. If $a+b\ge s$,
+choose $s$ of the high-deficit vertices, with $x\ge y$ on the two sides.
+The intersection in a completion has at most
+$x+y\sqrt{x}\le s+s\sqrt{s/8}$ marks, as $(s-x)\sqrt{x}$ decreases
+for $x\ge s/2$. Only these marks can be counted twice in the deficits,
+giving
+\[
+ h\ge s(r-1-\sqrt{s/8})
+ \ge \tfrac{2k}{3}\left(\tfrac{2k}{9}-1-\sqrt{k/12+1/8}\right)
+ \ge k(k-1)/8.
+\]
+The last comparison is $5k/144-13/16\ge\sqrt{k/12+1/8}$,
+true at $120$ with the left derivative larger thereafter.
+This contradiction gives $a+b<s$. Also
+\[
+ j(k+1-2r)-\binom j2
+ \ge(k/3-1)(7k/18-1/2)\ge k(k-1)/8,
+\]
+since the last difference is $k^2/216-31k/72+1/2$, positive and
+increasing from $120$. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{Dist:factorial}]
+Consider the two quadratic ranges. By the recovery results all
+completions are permutations of a fixed one on the two hidden parts.
+Let $u\ge v'$ be the sizes of the unions of the supports of these
+permutations on each side, transposing if needed, and put
+$t=u+v'\le k-2$. Their cross block in the fixed completion has
+$e_0\le\min\{uv',u+v'\sqrt u\}$ marks. A movable row carries at
+most one input mark in fixed columns. Otherwise the two columns
+uniquely identify the row in every permutation. The same applies to
+movable columns. Counting erasures on these two disjoint outer parts,
+\[
+             h\ge t(k-1)-2e_0 .
+\]
+We claim $u!v'!\le c!$. Put $D=t-c$. For $D\le0$ this follows
+from $u!v'!\le t!$. For $D=1$, $v'\ge1$ by the erasure bound,
+so $\binom{t}{v'}\ge t$ gives the claim.
+
+Suppose $D\ge2$. For $8\le k\le35$ and $t\ge4$,
+$h\ge t(k-1-t/2)\ge4(k-3)>3k(k-1)/32$.
+The middle expression increases up to $k-2$ and the last comparison
+is a concave quadratic difference positive at both endpoints.
+For $t\le3$ we have $e_0\le2$, forcing $D\le1$.
+Hence $k\ge36$. Since $e_0\le t+t\sqrt{t/8}$,
+\[
+ t(k-3-\sqrt k)\le h,\qquad t<k/7.
+\]
+Here $21(k-1)<32(k-3-\sqrt k)$ for $k\ge36$, and
+$7(k-1)<8(k-3-\sqrt k)$ for $k\ge120$, by substitution at the
+left endpoints and increasing differences. We have
+$D\le\lceil2e_0/(k-1)\rceil$, so $2u+2v'\sqrt u>k-1$ and
+\[
+ \frac{D}{v'}<
+ \frac{1+2u/(k-1)}{v'}+\frac{2\sqrt u}{k-1}
+ <\frac{4\sqrt u}{k-1-2u}.
+\]
+For $x\ge1$, $\log_2 x\le(9/8)\sqrt{x}$, since the maximum ratio
+is $2/(\mathrm e\log 2)$, with $\mathrm e>8/3$ from its series and
+$\log 2>2/3$ by integrating $1/x$ above its tangent at $3/2$.
+It follows that $D\log_2 t/v'<9k/(10k-14)<1$.
+Consequently
+\[
+ \frac{t!}{c!}\le t^D\le2^{v'}\le\binom{t}{v'},
+\]
+where the last inequality counts choices from $v'$ disjoint pairs.
+This gives the claimed factorial majorant and proves the theorem.
+\end{proof}
+
+The optional program \texttt{code/Dist/run.py} implements both list
+procedures, including a direct filling comparison on small samples.
+The file \texttt{docs/Dist.md} describes the input and the sufficient
+conditions implemented. None of these examples enters the bounds.
+
+\subsection{One extra incidence relative to a fixed regular board}
+
+We change notation for the remaining distance results. Now $B$ is an
+old regular board and $A$ an admissible board. Write
+\[
+ F=A\setminus B,\quad D=B\setminus A,\quad
+ s=|F|,\quad \delta=vk-|A|,\quad |D|=s+\delta .
+\]
+Two cells are independent if their rows and their columns are distinct.
+
+\begin{lemma}[Path overlap]\label{Dist:overlap}
+In any admissible $B$, for independent empty cells $f=(i,p)$ and
+$g=(j,q)$, at most two paths $i,x,h,p$ in $B$ share a mark with
+any path for $g$. The bound is one if rows $i,j$ are disjoint or
+if both $(i,q),(j,p)$ are empty.
+\end{lemma}
+\begin{proof}
+An overlap requires $x\in B_j$ or $q\in B_h$. Indeed a shared
+first mark requires $x\in B_j$ or $x=q$, and a shared last mark
+requires $h=j$ or $q\in B_h$. A shared middle mark requires
+$h=j$, $x=q$, or both displayed incidences. Each incidence picks
+at most one path by admissibility. Disjoint rows preclude the first
+incidence. With both cross cells empty, only a shared middle mark
+of both paths is possible, requiring both incidences.
+\end{proof}
+
+For the rest of this subsection $\epsilon=1$. A row's unique disjoint
+row is its mate. At $s=1$ we initially allow long rows or columns.
+
+\begin{theorem}[One replacement]\label{Dist:switch}
+Suppose $0\le\delta\le k-2$ and $s=1$. Necessarily $\delta=k-2$.
+The extra mark $f=(i,p)$ lies in a column of the mate of $i$ in $B$.
+Erase exactly one mark on each of its $k-1$ old paths and insert $f$.
+All choices give saturated admissible boards, and $B$ is uniquely
+determined among regular boards at one-sided distance one.
+
+Let $\ell,r,c$ be the numbers of first, last and middle erasures,
+respectively. Degrees are bounded by $k$ precisely for $\ell,r\ge1$.
+In this bounded case
+\[
+ R=r+c+\mathbf1_{\ell\ge2},\quad S=\ell+c+\mathbf1_{r\ge2},
+ \qquad \{g\notin A:\kappa_A(g)=1\}=D .
+\]
+The vacancy condition $u_j+J_j\le S$ holds on deficient rows and
+dually on columns. The two-sided unit condition holds exactly when
+$\ell=r=1$. Here the unit condition requires, on each unique path
+for an empty cell, a full internal row if the endpoint row has
+deficit one, and dually a full internal column if the endpoint
+column has deficit one.
+\end{theorem}
+\begin{proof}
+Write the paths in $B$ as $i,z_j,y_j,p$. Each needs an erasure.
+There are at least $k-1$ paths and at most $\delta+1\le k-1$
+erasures. Equality forces the mate condition and the stated choices.
+They suffice since every new rectangle would use $f$.
+
+Each erased cell has exactly one path in $A$. It must use $f$, since
+the cell was marked in $B$. For a middle erasure the opposite corners
+determine the rectangle. For a first erasure the row through $z_j,p$
+is unique, and for a last erasure the common column of $i,y_j$ is
+unique. In each case the two other marks survive. An old empty cell
+independent of $f$ retains at least $k-3$ paths by
+Lemma~\ref{Dist:overlap}. At another old empty cell $(i,q)$ only the
+$\ell$ first erasures and at most one middle erasure, on the row
+through $p,q$, can destroy paths. If it had only $k-1$ paths then
+$q$ also belongs to the mate of $i$, which stays intact and gives a
+new path through $f$. Thus the count is at least
+$k-\ell-\mathbf1_{c>0}$, always positive and at least two if
+$r\ge1$. Transpose for a cell in column $p$. This proves saturation
+and the asserted set of single paths in the bounded case. A second
+possible regular reference would have distance at most
+$1+(k-1)=k$ from $B$, impossible by Theorem~\ref{Dist:short}.
+
+In $A$ the deficits of $i,p$ are $\ell-1,r-1$. Each last or middle
+erasure gives its $y_j$ deficit one, and each first or middle erasure
+does so for $z_j$. This proves the formulas and the cap criterion.
+For a deficient $i$, $u_i+J_i=S-1$. Each other deficient row meets
+at most one deficient column, and $S\ge2$. The dual proof is identical.
+For first, last and middle erasures the internal row and column of
+the unique path are respectively $(y_j,p)$, $(i,z_j)$ and $(i,p)$.
+The first and last types force $r=1$ and $\ell=1$ respectively,
+and then both internal vertices are always full.
+\end{proof}
+
+In the bounded construction $R+S=k-1+c+\mathbf1_{\ell\ge2}
++\mathbf1_{r\ge2}\ge k$. Equality requires $(\ell,r,c)=(1,k-2,0)$
+or its reverse in $\ell,r$. For each $R,S\ge3$ with $R+S=k+1$,
+take $(\ell,r,c)=(S-1,R-1,0)$ to realize these counts.
+
+\begin{corollary}[Indistinguishable margins]\label{Dist:twins}
+Given $B$, at $\delta=k-2$ there are a completable and a saturated
+noncompletable board with identical labelled degrees, all positive
+deficits one and the same empty deficient-by-deficient subarray.
+Both have $R=S=k-2$.
+\end{corollary}
+\begin{proof}
+Use a first erasure at $\alpha$, a last erasure at $\beta\ne\alpha$
+and middle erasures elsewhere in Theorem~\ref{Dist:switch}. The
+deficient rows are $y_j$ for $j\ne\alpha$ and the deficient columns
+$z_j$ for $j\ne\beta$. Originally $y_j$ met $i$ just at $z_j$,
+and each shared deficient incidence has been erased. In $B$ instead
+erase just the middle marks for $j\ne\alpha$ and exchange columns
+$z_\alpha,z_\beta$. The deficient rows are unchanged and the
+deficient columns now have precisely the required labels. The
+deficient subarray remains empty and the permuted $B$ completes it.
+
+More generally with unit deficits and an empty deficient subarray,
+completion is equivalent to a perfect matching of individually
+addable cells between the deficient sets. A new rectangle containing
+two matching cells would need two old marks in that subarray.
+Also the nonmeeting graph on deficient columns must have maximum
+degree one because their mutual intersections cannot change. In the
+first construction $z_\alpha$ misses the $k-3$ columns corresponding
+to middle erasures, which also certifies failure.
+\end{proof}
+
+\begin{theorem}[Fixed reference gap]\label{Dist:gap}
+For $0\le\delta\le k-2$ and all degrees of $A$ at most $k$,
+\[
+ s\in\{0,1\}\qquad\text{or}\qquad s\ge 2k-3-\delta.
+\]
+At $\delta=k-2$ the value $k-1$ is attained for every $B$.
+\end{theorem}
+\begin{proof}
+Suppose $s\ge2$. For each $f\in F$ choose one deletion on every old
+path for $f$, forming $D_f\subseteq D$ of size at least $k-1$.
+If there is no independent pair, all extra marks share an endpoint,
+say row $i$. For $f=(i,p)$ each other new column needs a deletion by
+the degree cap, outside $D_f$ since that column was absent on $i$.
+Hence $k-1\le|D_f|\le\delta+1\le k-1$. Thus all new columns belong
+to the mate of $i$ and each remains marked there, since the mate is
+unused by the paths and the deletions outside $D_f$ all lie in the
+other new columns. This gives a rectangle.
+
+For independent $f,g$ the overlap lemma gives $|D|\ge2k-4$.
+Equality would force $|D_f|=|D_g|=k-1$, $|D_f\cap D_g|=2$
+and $D_f\cup D_g=D$ for every independent pair. An independent
+triple would require $3(k-1)-6>2k-4$ deletions.
+Let $E$ be the extra cells having an independent partner. Choose
+$f=(i,p)\in E$ and its partner $g=(j,q)$. The mate of $i$ is not
+$j$ by the overlap lemma, contains no mark of $D_f$ and contains
+at most one of $D_g$, being an internal row on at most one path.
+Every cell of $E$ on $i$ is in a column originally on the mate.
+At most one such incidence is erased on the mate and at most one
+remains, so $E$ has degree at most two on rows and dually on columns.
+Alternately colouring the paths and even cycles of $E$ gives two
+matchings of size at most two each. The other extra cells must
+meet both $f,g$, hence lie in the two cross cells. At least one
+cross cell is already marked in $B$ by the overlap lemma.
+This yields $k-2\le s\le4+1$, impossible.
+
+For sharpness swap meeting rows $i,j$ with old sets $H,I$ and
+intersection $z$, obtaining $B'$. The old mate of $I$ meets $H$ at
+a point $p$ outside $I$. Apply Theorem~\ref{Dist:switch} to $B'$
+at $(i,p)$, erasing $(j,p)$ on the path through $z$ and the first
+mark on every other path. These $k-1$ erasures are all in
+$B'\setminus B$, whereas $(i,p)\in B$. Thus $s=2(k-1)-(k-1)$.
+\end{proof}
+
+\begin{corollary}[Exchange components]\label{Dist:component}
+Fix $\delta\in[0,k-2]$ and join two admissible degree-bounded
+boards of this deficit if one mark is moved. For each regular $B$,
+the set $s\le1$ is a connected component, distinct for distinct $B$.
+At $\delta=k-2$ the numbers of completable, noncompletable, and
+unit-condition noncompletable members, respectively, are
+\[
+ \binom{vk}{k-2},\qquad vk(3^{k-1}-2\cdot 2^{k-1}+1),
+ \qquad vk(k-1)(k-2).
+\]
+\end{corollary}
+\begin{proof}
+Subsets of $B$ are connected by exchanging deletions. At $s=1$
+replace the extra mark with any erased mark to reach such a subset.
+One move changes $s$ by at most one, so the gap precludes an edge
+leaving this set. Distinct references for a common member would have
+distance at most $\delta+2\le k$, contradicting
+Theorem~\ref{Dist:short}. For the counts choose the deletions in
+$B$, or choose one of $vk$ mate incidences and one of three erasure
+positions per path, requiring both first and last positions to
+occur. Inclusion--exclusion gives the second number and using each
+of those two positions once gives the third.
+\end{proof}
+
+\subsection{Counting erasures with independent extra marks}
+
+Here $\epsilon$ may be any nonnegative integer with $k>\epsilon$.
+Put $t=k-\epsilon$. Every empty cell of $B$ has at least $t$
+internally disjoint paths of length three, since its row avoids just
+$\epsilon$ others. A matching in $F$ consists of independent cells.
+
+\begin{lemma}[Deletion bounds]\label{Dist:matching}
+If $F$ contains a matching of size $r\ge1$, then
+\begin{align*}
+ |D|&\ge rt-2\binom r2,\\
+ |D|&\ge rt-\binom r2-
+       \left\lfloor r(\sqrt{4r-3}-1)/2\right\rfloor,\\
+ |D|&\ge \frac{t^2}{1+(t+1)/r+2/\sqrt r}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+For matched cells $(i_u,p_u)$ choose one erasure from each of $t$
+old paths, forming sets $D_u$. By Lemma~\ref{Dist:overlap} any two
+sets intersect in at most two elements, proving the first inequality.
+For each erasure in their union join its index set by an arbitrary
+tree. The resulting multigraph has $rt-|\bigcup_u D_u|$ edges.
+Let $H$ contain just the pairs joined twice, as simple edges.
+Then $|D|\ge rt-\binom r2-|E(H)|$.
+
+Orient each edge of $H$ as $u\to v$ with $p_v\in B_{i_u}$, choosing
+either available orientation by Lemma~\ref{Dist:overlap}. A triangle
+$u\to v,u\to z,v\to z$ would give $B_{i_u}\cap B_{i_v}=\{p_z\}$.
+Since $u,v$ share two deletions, both path possibilities of the
+overlap lemma are used. In particular the selected erasure on the
+$u$-path through $p_z$ belongs to $D_v$. That same path uses the row
+through $p_u,p_z$, so its erasure must also occur in $D_z$ by the
+two overlaps for $u,z$. All three pairs must be edges of its tree,
+because each double edge uses both possible shared deletions. This
+is impossible. Thus out-neighbours are pairwise nonadjacent and two
+vertices cannot have two common out-neighbours by admissibility.
+For outdegrees $d_u$ and $M=|E(H)|$,
+\[
+ \sum_u\binom{d_u}2\le\binom r2-M,\qquad
+ M^2/r+M\le r(r-1)
+\]
+by Cauchy--Schwarz. Solving gives the second bound. One can also
+bound $M$ by $\lfloor(\binom r2+r\binom{j+1}2)/(j+1)\rfloor$ for
+any integer $j\ge0$ by using $\binom d2\ge jd-\binom{j+1}2$.
+
+Finally let $d_e$ count the sets $D_u$ containing erasure $e$.
+Only pairs with a marked cross cell can share two erasures, and
+there are at most $r+r^{3/2}$ such pairs by the subarray bound in
+Lemma~\ref{Dist:uniform}. Hence
+\[
+ \sum_e d_e=rt,\qquad
+ \sum_e d_e^2\le rt+2\binom r2+2(r+r^{3/2}).
+\]
+Cauchy--Schwarz now gives the third bound.
+\end{proof}
+
+\begin{theorem}[Equivalence from a cover]\label{Dist:cover}
+Let $A$ also be regular and $k>2\epsilon+1$.
+Suppose $F$ is covered by sets $X,Y$ of $a$ rows and $b$ columns.
+Writing $m=a+b$, $c_0=k-2\epsilon-1$, if
+\[
+ m<t,\qquad m<2(1+c_0(c_0-1)),
+\]
+then $A$ arises from $B$ by permutations within $X$ and within $Y$.
+For a one-sided cover $m\le t$ alone suffices, including equality.
+For $k\ge3\epsilon+2$ any cover with $m<t$ suffices.
+In the latter degree range inequivalent boards satisfy
+\[
+ d(A,B)\ge \left\lceil t(t+2-\sqrt{4t-3})/2\right\rceil .
+\]
+\end{theorem}
+\begin{proof}
+A deletion outside the cover has at least $t$ paths in $A$, each
+using an extra mark and thus an internal vertex in the cover.
+This contradicts $m<t$, so the two boards agree on
+$X^c\times Y^c$. For each $p\in Y$ let $U_p$ denote its rows outside
+$X$ in $B$, and use $V_p$ in $A$. At least
+$k-a-(b-1)\ge\epsilon+2$ rows in $U_p$ use only $p$ within $Y$.
+Each such private row still uses just one column of $Y$, say $q$.
+It avoids in $A$ every member of $U_p\setminus V_q$, so
+$|U_p\setminus V_q|\le\epsilon$.
+
+If $|U_p|>2\epsilon+1$, the private rows must all use the same $q$,
+since two distinct images would have more than one common row.
+Moreover $V_q\subseteq U_p$ because an outside member would avoid
+all the private rows in $B$. Swap $p,q$ in $A$ and remove $p$ from
+the cover. The extra marks are still covered and the first argument
+again gives agreement outside. Transpose to remove rows as well.
+If stuck with a nonempty cover, every row and column of $B[X,Y]$
+has degree at least $c_0$. Counting distinct second neighbours
+gives $a,b\ge1+c_0(c_0-1)$, impossible. For $k\ge3\epsilon+2$,
+already $m\le k-\epsilon-1<2c_0$, so this obstruction is excluded.
+For a one-sided cover by $m\le t$ columns, all other columns are
+unchanged by degree balance. Each old covered column has at least
+$k-m+1>\epsilon$ private rows. A new covered column containing one
+of them has at most $\epsilon$ rows outside that old column. Indeed
+these would have been disjoint from the private row before the
+change, as the old private row used just one covered column.
+No new column can receive private rows from two old ones, since
+their old columns would then share at least $k-2\epsilon>1$ rows.
+There are equally many old and new columns, so each group stays
+together. A new member from outside would have missed all the private
+rows, again impossible. This proves the one-sided extension.
+
+For $k\ge3\epsilon+2$, inequivalence forces a matching of size at least $t$ by
+matching--cover equality. Apply the second bound of
+Lemma~\ref{Dist:matching} to $t$ of its cells.
+\end{proof}
+
+\begin{corollary}[Minimum distance with more missing intersections]\label{Dist:generalmin}
+For $\epsilon=0,\ k\ge4$, or $\epsilon\ge1,\ k\ge2\epsilon+5$,
+distinct regular boards have distance at least $2(k-1)$.
+Equality occurs precisely for a transposition of two meeting rows
+or of two meeting columns.
+\end{corollary}
+\begin{proof}
+For $\epsilon\ge1$ a matching of size four costs at least
+$4t-11>2(k-1)$ by Lemma~\ref{Dist:matching}. For $\epsilon=0$ and
+$k\ge5$ a matching of size three costs $3k-6>2(k-1)$.
+Smaller matchings give covers of size at most three and hence
+permutations by Theorem~\ref{Dist:cover}. With at most three labels
+available in total only one side can move, proving the assertion.
+
+Take $\epsilon=0,k=4$ and distance at most six. Up to four changed
+rows force a permutation by the private-column argument of
+Lemma~\ref{Dist:counts}, since each changed row has at least one
+private column and no two columns can avoid each other. The dual
+holds. Otherwise at least five rows and five columns change, so a
+row and a column each lose just one mark. In a move $a\to b$ every
+row containing just one of the two columns must change, as no two
+rows avoid each other. This forces six changed rows, and dually six
+changed columns. All moves are simple. Each changed column therefore
+has at least three changed rows. Keeping three per column, the
+multiplicities on the six rows have sum $18$ and sum of squares at
+most $18+6\cdot5=48$, contrary to $18^2/6=54$.
+\end{proof}
+
+\subsection{Optimising the labels at deficit \texorpdfstring{$k-2$}{k-2}}
+
+Return to $\epsilon=1$, $k\ge8$, $\delta=k-2$ and both degree caps.
+Let $s_*$ minimise $s$ over row and column permutations of $B$.
+We first need a result even for a reference whose labels are not
+optimal.
+
+\begin{lemma}[A single transposition]\label{Dist:two}
+If $s<2k-7$, some choice of doing nothing or transposing two rows
+or two columns of $B$ makes the resulting distance at most one.
+\end{lemma}
+\begin{proof}
+Assume $s>1$, hence $s\ge k-1$ by Theorem~\ref{Dist:gap}.
+Lemma~\ref{Dist:matching} excludes a matching of size three since
+$|D|<3k-9$. A single covering vertex was excluded in the fixed gap
+proof. Take a cover by two vertices.
+
+We use the following deletion count. For $U\subseteq A_i$ and a
+collection of old rows $h\ne i$, join points of $U$ occurring together
+on such a row. Writing $d_h=|B_h\cap U|$, there are at least
+$\sum_h(d_h-1)_+$ deletions there. This sum is at least
+$|U|$ minus the number of components, by replacing each clique with
+a tree. In the connected equality case the incidence graph on $U$
+and rows with $d_h\ge2$ is a tree by its edge count.
+
+Suppose the cover consists of rows $i,j$. Put $U=A_i,V=A_j$,
+$m=|U|,l=|V|$, $H=B_i,K=B_j$. Outside these two rows the number of
+deletions is $w=m+l-k-2\le\min(m,l)-2$. If one of $U,V$ is contained
+in $H$ or $K$, match that row and use the single-vertex exclusion.
+Otherwise the graph on $U$ from all outside rows is disconnected.
+It has at most three components. A point outside $H\cup K$ joins
+all but at most one other point. In its absence the two nonempty
+exclusive parts of $H,K$ in $U$ induce a complete bipartite graph
+minus a matching, with at most two components, besides at most one
+point of $H\cap K$. Indeed the bipartite graph is connected when
+both sizes are at least two and the larger exceeds two, by common
+neighbours on the larger side. Sizes one or two on both sides give
+at most two components as well, as does a singleton opposite any
+larger side. Applying the same count to $V$ gives
+$w\ge\max(m,l)-3$, hence $m,l\ge k-1\ge7$.
+
+Write $a\le b$ for the exclusive part sizes in $U$. At least $ab-a$
+cross pairs meet on distinct outside rows, since each row meets
+$H,K$ at most once each. If $U\subseteq H\cup K$, then
+$ab-a\le w\le a+b-1$, or $(a-1)(b-2)\le1$. Since $a+b\ge6$,
+$a=1$. Otherwise there is exactly one outside point in $U$,
+since two such points would connect the graph, each missing at most
+one neighbour and missing different ones. Its incident rows alone
+charge at least $m-2$ deletions. All cross pairs must therefore
+use these rows and have distinct endpoints, giving $ab-a\le a$.
+Here $a+b\ge5$, so $a=0$. Thus $U$ and likewise $V$ are within
+one point of containment in $H$ or $K$. They cannot both choose
+the same old row since $2(k-2)-k>1$. Aligning them gives distance
+at most two and hence at most one by Theorem~\ref{Dist:gap}.
+This also handles two columns.
+
+For a mixed cover take row $i$ and column $p$, and let
+$U=A_i\setminus\{p\}$, $V=A^p\setminus\{i\}$, where a superscript
+denotes a column. Write $m,l$ for their sizes and $\gamma,\eta$
+for the two indicators of $(i,p)$ in $A,B$. Outside both axes
+\[
+ w=m+l+\gamma+\eta-k-2\le\min(m,l)-2+\eta .
+\]
+Transposing if needed, $U$ has at least three new points since
+$s\ge k-1$. Its graph from rows other than $i$ is connected. The
+new points induce a clique minus a matching and each retained point
+meets at least two new ones. Hence $w\ge m-1$ and necessarily
+$\eta=1$, $w=m-1$, $l=k-\gamma$. Each new point needs an outside
+deletion in its column, so $U$ contains an old point as well.
+
+The incidence graph is a tree. Two disjoint new points would be
+joined by different length-four paths through each of the $m-2\ge2$
+other points. Thus new points all meet pairwise and must lie on a
+single old row $L$ by uniqueness of tree paths. The same holds for
+every retained point, which meets two new points. There is only one
+retained point, where $L$ meets $B_i$, so $p\notin B_L$.
+All outside deletions occur on $L$ and hence only row $L$ can gain
+$p$ outside $i$. If $\gamma=0$, then $l=k$ and all $k-1$ old
+outside incidences at $p$ remain. Differences occur only on $i,L$,
+and swapping these rows leaves extra marks on at most one row.
+If $\gamma=1$, then $l=k-1$ and at most one old outside incidence
+at $p$ is erased. At least two new points meet $p$ in $B$ on
+distinct rows other than $i,L$. With no outside deletions there,
+both incidences at $p$ must be erased to avoid rectangles. This
+contradiction ends the proof.
+\end{proof}
+
+\begin{theorem}[Optimised distance]\label{Dist:optim}
+Suppose $k\ge12$ and $s_*>1$. Choose a minimising labelling and
+let $r$ be the matching number of $F$. Define
+\[
+ j=\begin{cases}
+ 4,&12\le k<64,\\
+ 1+\lfloor\max\{k/5,\,2k/3-5\sqrt{k}\}\rfloor,&k\ge64 .
+ \end{cases}
+\]
+Then $r\ge j$ and
+\[
+ s_*\ge j(k-1)-\binom j2-
+ \left\lfloor\frac{j(\sqrt{4j-3}-1)}{2}\right\rfloor-(k-2).
+\]
+In particular the bound for $12\le k<64$ is $3k-13$.
+\end{theorem}
+\begin{proof}
+Write $s=s_*$. Lemma~\ref{Dist:two} gives $s\ge2k-7$, and its
+proof excludes any cover by at most two vertices, since both
+two-vertex arguments used only $s\ge k-1$ and the given cover.
+Choose a minimum cover of $F$ by $a$ rows $X$ and $b$ columns $Y$,
+so $a+b=r$. Call the part of a chosen row outside $Y$, or a chosen
+column outside $X$, a strip. Let $m$ range over the numbers of
+marks of $A$ on these strips, with multiplicities. With $g,\eta$
+the respective numbers of marks of $A,B$ in $X\times Y$, the
+number of deletions outside both sets is
+\begin{equation}\label{Dist:outside}
+ w=\sum m+g+\eta-(r-1)k-2\ge0
+\end{equation}
+by subtraction, since $A\subseteq B$ there.
+
+For a chosen row $i$ set $U=A_i\setminus Y$, $m=|U|>0$,
+$t_h=|B_h\cap U|$, $\lambda=t_L=\max_h t_h$, $z=m-\lambda$.
+Let $w_U$ count deletions in $X^c\times U$. Counting by columns,
+with $v_p$ their deficits in $A$, gives
+\begin{align}
+ Q_i&=w_U+\sum_{h\in X}t_h
+   =\sum_{p\in U}(v_p+|A^p\cap X|)\le k+m+a-3,
+ \label{Dist:budget}\\
+ m(m-2)&\le\sum_h t_h(t_h-1)
+ \le\lambda\left(w_U+\sum_{h\in X}(t_h-1)_+\right)\le\lambda Q_i,
+ \qquad z(\lambda-1)\le Q_i. \label{Dist:strip}
+\end{align}
+Indeed each other chosen row of $A$ meets $U$ at most once.
+Every point in $U$ misses at most one other in $B$, and outside
+rows must lose at least $(t_h-1)_+$ marks in $U$. For the last
+bound count old pairs between $U\setminus B_L$ and $U\cap B_L$.
+A row other than $L$ has at most one point in $B_L$ and thus pays
+for each pair with one outside deletion or one of its incidences
+counted in $Q_i$. Also each of the $z$ points has at least
+$\lambda-1$ different connecting rows. Omitting chosen rows and
+including losses in $L$ if outside gives
+\begin{equation}\label{Dist:strip2}
+ \begin{cases}
+  (\lambda-a)z\le w,& L\in X,\\
+  \lambda-1+(\lambda-a-1)z\le w,&L\notin X .
+ \end{cases}
+\end{equation}
+All these counts transpose, with $a$ replaced by $b$.
+
+\emph{Three covering vertices.}
+Assume $r=3$ and order the lengths $m_1\ge m_2\ge m_3$.
+Then $g,\eta\le2$, $\sum m_i\ge2k-2$, $m_1\ge8$.
+For either of the first two strips, oriented as a row,
+\[
+ w\le
+ \begin{cases}
+ \min(m-2,2m-k-2),&a=3,\\
+ \min(m,2m-k+1),&a\le2.
+ \end{cases}
+\]
+For $a=3$ the other lengths are at most $k$ and $m$ in decreasing
+order. In a mixed cover the other lengths sum to at most $2k-g$
+because each central incidence uses a slot on another chosen axis.
+Each length is at most $k-g+1$, as $g=2$ uses all three axes.
+Substitute in \eqref{Dist:outside}.
+
+If $m\ge8$ and $\lambda\le4$, \eqref{Dist:strip} gives
+$m(m-2)\le4(w+3a)\le4(2m-k+7)\le8m-20$, impossible.
+If $L\notin X$, \eqref{Dist:strip2} gives
+$1+(\lambda-5)z\le0$ for $a=3$, or
+$(\lambda-a-2)z\le1$ for $a\le2$. The latter requires $z=0$
+since $z>0$ would imply $\lambda\le5,z\le1,m\le6$.
+Then $w\ge m-1$ and the other lengths sum to at least $2k-3$,
+so $m\ge k-3$. Swapping rows $i,L$ of $B$ gains at least
+$m-(1+b)-(k-m+1)\ge k-10>0$ agreements. Indeed the old agreement
+on $i$ uses at most one point of $U$ and at most $b$ others,
+and on $L$ at most one of $U$ and $k-m$ others. This contradicts
+minimality.
+
+Thus $L\in X$ and $z\le1$. To see the latter, if $a=3$ then
+$(\lambda-4)z\le\lambda-2$, so $z\ge2$ requires
+$(\lambda,z)=(5,3)$ or $(6,2)$ as $m\ge8$. Both have
+$w\le2m-k-2\le2$ against $(\lambda-3)z\le w$.
+For $a\le2$, $(\lambda-3)z\le\lambda$, so $z\ge2$ leaves only
+$(6,2)$ with $w\le2m-k+1\le5$ against $(\lambda-a)z\ge8$.
+
+If $m_2\ge8$ the first two strips can be aligned simultaneously by
+permuting within $X,Y$. A collision on the same old axis would
+give $k\ge m_1+m_2-3$. For $k\ge14$ this contradicts
+$m_1+m_2\ge(4k-4)/3$, and for $k=12$ the sum is at least $16$.
+For $k=13$ only $m_1=m_2=m_3=8$ remains, forcing $w=0$ and
+both $z=0$, hence $k\ge15$. After alignment,
+$s\le2+m_3+g\le k+4<2k-7$. If $m_2\le7$, then $w\le m_1-8$,
+so the first strip has $z=0$ by \eqref{Dist:strip2}.
+Aligning it gives $s\le16<2k-7$. Both are contradictions.
+
+\emph{Linear-size covers.}
+Now $k\ge64$ and $r\ge4$. Whenever $r\le2k/3$ and $m\ge2k/3$,
+\eqref{Dist:budget}--\eqref{Dist:strip} imply
+\[
+ Q_i\le 5k/3+m-3,\quad
+ \lambda\ge\frac{m(m-2)}{5k/3+m-3}>k/6,\quad z\le3.
+\]
+The fraction is increasing for $m\ge2k/3$ and substitution at the
+left endpoint gives the strict bound. If $4\le z\le m-k/6$,
+the concave expression $z(m-z-1)$ exceeds $5k/3+m-3$ at both
+ends. At four the difference is $3m-5k/3-17>0$, and at the
+other end the expression is at least $(k/2)(k/6-1)>8k/3$.
+
+Assume $4\le r\le k/5$. By \eqref{Dist:outside} and
+$g+\eta\le2ab\le r^2/2$, the longest strip has length at least
+$(1-1/r)k-r/2+2/r>7k/10$. For $r=4$ use $k\ge64$, and for
+$r\ge5$ use $r/2\le k/10$. For every strip of length $m\ge7k/10$
+we must have $L\in X$. Otherwise swapping $i,L$ gains at least
+\[
+ \lambda-(1+z+b)-(k-\lambda+1)=2m-k-b-2-3z\ge k/5-11>0
+\]
+agreements by the same intersection count as above.
+Two such strips of the same orientation cannot choose the same
+old axis since $2(7k/10-3)>k+1$. Align them all within the cover,
+extending their injections to permutations. There is at least one
+such strip. Lemma~\ref{Dist:matching} and minimality now yield
+\[
+ (r-1)k-r^2+2\le s\le 7(r-1)k/10+3+ab .
+\]
+But $3(r-1)k/10>5r^2/4+1$ by $k\ge64$ for $4\le r\le6$
+and $k\ge5r$ for $r\ge7$.
+
+Finally suppose $k/5<r\le2k/3-5\sqrt{k}$. For $m\ge2k/3+6$,
+$\lambda\ge2k/3+3$. If $L\ne i$ both old agreements are at most
+$k-\lambda+1$, by the intersections of the two old rows and of the
+two new rows respectively. A swap gains at least
+$3\lambda-2k-2>0$. Thus $L=i$ and such a strip has at most three
+extras. Every strip therefore has at most $2k/3+6$ extras.
+In the central block $g\le r+(r/2)^{3/2}$ by the subarray estimate,
+as $u\sqrt{r-u}$ increases up to $r/2$ for $u=\min(a,b)$.
+Lemma~\ref{Dist:matching} gives
+\[
+ rk-r^2/2-r\sqrt r-k+2\le s\le (2k/3+7)r+(r/2)^{3/2}.
+\]
+The lower minus the upper bound is at least
+\[
+ r\left[(5/2-\sqrt{2/3}-1/\sqrt{12})\sqrt k-7\right]-k+2>0 .
+\]
+Indeed $\sqrt k>75/7$ since the assumed interval is nonempty.
+Using $\sqrt{2/3}<5/6$ and $1/\sqrt{12}<3/10$ the bracket exceeds
+five, and $k<5r$. This proves $r\ge j$. Apply the second deletion
+bound to $j$ matched cells to finish.
+\end{proof}
+
+\begin{theorem}[Asymptotic separation]\label{Dist:asymptotic}
+In Theorem~\ref{Dist:optim} for $k\ge64$, or for inequivalent regular
+boards with $\epsilon\in\{0,1\}$ and $k\ge64$, minimise $s$ as above.
+Then
+\[
+ r>k^{3/2}/64,\qquad s_*\ge k^2-O(k^{3/2}),\qquad
+ r\ge\bigl(\sqrt{2/21}-o(1)\bigr)k^{3/2}.
+\]
+\end{theorem}
+\begin{proof}
+In the regular case Theorem~\ref{Dist:cover} gives $r\ge k-\epsilon$.
+In both cases \eqref{Dist:budget}--\eqref{Dist:strip} hold, since
+$\delta\le k-2$ and each point misses at most one other point.
+For $64\le k\le256$, the matching bounds already give the first
+claim. Up to $\sqrt k=64/5$ use $r>k/5$, and thereafter use
+$2/3-5/\sqrt k\ge2/3-25/64>1/4$.
+
+Suppose $k\ge256$ and $r\le k^{3/2}/64$. Call a strip long if
+$m\ge4k/5$. Then $Q_i\le2k+r\le9k^{3/2}/64$ gives
+\[
+ \lambda\ge4\sqrt k,\qquad z\le
+ \frac{9k^{3/2}/64}{4\sqrt k-1}\le k/20,\qquad
+ \lambda\ge3k/4
+\]
+by \eqref{Dist:strip}, using
+$(4/5)(4/5-2/256)>4\cdot9/64$.
+The gain $3\lambda-2k-2$ forces $L=i$. Thus the strip has
+$z\le (2k+a)/(3k/4-1)\le(3/2)(2+a/k)$ extras and dually for columns.
+
+On a short strip its axis deficit $u$ and central degree $d$ in
+$A$ satisfy $u+d>k/5$. At most $20$ axes have $u>k/10$ by total
+deficit. Summing $d(d-1)$ on both sides gives at most
+$a(a-1)+b(b-1)\le r^2$ by pair counting. Since
+$(k/10)(k/10-1)>k^2/105$, there are at most
+$20+105r^2/k^2$ short strips.
+
+For a central extra cell $(i,p)$ with two long axes, require both
+end marks of its old paths to be retained on their strips.
+There are at least $3k/4$ choices retained at each end among $k$,
+hence at least $k/2-1$ such paths. Their middle marks are deletions
+counted in $w_U$. At fixed $i$ these deletions are distinct even
+across different extra columns, since two of those columns already
+meet at $i$ in $A$ and cannot share another retained row there.
+Thus this row has at most $(2k+a)/(k/2-1)\le(5/2)(2+a/k)$
+such extras. Counting all marks on short axes and using the two long
+bounds gives
+\[
+ s_*\le20k+8r+109r^2/k<0.12k^2 ,
+\]
+since $20/256+8/(64\cdot16)+109/4096<0.12$.
+Yet $r>k/5$ and the first bound of Lemma~\ref{Dist:matching} on
+$\lceil k/5\rceil$ cells gives
+$s_*\ge4k^2/25-k+2>0.15k^2$. This proves the first assertion.
+The third deletion bound now gives
+\[
+ s_*+\delta\ge\frac{(k-1)^2}{1+k/r+2/\sqrt r}
+             \ge k^2-O(k^{3/2})
+\]
+using $k-1$ paths, also for $\epsilon=0$.
+
+To obtain the last assertion it suffices to consider subsequences
+with $r\le k^{3/2}/3$. Fix $2/3<\tau<1$ and redefine long by
+$m\ge\tau k$. Uniformly on long strips,
+\[
+ Q_i\le(1/3+o(1))k^{3/2},\quad
+ \lambda\ge(3\tau^2-o(1))\sqrt k,\quad
+ z\le(1/(9\tau^2)+o(1))k .
+\]
+Since $\tau-1/(9\tau^2)>5/12$, $\lambda=m-z$ is bounded below
+by a positive multiple of $k$. A second use of $z(\lambda-1)\le Q_i$
+gives $z=O(\sqrt k)$, so $\lambda\ge(\tau-o(1))k$ and $L=i$ by
+minimality. For a short strip set $h_0=(1-\tau)k$. Its degree and
+deficit satisfy
+$h_0(h_0-1)\le d(d-1)+(2h_0-1)u$, by factoring the difference
+when $d<h_0$ and using $u>h_0-d$.
+Consequently all short axes account for at most
+\[
+ k\frac{a^2+b^2+(2h_0-1)2(k-2)}{h_0(h_0-1)}
+\]
+extras. On long strips the preceding strip and central counts use
+denominators $(\tau-o(1))k$ and $(2\tau-1-o(1))k$ respectively.
+Their numerators, summed over the applicable axes, are bounded by
+$2kr+a^2+b^2$ and $\min(2ka+a^2,2kb+b^2)$, since the central
+count can use either side. As $r+k=o(k^2)$, we obtain
+\[
+ s_*\le
+ \left(\frac1{(1-\tau)^2}+\frac1\tau\right)\frac{a^2+b^2}{k}
+ +\frac{\min(a^2,b^2)}{(2\tau-1)k}+o(k^2).
+\]
+The second term is absorbed on replacing $a^2+b^2$ by $r^2$ in
+the first, since $\min(a^2,b^2)\le ab$ and $1/(2\tau-1)<3$.
+Divide by $k^2$, use the proved lower bound for $s_*$, and take
+the lower limit of $r^2/k^3$. Letting $\tau$ decrease to $2/3$
+gives the lower bound $1/(9+3/2)=2/21$.
+\end{proof}
+
+These comparisons are conditional on the reference boards. In
+particular they do not establish the existence of a regular board at
+an unknown order, or of a partial board outside every component
+in Corollary~\ref{Dist:component}.
+\endgroup
+

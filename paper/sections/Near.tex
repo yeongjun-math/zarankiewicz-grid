@@ -1,0 +1,587 @@
+\section{Two completion tests at two extra marks}\label{sec:Near}
+
+Assume $k\ge8$, admissibility, the degree bound $k$ on both sides and
+$e=P+2$, so $\delta=k-2$, unless a different range is specified.
+We give two tests. The first uses the number of addable cells.
+The second uses intersections with full columns, even if the incidences
+between pairs of deficient columns have been suppressed. To establish
+the second test we first solve a reconstruction problem in which
+whole columns are missing.
+
+\subsection{A test using two cells}
+
+\begin{theorem}\label{Near:addable}
+Let $Z$ be the set of empty cells whose separate insertion preserves
+admissibility, with no degree condition on the insertion. Then
+$|Z|\in\{0,1,k-2\}$. The board completes exactly in the last case,
+by filling $Z$, and the completion is unique. In the middle case the
+board is obtained by deleting one mark from a bounded noncompletable
+board at $P+3$. Every such deletion gives the middle case. Hence for
+$\max(R,S)\ge4$ even a single admissible insertion guarantees completion.
+\end{theorem}
+\begin{proof}
+Every empty cell of a regular board has at least $k-1$ edge-disjoint
+paths of length three. Deleting $k-2$ marks leaves at least one such
+path, so a completion forces $Z$ to be exactly its set of new marks.
+
+Take $z\in Z$. If a long object is created, Theorem~\ref{core:boundary}
+requires both a long row and a long column, with empty intersection.
+Their intersection would have to be $z$. Thus the new board is bounded.
+If it does not complete it is a plane modification with at most two
+deficient objects on either side. Every empty cell of that modification
+has at least two paths. Indeed a full point off a line of deficit $t$
+misses at most $1+(k-3)-t$ points by the local count, leaving at least
+two connections, and the transpose handles a full line. At an empty
+intersection of two deficient objects the construction in
+Theorem~\ref{core:boundary} gives at least three connections, through
+the common point of the split lines, the line joining the split points,
+and at least one of the redistributed lines.
+Any other member of $Z$ could have acquired at most one path upon
+inserting $z$. For two cells on different rows and columns there is just
+one rectangle using both, and for two on a common row or column the
+opposite pair of marks determines at most one rectangle by admissibility.
+This proves the trichotomy, including the assertion about deletions.
+\end{proof}
+
+\subsection{Reconstruction from full columns}
+
+For this subsection let the row labels be points. Take $n-s$ distinct
+columns of size $k$ on these points, any two intersecting at most once.
+We assume $k\ge7$ in the reconstruction arguments, with $n=k(k-1)+2$.
+A point is in at most $k$ columns since each column through it uses
+$k-1$ other points. Write $G$ for the disjointness graph on the columns,
+and $r_0$ for its number of isolated vertices. In any regular board
+both disjointness graphs are perfect matchings. Write $\pi$ for the
+involution on points and $\rho$ for that on columns. Then
+\[
+ x\in U\quad\Longleftrightarrow\quad\pi(x)\in \rho(U).
+\]
+Indeed the $k$ columns through $\pi(x)$ cannot all meet
+$U\setminus\{x\}$ at distinct points. The converse follows by involutivity.
+
+\begin{lemma}[Large sets in a reconstruction]\label{Near:large}
+Suppose $1\le s\le k-2$ and there is a regular extension with
+new columns $Y_1,\ldots,Y_s$. A set $T$ of $m\ge s+2$ points meeting
+each old column in at most one point lies in a new column.
+Consequently the set of new columns is unique.
+\end{lemma}
+\begin{proof}
+Every pair in $T$ except pairs of mates belongs to exactly one new
+column. Each $x\in T$ belongs to $f_x\ge1$ new columns. If $f_x=1$
+then its column contains all but at most one point of $T$. An outside
+point would have to be joined to at least $m-2$ of these on distinct
+other new columns, giving $s\ge m-1$.
+
+Suppose all $f_x\ge2$. Let $W$ be the incidence matrix of $T$ with
+the new columns and $M$ the adjacency matrix of the matching restricted
+to $T$. Then
+\[
+ WW^\top=J+\operatorname{diag}(f_x-1)-M,
+\]
+where $J$ is all ones. The last two terms together are positive definite
+unless two mates both have $f=2$, by the determinants of the matching
+blocks. Positive definiteness would imply $m\le s$. In the remaining
+case the other points must be intersections between the two columns
+on each of those mates, so $m\le6$. Also
+$m\le\sum_{x\in T}\binom{f_x}{2}\le\binom{s}{2}$ by admissibility.
+With $s\le m-2$ this leaves only $(m,s)=(6,4)$, where the six points
+are exactly the six distinct pairwise intersections of four columns.
+Each point has its mate in $T$ at the opposite intersection, because
+the two points on complementary index pairs share no column. The mate
+of each of the four columns must then contain three points of $T$.
+It cannot be old, and none of the four new columns is disjoint from
+its three companions. This is impossible. Taking $T$ to be any added
+column in another extension proves uniqueness.
+\end{proof}
+
+\begin{theorem}[Missing columns]\label{Near:gram}
+For $0\le s\le k-2$ a regular extension exists if and only if
+$\Delta(G)\le1$ and $r_0\le s$. Equivalently one may require
+$\Delta(G)\le1$ and $s+r_0\le2k-4$.
+Moreover, if every point is covered and $\Delta(G)\le1$, the numerical
+condition on $r_0$ may be omitted in each of the ranges
+\[
+ k\ge12,\ s\le 2k/3,\qquad
+ k\ge25,\ s\le 3k/4,\qquad
+ k=37,\ s\le29.
+\]
+\end{theorem}
+\begin{proof}
+Necessity follows by deleting $s$ columns from a perfect matching.
+Also $r_0\le s$ implies $s+r_0\le2k-4$. Assume the latter bound or
+one of the three covered ranges, and $\Delta(G)\le1$. We shall insert
+one column so that $s$ decreases, $s+r_0$ does not increase and the
+graph remains a matching with possible isolates. At $s=0$ the row
+degrees are all $k$ by their sum.
+
+\smallskip\noindent\emph{Identities.}
+Let $X_0$ be the $n$ by $c_0=n-s$ incidence matrix and $D_0$ the
+adjacency matrix of $G$. Put $q=k-1$ and define
+\[
+ f=k\mathbf1-X_0\mathbf1,\quad
+ h=X_0(\mathbf1-D_0\mathbf1),\quad H=qI+J-X_0X_0^\top .
+\]
+Thus $f_x$ is the deficit and $h_x$ counts isolated columns at $x$.
+The diagonal of $H$ is $f$ and the off-diagonal ones in row $x$ record
+the points $N(x)$ sharing no column with $x$.
+Using $X_0^\top X_0=qI+J-D_0$ and $X_0^\top\mathbf1=k\mathbf1$
+gives
+\begin{align*}
+ X_0^\top f&=(s-1)\mathbf1+D_0\mathbf1,&
+ HX_0&=f\mathbf1^\top+X_0D_0,\\
+ H\mathbf1&=\mathbf1+kf,&
+ |N(x)|&=1+q f_x,\\
+ Hf&=(q+s)f+h,&
+ H^2&=qH+ff^\top+J-X_0D_0X_0^\top,\\
+ \sum_x f_x&=ks,&
+ \sum_x f_x(f_x-1)&=s(s-2)+r_0 .
+\end{align*}
+For the third row multiply $H$ by the definitions of $f,H$ and use
+the first two rows. For the last entry expand $f^\top f$ using
+$X_0^\top f$ and $\mathbf1^\top D_0\mathbf1=c_0-r_0$.
+
+Write $F_j=\{x:f_x=j\}$. Each $x\in F_0$ misses a unique point
+$\sigma(x)$. The identities for $HX_0$ and $Hf$ give
+\[
+ (X_0)_{\sigma(x),*}=(X_0)_{x,*}D_0,\qquad
+ f_{\sigma(x)}=h_x .
+\]
+If a point were uncovered, it would be $\sigma(x)$ for all
+$|F_0|\ge n-ks\ge k+2$ such points. All columns on any two of them
+would be isolated, giving $r_0\ge2k-1$, contrary to the numerical
+bound in the case where coverage is not assumed. Coverage now yields
+$f_x\le s$ from $X_0^\top f$. Two points with the same $\sigma$ would
+share at least $k-s\ge2$ columns by the displayed identity. Hence
+$\sigma$ is injective.
+
+\smallskip\noindent\emph{First insertion.}
+If some $x\in F_0$ has $h_x=1$, set $y=\sigma(x)$. The $y$-row of
+$H$ indicates $\{y\}\cup N(y)$ of size $k+1$. By $HX_0$ this set
+meets the paired columns through $x$ twice and all other columns once.
+Removing $x$ gives a new column disjoint only from the isolated column
+through $x$. Its points have positive deficit by injectivity of
+$\sigma$. We henceforth assume this insertion is unavailable. Then
+$N(y)\cap F_0=\varnothing$ for every $y\in F_1$, and $s\ge2$ since
+$s=1$ implies $f\le1$, $r_0=1$ and the isolated column has deficit
+sum zero.
+
+\smallskip\noindent\emph{Finding a suitable point.}
+We need $y\in F_1$ with at least two other points of $F_1$ in $N(y)$
+and $h_y<k-1$. In the case $s+r_0\le2k-4$, the latter follows automatically
+for such $y$ if the graph on $N(y)$ described below has a nonzero edge.
+In fact if $h_y=k-1$ and $x\in N(y)\cap F_1$, the identical rows of
+$H$ at $x,y$ obtained below force $h_x=k-1$ as well, giving
+$r_0\ge2k-2$.
+
+Set $a=k-s$ and $b=|F_1|$. Since $j(j-1)\ge j$ for $j\ge2$,
+\[
+ b\ge s(a+2)-r_0.
+\]
+Under $s+r_0\le2k-4$ this is at least $3s+(a-2)(s-2)\ge3s$.
+Suppose each point of $F_1$ misses at most one other point of $F_1$.
+For its indicator vector $v$, write $t=v^\top Hv-b\in[0,b]$.
+The vector $Hv$ vanishes on $F_0$, has $b-t$ ones and $t$ twos
+on $F_1$, and total sum $(k+1)b$. Its remaining sum is $kb-t\ge qb$
+on at most $(ks-b)/2$ positions, so $ks>b$ and
+\[
+ \|Hv\|^2\ge b+3t+\frac{2q^2b^2}{ks-b}.
+\]
+On the column side $u=X_0^\top v$ has sum $qb$ and squared norm
+$(q-1)b+b^2-t$. Group its entries by edges and isolated vertices
+of $G$. The resulting $(c_0+r_0)/2$ sums have sum of squares
+$u^\top(I+D_0)u\ge 2q^2b^2/(c_0+r_0)$. The identity for $H^2$ gives
+\begin{align*}
+ \|Hv\|^2 &=q(b+t)+2b^2-u^\top D_0u\\
+ &\le(2q-1)b+(q-1)t+3b^2-\frac{2q^2b^2}{c_0+r_0}.
+\end{align*}
+Since $q\ge6$, comparison implies
+\[
+ 3\ge \frac{2q^2}{ks-b}-\frac{3q-6}{b}+\frac{2q^2}{c_0+r_0}
+ \ge \frac{k+5}{k-2}+2-\frac6{k+2}>3.
+\]
+The second inequality uses $b\ge3s$, $q^2=(k-3)(k+1)+4$,
+$s\le k-2$ and $c_0+r_0\le q(k+2)$.
+
+In the covered ranges we can instead find $y\in F_1$ with
+$h_y\le a-1$. Indeed each isolated column contains at least $a+1$
+points of $F_0$, all having $h_x\ge2$ since the first insertion
+was unavailable. Injectivity of $\sigma$ gives
+\[
+ r_0(a+1)\le\sum_{x\in F_0}h_x(h_x-1)\le s(s-2)+r_0.
+\]
+Also $\sum h_x(h_x-1)=r_0(r_0-1)$, by intersections of distinct
+isolated columns. If $s\le2a$ and $a\ge4$, then $r_0<2s$, $b>sa$
+and $ba(a-1)>4s^2$ since $a(a-1)>8$. If $s\le3a$ and $a\ge7$,
+then $r_0<3s$, $b>s(a-1)$ and $ba(a-1)>9s^2$ since $(a-1)^2>27$.
+For $(k,s)=(37,28),(37,29)$ the bound $r_0a\le s(s-2)$ gives respectively
+$r_0\le80,97$ and $b\ge228,193$, again $ba(a-1)>r_0(r_0-1)$.
+Thus $h_y\le a-1$ somewhere on $F_1$. From $Hf$,
+$\sum_{z\in N(y)}(f_z-1)=s-2+h_y$, so $N(y)$ contains at least
+$a+2-h_y\ge3$ points of $F_1$.
+
+\smallskip\noindent\emph{A leaf and the second insertion.}
+On $A=N(y)$, of size $k$, join points sharing a column. By $HX_0$
+the edges correspond exactly to mates of columns through $y$,
+each meeting $A$ twice. Every other column contains at most one point
+of $A$. Hence the edge set $E$ has $k-1-h_y$ elements. An isolated
+$x\in F_1\cap A$ would have the same $H$-row as $y$. By $HX_0$ the
+paired columns at $x$ and $y$ would coincide, hence be absent. This
+is impossible by the preceding bounds. Thus some $x\in F_1\cap A$
+has degree $1\le l\le k/2$, since the sum of two degrees is at most
+$|E|+1$.
+
+Suppose there is no leaf in $F_1\cap A$. Let $Z$ be the neighbors of
+$x$ in $A$, $B=A\setminus Z$, and let $e(U)$ count edges inside $U$.
+For $z\in Z$ we have $(H^2)_{xz}\le1+f_z$. A lower bound counts $y$
+and the $k-l-\deg z+|Z\cap \Gamma(z)|$ common nonneighbors in $A$.
+Thus $\deg z+f_z\ge k-l+|Z\cap\Gamma(z)|$. Summing over $Z$ and using
+$\sum_{z\in Z}\deg z=|E|+e(Z)-e(B)$ and
+$\sum_{z\in A}(f_z-1)=s-2+h_y$ gives
+\[
+ l(k-l-1)+e(Z)+e(B)+\sum_{z\in B}(f_z-1)\le k+s-3\le 2k-5.
+\]
+For $k\ge8$ and $3\le l\le k/2$ the concave quadratic already exceeds
+$2k-5$ at both endpoints. For $k=7,l=3$ the four vertices in $B$
+all belong to $F_1$ and have no internal edge, so their degree sum is
+at least eight but at most six. For $l=2$, $e(B)\le1$ and at least
+$k-3$ points of $B$ belong to $F_1$, giving
+$2(k-3)\le\sum_{z\in B}\deg z\le|E|+1\le k$, again impossible.
+
+Choose a leaf $x\in F_1\cap A$ with neighbor $z$. The $x$- and
+$y$-rows of $H$ are indicators of sets of size $k+1$ differing by
+one exchange. For some $w\notin A\cup\{y\}$ we have
+\[
+ H(e_y-e_x)=e_z-e_w,\qquad
+ X_0^\top(e_z-e_w)=D_0 X_0^\top(e_y-e_x).
+\]
+Every mate of a column through $y$ thus contains $z$ and misses $w$.
+Any other column containing $z$ must contain $w$, so at most one
+does. The new column $(\{y\}\cup A)\setminus\{z\}$ meets each old
+column at most once and avoids at most one. If it avoids a paired
+column $U$, each of the at least $a$ points $x'\in U\cap F_0$
+must miss a point of the new column, since the other $k-1$ columns
+through $x'$ cannot cover it. These distinct points $\sigma(x')$
+also lie in the mate of $U$, contradicting the intersection bound.
+Thus only an isolated column can be avoided. Inserting the new column
+decreases $s$ by one and changes $r_0$ by one in either direction.
+Induction proves the theorem, with uniqueness from Lemma~\ref{Near:large}.
+\end{proof}
+
+\begin{corollary}[An inertia test]\label{Near:inertia}
+Assume $0\le s\le k-2$. With $H$ as in the proof of Theorem~\ref{Near:gram}, a regular
+extension is equivalent to
+\[
+          n_{>1}(H)\le s,\qquad \operatorname{rank}(H^2-I)\le2s ,
+\]
+where the eigenvalue count includes multiplicities. In that case
+$H+I$ is automatically positive semidefinite.
+\end{corollary}
+\begin{proof}
+For $\lambda=q-1$ or $q+1$ consider the symmetric block matrix with
+diagonal blocks $\lambda I+J$ and $I_{c_0}$ and upper off-diagonal
+block $X_0$. Eliminating the identity block by congruence leaves
+$H+(\lambda-q)I$. Eliminating the positive definite first block instead
+leaves, after multiplication by $\lambda$,
+\[
+ \lambda I-X_0^\top X_0+\frac{k^2}{n+\lambda}J.
+\]
+This uses $(\lambda I+J)^{-1}=\lambda^{-1}(I-J/(n+\lambda))$.
+For $\lambda=q-1$ the last expression is $D_0-I$, so
+$n_{>1}(H)=s+n_{>1}(D_0)$ and the multiplicities at one coincide.
+A graph containing a vertex of degree two or more induces a
+three-vertex path or triangle on that vertex and two neighbors.
+The largest eigenvalue then exceeds one by restricting the Rayleigh
+quotient to these vertices. Thus the first test is equivalent to
+$\Delta(G)\le1$.
+
+For a matching with $m_0=(c_0-r_0)/2$ edges and $r_0$ isolates,
+the multiplicity at one is $m_0$. At $\lambda=q+1$ the reduced block
+is $I+D_0-2J/(k^2+2)$. Its kernel contains the $m_0$ antisymmetric
+pair directions. On the complement $I+D_0$ has eigenvalues two on
+pairs and one on isolates. Scaling by its inverse square root gives
+the identity minus a rank-one matrix of eigenvalue
+$2(m_0+r_0)/(k^2+2)$. Hence $H+I$ is positive semidefinite exactly
+when $r_0\le s+k$, and its nullity is $m_0+\mathbf1_{r_0=s+k}$.
+It follows that
+$\operatorname{rank}(H^2-I)=s+r_0-\mathbf1_{r_0=s+k}$.
+The rank test therefore gives exactly $r_0\le s$.
+\end{proof}
+
+\begin{corollary}[Withholding columns]\label{Near:hold}
+One may temporarily withhold $b$ of the given columns if
+$s+b\le k-2$ and the retained system satisfies either sufficient
+condition of Theorem~\ref{Near:gram}, with $s+b$ in place of $s$.
+In particular let $b$ count vertices of $G$ of degree at least two
+and $u$ count all vertices in components of size at least three.
+If the system fails to extend, then
+\[
+ s+b\ge k-1\qquad\text{or}\qquad s+r_0+u\ge2k-2.
+\]
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{Near:large} every withheld column equals one of the new
+ones, and these equalities are distinct. Withholding the $b$ indicated
+vertices leaves a matching and $r_0+u-b$ isolates. Apply the numerical
+condition of Theorem~\ref{Near:gram} and note that $s+r_0+u$ is even,
+being $n$ minus twice the number of two-vertex components.
+\end{proof}
+
+\begin{corollary}[Retaining marks above the next threshold]\label{Near:dense}
+For $k\ge7$, let an admissible board with $\delta\le k-3$
+have $s\le k-2$ columns of degree different from $k$.
+A regular extension of its full columns suffices for unique completion
+of the entire board. The full-column disjointness test of
+Theorem~\ref{Near:gram} therefore applies.
+\end{corollary}
+\begin{proof}
+The case $s=0$ follows by summing degrees. Otherwise any column longer
+than $k$ would contradict Lemma~\ref{Near:large}. Every nonfull column
+now has size at least $k-\delta+s-1\ge s+2$, so it lies on a unique
+new column. Distinct short columns have lengths summing to at least
+$2k-\delta\ge k+3$, so they require distinct hosts. This assigns the
+new columns uniquely.
+\end{proof}
+
+\subsection{Restoring the marked cells of the short columns}
+
+Return to $k\ge8$. Write $s=S$ and call deficient columns short.
+Retain the full columns, keeping $G,r_0,f$ as above. For a short
+column $U$ let $m=|U|$, let $L_U$ count full columns avoiding $U$,
+and let $b_U$ count edges of $G$ with both endpoints meeting $U$.
+Write $H_U=\sum_{x\in U}(f_x-1)$. Then
+\[
+ L_U=n-s-\sum_{x\in U}(k-f_x)=2-s+(k-1)(k-m)+H_U.
+\]
+At $P+2$ one has $m\ge s+1$ and $|U|+|U'|\ge k+2$ for distinct
+short columns, by allocating at least one unit of deficit to every
+other short column. Consequently a short column contained in some
+new column has a unique such host, and no host serves two short columns.
+
+\begin{theorem}[Intersection test]\label{Near:test}
+At $P+2$ completion is equivalent to the conjunction of the three
+conditions below.
+\begin{enumerate}
+\item $\Delta(G)\le1$ and $r_0\le s$.
+\item $L_U\le1+(k-1)(k-|U|)$ for every short column $U$.
+\item $b_U\le3$ for every short column $U$ of size three.
+\end{enumerate}
+If $s\ge3$ only the first two tests are needed.
+\end{theorem}
+\begin{proof}
+A completion gives the first condition by Theorem~\ref{Near:gram}.
+If $U\subseteq Y_j$, then $H_U=\sum_{\ell\ne j}|U\cap Y_\ell|\le s-1$,
+which is equivalent to the second. A pair of disjoint full columns
+meeting $U$ does so in distinct points $x,y$. The first column must
+also contain $\pi(y)$, which differs from $x$ since $x,y\in Y_j$.
+Hence each unordered pair in $U$ accounts for at most one such edge.
+
+Conversely extend the full columns by Theorem~\ref{Near:gram}.
+For $s=1$ every point in the short column has $f_x\ge1$ by the
+degree bound and therefore lies on the unique new column. If $s\ge2$,
+then $H_U\le s-1\le m-2$ yields two points $x,y\in U$ with
+$f_x=f_y=1$. If they are not mates, they share a new column.
+A point of $U$ outside that column would have to be mate to both.
+If they are mates, every other point in $U$ must lie on both of
+their distinct new columns. Thus $m=3,s=2$, and those new columns
+meet. The $k$ matched pairs of columns through $x,y$ therefore
+include $k-2$ pairs of old columns, contradicting the third condition.
+The unique host assignment now completes the board.
+\end{proof}
+
+We next describe the obstruction left after successful reconstruction
+of all full columns. A \emph{replacement} in this section starts
+with a regular board, adds a cell with $k-1$ paths, and removes
+one mark from each path, with $\ell\ge1$ deletions at the row end,
+$r\ge1$ at the column end and $c$ in the middle. We use the path
+description of Theorem~\ref{Dist:switch}. A regular board
+\emph{preserves} a collection of full columns or rows if the sets
+of marks on those labelled objects are unchanged.
+
+\begin{proposition}[Preservation of full objects]\label{Near:edit}
+A replacement admits a regular board preserving all full rows if
+and only if $\ell\ge2$. It admits one preserving all full columns
+if and only if $r\ge2$. In each positive case the starting board
+works. The numbers of deficient objects are
+\[
+ R=c+r+\mathbf1_{\ell\ge2},\qquad
+ S=c+\ell+\mathbf1_{r\ge2}.
+\]
+\end{proposition}
+\begin{proof}
+Write $(i,p)$ for the added mark and $i-x-h_x-p$ for the paths.
+Only row $i$ and column $p$ receive a new mark. They now have
+deficits $\ell-1$ and $r-1$ respectively. All other affected objects
+lose just one mark, proving the counts and sufficiency.
+If $\ell=1$ let $(i,x)$ be the sole deletion in row $i$.
+The $k-2$ rows formerly containing $x$ other than $i,h_x$ are
+unchanged. None contains $p$ or any other original point of $i$,
+by admissibility. All of them are full and now avoid the full
+row $i$. A regular board would give $i$ only one disjoint row.
+Transposition proves the assertion for columns.
+\end{proof}
+
+\begin{theorem}[The obstruction after reconstruction]\label{Near:obstruction}
+At $P+2$, if the full columns extend, the original board either
+completes uniquely or is a replacement with $r\ge2$. Conversely both
+types admit an extension of their full columns. In the latter case
+the starting regular board and every edit are determined by the
+labelled input. One has $r_0=s$ and exactly one short column $U$
+fails containment. It satisfies
+\[
+ |U|=s+1,\qquad H_U=2s-3 .
+\]
+\end{theorem}
+\begin{proof}
+Let $Y_1,\ldots,Y_s$ be the new columns in the unique reconstruction.
+If some short column $U$ has no host, Lemma~\ref{Near:large} forces
+$m=s+1$. Here $s\ge2$ and all other short columns have size $k-1$.
+We claim some new column $L$ contains exactly $s$ points of $U$.
+For $s=k-2$ we have $m=k-1\ge7$. The rank argument of
+Lemma~\ref{Near:large} then forces some $x\in U$ with $f_x=1$,
+so its host contains all but one point. For $s<k-2$ all remaining
+short columns already have distinct hosts by Lemma~\ref{Near:large}.
+Each such host meets $U$ at most twice. If the one unassigned column
+meets $U$ at most $s-1$ times, at most
+$\binom{s-1}{2}+s-1=\binom{s}{2}$ pairs are covered, fewer than
+$\binom{s+1}{2}-\lfloor(s+1)/2\rfloor$, a contradiction.
+
+For $s<k-2$ take $L$ to be the unassigned column.
+Let $z$ be the single outside point of $U$. It must be joined to
+at least $s-1$ of the $s$ points in $L\cap U$, by different new columns.
+Thus all other new columns contain $z$ and meet $L$, with exactly
+$\pi(z)$ left unjoined. In particular the new columns meet pairwise,
+so their mates account for $s$ isolates. We have $f_z=s-1$,
+$f_{\pi(z)}=1$ and $f_x=2$ on the remaining $s-1$ points, giving
+the stated $H_U$.
+
+If $s=k-2$, a second such short column with the same $L$ would
+share at least $2s-k>1$ points with $U$. With a different $L'$ its
+outside point $z'$ would share $s-2\ge2$ new columns with $z$,
+forcing $z=z'$, although $z'\in L$ and $z\notin L$.
+No contained short column can use $L$ in this case since it would
+share at least $s-1$ points with $U$.
+Consequently in both cases the columns can be labelled so that
+the original board has just one mark outside the regular board.
+Its $k-1$ deletions must break all paths of this mark, yielding the
+replacement of Theorem~\ref{Dist:switch}. That result gives saturation
+and uniqueness of the edit. Proposition~\ref{Near:edit} gives $r\ge2$
+and the converse.
+\end{proof}
+
+\begin{corollary}[Consequences and labelled counts]\label{Near:counts}
+Each of the following conditions suffices for unique completion at $P+2$.
+\begin{enumerate}
+\item the full columns extend and $r_0<s$,
+\item the full objects on one side extend and $R+S<k$,
+\item the full objects on each side separately extend and $R+S\le k$.
+\end{enumerate}
+If there are $\mathcal N_k$ regular boards on fixed row and column
+labels, then $\mathcal N_k\binom{nk}{k-2}$ boards complete. Among
+noncompleting boards, the counts admitting preservation of the
+specified full objects are $\mathcal N_k nk$ times the following factors.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Full objects preserved & Factor\\
+\midrule
+Columns, possibly rows too & $3^{k-1}-2^k-(k-1)2^{k-2}+k$\\
+Columns only & $(k-1)(2^{k-2}-(k-1))$\\
+Both sides & $3^{k-1}-(k+1)2^{k-1}+k^2-k+1$\\
+At least one side & $3^{k-1}-2^k+1-(k-1)(k-2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+\begin{proof}
+Theorem~\ref{Near:obstruction} and Proposition~\ref{Near:edit}
+give the sufficiency statements since a replacement with $r\ge2$
+has $R+S=k+c$ if $\ell=1$ and $R+S=k+1+c$ otherwise.
+Deleting any $k-2$ regular marks gives a distinct completable board
+by Theorem~\ref{Near:addable}. A replacement has $nk$ choices of new
+cell, the $k$ in each row lying on its disjoint row. For preservation
+of columns count words of length $k-1$ on the three deletion positions
+with $r\ge2,\ell\ge1$. Exclude words with $r=0,1$ or $\ell=0$ and
+restore $1+(k-1)$ words excluded twice. For columns only, choose
+the sole left deletion, then at least two right deletions.
+Subtraction and addition give the last two rows. Uniqueness of the
+edits prevents multiplicities. The counts do not require existence
+of a regular board.
+\end{proof}
+
+\subsection{Variants at lower densities}
+
+Keep the degree bound, $1\le s\le k-2$, and assume that the full
+columns extend. Now $e$ is variable. In the absence of size bounds,
+one can test for a perfect matching of short columns to containing
+new columns. We record two ways of reducing the information required.
+
+\begin{proposition}[Containment costs and a sharp limitation]\label{Near:cost}
+A short column of length $m\ge4$ without a host has $H_U\ge2m-5$.
+Thus if each $m\ge4$ and $2m\ge s+5$, and each pair of lengths
+sums to at least $k+2$, completion is equivalent to $H_U\le s-1$
+for all short columns. This equivalence holds in particular at
+$e=P+g$ if $s+2g\ge7$ and $s+g\ge4$.
+At $P+1$ the bound $s\ge5$ so obtained cannot be relaxed to $s=4$
+when a regular board exists.
+\end{proposition}
+\begin{proof}
+Put $l=\max_j |Y_j\cap U|$. If $l=m-1$ the outside point is joined
+to at least $m-2$ inside points on distinct new columns, contributing
+at least $m-3$ to $H_U$, while those points contribute at least
+$m-2$. Otherwise all $f_x\ge2$ on $U$. If $l\ge4$ each outside point
+lies in at least $l-1$ new columns, giving
+\[
+ H_U\ge m+(m-l)(l-3)=2m-4+(l-4)(m-l-1).
+\]
+For $l\le3$ each $f_x\ge\lceil(m-2)/2\rceil$, sufficient when
+$m\ge7$. The bound $H_U\ge m$ suffices at $m=4,5$. At $m=6$ equality
+$H_U=6$ would force every point to lie on two triples covering four
+others. These four triples would have six distinct pairwise intersections
+and their mates would be impossible as in Lemma~\ref{Near:large}.
+
+The stated size bounds now force containment and distinct hosts
+whenever all $H_U\le s-1$. Necessity follows by intersections in
+a completion. For $P+g$ use $m\ge s+g-1$ and pair sum at least
+$k+s+g-2$ by counting deficits. If $s+g=4$ the hypotheses imply
+$s=1$, in which case all marked points of the unique short column
+lie on the unique new column.
+
+For the limitation start from a regular board and choose distinct
+$x,u,v$ on $Y_0$, putting $z=\pi(x)$. Let $Y_1,Y_2$ join $z$ to
+$u,v$ respectively and choose $Y_3$ missing $\{x,u,v,z\}$, possible
+since $n>4k$. Replace $Y_0$ by those four points, remove $z$ from
+$Y_1,Y_2$ and remove one point from $Y_3$. Every new pair in the
+replacement column was absent or has just been separated. The degrees
+are bounded and the deficit is $k-4+3=k-1$. The replacement has
+$H_U=3$ and the other short columns have hosts, yet no extension
+can contain $x,z$ together by uniqueness of the reconstruction.
+\end{proof}
+
+\begin{proposition}[A point test for small columns]\label{Near:point}
+For any set $T$ let $w(T)$ count points $x$ with $f_x=1$ sharing
+no full column with any point of $T\setminus\{x\}$.
+Then $T$ has a host if and only if $w(T)\ge3$. For $|T|\ge4$ the
+threshold may be reduced to two. If all short columns have length at
+least two, completion is equivalent to $w(U)\ge3$ for each and
+$w(U\cup U')\le2$ for distinct ones.
+\end{proposition}
+\begin{proof}
+Such an $x$ is counted precisely if $T\subseteq Y(x)\cup\{\pi(x)\}$,
+where $Y(x)$ is its sole new column. Each new column has at least
+$k-s+1\ge3$ points on no other new column. Conversely if $T$ has
+no host, each counted $x$ has $\pi(x)\in T$ and their $Y(x)$ are
+distinct. Two enlarged sets intersect in at most three points.
+If $x,y,z$ were counted, choose $x,y$ not mates. The column $Y(x)$
+contains $x,\pi(y),\pi(z)$ and $Y(y)$ contains $y,\pi(x),\pi(z)$.
+Thus $\rho(Y(x))$ and $Y(y)$ share the distinct points $y,\pi(x)$,
+so are equal. But $Y(x),Y(y)$ meet at $\pi(z)$. This contradiction
+proves the test. For sets of size at least two the host is unique
+when it exists, and two sets share it exactly when their union has one.
+\end{proof}
+
+\paragraph{Computational cross-check.}
+The four counts of Corollary~\ref{Near:counts} can be checked for
+$8\le k\le94$ by summing the multinomial coefficients for all triples
+$(\ell,c,r)$ with $\ell,r\ge1$ and $\ell+c+r=k-1$. The program
+\path{code/Near/run.py} also enumerates every deletion word at $k=8$.
+The arguments above are independent of these checks.

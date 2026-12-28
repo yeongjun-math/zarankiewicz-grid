@@ -1,0 +1,1431 @@
+\section{Reconstructing a plane from noncollinear triples}\label{sec:Hyper}
+\begingroup
+\newcommand{\Hyset}{\mathcal D}
+\newcommand{\Hyedge}{\mathcal E}
+
+Here $q\ge2$, $Q=q+1$, $N=q^2+q+1$ and $0\le b<q$ are integers.
+Consider a nonempty $3$-uniform hypergraph $H$ on $v=N-b$ points.
+The link $G_x$ on the other points has edge $yz$ when $xyz\in H$.
+Let $d(xy)$ count edges of $H$ containing the pair, and let $\delta_2^+$
+be the least positive value of $d$. Our hypotheses are
+\[
+  K_{Q+1}\not\subseteq G_x\quad\text{for every }x,
+  \qquad \delta_2^+\ge q^2-b.                                      \tag{H}
+\]
+An embedding takes the points injectively into a projective plane of order $q$
+and sends edges to noncollinear triples. Uniqueness is up to an isomorphism
+fixing all observed points. The unobserved points and the lines have no
+prescribed names.
+
+At $b=0$ the finite equality classification of
+Teschke \cite[Theorem C and Corollary 1]{HypTeschke} applies, with
+$t=Q$ in that work. For $b>0$ the normalized threshold
+$(q^2-b)/(N-b)$ falls strictly below $q^2/N$.
+We first show how local partitions determine a plane. We then prove that
+(H) forces those partitions for $2b\le q$ and also at $(q,b)=(12,7)$.
+A counterexample on eleven points explains the need to distinguish the
+criterion from automatic existence.
+
+\subsection{Local partitions and a direct test}
+
+\begin{lemma}[Positive pairs and the codegree bound]\label{Hyper:pairs}
+Under the clique restriction alone, $\delta_2^+\le q^2-b$.
+Under (H) every pair has positive codegree. In particular,
+\[
+ C_{xy}=\{x,y\}\cup\{z\notin\{x,y\}:xyz\notin H\},
+ \qquad |C_{xy}|=v-d(xy)\le Q .
+\]
+\end{lemma}
+\begin{proof}
+At a point on an edge, remove the isolated vertices of its link, leaving
+$m$ vertices. The non-neighbour sets, each including its own vertex, of a
+maximum clique cover these vertices. Thus $m\le Q(m-\delta_2^+)$.
+Taking $m\le v-1$ gives the bound after rounding down. Under (H) we have
+$m\ge v-1-b/q>v-2$, so this point has positive codegree with every
+other point. Now every point is on an edge and the argument applies everywhere.
+\end{proof}
+
+Call a $Q$-set $F$ a \emph{candidate} if it has a \emph{centre}, a point
+$x$ isolated in $H[F]$. Equivalently, $C_{xy}=F$ for every
+$y\in F\setminus\{x\}$. The points of $F$ that are not centres are its
+\emph{leaves}. A candidate with no leaves is a \emph{full line}.
+A candidate with leaves is \emph{inconsistent}. Write $g_x$ for the number of full
+lines on $x$, $a_x$ for the number of inconsistent candidates centred at $x$,
+and $f_x=g_x+a_x$. A full line outside $x$ forms a $Q$-clique in $G_x$.
+A candidate centred at $x$ gives a $q$-vertex independent set in $G_x$,
+complete to the rest since every closed non-neighbour set has size at most $q$.
+Equivalently such a set is a $K_q$ component in the complement. Thus a full
+line meets any other candidate exactly once whenever a $Q$-clique in the
+link at a centre must use that component. Indeed the remaining graph
+then has clique number at most $Q-1$ since the component is complete
+to it in the link. If the full line contains the centre, two distinct
+components are disjoint. In particular two full lines meet exactly once.
+
+\begin{proposition}[Many centres]\label{Hyper:brooks}
+If $q\ge4$, then $f_x\ge Q-b$. If $q\ge8$, $b>0$ and equality holds,
+the complement of $G_x$ after removal of all $K_q$ components contains
+a $K_{q-1}$.
+\end{proposition}
+\begin{proof}
+The remaining graph $R$ has $q(Q-f_x)-b$ vertices, maximum degree and
+clique number at most $q-1$, and independence number at most $Q-f_x$.
+Brooks' theorem in the form $\chi\le\max\{3,\omega,\Delta\}$
+\cite[p.~1]{HypRabern} gives the first assertion.
+
+At equality put $r=q-1$. Then $|R|=rb$ and a largest independent set $S$
+has size $b$. Suppose $K_r$ is absent. Points whose closed neighbourhood
+meets $S$ in just $s$ form a clique $P_s$, since otherwise $s$ could
+be replaced by two points. The $P_s$ cover at most $(r-1)b$ vertices.
+The closed neighbourhoods of $S$ cover $R$ with at most $(r+1)b$
+incidences. Thus $|P_s|=r-1$ for all $s$ and the remaining $b$ vertices
+are covered twice each. One such vertex $z$ has neighbours $s,t$ in
+$S$. It has a non-neighbour in each of $P_s,P_t$ to avoid a $K_r$.
+These two sets of non-neighbours are completely joined, since otherwise
+$s,t$ could be replaced by $z$ and a nonadjacent pair. Each set has
+size at most two, by the degree bound on vertices of the other clique.
+Now $\deg(z)\ge 2(r-3)>r$, a contradiction.
+\end{proof}
+
+Assume temporarily that every link is $Q$-partite. Choose any partition
+into $Q$ independent parts at each point. For each part $P$ the deficit
+$d_P=q-|P|$ is nonnegative and the deficits sum to $b$ in a link.
+Thus all parts are nonempty. A member of $P$ has at most $d_P$
+non-neighbours outside $P$. Write $L_x(y)$ for $x$ together with the
+part at $x$ containing $y$. Every independent $q$-set in a link is
+a whole part, since it is complete to the outside and splitting it
+would cost total deficit at least $q$. Hence $f_y\ge Q-b$.
+A full line meets every distinct $L_x(y)$ exactly once by the clique
+property and the partition at $x$.
+
+\begin{lemma}[Consistency of full parts]\label{Hyper:weight}
+If all links are $Q$-partite under (H), every candidate is a full line.
+\end{lemma}
+\begin{proof}
+Put $k'=q-b\ge1$. In an inconsistent $F$ call a point positive if
+$g_y>0$ and zero otherwise. Let $r,c$ count the zero and positive
+centres and $t,p$ the zero and positive leaves. Set $s=r+c$,
+$R=p+c$, so $Q=s+t+p$.
+
+At a leaf $y$ the part $P_y$ containing a fixed centre is contained
+in $F\setminus\{y\}$. Put $u=d_{P_y}$. Since $y$ is a leaf, $u\ge1$
+and there is some $z\in F\setminus(P_y\cup\{y\})$. Such a $z$ sees
+at least $q-u-(b-u)=k'$ points of $P_y$ in $G_y$. Consequently all
+centres lie in $P_y$. The part of $z$ has deficit $d\ge s$ because
+$z$ misses all centres. Moreover $g_z=0$, since any full line on $z$
+must meet $F$ only at $z$ and must meet $P_y$. Thus all positive
+points except possibly $y$ lie in $P_y$. No edge inside $F$ can have
+two positive points, by taking the link at its third point. In particular
+$t\ge2$. At most $2+b-u-d$ parts have positive deficit, giving
+$f_y\ge k'-1+u+d\ge k'+s$. If $y$ is positive, $z$ also misses
+all $p-1$ other positive leaves in this link. Then $d\ge s+p-1=q-t$
+and $f_y\ge Q-t$.
+
+A point $y$ occurs as a leaf at most $Q-f_y$ times. Indeed, centres
+chosen from distinct such candidates are distinct and pairwise adjacent
+in $G_y$. If two centres were nonadjacent, each would lie in the
+other's candidate, and both candidates would be the same $C$-set
+of the two centres. Only deficient parts can contain a chosen centre.
+Also, any other candidate centred at a point of $F$ meets $F$ only
+there. For a centre this follows from the partition. For a leaf
+all points of $F$ in its link lie in deficient parts by the preceding
+bounds.
+
+Choose an inconsistent $F_0$ minimizing $R$ and put
+$h=R(F_0)$, $\alpha=(Q-h)/Q>0$. Give zero points weight $w_y=1$
+and positive ones $w_y=\alpha$. For each inconsistent $F$ set
+\[
+ U_F=\sum_{y\ \mathrm{leaf}}\frac{w_y a_y}{Q-f_y}
+           -\sum_{x\ \mathrm{centre}}w_x .
+\]
+The participation bound gives $\sum_F U_F\le0$. Each zero leaf
+contributes strictly more than $s/(p+t)$ since $f_y=a_y>s$.
+For a positive leaf the contribution is at least
+$\alpha(Q-t-g_y)/t$. Hence
+\begin{align*}
+ U_F&>\frac{ts}{p+t}+\frac{\alpha p(Q-t-h)}{t}
+      -r-\alpha c+\frac{\alpha}{t}\sum_{y\ \mathrm{positive\ leaf}}(h-g_y)\\
+ &=\frac{(Qp-h(p+t))^2}{Qt(p+t)}
+   +\frac{h(R-h)}{Q}+\frac{\alpha}{t}\sum_{y\ \mathrm{positive\ leaf}}(h-g_y).
+\end{align*}
+For the identity, substitute $r=Q-t-R$, $c=R-p$ and $s=Q-t-p$.
+
+Outside $F_0$ each point has $g_y\le h$ because its full lines
+use distinct positive points of $F_0$. Put $M=\max(0,\max_y g_y-h)$.
+At most $h$ points contribute negatively, each at most $Q-f_y$
+times with $t\ge Q-f_y$, so the last terms total at least $-\alpha hM$.
+If $M>0$, choose $y_*$ with $g_{y_*}=h+M$. At each of the $Q-h$
+zero points $x$ of $F_0$, take a different candidate from $F_0$
+centred at $x$. This is possible since $a_x=f_x\ge2$. These candidates
+are distinct, meet $F_0$ just at $x$ and omit $y_*$. The full lines
+through $y_*$ give at least $h+M$ positive points in each of them.
+Thus their middle terms supply at least $(Q-h)hM/Q=\alpha hM$.
+All other middle terms are nonnegative. The strict inequalities now
+give $\sum_F U_F>0$, including when $M=0$.
+\end{proof}
+
+\begin{lemma}[Filling the missing points]\label{Hyper:linear}
+A finite linear space on $N-b$ points, with $Q$ lines through every
+point and $0\le b<q$, extends uniquely to a projective plane of order $q$.
+\end{lemma}
+\begin{proof}
+Each pair lies on one line, and lines have at least two points.
+Joining an outside point to the points of any line gives $|L|\le Q$.
+At any point the sum of the incident deficits $e_L=Q-|L|$ is $b$.
+A full line therefore exists. Every outside point uses all its lines
+to reach it, so the total number of lines is $1+qQ=N$. Counting
+incidences and summing the pointwise deficits gives
+\[
+ \sum_L e_L=bQ,\qquad \sum_L |L|e_L=b(N-b),\qquad
+ \sum_L e_L(e_L-1)=b(b-1).
+\]
+For $b>0$ the last sum is smaller than the first, giving a line
+of deficit one. It meets $q^2$ other lines. Each outside point is
+on exactly one of the $q$ lines disjoint from it since its other $q$
+lines reach it. Those $q$ lines together with the chosen line partition
+the points and all have positive deficit. Adjoin a point on just these
+$Q$ lines. Pair uniqueness and point degrees persist. This step is
+forced in every extension, since the chosen line gets only one extra point,
+which every line disjoint from it must share. Repeat until $b=0$.
+All lines then have size $Q$ and meet every other line. A noncollinear
+triple has $(q-1)^2$ points outside its three sides, giving nondegeneracy.
+\end{proof}
+
+Existence at this linear-space stage is classical, see the embedding
+theorem credited to Vanstone and de Witte by Stinson
+\cite[Theorem 1.2]{HypStinson}. The step with a line of deficit one
+also occurs in Sun \cite[Lemma A.1]{sun} under $q>b^2$.
+The full line above gives the count of lines directly.
+
+\begin{theorem}[Link criterion and recognition]\label{Hyper:criterion}
+Under (H), an embedding exists exactly when each link is $Q$-partite.
+In that event the partitions and the extension are unique. In fact,
+with $\Hyset$ the family of $Q$-sets $D$ satisfying $C_{ij}=D$ for all
+distinct $i,j\in D$, the observed trace of the line through $x,y$ is
+\[
+ L_{xy}=\{z\in C_{xy}:\text{ some }D\in\Hyset
+                              \text{ satisfies } D\cap C_{xy}=\{z\}\}.
+\]
+\end{theorem}
+\begin{proof}
+The necessity of a partition follows by taking lines through each image.
+Conversely take arbitrary partitions. By Lemma~\ref{Hyper:weight} every
+full part gives a full line. Suppose $A=L_x(y)\ne B=L_y(x)$, choosing
+the largest side $A$ of any disagreement. Write $d=Q-|A|>0$ and choose
+$z\in A\setminus B$. Since $L_x(z)=A$, the deficit of $L_z(x)$ is at
+least $d$, even if it agrees. Thus $g_z=f_z\ge Q-(1+b-d)>d$.
+But full lines through $z$ meet $A$ only at $z$ and $B$ at distinct
+points of $B\setminus A$. As $A\cup B\subseteq C_{xy}$, there are at
+most $d$ such points. This proves agreement. Exchanging centres and
+changing the second point within a part now recover a common line
+from any two of its points. This gives a linear space and
+Lemma~\ref{Hyper:linear} applies. All observed collinear triples are
+nonedges by independence in the respective links. Changing just one
+partition cannot change any line, by agreement with the other centres.
+In every plane extension all lines have at least two observed points,
+so this proves uniqueness.
+
+For the formula, $\Hyset$ consists of exactly the full lines, since each
+independent $q$-set is forced in its link. Each $D$ meets the observed
+line through $x,y$ and that trace lies in $C_{xy}$. If its deficit is
+$d\ge1$, each point on it lies on at least $q-b+d>d$ full lines,
+and at most $d$ of these meet $C_{xy}$ off the trace. If $d=0$, take
+any other full line at the point. This proves both inclusions. Thus
+one can compute the traces, check the linear-space axioms and point
+degrees, apply the forced steps above and check the resulting plane
+and all image triples. These checks decide embeddability without a
+colouring oracle.
+\end{proof}
+
+\begin{lemma}[The eleven-point link options]\label{Hyper:seven}
+At $(q,b)=(3,2)$, (H) leaves just seven possible isomorphism types
+for an individual link complement. Their counts with labels on the
+ten vertices are as follows. The three types on the left require more than four
+cliques in a partition.
+\begin{center}
+\begin{tabular}{lrlr}
+\toprule
+Type&Count&Type&Count\\ \midrule
+$C_3\sqcup C_5\sqcup K_2$&30240&$2C_3\sqcup C_4$&6300\\
+$C_3\sqcup C_7$&43200&$2C_3\sqcup P_4$&25200\\
+$2C_5$&18144&$2C_3\sqcup2K_2$&6300\\
+&&$3C_3\sqcup K_1$&2800\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{Hyper:pairs} the complement has maximum degree two and
+independence number at most four. Its components are cycles and paths.
+With $c$ odd cycles and $p$ odd paths, including isolates, its independence
+number is $(10-c+p)/2$. Thus $c\ge p+2$. Three odd cycles leave room
+only for one isolate. Two must have lengths $3,3$ or $3,5$ or $3,7$
+or $5,5$, leaving respectively four, two or zero vertices in even
+components. This gives the table. Divide $10!$ by $2l$ for each
+$l$-cycle, by two for each nontrivial path and by each factorial
+of a multiplicity of identical components, counting rotations, reversals
+and component permutations. Each triangle takes one clique, each longer
+cycle or path of order $l$ requires $\lceil l/2\rceil$ cliques.
+\end{proof}
+
+\begin{example}[An obstruction on eleven points]\label{Hyper:eleven}
+For $(q,b)=(3,2)$, write $A$ for the point $10$. Take all triples
+on $0,1,\ldots,9,A$ except the following $35$.
+\begin{center}
+\begin{tabular}{l}
+\texttt{012 013 023 045 048 056 067 078 09A}\\
+\texttt{123 157 15A 168 169 17A 189}\\
+\texttt{247 249 258 259 267 26A 28A}\\
+\texttt{346 34A 356 359 378 379 38A}\\
+\texttt{458 46A 479 57A 689}
+\end{tabular}
+\end{center}
+The resulting $130$ edges satisfy (H) and admit no embedding.
+\end{example}
+\begin{proof}
+Deleting $x$ from the displayed triples containing it gives these
+components of $\overline{G_x}$. A string of length at least three
+denotes a cycle in the indicated order, a pair an edge and a singleton
+an isolated vertex.
+\begin{center}
+\begin{tabular}{clcl}
+\toprule
+$x$&Components&$x$&Components\\ \midrule
+0&\texttt{123 45678 9A}&1&\texttt{023 4 57A 689}\\
+2&\texttt{013 476A859}&3&\texttt{012 465978A}\\
+4&\texttt{058 1 279 36A}&5&\texttt{0482936 17A}\\
+6&\texttt{0534A27 189}&7&\texttt{0624938 15A}\\
+8&\texttt{0452A37 169}&9&\texttt{0A 168 24735}\\
+$A$&\texttt{09 157 26438}&&\\ \bottomrule
+\end{tabular}
+\end{center}
+Each row of components gives maximum degree two and independence
+number four, using $\lfloor j/2\rfloor$ on a $j$-cycle. Thus
+$\delta_2^+=9-2=7$ and all links avoid $K_5$. The complement at
+$0$ needs $1+3+1=5$ cliques to partition its vertices, whereas four
+lines through the image of $0$ would suffice. The package also checks
+the certificate \texttt{certificates/Hyper/eleven.txt} by direct enumeration.
+\end{proof}
+
+\begin{example}[Cloning at $b=q$]\label{Hyper:clone}
+Whenever an affine plane of order $q$ exists, the two inequalities in
+(H) on $N-q$ points can hold without an embedding.
+\end{example}
+\begin{proof}
+Duplicate one point $p$ as $p'$ in the hypergraph of noncollinear
+triples, duplicating its incident triples and leaving $pp'$ uncovered.
+The links are still $Q$-partite and the minimum positive codegree is
+$q^2-q$. In any embedding the complement $B$ of the original $q^2$
+points meets every projective line, since an affine line has only $q$
+points. For $i=|B\cap L|$ summed over lines one has
+$\sum(i-1)=q$ and $\sum i(i-1)=qQ$. As $1\le i\le Q$, a line with
+$i>1$ must contain all of $B$. Every other line pulls back on the
+original points to an affine line, by preservation of noncollinear
+triples (for $q=2$ any pair is a line). Take a line through the image
+of $p'$ distinct from $B$ and avoiding the image of $p$. Two original
+points on it form an edge with $p'$ by duplication, a contradiction.
+\end{proof}
+
+\subsection{A decomposition of dense links}
+
+We will need the endpoint of the decomposition associated with
+Goddard and Lyle \cite[Corollary 3 and the remark following it]{HypGoddard}.
+Their strict version uses a maximal clique-free supergraph. We give
+the counting argument through equality in the complement, since we
+will also need the structure one vertex below this bound.
+
+\begin{lemma}[Removing clique components]\label{Hyper:decomp}
+Let $j\ge3$ be an integer, $s>0$, and let a graph $F$ have independence
+number at most $j$, at least $(2j-1)s$ vertices and all closed
+neighbourhoods of size at most $2s$. Suppose it is edge-minimal under
+the independence bound. Then it has a clique component. Consequently
+the complement of any graph with these bounds, even without minimality,
+partitions into $j-2$ independent sets and a triangle-free remainder.
+\end{lemma}
+\begin{proof}
+Write $m=|F|$, $B(x)$ for closed neighbourhoods, and take a maximum
+clique $I$ of size $a$. Suppose it has an edge $xw$ to the outside,
+so $a<2s$. Every independent set extends to size $j-1$ if smaller,
+by adding points outside its closed neighbourhoods. For an independent
+$(j-1)$-set $U$, the vertices outside those neighbourhoods form a
+clique. Thus the repeated coverage, counted with multiplicity beyond
+the first, is at most
+\[
+ 2s(j-1)-\left|\bigcup_{u\in U}B(u)\right|
+       \le 2s(j-1)-m+a\le a-s<a/2 .
+\]
+Deleting $xw$ gives an independent $(j+1)$-set containing both ends.
+Drop $x$ to obtain an independent $j$-set $S$ outside $I$ that
+dominates $I$, with $x$ adjacent only to $w$ in $S$.
+
+For $j\ge4$ put $f(v)=|I\cap B(v)|$ for $v\in S$.
+Taking $v$ and a non-neighbour in $I$ in $U$ gives $f(v)<a/2$.
+Thus two distinct $u,v\in S$ have a common non-neighbour in $I$.
+Taking all three in $U$ gives $f(u)+f(v)<a/2$. But for $v\ne w$
+the set $(S\setminus\{v,w\})\cup\{x\}$ repeats at least
+$a-f(v)-f(w)>a/2$ points of $I$.
+
+For $j=3$ write $E_u=B(u)\setminus I$ for $u\in I$.
+Take any $w\in E_u$, $v\in I\setminus B(w)$. The two other vertices
+of an independent four-set after deleting $uw$ leave outside their
+closed neighbourhoods a clique of size at least $s$ containing $u,w$.
+Thus $B(u)\cap B(w)$ contains such a clique. The vertices outside
+$B(u)\cup B(v)\cup B(w)$ form a clique since $v,w$ are nonadjacent.
+Therefore
+\[
+ 5s\le m\le |B(u)|+|B(v)\setminus B(u)|+|B(w)\setminus B(u)|+a
+ \le 2s+(2s-a)+s+a=5s .
+\]
+Equality gives full sizes $2s$ at $u,v,w$, intersections
+$B(u)\cap B(v)=I$ and $B(u)\cap B(w)$ a clique of size $s$,
+and $B(v)\cap B(w)\subseteq B(u)$.
+
+All of $E_u$ have the same neighbours $J_u$ in $I$, since any
+$v$ missed by one is missed by all. Each point of $J_u$ has closed
+neighbourhood $B(u)$, by its size bound. All remaining points of $I$
+have closed neighbourhood of size $2s$ by equality. Consequently
+$I$ splits into classes $J_i$ of equal neighbourhood within each class,
+with outside sets $E_i$ of common size $e=2s-a>0$. There are at least
+two classes by maximality of $I$. The $E_i$ are disjoint with no
+cross-edges by the two intersection conclusions above.
+In $E_i$ each closed neighbourhood is a clique of size $s-|J_i|$,
+so the components are cliques of this size. There are at most three
+such components in all the $E_i$ together. With two classes the two
+component sizes sum to $e$, forcing at least two components in each.
+Thus there are three classes and one component per class. Now
+$3(s-e)=a=2s-e$, so $e=s/2$.
+
+The remaining $2s$ vertices have no neighbours in $I$.
+Choose one vertex in each $E_i$. Each remaining vertex must see at
+least two chosen vertices, since two it misses and a vertex of the
+third $J_i$ would make an independent four-set with it. This requires
+$4s$ edges, but the three chosen vertices each have at most $s$ neighbours
+remaining. This finishes the minimal case. For the partition, delete
+edges to reach minimality and remove a clique component. Independence
+number falls by one, at most $2s$ vertices are lost, and the argument
+iterates down to independence number two. Restore deleted edges before
+taking the complement, which can only remove edges there.
+\end{proof}
+
+\begin{lemma}[Triangle-free remainder]\label{Hyper:odd}
+A triangle-free nonbipartite graph on $t$ vertices has minimum degree
+at most $2t/5$. Equality forces five equal independent classes with all
+edges between consecutive classes in cyclic order and no others.
+\end{lemma}
+\begin{proof}
+A shortest odd cycle is induced and has length $l\ge5$. Every vertex
+has at most two neighbours on it. Indeed, with three or more, consecutive
+gaps between neighbours have length at least two and some odd gap
+has length at most $l-4$, giving a shorter odd cycle. Summing degrees
+on the cycle gives $l\delta\le2t$. Equality at $2t/5$ forces $l=5$
+and two neighbours for every vertex. Classify vertices by the common
+middle point of the two-edge path between these neighbours on the
+cycle. Only consecutive classes may be adjacent, by triangle-freeness.
+At the five cycle vertices the sizes of the two adjoining classes sum
+to $2t/5$ in each case. These equations give equal sizes, and the
+minimum degree forces all allowed edges.
+\end{proof}
+
+For $2b\le q$ apply Lemma~\ref{Hyper:decomp} to $\overline{G_x}$ with
+$j=Q$, $2s=q$. Here $qQ-b\ge(2Q-1)q/2$.
+If the remainder is bipartite, use $Q$ independent parts. Otherwise
+use $Q-2$ independent parts and a triangle-free nonbipartite set $T_x$.
+In either form call the displayed independent parts ordinary.
+In the second put $c_x=2q-|T_x|$ and $c_0=\lceil q/3\rceil$. Then
+\[
+ c_0\le c_x\le b,\qquad
+ \delta(G_x[T_x])\ge q-c_x,\qquad
+ \sum_{P\ \mathrm{ordinary}}d_P=b-c_x.
+\]
+Indeed the closed non-neighbour bound gives the degree estimate and
+Lemma~\ref{Hyper:odd} gives $c_x\ge c_0$. No independent $q$-set can
+meet $T_x$, since its intersection would be complete to the rest
+of $T_x$, forcing bipartiteness by triangle-freeness. Thus $T_x$
+has internal maximum degree at most $q-1$ and each vertex there misses
+at most $c_x-1$ points outside it. An independent $q$-set is again a
+whole ordinary part, since two ordinary parts total more than $q$.
+Hence
+\[
+ f_x\ge Q-b\ \text{without }T_x,\qquad
+ f_x\ge q-1-b+c_x\ \text{with }T_x .                         \tag{H1}
+\]
+Every full line avoiding $x$ takes one point per ordinary part and,
+when present, an adjacent pair in $T_x$, by its clique size.
+
+\subsection{Agreement at the half-deletion threshold}
+
+\begin{lemma}\label{Hyper:agreement}
+Under (H) with $2b\le q$, every candidate is a full line.
+\end{lemma}
+\begin{proof}
+The case $b=0$ follows from the decomposition and
+Lemma~\ref{Hyper:weight}. Put $k'=q-b\ge b\ge1$.
+Fix an inconsistent candidate $F$ with $s$ centres, one named $x$.
+For $y,z\in F$ distinct write $h_{yz}$ for the number of edges of
+$H[F]$ on this pair and $R_{yz}=C_{yz}\setminus F$, so
+$|R_{yz}|\le h_{yz}$. Call the pair large if $h_{yz}\ge k'$.
+
+At a leaf $y$ there are two possibilities.
+\begin{itemize}
+\item In type I, $x$ lies in an ordinary part $P\subseteq F$. Put
+$u_y=d_P$, $\lambda_y=u_y$. For $z\in P$, $h_{yz}\le u_y$.
+For $z\in F\setminus(P\cup\{y\})$, at most $b-u_y$ points of $P$
+are missed, even if $z\in T_y$. Thus $h_{yz}\ge k'$.
+All centres lie in $P$, and such an outside $z$ exists since $y$ is a
+leaf. It misses the centres, so $1\le u_y\le b-s<k'$.
+\item In type II, $x\in T_y$. Put $u_y=c_y$, $\lambda_y=c_y/2$,
+and $A_y=T_y\setminus F=N_{G_y[T_y]}(x)$. The set $F\cap T_y$
+has size at least $q-c_y$. Each $z\in F\setminus(T_y\cup\{y\})$
+misses at most $b-c_y$ points there. Thus $h_{yz}\ge k'$,
+all centres belong to $T_y$, and if such $z$ exists then $s\le b-c_y$.
+For $z\in F\cap T_y$, if $x,z$ have a common internal neighbour $v$,
+all internal neighbours of $v$ lie in $F$ and miss $z$,
+so $h_{yz}\le q-(q-c_y)=c_y$. Otherwise all internal neighbours
+of $z$ lie in $F$ and $h_{yz}\ge q-c_y\ge k'$.
+\end{itemize}
+Thus the types and weights are independent of the centre chosen.
+When $h_{yz}<k'$ it is at most $u_y$ and $z$ lies in $P$ or $T_y$
+respectively. At any given $y$, the centres selected for different
+leaf occurrences form a clique in $G_y$ as in
+Lemma~\ref{Hyper:weight}. Hence each ordinary part contributes at most
+once, $T_y$ at most twice, and $\sum_{F:\,y\ \mathrm{leaf}}\lambda_y(F)
+\le b$. We prove for each inconsistent $F$ that
+\[
+ \sum_{y\ \mathrm{leaf}}\lambda_y(F)a_y>bs.                    \tag{H2}
+\]
+Summing would contradict $\sum_y a_y=\sum_F s(F)$.
+
+\emph{A large pair $yz$.}
+Let $W=\{w\in F:yzw\in H\}$. At least $k'$ of these $w$ satisfy
+$h_{yw}<k'$. In type I take $W\cap P$. In type II with $z\notin T_y$
+choose any $v\in A_y$, then intersect its internal neighbourhood with
+$N_{G_y}(z)$. The first set has size at least $q-c_y$ and lies in
+$F$, and at most $b-c_y$ of it is lost. Each retained $w$ shares
+$v$ with $x$ as neighbour, so $h_{yw}\le c_y\le b-s<k'$.
+In type II with $z\in T_y$, take $W\cap T_y$. If $x,z$ have no
+common internal neighbour, its size is at least $q-c_y$. Otherwise
+$k'\le c_y\le b$ implies $q=2b$, $c_y=b$. All ordinary parts are
+full, so $W\subset T_y$. In either case the chosen set is independent
+in $G_y$ and avoids all centres. Each member misses this set and all
+centres, yielding $h_{yw}\le q-k'-s<k'$.
+
+Apply the same selection at $z$. Since $|W|\le q-1-s<2k'$ we obtain
+a common $w$. This leaf must have type II since $y,z$ are adjacent
+in $G_w$ and both pairs with $w$ are small. Thus $y,z\in T_w$
+and their internal neighbourhoods are disjoint. In particular
+\[
+ k'\le |A_w|\le |R_{wy}|+|R_{wz}|\le u_y+u_z,\qquad
+ g_y\le |R_{wz}|\le u_z,\qquad g_z\le |R_{wy}|\le u_y.       \tag{H3}
+\]
+Indeed, every full line through $y$ meets $F$ just there, so in $T_w$
+it takes a distinct partner in $A_w$ missing $z$.
+
+If both ends are type I, each has $a\ge Q-b-(b-s)\ge s+1$ by
+(H1), so their contribution is at least $(s+1)k'>bs$.
+Here a type I leaf requires $b\ge2$ and hence $q\ge4$.
+If $s\le b-c_0$ then $b\ge3$ and $s\le b/3$.
+With two type II ends, (H1) and (H3) give $a_y+a_z\ge2(q-1-b)$,
+so their contribution is at least $c_0(b-1)>b^2/3$.
+For one type II end $y$, write $c=c_y$, $v=u_z$.
+Then $b-c\le v\le b-s$, $a_y\ge c+s-1$, and $a_z\ge b+1-c$.
+Their contribution exceeds $bs$ since for
+$p=3c-2b\in[0,b]$, $r=b-3s\ge0$,
+\begin{align*}
+18\left[\tfrac c2(c+s-1)+(b-c)(b+1-c)-bs\right]
+ &=2b^2+bp+(4b-p)r+3p^2-9p>0 .
+\end{align*}
+Here $3p^2-9p\ge-6$ for integer $p$.
+
+It remains to handle $s>b-c_0$ with $y$ of type II.
+At every type II leaf $v$ all of $F\setminus\{v\}$ lies in $T_v$.
+Take $U=W$ for $z$ of type II and $U=W\cap P_z$ otherwise,
+with $P_z$ the part at $z$ containing $x$. It has at least $k'$
+members and is independent in both links. Each $w\in U$ has type II
+by the same small-pair argument. The disjoint internal neighbourhoods
+of $y,z$ in $T_w$ have size at least $q-c_w$ each and at most
+$q-c_w$ points in total outside $F$. They miss $U$ and the centres,
+so $q-b\le |U|\le c_w+1-s\le b+1-s$. Thus $q=2b$, $s=1$,
+$c_w=b$, $|U|=b$. Since $1>b-c_0$ we get $b=1,2$.
+For $b=1$ the set $T_w$ has only three vertices, impossible.
+For $b=2$ the two small codegrees at $w$ are at most one, giving
+$g_y,g_z\le1$ by (H3). Both $a$ values are at least two and both
+weights at least one. This proves (H2) for every large-pair case.
+
+\emph{No large pair.}
+Every leaf $y$ is of type II, $F\setminus\{y\}\subseteq T_y$,
+and $|A_y|=q-c_y$. For $yzw\in H[F]$, the disjoint internal
+neighbourhoods of $z,w$ in $T_y$ miss all centres, so $s\le c_y$.
+Full lines through $z$ and through $w$ use disjoint partners in $A_y$,
+giving $g_z+g_w\le q-c_y$. Cyclic summation and (H1), with
+$c=\min(c_y,c_z,c_w)\ge\max(s,c_0)$, give a contribution at least
+\[
+ \frac c2\left(\frac32 q-3b-3+\frac92 c\right).
+\]
+The parenthesis is at least $3b-3>2b$ for $b>3$.
+For $b=2$ use $c\ge2$, and for $b=1$ use $q\ge3$ since $q=2$
+has no such $T_y$. For $b=3$ equality can obstruct (H2) only at
+$q=6$, $s=2$, $c_y=c_z=c_w=2$, since increasing any one $c$
+increases the bound on the sum of the three $a$ values. Thus if (H2)
+fails, every leaf has this parameter. Each $T_y$ is a balanced
+twofold expansion of the five-cycle by Lemma~\ref{Hyper:odd}.
+The closed non-neighbours of $x$ within it induce four edges between
+two pairs of vertices. Each of the five leaves therefore lies on
+four edges of $H[F]$, impossible since three does not divide $20$.
+\end{proof}
+
+\subsection{The additional case of 150 points}
+
+For $q=12$, $b=7$ the link order is $149$, one below the threshold
+in Lemma~\ref{Hyper:decomp}. We describe the extra possibility explicitly.
+For $e=1,2$, put $a=12-e$. Define $F_e$ on $29$ vertices by seven
+cliques. Two cliques $I,A$ have size $a$, four $W,Z,Y,U$ have size
+$e$ and $P$ has size $5-2e$. Split $I$ into parts of sizes $5,a-5$
+and join them, respectively, to $W,Z$. Likewise split $A$ and join
+to $Y,U$. Join $W\cup Z$ to $Y\cup U$ and join $P$ to all four small
+cliques. Each prescribed join is complete and there are no further edges.
+
+\begin{lemma}[A link of order $149$]\label{Hyper:149}
+A $K_{14}$-free graph on $149$ vertices of minimum degree at least $137$
+partitions into eleven independent parts and a triangle-free remainder,
+or its complement is ten copies of $K_{12}$ and one $F_e$, all disjoint.
+\end{lemma}
+\begin{proof}
+Take an edge-minimal subgraph of the complement with independence
+number at most $j=13$. Remove clique components, decreasing $j$ by one
+each time. Minimality persists since an independent set obtained by
+deleting a surviving edge loses at most one vertex per removed clique.
+Each closed neighbourhood $B(v)$ has size at most $12$.
+The remaining order $m$ is at least $12j-7$. Reaching $j=2$ gives
+the first conclusion. Otherwise a graph with no clique component
+has $m=12j-7$ by Lemma~\ref{Hyper:decomp}.
+
+Take a maximum clique $I$ of size $a\le11$ and its nonempty set $H'$
+of external neighbours. Each independent $(j-1)$-set covers all
+but a clique with its closed neighbourhoods, so the repeated
+coverage is at most $a-5$. Smaller independent sets can be enlarged to
+that size, since $12(j-2)<m$. Deleting an edge and using the $j-1$
+other vertices of the resulting independent $(j+1)$-set shows the
+edge lies in a clique of size at least five. For $w\in H'$ choose a
+neighbour $x\in I$. Deleting $xw$ as before gives an independent
+$j$-set $S$ disjoint from $I$, containing $w$, dominating $I$, and
+meeting $B(x)$ only at $w$. For any $v$ outside $I$,
+$f(v)=|I\cap B(v)|\le a-5$ by taking $v$ with a non-neighbour in $I$.
+
+For $j\ge4$, $a\le9$ gives $a-5<a/2$, contradicting the argument with
+$S$ in Lemma~\ref{Hyper:decomp}. For $a=10,11$, the five-vertex
+clique on $xw$ uses at most $12-a$ outside points. Thus every
+$w\in H'$ has $f(w)\ge a-7$. Two nonadjacent members of $H'$ must
+together dominate $I$, since a common non-neighbour there gives
+repeated coverage at least $2(a-7)>a-5$. For each $w$ such a partner
+exists in $S$.
+
+For $j=3$, $3(a-5)\ge a$ gives $a\ge8$. If no pair of $S$ dominates
+$I$, the points covered just by $v\in S$ form a clique meeting
+$I$ and containing at most $12-a$ outside points. At least
+$29-(36-29)=22$ points have single coverage, yet this gives at most
+$a+3(12-a)\le20$. A dominating pair must contain $w$ to cover $x$,
+and $2(a-5)\ge a$.
+
+Thus in either case $a=10,11$ and $5\le f(w)\le a-5$ on $H'$.
+For $a=11$ every point of $I$ has room for one outside neighbour,
+so $H'$ is a nonadjacent pair covering disjoint groups of five and six.
+For $a=10$, $|H'|\le4$ by incidence counting and $f=5$ there.
+Nonadjacent members must jointly cover $I$ also when $j=3$.
+Otherwise they and a common non-neighbour in $I$ force all at least
+$15$ points outside $I\cup H'$ to see one of them, although each
+can see only six there. Hence at most two members of $H'$ miss
+a given $w\in H'$, since they all cover the same complementary five
+points of $I$.
+
+Put $R=V\setminus(I\cup H')$ in the remaining graph. Adding $w$
+and a non-neighbour in $I$ gives $\alpha(R\setminus B(w))\le j-2$.
+Since at most $12-f(w)-|H'\cap B(w)|$ points of $R$ lie in $B(w)$,
+\[
+ |R\setminus B(w)|\ge12(j-2)+5-a+f(w)-|H'\setminus B(w)|.
+\]
+Choose $w$ maximizing $f$. The right side is at least $12(j-2)-2$.
+If $r=j-2\ge2$, the complement on these vertices partitions into
+$r$ independent sets. Indeed Lemma~\ref{Hyper:decomp} removes
+$r-2$ parts of size at most $12$ (none if $r=2$), leaving a triangle-free
+graph on $t\ge22$ vertices of minimum degree at least $t-12>2t/5$.
+Apply Lemma~\ref{Hyper:odd}. The total size is then at most
+$ra\le 11r$. For $r>2$ this is too small. For $r=2$, $a=10$
+also gives too little, and for $a=11$ the displayed bound improves
+to $12r-1$. Thus $j=3$.
+
+For $a=10$, $R\setminus B(w)$ is a clique of size at most ten, so
+$|H'\setminus B(w)|=2$ and the clique has size ten for every $w$.
+Hence $H'$ consists of two mutually nonadjacent groups $W,Z$ of two
+vertices each, with complementary neighbours in $I$. Each group is
+a clique since equal neighbours exclude nonadjacency. As $|R|=15$,
+any two of the ten-cliques intersect. Their union has size at most
+$12$ by the neighbourhood bound at a common point, so their
+intersection has at least eight points. A point in just one clique
+would violate $f\le5$ for the other maximum clique. They all coincide,
+say with $A$.
+
+For $a=11$, $|R|=16$ and $R\setminus B(w)$ for the vertex with
+$f(w)=6$ is an eleven-clique $A$. Its counterpart for the other
+vertex $z$ has size at least ten. It meets $A$, hence shares at least
+nine vertices with it. The bound $f\le6$ relative to $A$ puts this
+second clique inside $A$, and $z$ cannot have just one neighbour in
+$A$ since external neighbours have $f\ge5$. Again the two cliques
+coincide. Name the singletons in $H'$ by $W,Z$.
+
+Now $R\setminus A$ has size five and is completely joined to $H'$.
+Repeat the argument at $A$ to obtain $Y,U\subset R\setminus A$.
+Its opposite maximum clique is $I$, since it lies in
+$I\cup(R\setminus A)$ and any intersecting maximum cliques coincide
+by the same union and $f$ bounds. The remaining set $P$ therefore
+sees all four small cliques. Two nonadjacent points in $P$ together
+with one from each of $I,A$ would contradict $j=3$. This gives $F_e$.
+The ten removed cliques account for $120$ vertices. Each has size
+$12$ and cannot see any outside vertex in the original complement.
+In $F_e$, $I,A$ already have closed degrees $12$, and $P$ sees
+everything outside $I,A$. The four small cliques are saturated if
+$e=2$. If $e=1$, only the two points attached to groups of five have
+room left and they are already adjacent. Thus no extra edges are possible.
+\end{proof}
+
+\begin{proposition}[Genuine single-link exceptions]\label{Hyper:genuine}
+For each $e=1,2$, the complement of $10K_{12}\sqcup F_e$ satisfies
+the hypotheses of Lemma~\ref{Hyper:149} but does not admit its first
+partition. The two cores $F_e$ have $627$ and $580$ independent triples,
+respectively.
+\end{proposition}
+\begin{proof}
+All closed degrees in the disjoint union are at most twelve.
+An independent set of $F_e$ meeting $P$ has at most one additional
+point per large clique. Without $P$ it can meet at most one of
+$W\cup Z,Y\cup U$. If it takes both $W$ and $Z$ it misses $I$,
+and likewise on the other side. This bounds its size by three,
+giving the clique restriction on the link. Independent triples
+meeting $P$ number $(5-2e)a^2$. Taking exactly one small-clique
+vertex contributes $2ea^2$, and taking two contributes $2e^2a$,
+giving the stated totals.
+
+No clique of $F_e$ meets all independent triples. Up to the two
+sides and the choice of attached group, a clique lies in $I$, in the
+union of $W$ and its attached part of $I$, or in $W\cup Y\cup P$.
+In the first case take one point each of $W,Z,A$. In the second take
+one each of the part of $I$ attached to $Z$, of $A$, and of $P$.
+In the third take one each of the part of $I$ attached to $W$, of $Z$,
+and of $A$. The choices work with either size of the attached part.
+
+Now eleven independent sets in the link are eleven cliques in the
+disjoint union. If $j$ lie in $F_e$ then at least $j-1$ of the ten
+outside components are untouched. For $j=0,1$ an independent triple
+survives in $F_e$. For $j=2$ the residual core must be a clique to
+avoid forming an independent triple with an outside vertex. For
+$j=3$ the residual core must be empty. Either would cover $F_e$ by
+three cliques, impossible since one would meet all independent triples.
+Larger $j$ leave three outside components untouched.
+\end{proof}
+
+\newpage
+\begin{lemma}[Agreement on $150$ points]\label{Hyper:150agree}
+Under (H) with $(q,b)=(12,7)$, every candidate is a full line.
+\end{lemma}
+\begin{proof}
+Choose partitions by Lemma~\ref{Hyper:149}. In addition to the two
+forms above, now with $4\le c_y\le7$ when $T_y$ occurs, a link may
+have ten ordinary parts and the complement of $F_e$ on the remaining
+$29$ vertices. This last part is connected in the complement and gives
+no $K_{12}$ component. It has clique number at most three in the link,
+since ten other parts are completely joined to it. Outside full lines
+take one point per ordinary part and an independent triple of $F_e$.
+The three respective lower bounds for $f_y$ are $6,4+c_y,10$.
+
+Fix an inconsistent $F$ with $s$ centres including $x$ and $m=13-s$
+leaves. For each leaf $y$ choose $yzw\in H[F]$. A full line through
+$y$ forms a $13$-clique in $G_z$, and $w$ sees $y$ but must miss
+some point of this clique. The missed point lies outside $F$ and is
+distinct for different full lines. Thus
+\[
+ g_y\le |C_{zw}\setminus F|\le h_{zw}\le m-2.                  \tag{H4}
+\]
+We examine where $x$ lies in $G_y$.
+
+\emph{Type I, an ordinary part $P$.}
+Its deficit $u$ is positive and it lies in $F$. A point $z$ in
+$F\setminus(P\cup\{y\})$ misses at most $7-u$ points of $P$,
+so all centres lie in $P$. Such a $z$ has $g_z=0$ since its full
+lines would have to meet $P$. If $z$ is in another ordinary part,
+its deficit is at least $s$. Thus $f_y\ge13-(2+7-u-s)=4+u+s$,
+also with $T_y$ present since we lose two parts but save $c_y\ge4$
+deficit. If $z\in T_y$ then $c_y-1\ge s$ and
+$f_y\ge4+c_y+(u-1)$. In either case $f_y\ge5+s$ and $s\le6$.
+
+\emph{Type II, $x\in T_y$.}
+Here $|F\cap T_y|\ge13-c_y$ since $x$ sees at most eleven points
+internally. A point of $F\setminus(\{y\}\cup T_y)$ misses at most
+$7-c_y$ of these, so all centres lie in $T_y$. If such a point exists,
+$s\le7-c_y$ and it has $g=0$ since a full line through it would use
+two adjacent points of the independent set $T_y\setminus F$.
+If none exists, $|T_y\setminus F|=12-c_y$. For any $yuv\in H[F]$
+the disjoint internal neighbourhoods of $u,v$ miss all centres,
+so $s\le c_y$. Their full lines need distinct partners outside $F$.
+Consequently
+\[
+ g_u+g_v\le12-c_y,\qquad
+ g_z\le12-c_y\quad(z\in F\setminus\{y\}).                    \tag{H5}
+\]
+For $c_y=4$ the equality structure in Lemma~\ref{Hyper:odd} gives
+a $K_{4,4}$ and four isolated points in the link on
+$F\setminus\{y\}$. Summing (H5) over a perfect matching bounds the
+sum of $g$ on its eight active points by $32$.
+
+\emph{Type III, $x$ in the $29$-set.}
+In this case $f_y=10$ and $F\setminus\{y\}$ is the closed
+neighbourhood of $x$ in $F_e$, of size $12$. We claim $s\le6$
+and that at least six other leaves have $g\le5$.
+Up to symmetry, if $x\in I$, its side of $I$ has size $r=5$ or $6$.
+Those $r$ points are isolated in the restricted link, and the rest
+induce $K_{e,a-r}$ between the attached small clique and the other
+side. Thus $s\le r$. A full line on the attached small clique must
+take a partner from the opposite small clique and one from $A$, so
+$g\le e$ there. A point on the other side needs at least one partner
+from $P\cup Y\cup U$ of size five, since the only remaining possible
+partners are in the clique $A$ of $F_e$. This bounds $g$ on all
+$12-r$ active vertices. For a small-clique centre take $x\in Z$,
+attached to $I_Z$ of size $a-5$, since a singleton attached to five
+has insufficient closed degree. The closed neighbourhood consists of
+$Z,I_Z,Y,U,P$. Only $Z$ is isolated in the restricted link, since
+$I_Z$ sees $Y,U,P$ there. For a point of $I_Z$ the outside partners
+must come from $W$ and $A$, and for a point of $Y,U,P$ from the
+other five points of $I$ and from $A$. This proves the claim as
+$x\in P$ lacks the requisite closed degree. The isolated counts have
+only been used as upper bounds for $s$.
+
+As before the chosen centres for a given leaf form a clique, outside
+all full parts. Hence each leaf occurs at most $13-f_y$ times and
+\[
+ W(F)=\sum_{y\ \mathrm{leaf}}\frac{f_y-g_y}{13-f_y},
+ \qquad \sum_F W(F)\le\sum_F s(F).
+\]
+We prove $W(F)>s$ in every case. A set of $r$ leaves with
+$f_y\ge l$ and total $g$ at most $B$ contributes at least
+$(rl-B)/(13-l)$.
+For $s=5,6,7$, all leaves have $f_y\ge s+4$ by the three types,
+so (H4) gives respectively $6,35/3,21$. No type allows $s>7$.
+For $1\le s\le4$ put $l=\min(5+s,8)$, a common lower bound,
+and let $t$ count leaves with $g=0$.
+\begin{itemize}
+\item For $t\ge2$ two such leaves give $12/7,14/6,16/5$ respectively
+at $s=1,2,3$. At $s=4$ the other seven leaves each have $g\le7$,
+giving at least $(16+7)/5$ in all.
+\item For $t=1$ the unique zero leaf $y$ cannot be type I. Type III
+gives $10/3$ plus, for $s=4$, at least $18/5$ on six others.
+In type II there can be no outside point of $F$ in an ordinary part.
+Apply (H5) to an edge through $y$. For $s=1,2,3$ this gives
+$8/5+(2l-8)/(13-l)>s$. For $s=4$, $c_y\ge5$ gives
+$9/4+(16-7)/5>4$. With $c_y=4$ the eight active leaves alone
+give at least $(64-32)/5$.
+\item For $t=0$ there is no type I and no ordinary point of
+$F\setminus\{y\}$ at a type II leaf $y$. Thus $l$ can be raised to
+eight. Any type III gives $18/5$ from six other leaves, plus at least
+$(10-7)/3$ from itself if $s=4$. A type II with $c_y=4$ gives
+the same matching bound as above. Otherwise all leaves have type II
+with $c_y\ge5$, so $f_y\ge9$ and $g_y\le7$ by (H5) at a different
+leaf. This gives $W(F)\ge m/2\ge9/2$.
+\end{itemize}
+This contradicts the summed inequality.
+\end{proof}
+
+\begin{lemma}\label{Hyper:remove29}
+The $29$-vertex alternative of Lemma~\ref{Hyper:149} cannot occur
+in a link under (H) for $(q,b)=(12,7)$.
+\end{lemma}
+\begin{proof}
+Suppose it occurs at $x$. Now $g_y=f_y\ge6$ everywhere by
+Lemma~\ref{Hyper:150agree}. The $\gamma$ full lines avoiding $x$
+each give an independent triple of $F_e$. All full lines through
+each of its vertices are counted this way. Partners cannot repeat.
+Vertices of $I,A$ have $17$ possible partners, so $g_y\le8$ there.
+A triple using $w\in W$ must use one vertex of $A$ and either a
+vertex of $Z$ or an $I$-vertex attached to $Z$, giving $g_w\le7$.
+The same bound holds in the four small cliques. A vertex of $Z$
+needs at least six distinct partners from $W$ and the five vertices
+of $I$ attached to $W$. Hence some triple uses both $W,Z$ and
+misses $I$, giving $\gamma>\sum_{y\in I}g_y$.
+
+For $y\in I$, suppose $x$ is in an ordinary part $P_y$ of $G_y$.
+Then $B=(P_y\cup\{y\})\setminus\{x\}$ lies in $I$ and the small
+clique attached to $y$, by $C_{xy}$. Every counted triple meets $B$
+exactly once. A line on $y$ cannot use another point of $B$, since
+then its $C$-set for that pair would contain $x$. A line missing
+$y$ meets $P_y$ once. Write $h=|I\setminus B|$. Necessarily
+$B\setminus I$ is nonempty. Each $w$ therein can use at most $h+2$
+partners outside $A$, so $h\ge4$. But
+\[
+ 0<\gamma-\sum_{y\in I}g_y
+   =\sum_{u\in B}g_u-\sum_{y\in I}g_y
+   \le 2(h+2)-6h<0.
+\]
+Thus $x$ lies outside the ordinary parts at each $y\in I$, forcing
+$g_y\ge8$, and likewise on $A$. Vertices of $P$ have only $2a$
+possible partners. This yields
+\[
+ 3(8a+1)\le3\gamma\le16a+28e+(5-2e)a,
+\]
+which would say $267\le237$ or $243\le226$.
+\end{proof}
+
+\subsection{Eliminating the nonbipartite parts}
+
+\begin{theorem}[Automatic reconstruction]\label{Hyper:auto}
+Suppose $2b\le q$ or $(q,b)=(12,7)$. Every $H$ satisfying (H)
+has a unique embedding. For each such pair of parameters the maximum
+possible minimum positive codegree under the clique restriction equals
+$q^2-b$ if and only if a plane of order $q$ exists.
+\end{theorem}
+\begin{proof}
+By Lemmas~\ref{Hyper:agreement}, \ref{Hyper:150agree}
+and~\ref{Hyper:remove29}, every candidate is a full line and each
+link is partitioned into ordinary parts, possibly with $T_x$.
+The case $q=2$ leaves at most three vertices for $T_x$, impossible.
+For $q=3$, $b=1$, each link with a remainder has $T_x=C_5$
+and two full parts. All other links have three full parts.
+For $y\in T_x$ the full lines on $y$ avoid $x$ and use distinct
+neighbours in $T_x$, giving $g_y\le2$. If any such $x$ exists there
+are at least six points with remainders. Call their number $e$ and
+the full line count $G$. By counting incidences and ordered pairs
+of distinct full lines, $4G=36-e$ and $G(G-1)=72-4e$. Hence
+$e(e-4)=0$, a contradiction. For $b=0$ no remainder satisfies
+$c_0\le b$.
+
+Let $q\ge4$ and $g=Q-b$, so $g_y=f_y\ge g$ for every point.
+Suppose $T=T_x$ exists, put $t=|T|$, $J=G_x[T]$ and form a graph
+$D\subseteq J$ from the pairs in $T$ given by full lines avoiding $x$.
+No pair repeats. For $y\in T$, no full line contains $x,y$, so
+$\deg_D(y)=g_y$. We have $t\le2q-c_0<4g$ and $2g\ge q$,
+with $2g>q$ except for $(12,7)$.
+
+Suppose $x$ belongs to an ordinary part $P$ at $y\in T$.
+Put $A=(P\cup\{y\})\setminus\{x\}$, $a=|A\setminus T|$.
+Then $|A|\le q-1$ since the part is deficient.
+Every full line represented by an edge of $D$ meets $A$ exactly once,
+by the same argument with $C_{xy}$ as in Lemma~\ref{Hyper:remove29}.
+Thus $A\cap T$ is independent in $D$ and if $a=0$ then
+$A,T\setminus A$ give a bipartition. If $a>0$ take $u\in A\setminus T$.
+A full line on $x,u$ would contain $y$ since $xyu\notin H$.
+Thus the full lines through $u$ give a matching of size at least $g$
+inside $D[T\setminus A]$. This induced graph has maximum degree at
+most $a$, since through a vertex the lines must use distinct points
+of $A\setminus T$. The two ends of a matching edge have disjoint
+neighbours in $A\cap T$, at least $g-a$ each. As $y$ misses all
+$a$ outside points in $G_x$,
+\[
+ 2(g-a)\le |A\cap T|\le t-2g,\qquad
+ \deg_J(y)\ge t-q+a\ge t/2+2g-q\ge t/2.                      \tag{H6}
+\]
+On the other hand if $x\in T_y$ then
+$\deg_J(y)\ge g_y\ge h:=q-1-b+c_0$.
+
+If $D$ is bipartite it is connected, since each component has at
+least $2g$ vertices. An edge of $J$ inside one side forces the
+opposite side $L$ to have at least $2g$ points by disjointness of
+the two $D$-neighbourhoods. There is no $J$-edge in $L$, or $t\ge4g$.
+For $2b\le q$ we have $h-(t-2g)\ge q+1-3b+2c_0>0$.
+At $(12,7)$ this remains strict for $t<20$.
+For $t=20$ there, Lemma~\ref{Hyper:odd} gives independence number
+eight, ruling out $|L|\ge12$. In every remaining case $y\in L$
+has $\deg_J(y)\le t-2g<\min(t/2,h)$. Thus $x$ is ordinary at $y$
+and $a=0$, forcing $A=L$ by connectedness, although $|A|<2g$.
+
+If $D$ is nonbipartite, $\delta(J)\ge\min(t/2,h)$. Under $2b\le q$,
+\[
+ 5h-2t\ge q+7c_0-5-5b>0
+\]
+except at $(6,3)$, where the bound is zero. Indeed the right side
+is at least $5q/6-5$ and direct substitution handles $q=4,5,6$.
+For $(12,7)$, $h=8$ and $t\le20$. Thus by Lemma~\ref{Hyper:odd}
+only $(q,b,t)=(6,3,10),(12,7,20)$ remain. In both cases $J$ is a
+balanced expansion of $C_5$ with groups of size $d=t/5=2$ or $4$.
+Since all degrees in $J$ equal $h<t/2$, (H6) forces $x\in T_y$
+for every $y\in T_x$ and then $\deg_D(y)=h$, so $D=J$.
+The same applies at every point with a remainder.
+
+Form the graph on points with remainders by joining $x,y$ when
+$y\in T_x$. This is symmetric. In $T_x$, an edge of $J$ belongs
+to a full line and hence is absent from this new graph. A nonedge
+$yz$ of $J$ gives $z\in C_{yx}\setminus\{y\}\subseteq T_y$, since
+the internal closed non-neighbours of $x$ in $T_y$ already number
+$q$. Thus each neighbourhood in the new graph consists of five
+$d$-cliques joined completely along a cycle (the complement of a
+five-cycle is again a five-cycle).
+
+The common neighbours of an edge $xy$ induce a $(d-1)$-clique
+joined to two disjoint $d$-cliques. The universal vertices of this
+graph, together with $x,y$, determine a $(d+1)$-clique. In the
+neighbourhood at $x$ its other vertices are exactly the group of
+$y$. Changing $y$ within this group preserves the clique and then
+changing $x$ does too. These cliques therefore partition the edges.
+But a point and two consecutive groups in its neighbourhood form
+a $(2d+1)$-clique. For each of its edges the other $2d-1$ vertices
+must include every universal common neighbour, by the description
+above. Hence $\binom{d+1}2$ divides $\binom{2d+1}2$, impossible
+both for $d=2$ and for $d=4$.
+
+All links are now $Q$-partite. Apply Theorem~\ref{Hyper:criterion}.
+Conversely deleting $b$ points of a plane and taking all remaining
+noncollinear triples gives $Q$-partite links and codegree at least
+$q^2-b$ at every pair. Lemma~\ref{Hyper:pairs} proves equality.
+\end{proof}
+
+\begin{corollary}[Permitted omissions and edge counts]\label{Hyper:count}
+In any embedding under (H), let $B$ consist of the $b$ deleted points,
+$t(B)$ count their collinear triples, and $\Hyedge$ consist of the
+omitted noncollinear triples among the observed points. The possible
+omissions are exactly those satisfying
+$d_{\Hyedge}(xy)\le e_{xy}:=|B\cap\ell_{xy}|$ for all observed pairs,
+where $\ell_{xy}$ is their projective line.
+The edge count is
+\begin{align*}
+ |H|={}&\binom{N-b}3-N\binom Q3
+          +bQ\binom q2-(q-1)\binom b2+t(B)-|\Hyedge|.
+\end{align*}
+If $b\le2$ no omission is possible. For each $3\le b<q$ a plane,
+if available, admits some deletion with a further omission.
+For $b\ge3$ the maximum over embedded examples is attained exactly
+when the deleted points are collinear and $\Hyedge$ is empty.
+\end{corollary}
+\begin{proof}
+The codegree is $q^2-b+e_{xy}-d_{\Hyedge}(xy)$, and links in the
+plane remain $Q$-partite after omissions. An omitted triangle requires
+a deleted point on each side. These must be distinct because the
+vertices are observed. Conversely delete a nonvertex on each side,
+then any further required points off the three vertices, and omit
+that triangle. For the count subtract the remaining collinear triples.
+Inclusion-exclusion on the deleted points subtracts $Q\binom q2$
+per point from the original collinear count, adds $q-1$ per deleted
+pair, then subtracts $t(B)$. Finally $t(B)=\binom b3$ exactly for
+a collinear deletion when $b\ge3$.
+\end{proof}
+
+\begin{corollary}[Order twelve]\label{Hyper:order}
+For $q=12$ and $b=0,\ldots,7$ in order, the respective maximum
+numbers of edges under (H), conditional on existence of a plane, are
+\[
+\begin{array}{c|rrrr}
+ b&0&1&2&3\\
+ |H|_{\max}&587808&576576&565488&554544\\ \hline
+ b&4&5&6&7\\
+ |H|_{\max}&543744&533088&522576&512208
+\end{array}
+\]
+At $b=6$ there are either $84$ full lines or at least $88$.
+In the former case the full lines give seven parallel classes on
+$144$ points. At $b=7$ a maximizing example has $72$ full lines.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{Hyper:auto} and Corollary~\ref{Hyper:count}.
+For $e_L=|L\cap B|$ the number of full lines is
+$157-13b+\sum_L\max(e_L-1,0)$. With $b=6$ collinear this gives
+$84$. Otherwise let $2\le t\le5$ be the largest number of deleted
+points on a line. That line and the joins between those $t$ and
+the other deleted points contribute at least $t-1+t(6-t)\ge9$.
+A join through one of the $t$ contributes once per deleted point on
+it off the chosen line. For a collinear deletion regard the containing
+line as the line at infinity. Its $13-b$ surviving points each give
+twelve full lines, which after removing the point at infinity form
+a parallel class on the affine points. At $b=6$ the infinite points
+are distinguished by lying on twelve full lines versus seven at the
+affine points.
+\end{proof}
+
+Thus in these ranges a hypergraph satisfying (H) would itself give
+a plane. Neither the conditional table nor the existence equivalence
+establishes existence or nonexistence at order twelve.
+
+\subsection{Seven prescribed parallel classes of order twelve}
+
+We now require only seven partitions of $144$ points, each into twelve
+blocks of size twelve. Blocks of different partitions meet in one
+point. Call a partition a direction. Fix a direction with blocks
+$L_1,\ldots,L_{12}$. For each pair of its blocks form the bipartite
+graph joining points that share a block in one of the other six directions.
+Write $\Gamma$ for the graph on the twelve indices in which $ij$
+is an edge exactly when this bipartite graph is connected.
+
+\begin{theorem}[Connected pairs]\label{Hyper:connected}
+For each fixed direction, $m=|E(\Gamma)|\ge12$. No completion is assumed.
+\end{theorem}
+\begin{proof}
+We first restrict the possible degrees when $m\le11$. Orthogonal
+sign vectors then allow an edge decomposition and a parity argument.
+
+\emph{Block identities.}
+Let $C$ be the adjacency matrix of sharing a block in the other six
+directions, ordered by the $L_i$. Its degree is $66$. Nonadjacent
+points have $6\cdot5$ common neighbours by intersecting two different
+directions. Adjacent points have $10+5\cdot4$ by separating the common
+block. All these intersections are distinct as two points share at
+most one block. Thus $C^2=36I+30J$, with $J$ an all-ones matrix.
+For $M=2C-J$ we have $M^2=144I$, $M_{ii}=-J$ and the off-diagonal
+blocks have zero row and column sums. Hence
+\[
+ \sum_{j\ne i}M_{ij}M_{ji}=144I-12J,\qquad
+ \sum_{l\ne i,j}M_{il}M_{lj}=0\quad(i\ne j).                   \tag{H7}
+\]
+A nonedge $ij$ means two disjoint copies of $K_{6,6}$ by regularity.
+Equivalently $M_{ij}=h_{ij}h_{ji}^{\mathsf T}$ for balanced sign
+vectors labelling the components. The converse follows since in a
+rank-one sign matrix any two rows agree up to sign. This term in
+(H7) uses the entire eigenvalue $144$ along $h_{ij}$, so
+$M_{ki}h_{ij}=0$ for $k\ne i,j$ by positivity. Thus the nonedge
+vectors at $i$ are orthogonal, and a summand of the second equation
+vanishes if either factor represents a nonedge.
+
+Write $d_i=\deg_\Gamma(i)$. The orthogonal complement $U_i$ of the
+constant vector and the $11-d_i$ nonedge vectors has dimension $d_i$.
+The columns of $M_{ij}$ for $j\sim i$ lie there and
+\[
+ \sum_{j\sim i}M_{ij}M_{ji}=144P_{U_i}                         \tag{H8}
+\]
+with $P$ orthogonal projection. Each edge has block rank at least two.
+Thus degree one is impossible. If two indices have a unique common
+neighbour, their two column spaces there are orthogonal by (H7), so
+that neighbour has degree at least four. Also every edge is on a
+four-cycle. Otherwise for such an edge $ij$ each $k\sim j$, $k\ne i$,
+satisfies $M_{ij}M_{jk}=0$ by (H7). Multiplying (H8) at $j$ on the
+left by $M_{ij}$ and on the right by $M_{ji}$ gives $X^2=144X$
+for $X=M_{ij}M_{ji}$. Its trace $144$ forces rank one.
+
+\emph{Degree reduction.}
+Assume $m\le11$. There is an isolate since positive degrees are
+at least two. Suppose $v$ has degree $d\ge6$. Remove it and all
+isolates, leaving a graph $F$ with at least $d$ vertices and at most
+$11-d$ edges. A two-vertex component would violate the four-cycle
+property. Each component of $e$ edges therefore uses at most
+$e+1\le3e/2$ vertices, so $d=6$ and $F$ has six or seven vertices.
+In a component entirely adjacent to $v$, a star is impossible since
+the edge from its centre to $v$ would be on no four-cycle. Also a
+neighbour of a leaf must have degree at least three in $F$, being
+the unique common neighbour of the leaf and $v$ before the removal.
+On seven vertices the only possibility with at most five edges is
+two trees of orders three and four, at least one entirely adjacent to
+$v$. A star or a four-vertex path violates these conditions.
+On six vertices all are adjacent to $v$. Disconnection would give
+two components of order three, one a star. A connected $F$ must be
+a tree. On removing the leaves, either it was a star or each end of
+the remaining tree had at least two leaves. Thus only adjacent centres
+$A,B$ with two leaves each remain possible.
+
+For the leaves $a,a'$ at $A$, the space of $M_{Av}$ is orthogonal
+to both column spaces of $M_{Aa},M_{Aa'}$. In the four-dimensional
+$U_A$ each of these three spaces has dimension at least two. The latter
+two therefore coincide in a plane, and their two terms of trace $144$
+each exhaust the trace on this plane in (H8). Thus $M_{AB}$ has
+columns orthogonal to it as well. Applying (H7) at $a,B$ gives
+$M_{av}M_{vB}=0$. Likewise $M_{bv}M_{vA}=0$ for a leaf $b$ at $B$.
+Each other pair among $A,B,a,b$ has only $v$ as common neighbour,
+so four pairwise orthogonal spaces of dimension at least two lie in
+$U_v$ of dimension six. This excludes $d\ge6$.
+
+\emph{Orthogonal bases and edge supports.}
+Two sign vectors perpendicular to at least seven mutually orthogonal
+sign vectors of length twelve including the constant vector are equal
+up to sign or perpendicular. Indeed, after sign changes the two
+balanced vectors differ at $0,2,4$ or $6$ places. Multiply the seven
+vectors entrywise by the first of the two. They are then balanced
+on the places of disagreement, by orthogonality to the difference.
+For two places orient all seven restrictions identically. On the
+other ten places the sum has squared length $70-4\binom72<0$.
+For four places there are three balanced patterns up to sign. Orient
+three identical restrictions alike. On the remaining eight places
+the sum has squared length $24-8\binom32=0$, impossible for three
+signs per coordinate.
+
+Apply this to the $12-d_i\ge7$ defining vectors of $U_i$.
+By (H8) the distinct column directions of incident edges give
+an orthogonal basis of $U_i$. Choose sign representatives, called
+axes, and collect them as columns of $R_i$. Together with the
+defining vectors they form a full orthogonal sign basis. In such
+a basis no four distinct vectors have constant entrywise product.
+Indeed, after switching coordinates by the first vector the other
+three would be, up to signs, $u,v,uv$. Their four joint patterns
+for $u,v$ each occur three times by orthogonality. A fifth vector
+would sum to zero on each pattern since its indicator is
+$(1\pm u)(1\pm v)/4$, impossible.
+
+For an edge $jk$, rank $r$ equals the number of row types and of
+column types up to sign. Choose one representative of each to form
+an $r$ by $r$ sign matrix $D$. With column multiplicities $a_s$,
+orthogonality says $D\operatorname{diag}(a_s)D^{\mathsf T}=12I$.
+Taking the weighted columns instead gives $ra_s=12$ for every $s$.
+Thus $r$ is even and divides $12$, and $2\le r\le5$ gives $r=2,4$.
+For $r=4$ the four rows of $D$ have constant product, as seen by
+normalizing its first row and column positive, leaving two minus signs
+in every other column. Repeating or negating columns preserves this
+property. The four row types would violate the basis property above.
+Thus $r=2$ and each type occurs six times. In
+$M_{jk}=R_j B_{jk}R_k^{\mathsf T}$ the support uses two axes at
+each end, and the active submatrix after sign and order choices is
+\[
+ \tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Indeed the coefficient rows of the two column types have disjoint
+supports and are the half-sum and half-difference of the two representative
+rows, after orientation. Each used axis contributes $6\cdot12=72$
+to its eigenvalue in (H8). Each axis thus occurs on exactly two edges.
+
+\emph{Splitting vertices.}
+At each vertex make an auxiliary multigraph on the incident edges,
+joining the two users of each axis. It is a union of cycles, allowing
+double edges. Split the vertex into one copy per cycle, keeping the
+corresponding incident edges there, and drop isolates. The resulting
+simple graph $G$ still has $m$ edges. Copies of the same vertex
+have no common neighbour, since the original graph is simple.
+Restrict $2B_{jk}$ to the axes of the corresponding copies and denote
+this matrix by $W_{jk}$. In these coordinates (H7) reads
+\[
+ \sum_{l\sim j,\ l\sim k} W_{jl}W_{lk}=0\quad (j\ne k).         \tag{H9}
+\]
+Indeed $R_l^{\mathsf T}R_l=12I$, and disjoint cycles at an
+intermediate vertex give zero products.
+
+At a copy $l$ of degree at least three, choose $lj,lk$ consecutive
+on its cycle. They share one axis. Let $S$ consist of common neighbours
+of $j,k$ at which the edges to $j,k$ share exactly one axis. For
+$ju$ denote its two-axis indicator at $j$ by $a_{ju}$. Reducing (H9)
+modulo two gives
+$\sum_{u\in S}a_{ju}a_{ku}^{\mathsf T}=0$, since sharing two axes
+makes an even sum in every entry. The matrix of the $a_{ju}$ at
+$j$ is the binary incidence matrix of a cycle, with edges as rows.
+Its kernel consists of constant vectors, as adjacent coordinates
+must agree. Hence the vectors $a_{ku}$ for $u\in S$, extended by
+zero on the remaining neighbours of $j$, are constant. Since
+$l\in S$ we get $S=N_G(j)$, and by symmetry $S=N_G(k)$.
+Two distinct edges at $k$ use identical axes, forcing a cycle of
+length two. Thus $j,k$ have degree two and the same second neighbour.
+
+Following the whole cycle at $l$ shows that all its neighbours have
+the same second neighbour $l'$. The same argument at $l'$ gives a
+component $K_{2,r}$, where $r=\deg_G(l)$. A component with all
+degrees two is a cycle, and its two-step product in (H9) is invertible,
+requiring another two-step path. Thus this cycle has length four.
+All components are $K_{2,r}$ and $m$ is even, so $m\le10$.
+
+\emph{Averaging over an isolated block.}
+Take an isolate $i$ of $\Gamma$ and $p\in L_i$. The six other blocks
+through $p$ label six points on each $L_j$ for $j\ne i$, precisely a
+half of $h_{ji}$. Restrict the other ten nonconstant basis columns
+at $j$ to these six labels. They are balanced by orthogonality to
+$h_{ji}$ and to the constant vector. Up to sign these give ten
+distinct colours, the partitions into two triples. If two restrictions
+agreed up to sign, their product on all twelve points would equal
+$\pm h_{ji}$ by orthogonality, violating the four-vector property.
+For a nonedge $jk$ with $j,k\ne i$, the two vectors $h_{jk},h_{kj}$
+give the same colour since equal labels lie on one block and hence
+in the same component. Each colour used by nonedges forms a matching
+on eleven indices. Its missing indices are exactly those carrying
+that colour on an axis. Their number is odd. The sum of the ten
+missing counts is $2m$, so at most $m-5$ colours are missing at
+least three times. These colours account for at most $3m-15$ axes.
+
+For each edge, independently at each end choose one of its two axes
+whose colour also occurs on an axis of the edge at the opposite end.
+To see how, use the normalized active matrix above with the two
+restricted sign vectors $s_1,s_2$ at $j$ and $t_1,t_2$ at $k$.
+At equal labels the entry is $+1$, so coordinatewise
+\[
+ s_1(t_1+t_2)+s_2(t_1-t_2)=2 .
+\]
+The $t$-vectors agree in four or two places. For four, choose $s_1$.
+There $s_1=t_1=t_2$, and each of the three vectors is balanced on
+the two remaining places. Thus $s_1=t_1$ or $s_1=t_2$ throughout.
+For two agreements use $s_2$ on the four disagreements, giving
+$s_2=t_1$ or $s_2=-t_2$ throughout. Use the transpose rule at $k$.
+Each chosen colour is missing at least three times by oddness.
+The number $P(p)$ of axes chosen twice therefore satisfies
+$P(p)\ge2m-(3m-15)=15-m$.
+
+Fix all edge normalizations before varying $p$ uniformly on $L_i$.
+The choice at $j$ on edge $jk$ is determined by $h_{ik}(p)$ and
+switches with that sign, since the two $t$-vectors agree at six
+places overall. For the two edges $jk,jl$ using a fixed axis at $j$,
+the signs $h_{ik},h_{il}$ are balanced and orthogonal. All four
+joint choices occur equally often. Each axis is chosen twice with
+probability $1/4$, giving $\mathbb E P=m/2$. Hence $m\ge10$.
+
+\emph{Excluding equality.}
+For $m=10$ equality holds at every $p$. Exactly five colours are
+missing once and five three times, with all fifteen axes of the latter
+colours chosen. For any such colour its three axes lie at distinct
+vertices of $G$. Every one is chosen on an edge to one of the other
+two. Since $G$ is bipartite the three induce a path. Only the middle
+axis can be chosen twice, so each middle axis is, as $P(p)=5$.
+Each path therefore uses both ends of both of its edges for that
+colour, and these paths partition the edges.
+
+In a component $K_{2,r}$ with two-vertex side $a,b$, let $t(p)$ count
+the middle vertices of paths on the other side. Then $r-t(p)$ is even,
+as the remaining edges at $a$ occur in pairs. The original indices
+of $a,b$ are distinct since they share neighbours. Choose another
+$p'$ reversing $h_{ia}(p)$ and retaining $h_{ib}(p)$, possible by
+orthogonality. At each of the $r$ degree-two vertices exactly one
+choice switches, reversing whether the two choices coincide.
+Thus $t(p')=r-t(p)$, making $t(p)$ even as well. Each $r$ is even
+and $m$ must be divisible by four, contradicting $m=10$.
+\end{proof}
+
+\begin{corollary}[Transversals and specifying the seven classes]\label{Hyper:trans}
+For the other six directions a common transversal is a set meeting
+every block once. Exactly $2(66-m)\le108$ such sets meet precisely
+two blocks of the fixed direction. There are at least twelve ways
+to specify that direction by ten of its blocks given the other six.
+Thus $76$ suitably chosen blocks with directions specified suffice
+to recover the seven classes. If an affine plane completes the six
+directions, the total number $t$ of their common transversals satisfies
+\[
+ t\ge84+2\sum_{D}(66-m_D),
+\]
+summing over the seven remaining directions of the completion.
+\end{corollary}
+\begin{proof}
+A twelve-point independent set in one block-pair graph meets every
+edge since its degree sum is $72$. Its complement is independent.
+Connectedness leaves just the two original blocks, and disconnection
+gives two additional choices by switching sides on one component.
+Any independent twelve-set meets each of the other directions once
+per block. For a connected pair, deleting the two blocks leaves a
+unique bipartition of the residual points up to exchange. Each of
+the other six directions needs only eleven blocks by complementation.
+In a completion its $84$ remaining lines are distinct from the extra
+choices. Two unions of two blocks from different directions intersect
+in at most four points, precluding duplicate extra choices.
+\end{proof}
+
+\begin{proposition}[Residual points and local rank]\label{Hyper:rank}
+Let $N_x$ be the points other than $x$ sharing no prescribed block
+with $x$. Write $B_x$ for the adjacency matrix on $N_x$ of pairs
+sharing no block. In an affine completion, each pair $x,y$ with
+$y\in N_x$ and each prescribed block $L$ avoiding both satisfy
+$|L\cap N_x\cap N_y|\ge1$. Also $B_x$ has order $66$ and
+$\operatorname{rank}(B_x-6I)\le61$ over the reals and over each
+prime field. Two different partitions of $N_x$ into six cliques
+of size eleven imply rank at most $59$ in all these fields.
+\end{proposition}
+\begin{proof}
+The new line through $x,y$ must meet $L$, at a point sharing no
+prescribed block with either. In fact a contradiction can be
+certified with fourteen blocks whenever the six prescribed blocks
+through $x$ and the six through $y$ in directions other than that
+of $L$ cover $L$. Keep these twelve blocks, $L$ and the parallel
+to $L$ through $x$ that misses $y$. In any affine realization the
+line through $x,y$ can neither be parallel to $L$ nor meet it,
+since the latter would duplicate a pair of points on a retained block.
+
+There are $143-7\cdot11=66$ points in $N_x$. A clique $T$ of size
+eleven there makes $T\cup\{x\}$ a common transversal. A point of
+$N_x\setminus T$ shares a prescribed block with exactly seven points of
+$T$, one per direction. This gives
+\[
+ (B_x-6I)\mathbf1_T=4\mathbf1 .
+\]
+The six new lines at $x$ give a partition of $N_x$ into six such
+cliques. Five independent differences of indicators lie in the kernel.
+If two different partitions exist, form their bipartite intersection
+graph, joining parts with nonempty intersection. Distinct cliques
+intersect in at most four points by applying the outside degree count
+to a point of their difference. Each component uses the same number
+of parts on both sides, and unless it is a single coincident pair
+it uses at least $\lceil 11/4\rceil=3$ on each side. Thus there are
+$c\le4$ components. The twelve indicators span dimension $12-c$,
+since in a linear dependence coefficients sum to zero across every
+edge, leaving one free parameter per component. Their images span
+dimension at most one, so the kernel has dimension at least seven.
+\end{proof}
+
+In particular if the ranks modulo five are all at least $60$ there
+is at most one completion. At rank $60$ or $61$, solve the displayed
+system with at most six free coordinates. Trying their at most $64$
+binary assignments, retaining binary solutions of weight eleven with
+clique support, gives every possible part. Selecting a disjoint cover
+by always covering the least remaining point tests all partitions
+once. At larger rank no partition exists. Combine the resulting lines
+from all points with the original blocks, discarding duplicates, and
+check for $156$ size-twelve lines covering each pair once. This suffices
+since each point is then on thirteen lines and through an external
+point exactly twelve meet a given line, leaving one parallel.
+Smaller ranks alone do not justify exclusion.
+
+\begin{theorem}[Forty additional blocks]\label{Hyper:forty}
+The seven directions extend to an affine plane exactly when one can
+choose four groups of ten common transversals satisfying the following
+tests. The completion is unique for each passing choice.
+\begin{enumerate}
+\item Require disjointness within groups and single intersections
+between groups.
+\item For each group take its $24$ uncovered points. On them draw an
+edge for the two points on each of the original $84$ blocks and the
+$30$ blocks of the other three groups. Require bipartiteness.
+\item In each group adjoin both sides of the resulting bipartition.
+Check that added blocks of different groups meet in one point, giving
+$4\binom42=24$ tests.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In a completion take ten blocks in each of four further directions.
+Conversely, each of the $114$ external blocks meets the ten selected
+blocks of its test in distinct points and leaves two points. No pair
+is repeated. Each original direction gives a perfect matching.
+The resulting graph has minimum degree at least seven, so when
+bipartite it is connected, as two components would require at least
+$28$ vertices. The bipartition is forced and balanced by the perfect
+matching. Each new block meets all $114$ external blocks once, so the
+last tests give eleven directions.
+
+Pairs sharing no block in these eleven directions form a $22$-regular
+graph. The complementary graph has degree $121$, with $100=10+10\cdot9$
+common neighbours at an adjacent pair and $110=11\cdot10$ otherwise.
+Taking complements gives respectively ten common neighbours at an
+uncovered pair and two at a covered pair in the uncovered-pair graph.
+Each neighbourhood therefore induces a $10$-regular graph on $22$
+vertices. Nonadjacent vertices in this neighbourhood share at most
+one neighbour within it, since they already share the centre. Three
+independent vertices would thus have closed neighbourhoods whose
+union has at least $3\cdot11-3=30$ points. The local complement
+is triangle-free and $11$-regular on $22$ points, hence $K_{11,11}$
+by using the disjoint independent neighbourhoods at any edge.
+Thus each neighbourhood consists of two $11$-cliques.
+Each uncovered pair lies on exactly one $12$-clique, by adjoining
+one endpoint to the neighbourhood component containing the other.
+It uses all ten common neighbours. These forced cliques cover every
+remaining pair once and give the affine plane as above.
+\end{proof}
+\begin{corollary}[Two parameter variants]\label{Hyper:variants}
+In order $q=2k$, $k\ge2$, prescribe $k+1$ directions and put
+$M=k(q-1)$. A rank of at least $M-k$ for $B_x-kI$ over any prime
+field or the reals permits at most one local partition into $k$
+cliques of size $q-1$. In orders $9\le q\le13$, the
+additional-block test of Theorem~\ref{Hyper:forty} holds with seven
+given directions and $q-8$ groups of $q-2$ further blocks, testing
+all added pairs from different groups.
+\end{corollary}
+\begin{proof}
+In both variants directions partition $q^2$ points into $q$ blocks
+of size $q$, with single intersections across directions.
+For the first variant $|N_x|=M$ and a part $T$ satisfies
+$(B_x-kI)\mathbf1_T=(k-2)\mathbf1$, since each outside point of
+$N_x$ shares a block with $k+1$ points of $T$. Two distinct parts
+from different partitions meet in at most $k-2$ points. For $k=2$
+an intersecting pair must coincide. For $k\ge3$ each nontrivial
+intersection component uses at least
+$\lceil(q-1)/(k-2)\rceil\ge3$ parts on each side. Two distinct
+partitions therefore have at most $k-2$ components, giving kernel
+dimension at least $2k-(k-2)-1=k+1$ by the indicator argument.
+
+For the second variant each graph on $2q$ remaining points has
+seven perfect matchings with disjoint edges, forcing connectivity
+when bipartite since $2q<28$. The tests thus give $q-1$ directions.
+The covered-pair graph has degree $(q-1)^2$ and common-neighbour
+counts $(q-2)^2$ and $(q-1)(q-2)$ for adjacent and nonadjacent
+pairs by the same intersection count. Its complement has degree
+$2(q-1)$ and corresponding counts $q-2$ and two. In a neighbourhood
+three independent points would require $3(q-1)-3>2(q-1)$ points
+in their closed neighbourhoods. The local complement is therefore
+triangle-free and $(q-1)$-regular on $2(q-1)$ vertices, giving two
+forced cliques of size $q-1$ in each neighbourhood as before.
+\end{proof}
+\endgroup

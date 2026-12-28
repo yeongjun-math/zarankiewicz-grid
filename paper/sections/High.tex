@@ -1,0 +1,550 @@
+\section{Local rectangle counts at the upper end of the interval}\label{sec:High}
+
+We count rectangles incident with selected vertices and the edges between
+them. Two further values on the $58$ by $58$ board follow by hand.
+For the next three lower bounds a finite test of necessary conditions
+also supplies the data for classifying two equality cases. The estimates
+below require neither an embedding in a plane nor a maximum degree bound.
+
+\subsection{Deficiencies and deletion}
+
+Write $e=464+D$ with $D>0$. There are $t\le T$ rectangles.
+Each mark belongs to at most $p$ rectangles. By deleting that mark one
+may take $p=T-f_7(e-1)$ in a lower-bound argument.
+Put $C(z)=z(z-1)/2$ for every integer $z$, and $z_+=\max(z,0)$.
+
+Here $m,n$ denote the numbers of long rows and long columns, respectively.
+Both are positive. Their degrees are $9+r_i,9+s_j$. The respective sums
+of positive deficits from degree eight are $U,V$. Thus
+\[
+ r=\sum_i r_i=D+U-m,\qquad s=\sum_j s_j=D+V-n.
+\]
+Let $B$ be the bipartite graph of marks joining long vertices,
+with degrees $d_i,d'_j$ and $h$ edges. A deficient row having deficit $u$
+and meeting $b$ long columns supplies an entry $(u,b)$ to the multiset
+$Q$. The dual multiset is $P_0$ with entries $(v,a)$. Put
+\[
+ J=\sum_Q ub,\qquad I=\sum_{P_0}va,\qquad H=T-7D+29.
+\]
+Indices on entries of a multiset distinguish the occurrences.
+
+\begin{lemma}[Deletion budget]\label{High:delete}
+Deleting $k_0$ deficient rows with total deficit $F_0$ leaves $t'$ rectangles
+and column degrees $b'_j$ satisfying
+\begin{equation}\label{High:eqdel}
+ t'\ge 7D-29+7F_0+k_0-C(k_0)+\sum_j C(b'_j-7).
+\end{equation}
+In particular, with $k_0=|Q|$,
+\begin{equation}\label{High:eqbudget}
+\begin{aligned}
+ &\sum_{i\ {\rm long}}\sum_Q C\big((d_i+b-n)_+\big)
+   +\sum_{\ell<j} C\big((b_\ell+b_j-n)_+\big)\\
+ &\qquad+\Big(n-\sum_Q b\Big)_+ +\sum_{P_0} C(v)
+ \le H-7U-k_0+C(k_0).
+\end{aligned}
+\end{equation}
+When $|Q|=2$ with neighbor counts $b,c$, there must be an
+integer $\max(0,b+c-n)\le z\le\min(b,c)$ such that, for $o=n-b-c+z$,
+\[
+ C(z)+o+\sum_{P_0}C(v)+
+ \sum_{i\ {\rm long}}\left\lfloor\frac{(d_i-o-1)_+^2}{4}\right\rfloor
+ \le H-7U-1.
+\]
+All three tests apply in the transposed orientation as well.
+\end{lemma}
+\begin{proof}
+A remaining row pair with $c$ common marks gives $C(c)\ge c-1$
+rectangles. Sum over pairs, use
+$C(b')=28+7(b'-8)+C(b'-7)$ and
+$\sum b'_j=e-8k_0+F_0$, then subtract $C(58-k_0)$. This proves
+\eqref{High:eqdel}. Every integer value of $C$ is nonnegative.
+After deleting all deficient rows each untouched long column contributes
+at least one to the last sum, and a deficient column of original deficit
+$v$ contributes at least $C(1-v)=C(v)$. The first two sums of
+\eqref{High:eqbudget} count disjoint classes of deleted rectangles by
+intersecting two neighbor sets inside the $n$ long columns.
+
+For two deleted rows, let $z$ count their common long neighbors, so
+$o$ long columns are untouched. A long row with $d_i$ long neighbors
+shares $x,y$ of them with the respective deleted rows, with
+$x+y\ge(d_i-o)_+$. The minimum of $C(x)+C(y)$ occurs at a balanced
+split of the lower bound, since moving one unit from the larger part
+to the smaller decreases the sum whenever they differ by at least two.
+The displayed floor is this minimum. Use these contributions and $C(z)$
+in the deletion count.
+\end{proof}
+
+\subsection{Two inequalities for selected long vertices}
+
+For any two rows write $c_{ik}$ for their common column count and put
+$\delta(c)=1-c+C(c)=[c=0]+C((c-1)_+)$, using brackets for indicators.
+A long row $i$ belongs to
+\[
+ T_i=6+d_i+7r_i-v_i^*+\sum_{j:ij\in B}s_j+
+     \sum_{k\ne i}\delta(c_{ik})
+\]
+rectangles, where $v_i^*$ sums the deficits of its deficient neighbors.
+Indeed $\sum_{k\ne i} c_{ik}$ sums the column degrees minus one at
+the marks in $i$, and there are $57$ other rows.
+In particular $0\le v_i^*\le V$ and $\sum_i v_i^*=I$.
+Deficient row partners alone contribute at least
+\[
+ e_i=\sum_Q \left[C\big((d_i+b-n-1)_+\big)+
+                          [d_i=0,\ b+u=8]\right]
+\]
+to the final sum. The first term uses forced common long neighbors.
+In the indicator case the deficient row lies entirely on long columns
+while $i$ meets none of them. Use primes for the column analogues
+and put $x=\sum_i e_i$, $y=\sum_j e'_j$.
+
+Choose any long rows $A$ and long columns $F$. In $B[A,F]$ let
+$z_i,z'_j$ be degrees and $H_0$ the edge count. Let $P(A,F)$ count
+pairs of selected rows having a common selected neighbor, plus the
+dual count. For a rectangle write $\alpha,\beta$ for the numbers of
+its selected rows and columns. Define
+\[
+ \begin{aligned}
+ b_i&=6+d_i+7r_i-v_i^*+e_i,\qquad
+ a_i=b_i+\sum_{j:ij\in B}s_j,\\
+ M&=\sum_{i\in A}a_i+\sum_{j\in F}a'_j-2T .
+ \end{aligned}
+\]
+In particular the baseline $a_i$ uses the original $d_i$.
+More generally, allow any baselines, updating $M$ accordingly, provided
+$u_i=T_i-a_i$ is at least the sum of $\delta(c_{ik})$ over
+$k\in A\setminus\{i\}$, with the dual requirement for columns.
+The displayed baselines qualify by the bound on the deficient partners.
+In this subsection $u_i$ denotes this difference only.
+
+\begin{lemma}[Supported pairs]\label{High:support}
+For every such choice,
+\begin{equation}\label{High:eqsupport}
+ M+\sum_{\square}(2-\alpha-\beta)_+\le P(A,F).
+\end{equation}
+In particular, setting $w=6(2D+U+V)+r+s-I-J-2T$, we have
+\[
+ 2h+w+x+y\le P(\text{all long rows},\text{all long columns})
+ \le C(m)+C(n).
+\]
+\end{lemma}
+\begin{proof}
+The positive part of $\alpha+\beta-2$ equals
+$[\alpha=2,\ \beta\ge1]+[\beta=2,\ \alpha\ge1]$.
+A supported pair with $c$ common neighbors contributes at most
+$C(c)\le1+2\delta(c)$ to its indicator sum. The extra term is
+covered at the two ends by the two differences $u_i$ or $u'_j$.
+Summing and subtracting these differences gives
+\eqref{High:eqsupport}, since $t\le T$. For the last assertion sum
+the baselines over all long vertices, omitting the two nonnegative
+sums of neighbor excesses.
+\end{proof}
+
+\begin{lemma}[Mixed vertex and edge costs]\label{High:cost}
+For $p$ a nonnegative integer define
+\[
+ \begin{aligned}
+ g_l^{(p)}(z,a)&=\max\{0,pz-2a,pz-C(z)-a,a-l+1-C(z)\},\\
+ F_i&=\sum_{j\in F:ij\in B}(p+2-z_i-z'_j)_+ .
+ \end{aligned}
+\]
+Then
+\begin{equation}\label{High:eqcost}
+ \sum_{i\in A}\max\{g_{|A|}^{(p)}(z_i,a_i), F_i\}
+ \le pH_0-2M .
+\end{equation}
+For all long vertices, writing $f_i$ for the corresponding $F_i$,
+\begin{equation}\label{High:eqfull}
+ \sum_i\max\{g_m^{(p)}(d_i,b_i), f_i\}
+ +2x+2y+2\sum_i r_i d_i \le (p-4)h-2w .
+\end{equation}
+Both statements hold with rows and columns interchanged.
+For $p\in\{3,4,5,6\}$, $2w\le(p-4)_+\min(m,n)$.
+\end{lemma}
+\begin{proof}
+Let $\ell_i$ sum the differences between $p$ and actual participation
+over selected edges incident with $i$. Write $N_{\alpha\beta}$
+for the number of rectangles of the indicated type. Summing
+$(2-\alpha)(2-\beta)$ over rectangles gives the identity
+\[
+ \begin{aligned}
+ pH_0-2M={}&4(T-t)+\sum_i\ell_i+N_{11}+2N_{10}+2N_{01}+4N_{00}\\
+ &+2\sum_i u_i+2\sum_j u'_j ,
+ \end{aligned}
+\]
+where the sums run over selected vertices.
+
+For a selected row $i$, let $n_i$ count its rectangles whose other row
+is unselected and which have at most one selected column. Let $\tau_i$
+sum $(c-2)_+$ over pairs of selected columns on $i$, using the full
+common-neighbor count $c$ of each pair. Counting selected columns
+of the rectangles on $i$ gives
+\[
+ pz_i-\ell_i\le\min\{2T_i,T_i+C(z_i)+\tau_i\}.
+\]
+Indeed a pair of such columns occurs on $i$ in $c-1$ rectangles.
+The rectangles with another selected row number at most $|A|-1+2u_i$
+by the pair estimate already used. All others either contribute to $n_i$
+or use two selected columns. Consequently
+\[
+ T_i\le |A|-1+2u_i+C(z_i)+\tau_i+n_i .
+\]
+Substituting $T_i=a_i+u_i$ in the last two inequalities bounds
+$g_{|A|}^{(p)}(z_i,a_i)$ by $\ell_i+n_i+2u_i+\tau_i$.
+
+Alternatively, on each selected edge $ij$ assign every incident
+rectangle to its other selected row or its other selected column.
+If both are available, assign half to each. If neither is available,
+this is a rectangle of type $(1,1)$ on its only selected edge.
+At most $z'_j-1$ other rows and $z_i-1$ other columns are available.
+Allow one unit per possible partner. The positive part of
+$p-(z'_j-1)-(z_i-1)$ is therefore covered by the edge's participation
+shortfall, the type $(1,1)$ rectangles there, and the positive excesses
+above one for individual partners.
+
+To combine the two alternatives, fix a selected pair with $c$ common
+neighbors, $b$ of them selected. For a row pair, each selected common
+column gives a charge $c-1-(b-1)/2$ at the edge on a given row.
+At that row its total excess is at most
+$b(c-2-(b-1)/2)_+\le 2\delta(c)$. For a column pair, at each common
+selected row we use either the two edge excesses together or the term
+in $\tau_i$. Over those rows the total is bounded by
+\[
+ b\max\{0,c-2,2(c-2)-(b-1)\}\le4\delta(c).
+\]
+Indeed for $1\le b<c$ use $2b(c-2)_+\le 2(c-1)(c-2)$,
+and for $b=c\ge2$ use $c(c-2)\le2(c-1)(c-2)$.
+For $b=0$ or $c=1$ the charge vanishes. Half this bound also gives
+the row-pair estimate. Thus each row may choose the larger alternative,
+using only its own $\ell_i,n_i,2u_i$ and the common budget
+$2\sum_j u'_j$. Since $\sum_i n_i=N_{10}+N_{11}$, the identity proves
+\eqref{High:eqcost}.
+
+Now take all long vertices, using $b_i$ on rows and $a'_j$ on columns.
+Then $M=2h+w+x+y+\sum_i r_i d_i$, giving \eqref{High:eqfull}.
+For the last bound put $\lambda=(p-4)_+$. Each quantity
+\[
+ g_m^{(p)}(d_i,b_i)+2e_i+2r_i d_i+\lambda-(p-4)d_i
+\]
+is nonnegative. This follows termwise for $p\le4$ or $r_i>0$.
+For $p=5,6$ and $r_i=0$, the first two terms together are at least
+$\max\{0,(p-2)d_i-12,(p-1)d_i-C(d_i)-6\}$.
+For $d_i=0,\ldots,5$ this maximum takes the values
+$0,0,1,3,4,4$ for $p=5$ and $0,0,3,6,8,9$ for $p=6$.
+For $d_i\ge6$ the linear term alone is at least $(p-4)(d_i-1)$.
+Sum and apply \eqref{High:eqfull} in both orientations.
+\end{proof}
+
+\subsection{Two steps without enumeration}
+
+\begin{proposition}\label{High:hand}
+On the $58$ by $58$ board, $f_7(468)=25$ and $f_7(469)=30$.
+\end{proposition}
+\begin{proof}
+Consider $(D,T)=(4,24),(5,29)$ in turn. Theorem~\ref{Rect:467}
+gives $p=24-20=4$ in the first case. Once this case is settled,
+we may use $p=29-25=4$ in the second. We have $H=25,23$
+respectively. If the total deficit on either side is at least four, take deficient
+vertices on that side until their deficits first sum to at least four.
+This takes at most four vertices.
+This contradicts \eqref{High:eqdel}, since
+$7F_0+k_0-C(k_0)\ge26$ for such a choice. Hence $U,V\le3$.
+
+Set $G=J-6U=\sum_Q u(b-6)$, and $G'=I-6V$. The only positive
+summand is $1$ at $(1,7)$. Two such rows share at least $14-n$
+long columns. As $n\le8$, their cost is at least $15$, while
+\eqref{High:eqbudget} allows at most $10$ if $U\ge2$ and there are
+two or more deficient rows. Thus $G,G'\le1$. Lemma~\ref{High:cost}
+requires $G+G'\ge12D-2T+r+s$.
+
+For $D=4$, $m,n\le7$. If $U=3$, the partition $3$ gives $G\le-3$.
+With two or three parts each pair of rows has a budget of at most
+four rectangles, so their long-neighbor counts sum to at most ten.
+For parts $2,1$ the first count is at most six, giving $G\le16-18=-2$.
+For three parts the three pair sums give $G\le15-18=-3$.
+This contradicts $G+G'\ge0$, as does $V=3$ by transposition.
+Hence $m,n\le6$, both gains are nonpositive, and $G=G'=r=s=0$.
+Every deficient vertex meets six long vertices. If any deficiency
+exists, the opposite long count must be six and its own axis then has
+a deficiency too. Thus either $m=n=4$ with no deficiency, or
+$m=n=6$ and $U=V=2$. In the latter case two deficient vertices on
+one side would cost $C(6)=15>10$, so both lists consist of $(2,6)$.
+
+The right side of \eqref{High:eqfull} is zero. In the first case
+$g_4^{(4)}(d,6+d)\ge3+d-C(d)\ge1$ for $0\le d\le4$.
+In the second, $x=y=0$ forces every degree in $B$ to be one or two
+by the formula for $e_i$. Each edge therefore contributes at least two
+to the corresponding $f_i$. Both cases are impossible.
+
+For $D=5$, $G+G'\ge2+r+s$ requires a $(1,7)$ on each side, gains
+one, and $r=s=0$. Thus $m,n\ge7$ and $U,V\ge2$. Each further entry
+has long-neighbor count six. Its overlap with the entry of count seven
+is at least five, costing ten rectangles, whereas
+\eqref{High:eqbudget} permits at most eight. The upper bounds in both
+cases follow from Proposition~\ref{Rect:upper}.
+\end{proof}
+
+\subsection{A finite reduction including the equality cases}
+
+\begin{lemma}[Finite test]\label{High:sieve}
+For a board with parameters $(D,T,p)$ in the following table,
+the first three lines are impossible. On the fourth, $h=0$.
+On the fifth, one of the following holds after transposition and
+permutation within the two axes.
+\begin{enumerate}
+ \item $h=0$.
+ \item $U=V=0$, $m=n=7$, and $B$ is cubic.
+ \item The two deficiency lists and the graph $B$ occur in
+ \texttt{certificates/High/471.txt}.
+\end{enumerate}
+\[
+\begin{array}{ccc|c|rrrr}
+ D&T&p&\max(U,V)\ \text{bound}&
+ \text{bases}&\text{joins}&\text{pairs}&\text{leaves}\\ \hline
+ 6&35&5&3&96&1672&0&0\\
+ 7&41&5&3&251&26956&0&0\\
+ 8&47&5&2&343&339165&636&26978\\
+ 6&36&6&3&4371&116188&13&7\\
+ 7&42&5&3&1140&704578&1432&59838
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Here is the full reduction used by \texttt{code/High/check.cpp}.
+The counts in the table refer to successive tests of integer data.
+Each row of the table is an independent computation with the stated
+caps. No induction on $D$ is needed inside the program.
+
+\paragraph{Deficit lists.}
+The bound three follows as in Proposition~\ref{High:hand} since
+$H\le23$. When $H=20$ even three units among at most three vertices
+give $7F_0+k_0-C(k_0)\ge21$, so the bound is two.
+Orient with $U\ge V$. For all such $U,V$ take $1\le m\le D+U$,
+$1\le n\le D+V$. Generate nondecreasing lists of $(u,b)$ with
+$1\le u\le U$ and $0\le b\le\min(n,8-u)$, ending exactly when
+the deficits sum to $U$. Use the empty list for zero. Do the same
+for columns. The column headed \emph{bases} counts these inputs after
+testing $2w\le\lambda\min(m,n)$ and \eqref{High:eqbudget} on each
+side with the first and last sums omitted. Here $\lambda=(p-4)_+$.
+
+\paragraph{Degree lists.}
+Enumerate $d_1\ge\cdots\ge d_m$ with entries between zero and $n$.
+Use \eqref{High:eqbudget} in full, the two-row test when applicable,
+and $2h+w\le C(m)+C(n)$. Partial sums give safe early tests since
+the remaining terms being added are nonnegative.
+For a row of degree $d_i$, trial extra degree $\rho$ and trial deficit
+sum $v$, use the reduced cost
+\[
+ W_i(\rho,v)=g_m^{(p)}(d_i,6+d_i+7\rho-v+e_i)+2e_i+2\rho d_i
+                +\lambda-(p-4)d_i .
+\]
+This is nonnegative by Lemma~\ref{High:cost}. With $0\le\rho\le r$
+and $0\le v\le V$, store the minimum cumulative cost for each pair of
+partial sums of $\rho,v$. Begin with cost zero at $(0,0)$ alone,
+extend by each trial pair and discard sums exceeding $r,I$, respectively.
+Let $L_i$ be the minimum over states after $i$ rows whose remaining
+deficit sum can fit in $(m-i)V$. Take $L_m$ only at $(r,I)$.
+An actual board follows these transitions, and merging equal totals
+by their minimum can only lower the estimate. By \eqref{High:eqfull}
+the upper budget is $\lambda m-2w$, even before adding $2y$ on
+the cost side. Discard larger minima. The \emph{joins} column counts
+pairs of retained lists on both sides with the same $h$.
+
+\paragraph{Tests on suffixes.}
+Keep the smallest $m-i$ row degrees, denoted by a suffix $A$,
+and all columns of $B$, for each $0\le i\le m$.
+Let $l=|A|$, $a=\sum_A d_j$, and let $c,c'$ count positive degrees
+in this suffix and in the full column list, respectively.
+The omitted rows require $h-a\le\sum_j\min(i,d'_j)$.
+For the support bound \eqref{High:eqsupport} use
+\[
+ \begin{aligned}
+ M\ge{}&6l+a+\sum_A e_j-\min(I,lV)+r\mu\\
+       &+6n+h+7s-J+y-2T,\\
+ P(A,F)\le{}&
+ \min\left\{C(c),\sum_j C(\min(c,d'_j))\right\}
+ +\min\left\{C(\min(a,c')),\sum_A C(d_j)\right\},
+ \end{aligned}
+\]
+where $\mu=\min(7,d_i)$ for $i>0$ and $\mu=7$ otherwise.
+Each unit of $r$ on a retained row contributes at least seven, while
+on an omitted row it contributes its degree through selected columns.
+The two support bounds count pairs of active vertices and length-two
+paths, respectively. At most $a$ columns meet the suffix.
+
+For the mixed test, the contribution of the edge terms on $A$ is at least
+\[
+ E_A=\sum_{t_0=1}^p\left(
+  \sum_{j\in A:\ d_j\le t_0} d_j -
+  \sum_{j:\ d'_j\ge p+2-t_0}\min(l,d'_j)\right)_+ .
+\]
+Indeed $(p+2-d-d')_+$ on an edge counts thresholds $t_0$ with
+$d\le t_0$ and $d'<p+2-t_0$. At each threshold the second sum
+bounds the number of edges that can escape the charge. Applying
+\eqref{High:eqfull} with the vertex terms on the omitted rows and
+the edge terms on $A$ now requires
+\[
+ L_i+E_A+2\left(y+\sum_A e_j\right)+l\lambda-(p-4)a
+       \le m\lambda-2w .
+\]
+The column \emph{pairs} counts joins passing for every suffix on both
+sides. The two equality runs assign respectively three and five of
+these pairs to $h=0$. The last run assigns one more to the stated
+cubic case. No inference about individual realizations is made there.
+
+\paragraph{Realizing the bipartite graph.}
+For each remaining pair choose every subset of $d_i$ columns for row
+$i$ in turn. Use only positive residual capacities, including each column
+whose remaining demand equals the number of remaining rows including
+this one. Within a tie in degree, rows must be lexicographically
+nonincreasing, and columns of equal degree with identical past entries
+must take ones before zeros. These requirements hold simultaneously
+for a lexicographically maximal row-major word among all permutations
+preserving the ordered degrees. A violation allows a single row or
+column swap increasing that word. Hence at least one representative
+of every possible board survives the ordering.
+
+Enforce \eqref{High:eqfull} on each side by replacing
+$g_m^{(p)}(d_i,b_i)+2r_i d_i$ by its independent minimum over
+$0\le r_i\le r$ and $0\le v_i^*\le V$, taking the larger of this
+minimum and the actual $f_i$. This is a lower bound for the required
+maximum with the extra cost included. For unfinished rows the minimum
+alone suffices. The \emph{leaves} column counts completed graphs passing
+these tests on both sides.
+
+\paragraph{Projection.}
+For each pair of suffixes $A,F$, including empty suffixes, count
+$P(A,F)$ by actual common neighbors. In computing a lower bound on $M$
+use the row contribution
+\[
+ \sum_{i\in A}(6+d_i+e_i)-\min(I,|A|V)
+ + r\min\big(\{7\}\cup\{|N_B(i)\cap F|:i\notin A\}\big)
+\]
+and its transpose, then subtract $2T$. This accounts for each unit
+of $r$ through the row itself when selected and through its retained
+neighbors when omitted. For \eqref{High:eqcost} evaluate the edge
+terms exactly. Use the upper endpoint of
+\[
+ 6+d_i+e_i-V\ \le\ a_i\ \le\ 6+d_i+e_i+7r+s
+\]
+in the two decreasing terms of $g$ and the lower endpoint in the
+increasing term. This only relaxes the test. Apply
+\eqref{High:eqsupport} without its nonnegative rectangle sum and
+\eqref{High:eqcost} in both directions.
+
+\paragraph{Output.}
+Running \texttt{python3 code/High/run.py reproduce} compares the
+computed counts and all graph records with the supplied files.
+After projection, the five runs have $0,0,0,0,41$ records in order.
+The 41 records are inputs to the equality analysis. The recursion
+depths in the three enumerations are at most four, ten and ten.
+The possibilities for each coordinate are finite. Counts use
+unsigned 64-bit integers with checked increments. Even the unreduced number of degree list
+joins is bounded by $4371\binom{20}{10}^2<2^{48}$.
+All costs use signed integers of at least 32 bits. Deficits sum to
+at most four on either side, $I,J\le28$, and every degree in $B$
+is at most ten. Thus $e_i\le4C(6)+4$, the trial baselines have
+absolute value below $200$, and a sum of ten reduced costs is
+below $10^4$. The sentinel $10^6$ exceeds all attainable costs.
+The graph masks have at most ten bits. The comparisons are integral.
+\end{proof}
+
+\begin{theorem}\label{High:exact}
+For arbitrary marks on the $58$ by $58$ board,
+\[
+ f_7(470)=36,\qquad f_7(471)=42,\qquad
+ f_7(472)=49 .
+\]
+In particular $f_7(e)=\lfloor(e-458)^2/4\rfloor$ for $459\le e\le472$.
+\end{theorem}
+\begin{proof}
+At $470$ marks with at most $35$ rectangles, deletion leaves at least
+$30$ by Proposition~\ref{High:hand}, so every mark belongs to at most
+five. The first line of Lemma~\ref{High:sieve} rules this out. In turn,
+$41-36=5$ and $47-42=5$ permit its next two lines. The upper
+constructions in Proposition~\ref{Rect:upper} therefore give exact
+values through $471$ and the preliminary interval
+$48\le f_7(472)\le49$. These steps use no classification.
+
+For the remaining step apply Proposition~\ref{Eq:exclude} below.
+Its proof uses the classification at $471$ marks, derived directly
+from Lemma~\ref{High:sieve} and the preceding bounds through $469$.
+This excludes $48$ and proves the formula up to and including $472$.
+Corollary~\ref{Eq:many} gives a lower bound on the number of
+minimizing classes at the endpoint.
+\end{proof}
+
+\subsection{Two supplementary bounds}
+
+The support count has a useful variant that keeps track of repeated
+neighbors. We record it independently of the enumeration.
+
+\begin{lemma}[Repeated pairs]\label{High:repeat}
+Set $L=2h+w+x+y$. Let $W$ sum $\delta(c)$ over all long row pairs and
+long column pairs, using full common-neighbor counts. Let $X$ count
+rectangles with two long rows and two deficient columns and let $Y$
+be its transpose. Then
+\[
+ 3L+3W+2(X+Y)\le\sum_i C(d_i)+\sum_j C(d'_j)+2T.
+\]
+For any selected subgraph $B[A,F]$ with ordered row degrees
+$z_1\ge\cdots\ge z_l$ and $b>0$ nonisolated columns, let
+$D_b(a)$ be the sum of $C$ on $b$ parts splitting $a$ as evenly
+as possible. The number of supported row pairs is at most
+\[
+ \sum_j C(z'_j)-
+ \max_{0\le i\le l}\left\{D_b(z_1+\cdots+z_i)-C(i)\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Let $Z$ be the number of rectangles in $B$. A long pair with $j$
+common neighbors in $B$ and $c$ in the board satisfies
+$[j>0]\le j-C(j)+\delta(c)$, by $c\ge j$.
+Thus Lemma~\ref{High:support} bounds $L$ by the two degree sums
+of $C$ minus $2Z$ plus $W$. The total rectangle participation
+of all long vertices is at least $2T+L+2W$ by the individual
+formulas. It is at most $3T+Z-X-Y$ by counting long vertices on
+each rectangle. Eliminating $Z$ gives the first bound.
+For the second, among the first $i$ rows there are at least
+$D_b(z_1+\cdots+z_i)$ length-two paths by balancing the column
+loads, and at most $C(i)$ distinct endpoint pairs. Subtract this
+minimum duplication from the full path count for each $i$.
+\end{proof}
+
+\begin{proposition}[Changing flags with the two axes fixed]\label{High:replace}
+Fix a flag $(L,X)$ of a plane of order seven. Extend its incidence
+board by a marked corner, six points on $L$ other than $X$ in the
+new row, and the seven lines through $X$ other than $L$ in the new
+column. Delete any nonempty subset of the thirteen flags joining
+the six points to $L$ or the seven lines to $X$. Replace them by as
+many distinct old nonincidences in the plane board, keeping the new
+axes unchanged. The resulting $470$ marks yield at least $37$
+rectangles.
+\end{proposition}
+\begin{proof}
+Delete $a,b$ flags of the respective kinds, then insert $i$ marks on
+$L$, $j$ on $X$ and $k$ elsewhere, so $a+b=i+j+k$.
+A nonincidence $(M,P)$ initially has eight length-three paths between
+its ends, one per point of $M$, equivalently one per line through $P$.
+When $M\ne L$, deletions on $L$ can affect at most one such path
+since that path must use $L$ as its intermediate line. Dually,
+when $P\ne X$ at most one path is lost through deletions on $X$.
+Each individual deletion removes at most one of the eight paths.
+
+Two new marks on $L$ also make a rectangle on the join of their
+points, since neither point is $X$ and the join is distinct from $L$.
+The same holds dually. Counting these, the single-insertion rectangles
+and the surviving rectangles on the added axes gives
+\[
+ \begin{aligned}
+ t&\ge C(6-a)+C(7-b)+(7-a)i+(7-b)j+6k+C(i)+C(j)\\
+  &= C(6-a+i)+C(7-b+j)+i+6k\\
+  &\ge 36+\lfloor k^2/4\rfloor+i.
+ \end{aligned}
+\]
+The last step balances two parts summing to $13-k$.
+If $t\le36$, then $i=0$, $k\le1$, and balance requires
+$|1+2a-k|\le1$, hence $a=0$. With no deletion on $L$, each of
+the $j+k>0$ remaining insertions preserves one more path than counted.
+This is a contradiction.
+\end{proof}

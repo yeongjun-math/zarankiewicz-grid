@@ -1,0 +1,48 @@
+\section{Consequences at 133 lines in order twelve}\label{sec:Edge}
+
+\begin{corollary}[A local completion test]\label{Edge:decision}
+Let $133$ distinct $13$-sets on $157$ labelled points meet pairwise
+in exactly one point. If there is a point of deficiency one, there is
+exactly one completion. Otherwise choose \emph{any} point $z$ of
+deficiency two. On its $24$ uncovered neighbours join the pairs
+covered by given lines. A completion exists if and only if this
+$122$-edge graph is bipartite. There are exactly two completions
+if deficiency one is absent and the maximum deficiency is twelve,
+and at most one otherwise.
+\end{corollary}
+\begin{proof}
+A point of deficiency one forces a line by Lemma~\ref{Partial:gram},
+after which Theorem~\ref{Plane:order} gives existence and uniqueness.
+In its absence $2m\ge72$ by \eqref{Partial:US}. In a completion the
+two new lines through $z$ induce a bipartition. Conversely a
+bipartition gives two compatible additions by Lemma~\ref{Partial:local}
+(see also Dow \cite[Proposition 3.1]{partialDow}).
+Theorem~\ref{Plane:order} applies at $135$ lines. The count follows
+from Theorem~\ref{Partial:edge} since integral solutions correspond
+to completions.
+\end{proof}
+
+This test does not determine whether every input qualifies. In
+particular the two-completion alternative does not supply an example
+of a plane of order twelve.
+
+\begin{corollary}[A bound for a nonextendible triple]\label{Edge:triple}
+On $144$ points fix three parallel classes of twelve lines of size
+twelve each, meeting once across classes, that admit no affine
+completion of order twelve. In a family of common transversals
+meeting pairwise in at most one point, suppose the disjointness graph
+is a union of at most ten disjoint cliques, counting isolated vertices.
+Then the family has size at most $96$. At equality the distribution
+and local obstructions in Proposition~\ref{Partial:sat} apply.
+\end{corollary}
+\begin{proof}
+If there are at least $97$ transversals, retain any $97$. Restriction
+preserves the graph condition. Attach distinct points at infinity
+to the three classes and to the surviving clique components, and
+include a line on all thirteen points at infinity. There are
+$36+97+1=134$ lines meeting pairwise once. Theorem~\ref{Plane:order}
+gives a projective completion, and removing the line at infinity
+gives the prohibited affine extension. At size $96$, even one more
+projective line would give the same contradiction. Thus the
+hypothesis of Proposition~\ref{Partial:sat} holds.
+\end{proof}

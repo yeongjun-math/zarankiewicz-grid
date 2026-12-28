@@ -1,0 +1,592 @@
+\section{Three prescribed directions in order twelve}\label{sec:Latin}
+\begingroup
+
+Choose three ordered directions of an affine plane of order twelve.
+Label their lines separately. The first two give coordinates on the
+$144$ points and the third gives a Latin square. We ask which Latin
+squares can occur, allowing independent permutations of the three label
+sets (isotopy) and arbitrary permutations of the directions. We exclude
+all group tables and all triples in a particular seven-direction design.
+These exclusions concern only specified inputs. They leave the existence
+of a plane of order twelve open.
+
+The finite proofs here use \texttt{code/Latin/} and
+\texttt{certificates/Latin/counts.json}. The latter records the counts
+to check. The executable redoes the search, so the counts by themselves
+are insufficient for the proof. Song's local comparison of residual
+resolutions \cite[Theorem 1.2 and Section 5.2]{LatinSong} motivates
+the comparison of two pencils below. His objects are blocks of a
+Steiner triple system on $27$ points. Our additional constraints arise
+from pairs of points in an affine net.
+
+\subsection{The two pencils}
+
+For a square $L$ of order twelve, the old lines are its rows, columns and
+symbol classes. A common transversal takes one cell of each row, column
+and symbol. Call a point pair \emph{free} if no old line covers it.
+The $36$ old lines leave $\binom{144}{2}-36\binom{12}{2}=7920$ free pairs.
+Write $M$ for the binary incidence matrix with free pairs as rows and
+common transversals as columns.
+
+\begin{lemma}[Exact cover and local partitions]\label{Latin:pencils}
+An extension exists exactly when $Mz=\mathbf 1$ has a nonnegative
+integer solution. For any proposed new line $U$ and distinct $p,q\in U$,
+let $D_x$ consist of points free with $x$ outside $U$. An extension
+using $U$ requires two partitions, of $D_p$ and $D_q$, each into nine
+sets of size eleven. Each part at $x$ must become a transversal on adding
+$x$. Any two lines from opposite partitions meet in at most one point.
+Every line from one partition misses exactly one from the other.
+For $p,q$ on an old line instead, use all their free neighbours
+and ten parts on each side.
+\end{lemma}
+\begin{proof}
+An integral cover uses $120$ transversals without repetition, ten
+through each point, by counting pairs globally and at each point.
+Together with the old lines this gives a unique line through each pair.
+For a line and an exterior point, twelve of the thirteen lines through
+the point meet the given line, one at each point. The remaining line
+is the unique parallel, giving the affine axiom.
+
+At $x$ there are $110$ free neighbours. Fixing $U$ uses eleven of
+them, and the remaining lines through $x$ partition the other $99$.
+A new line through $q$ different from $U$ hits the three old lines
+through $p$ in distinct points and meets $U$ at $q$. Its eight
+other points must lie on distinct parts at $p$. With an old common
+line, three points are used by old lines through $p$ and nine remain.
+The same argument interchanging $p,q$ proves the assertion.
+\end{proof}
+
+Here is the full decision procedure used for the necessary local test.
+Generate columns of $M$ by filling one row at a time in increasing order,
+trying each column whose column and symbol are both unused. This lists
+every transversal once. At $p$ keep all permitted transversals through
+$p$ with remaining points in $D_p$. Choose any uncovered element of
+$D_p$ and try every available part containing it. Delete the chosen
+part's elements and discard all parts touching them. Stop on an empty
+domain or when an element cannot be covered. Fewer available parts
+than the number still needed also gives failure. At every full partition
+discard from the $q$ list each line meeting any chosen line in at least
+two points, then use the same exact partition search at $q$.
+There is no symmetry restriction on the second partition. The pivot
+belongs to exactly one part of any completion, proving exhaustiveness
+by induction on the number of remaining parts. Thus failure to find any compatible pair
+certifies nonextension. Compatibility alone would give no
+sufficiency assertion.
+
+\subsection{The abelian case and a fractional cover}
+
+Put $G=\mathbb F_2^2\times\mathbb F_3$ and take $L(i,j)=i+j$.
+For this calculation encode $(u,t)$ as $3u+t$, taking the two bits
+of $u$ as binary coordinates. The colour of $(i,j)$ is the ternary
+coordinate of $i-j$.
+
+\begin{lemma}[Colour moments]\label{Latin:colour}
+A transversal has $3r_c$ points in each colour $c$, with
+$\sum_c r_c=4$. Record the $r_c$ in decreasing order. If a completion
+uses $a,b,d$ lines of types $220,310,400$, respectively, then
+\[
+                    a+2b+5d=24 .
+\]
+\end{lemma}
+\begin{proof}
+In the $3$ by $3$ table of counts indexed by the ternary coordinates,
+each row, column and fixed-sum line has total four. The three lines
+through a cell count it three times, omit the two other cells of
+its colour and count every other cell once. Their sum is twelve,
+so the colour total is three times the cell entry.
+Each old line uses four points of each colour, of which there
+are $48$. Counting incidences and free pairs in a fixed colour over the
+$120$ additional lines gives
+\[
+ \sum r_c=160,\qquad
+ \sum \binom{3r_c}{2}=\binom{48}{2}-36\binom42=912,\qquad
+ \sum r_c^2=256 .
+\]
+Consequently $\sum (r_c-1)(r_c-2)/2=8$. Summing over colours gives
+the asserted identity since the fourth type $211$ contributes zero.
+\end{proof}
+
+\begin{proposition}[A direct count of type $220$]\label{Latin:count}
+There are $18\,432$ transversals of type $220$.
+\end{proposition}
+\begin{proof}
+Fix the two used colours, distinguishing one by a fixed ordering.
+Each used ternary cell contains two points. In a first-colour cell
+take the differences of the binary row, column and sum labels of
+its two points. They are $a,b,a+b$ with all three nonzero, hence
+a permutation of the three nonzero vectors. Each second-colour cell
+shares its row, column and sum with three different first-colour
+cells. It must use the complementary binary pair for each shared
+coordinate, with unchanged difference because the four vectors sum
+to zero. In the array indexed by first- and second-colour cells put
+the difference for their shared coordinate. Every row and column must
+therefore be a permutation of the three vectors. There are twelve
+such arrays, with six first rows, two derangements for the next row
+and the last row forced.
+
+In each first-colour cell the row and column pairs have two choices
+each, and there are two matchings. Their sum pairs are complementary,
+since the four sums differ by $0,a,b,a+b$ from one fixed sum.
+In each second-colour cell the prescribed complementary pairs therefore
+allow exactly one matching. This construction and its inverse give
+$3\cdot12\cdot8^3$ choices.
+\end{proof}
+
+The following group of transformations preserves the old directions
+as a set. Permute the coordinates of $(i,j,-i-j)$, keep the first
+two, apply a common automorphism of $G$, then translate independently.
+There are $6\cdot12\cdot144=10\,368$ transformations. The automorphisms
+permute the three nonzero binary vectors and independently change the
+ternary sign. The induced permutations of directions distinguish the
+six coordinate choices, and with these fixed, the image of the origin
+and the linear part distinguish the others. Composition stays in the
+family by viewing translations as triples summing to zero. Permuting
+the triple preserves colours up to a permutation, since on the ternary
+sum-zero subspace the cyclic differences are equal.
+
+\begin{proposition}[Fractional feasibility]\label{Latin:fraction}
+Even with types $310$ and $400$ removed, $Mz=\mathbf1$ has a
+nonnegative rational solution supported on $17\,280$ transversals.
+\end{proposition}
+\begin{proof}
+Use the following lists of column indices in row order, writing
+$\mathrm A=10$, $\mathrm B=11$.
+\[
+ \mathtt{012679AB5834},\qquad \mathtt{03627B85A194},\qquad
+ \mathtt{03726B9485A1}.
+\]
+For every transformation add respectively $1,3,1$ to the three
+images' numerators, including repeated images. Divide by $432$.
+The routine \texttt{fraction} checks membership in the transversal list
+and the two allowed types, counts the distinct positive coordinates,
+and adds each numerator to its $66$ pairs. Among the $\binom{144}2$
+entries it obtains zero on every old pair and $432$ on every free
+pair. This integer check verifies the claimed solution.
+\end{proof}
+
+\begin{theorem}[Abelian obstruction]\label{Latin:abelian}
+The three directions on $G^2$ given by $i,j,i+j$ do not extend to an
+affine plane.
+\end{theorem}
+\begin{proof}
+Number the $198\,144$ transversals from zero in lexicographic order
+of their column lists. The procedure \texttt{abelian} maps each listed
+representative under all $10\,368$ transformations. It checks disjointness
+of the resulting sets for different representatives and equality of their
+union with the non-$211$ list. By Lemma~\ref{Latin:colour} at least
+one such line is needed. The five $400$ orbits are tried first, with
+all types allowed in the pencils. If none occurs, choose the earliest
+orbit used among the remaining nineteen in the order of the
+\texttt{select} array. Map a used line of this orbit to its
+representative $U$. Delete the $400$ orbits and the earlier ones
+from both lists. All these sets are invariant under the group.
+
+The array also gives two distinct points $p,q$ of $U$, checked by the
+program. Write $H$ for the stabilizer of $U$ and $p$. Choose
+$y\in D_p$ of minimum candidate frequency, breaking ties by point
+number $12i+j$. Among images of the completion by $H$, choose one
+minimizing the line index $r$ covering $p,y$. In the branch with this
+index, discard a line $T$ through $p$ only if some $h\in H$ sends $T$
+to a line through $y$ of index less than $r$, or if $T$ conflicts
+with the selected line. A discarded line of the first kind in the
+normalized completion would contradict minimality after applying
+$h$ to the entire completion. The indexing within the filtered list
+preserves order. No element of $H$ needs to fix $q$, since the
+normalized completion must still supply a pencil at that point.
+
+The complete run gives the following totals. The last column adds
+the sizes of the eligible second lists over the first partitions,
+before testing for a second partition.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Type & Lines & Orbits & First partitions & Second-list sum\\
+\midrule
+$400$ & $1\,536$ & 5 & $2\,006\,683$ & $54\,290\,285$\\
+$310$ & $12\,288$ & 8 & $4\,046\,086$ & $103\,645\,522$\\
+$220$ & $18\,432$ & 11 & $7\,330\,979$ & $180\,479\,971$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No second partition is possible in any branch. The search in
+Lemma~\ref{Latin:pencils} thus excludes every completion.
+\end{proof}
+
+\subsection{All group tables}
+
+\begin{theorem}[Group obstruction]\label{Latin:group}
+No ordered triple of directions in an affine plane of order twelve
+can yield a Latin square isotopic to a group table.
+\end{theorem}
+\begin{proof}
+We recall the classification argument of
+\cite[Theorems 1 and 2]{LatinConrad}. By Sylow's theorems there are
+one or four Sylow $3$-subgroups. In the latter case their eight
+nonidentity elements leave exactly four elements for a Sylow
+$2$-subgroup, which is then unique. In either case the normal Sylow
+subgroup and a complementary Sylow subgroup give a semidirect
+product by their orders. If the normal subgroup of order four is
+cyclic, its automorphism group has order two and the action of order
+three is trivial. For a normal Klein four-group a nontrivial action
+cycles its nonidentity elements and gives $A_4$, as realized on the
+three double transpositions. The trivial action gives $G$.
+If the subgroup of order three is normal, a cyclic complement yields
+a quotient $C_4$. A Klein four complement acts trivially or through
+an involution inverting $C_3$. This gives $G$ or $S_3\times C_2$,
+the latter isomorphic to the dihedral group of order twelve, since
+the commuting $C_3$ and central $C_2$ together form a cyclic group
+of order six inverted by a reflection.
+
+For any quotient $C_4$ a transversal is impossible. Each of the row,
+column and product lists projects to a list summing to
+$3(0+1+2+3)=2\bmod 4$, whereas the product sum must be $2+2$.
+Theorem~\ref{Latin:abelian} covers $G$.
+
+For $A_4$ use composition on even permutations of four letters.
+For the dihedral group use
+$(a,s)(b,t)=(a+(-1)^sb,s+t)$ on $C_6\times C_2$.
+On group cells use the generators
+\[
+ (x,y)\longmapsto (y,(xy)^{-1}),\quad (y^{-1},x^{-1}),\quad
+ (ax,y),\quad (x,yb),
+\]
+where $a,b$ range over group elements. In the first two cases the
+products become $x^{-1}$ and $(xy)^{-1}$, respectively. Thus each map
+permutes the three classes up to relabelling. The program also checks
+the free-pair relation for every generator. Close each as yet unseen
+transversal under these maps by adding every new image until no
+further image occurs. Finiteness and invertibility ensure this gives
+the orbit. For the first line of each orbit use the points in rows
+zero and one, with no other orbit restrictions. The computation gives
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Group & Lines & Orbits & First partitions & Second-list sum\\
+\midrule
+$A_4$ & $46\,080$ & 13 & $2\,999$ & $22\,513$\\
+Dihedral & $76\,032$ & 28 & $45\,117$ & $447\,458$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Again no compatible pair occurs. This exhausts the possible groups,
+and relabelling or reordering the three directions preserves the
+extension question.
+\end{proof}
+
+\begin{corollary}[Row permutation test]\label{Latin:rows}
+For any ordered triple of directions in an affine plane of order twelve
+and any reference row $e$,
+write $R_i$ for the bijection from columns to symbols in row $i$.
+The set $\{R_iR_e^{-1}\}$ cannot be closed under composition.
+This applies to all $286$ unordered triples, in every ordering, on
+each possible line at infinity of a projective plane of order twelve
+and likewise in its dual.
+\end{corollary}
+\begin{proof}
+Closure would give a finite group. On any fixed symbol the twelve
+images are distinct by the column condition, so the action is regular.
+Identify symbols by the group elements carrying a base symbol to them.
+Identify columns by $R_e$ and rows by $R_iR_e^{-1}$. Then the square
+is the multiplication table, contradicting Theorem~\ref{Latin:group}.
+Conversely a group isotope gives a conjugate of the left translation
+group after this normalization. Removing any chosen line gives
+$\binom{13}{3}$ unordered triples to test.
+\end{proof}
+
+\begin{proposition}[Incidence ranks]\label{Latin:incidence}
+Over $\mathbb F_p$ the $36$ line indicators of the three directions
+on $G^2$ have rank $34-\dim\operatorname{Hom}(G,\mathbb F_p)$, namely
+$32$ at $p=2$, $33$ at $p=3$, and $34$ at all other primes.
+\end{proposition}
+\begin{proof}
+A relation has the form $A(i)+B(j)+C(i+j)=0$.
+Setting either argument to zero expresses $A,B$ through $C$ and
+their initial values, with $C(0)=-A(0)-B(0)$. Substitution gives
+additivity of $C-C(0)$, which conversely suffices. The two initial
+values are free. A homomorphism vanishes on the factors of order
+prime to $p$ and is linear on the elementary abelian $p$-factor.
+\end{proof}
+
+\subsection{McKay's seven directions}
+
+We give an algebraic specification of the design credited to Brendan
+McKay in \cite{LatinSage}. The specification avoids distributing the
+source table. In this subsection encode $(u,t)\in G$ by $4t+u$, as
+in the alphabet of that table. For words $w=(w_1,\ldots,w_6)$ with
+$w_1=0$, set
+\[
+ (\tau w)_j=\lambda(w_{\pi(j)}-w_3)+b_j,\qquad
+ \begin{aligned}
+ (\pi(1),\ldots,\pi(6))&=(3,2,5,4,1,6),\\
+ b&=(0,2,4,11,8,5).
+ \end{aligned}
+\]
+Here $\lambda$ fixes the ternary component and sends the binary
+labels $0,1,2,3$ to $0,3,1,2$. Start with the zero word and its
+next two images under $\tau$. Add three more triples of the form
+$w,\tau w,\tau^2w$, keeping every coordinate difference $w_j-w_k$
+distinct across words for each $j<k$. Use the least word of each
+triple as its representative and require that the lexicographically
+first added representative starts with $(0,1,6)$.
+
+\begin{lemma}[Input and triple classes]\label{Latin:design}
+These rules determine twelve words. Develop each word to points
+\[
+            (r,x+w_1,\ldots,x+w_6)\qquad(x\in G)
+\]
+where $r$ indexes the word. This is a seven-direction design with
+nine triple classes up to isotopy and permutation of coordinates.
+The $15$ triples including coordinate zero are group tables up to
+isotopy. The remaining classes and the binary ranks of their free-pair
+matrices appear below, together with the group case. For every triple
+the equation $Mz=\mathbf1$ is consistent over $\mathbb F_2$.
+\begin{center}
+\begin{tabular}{lrrr@{\qquad}lrrr}
+\toprule
+Triple & Copies & Lines & Rank & Triple & Copies & Lines & Rank\\
+\midrule
+$012$ & 15 & $198\,144$ & 4128 & $135$ & 1 & $80\,928$ & 4100\\
+$123$ & 3 & $24\,096$ & 4085 & $136$ & 3 & $18\,096$ & 4128\\
+$124$ & 3 & $17\,640$ & 4128 & $146$ & 3 & $18\,288$ & 4128\\
+$126$ & 3 & $17\,952$ & 4128 & $246$ & 1 & $16\,152$ & 4128\\
+$134$ & 3 & $19\,608$ & 4128 & & & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+The generator \texttt{nets.py} checks the following finite calculation.
+In each of coordinates $2$ through $6$ exactly nine choices remain
+after the initial triple. Among the $9^5$ words keep only least
+representatives and discard all internal or initial difference
+collisions. The resulting $198$ triples give exactly one three-element
+selection satisfying the anchor and all difference constraints,
+by trying all combinations. Each coordinate pair in the development
+is bijective, since the difference determines $r$ and either value
+then determines $x$. For direct comparison with \cite{LatinSage},
+give a row the label $(u,-t)$ if $w_2=(u,t)$, take coordinate one
+as column, and read the last five coordinates as letters from
+$\mathtt a$ through $\mathtt l$. This reproduces the five squares
+entry by entry.
+
+For coordinate zero and any two other coordinates, their difference
+runs bijectively through $G$ with the row label, giving the group
+isotopy. For the other triples, $\tau$ permutes the words.
+Indeed $\lambda^3=1$, $\pi^3=1$ and the three successive shifts
+cancel after normalization. More explicitly, let
+$B(v)_j=\lambda(v_{\pi(j)})$. Then $b+Bb+B^2b$ is constant across
+coordinates, so the map $w\mapsto Bw+b$ has cube the identity
+modulo constant words. It induces precisely $\tau$. In the
+development this operation permutes the three coordinates $1,3,5$
+cyclically, fixing $2,4,6$ up to label permutations.
+The twenty remaining triples thus split into six orbits of length
+three and two fixed triples. Enumerating transversals as above gives
+the displayed nine distinct totals, so none of the indicated classes
+merge.
+
+For each representative the routine \texttt{binary} inserts the
+$66$-entry support of each column into a binary echelon basis and
+then reduces $\mathbf1$ to zero. It processes four successive row
+positions at a time. For each such block, the stored vectors vanish
+in earlier positions and their projections are independent. Store all
+sums indexed by their projections. To reduce a vector, cancel the
+local pivot bits by the corresponding sum. A remaining nonzero
+projection permits insertion, using its lowest set bit as pivot.
+This pivot was previously unused, so the old sums and their translates
+by the new vector are disjoint and give the new dictionary.
+Updating each cancellation by the new vector precisely when the
+old residual contains its pivot preserves this rule. If every block
+reduces to zero the vector was already spanned. This proves the
+reported rank and consistency tests.
+\end{proof}
+
+\begin{theorem}[All $35$ triples]\label{Latin:mckay}
+No choice of three directions in McKay's design extends to an affine
+plane of order twelve, even if the other four directions are discarded.
+\end{theorem}
+\begin{proof}
+The fifteen choices with coordinate zero are excluded by
+Theorem~\ref{Latin:group} and Lemma~\ref{Latin:design}. For the
+other choices order the three retained coordinates increasingly,
+giving row, column and symbol. Except at $135$, take a cell $p$
+with the fewest transversals through it, resolving ties by the
+least cell number, and take $q$ one column farther in its row
+cyclically. Use Lemma~\ref{Latin:pencils} on that old line, with no
+symmetry reduction. For the nineteen inputs together there are $74$
+first partitions and the second-list sum is $238$. None has a
+compatible second partition.
+
+For $135$, colour each cell by the sum modulo three of the ternary
+parts of its three labels. The program verifies the following directly
+on all $144$ cells and their transversals.
+There are two colours $0,1$, each old line splits equally, and
+every transversal is balanced or monochromatic. Of $80\,928$
+transversals, $1\,296$ are monochromatic. In a completion give the
+cells signs $s_x$ by colour. Counting ordered pairs gives
+\[
+ \sum_L\left(\sum_{x\in L}s_x\right)^2
+       =12\sum_x s_x^2+\left(\sum_xs_x\right)^2=12\cdot144 .
+\]
+Hence precisely twelve lines are monochromatic. Both colours occur
+among them since the sum of all line sums is zero. Opposite-colour
+lines are disjoint, so all twelve belong to one parallel class.
+Once one such $U$ is fixed, every other line through a point on
+$U$ must therefore be balanced.
+
+Here the program uses $144$ maps to cover the monochromatic lines
+by images of representatives. For each pair of shifts
+$s=(a,r)$, $t=(b,v)$ in $G$, let
+$\epsilon=(-1)^{(a+b)\bmod 2}$ using the numerical binary labels.
+Transform the row and column by
+\[
+  (u,z)\mapsto (u\mathbin{\mathrm{xor}} a,\epsilon z+r),\qquad
+  (u,z)\mapsto (u\mathbin{\mathrm{xor}} b,\epsilon z+v),
+\]
+respectively. The routine \texttt{generic} verifies bijectivity and
+preservation of the free-pair relation on every point pair. It checks
+that all images used occur in the monochromatic list, marking them
+as covered and repeating from an unmarked line until none remains.
+These checks suffice for transport because the free-pair relation identifies
+the transversals as its twelve-cliques, so a permutation preserving it
+carries a transversal cover to another such cover. Inverting a map
+thus permits the use of the selected representative. The resulting
+$18$ tests, with $p,q$ in rows zero and one of $U$, have $193\,124$
+first partitions and second-list sum $2\,159\,365$. No compatible
+pair occurs. All these counts are repeated by the full run.
+\end{proof}
+
+\begin{corollary}[Limits on partial families]\label{Latin:limit}
+For any group table above or any of the $35$ triples, a family of
+common transversals intersecting pairwise in at most one point whose
+disjointness graph is a disjoint union of at most ten cliques has
+size at most $96$. Isolated vertices count as cliques.
+\end{corollary}
+\begin{proof}
+Apply Corollary~\ref{Edge:triple} to the nonextension statements of
+Theorems~\ref{Latin:group} and~\ref{Latin:mckay}.
+\end{proof}
+
+\begin{proposition}[More prescribed directions]\label{Latin:more}
+Among the $64$ choices of four to seven McKay directions, all except
+$0135$ leave a free pair lying on no common transversal. For $0135$
+the free-pair matrix has size $7128$ by $576$, binary rank $574$
+and four binary solutions of weights $324,324,396,396$.
+\end{proposition}
+\begin{proof}
+In \texttt{more}, loop over the seven-bit masks of weight at least
+four. For each mask choose one point in each successive fibre of
+the first retained coordinate, skipping a point exactly if some
+retained coordinate value was already used. This visits each common
+transversal once. Mark all pairs on these lists and scan every
+free pair. Precisely $63$ masks have a missing pair.
+The remaining mask has value $43$ with coordinate zero as the units
+bit. Its $576$ columns are passed to \texttt{extended} in the
+driver, where each is checked for distinct points and free pairs.
+Binary elimination keeps a coefficient vector initialized to the
+corresponding unit vector and adds it along with its column. The two
+dependent columns yield independent null vectors, each with its own
+last nonzero coefficient. Reducing the target gives one solution,
+and adding all four kernel elements gives the stated weights,
+each checked again against the equations. A plane would require
+$7128/66=108$ transversals.
+\end{proof}
+
+All searches above use integers. Sets of at most $110$ free neighbours
+fit in unsigned $128$-bit words. The second-list intersection is
+computed in blocks of $64$ columns, masking unused final bits.
+For each chosen line one accumulates the candidates seen at least
+once and at least twice, removing exactly the latter. Counts are
+checked for overflow before addition. Run
+\texttt{python3 code/Latin/run.py reproduce} at the repository root.
+The shorter modes test selected branches only.
+\subsection{Partial blocks of order eleven}
+
+For the triangle coordinates of a plane of order twelve,
+Corollary~\ref{Early:internal} concerns a full packing. We now
+examine ranks without assuming that a completion is available.
+
+\begin{proposition}[Automatic ternary bounds]\label{Latin:ternary}
+Take $m$ blocks in a Latin square of order eleven, each consisting
+of ten cells with distinct labels in each coordinate. For every
+distinct pair suppose the number of common cells plus the number
+of coordinates with equal omitted labels is one. For the cell-by-block
+matrix $C$,
+\[
+                 m-45\le\operatorname{rank}_{\mathbb F_3} C\le76 .
+\]
+Thus neither exceeding $76$ nor being unable to reach $76$ with
+$121-m$ further columns can reject any such family.
+\end{proposition}
+\begin{proof}
+Let $B$ be the $121$ by $33$ cell-by-class matrix and $H$ the $33$
+by $m$ matrix indicating three omissions per block. Then
+\[
+ C^\top C=12I+J-H^\top H,\quad B^\top C=J-H,\quad
+ C^\top BB^\top C=27J+H^\top H .
+\]
+The columns of $C$ have sum ten, so these give the integral identity
+\begin{equation}\label{Latin:weighted}
+ C^\top WC=300I_m,\qquad W=25I+25BB^\top-7J .
+\end{equation}
+Let $S$ consist of constants and the three mean-zero coordinate
+spaces. The four summands are mutually orthogonal since each pair
+of coordinate values occurs once. They remain nondegenerate modulo
+three since $11$ and $121$ are units and the coordinate inner products
+are scaled by eleven. On constants, mean-zero coordinate functions
+and $T=S^\perp$, summation over the classes through each cell gives
+the eigenvalues $33,11,0$ of $BB^\top$, respectively. Those of
+$W$ are $3,300,25$. Thus over $\mathbb F_3$, $W$ projects
+orthogonally onto the $90$-dimensional $T$ and $WC$ has totally
+isotropic image by \eqref{Latin:weighted}. Its rank $s$ is at
+most $45$, giving $\operatorname{rank} C\le31+s$.
+For $x$ in the ternary kernel of $C$ take an integral lift $u$, so
+$Cu=3z$. Now $C^\top Wz=100u$, whence $x$ lies in the image
+of $(WC)^\top$ modulo three. Thus $m-\operatorname{rank} C\le s$.
+\end{proof}
+
+\begin{proposition}[Extension of the weighted identity]\label{Latin:adic}
+Under the same hypotheses, if only \eqref{Latin:weighted} is required
+of further columns, there is an extension to $121$ columns over the
+$3$-adic integers and hence modulo every $3^a$ for $a\ge1$.
+The added columns need not be indicators or have sum ten.
+\end{proposition}
+\begin{proof}
+Over $\mathbb F_3$ the determinant square class of $T$ is $-1$.
+The constant vector has norm $121$, and each mean-zero summand
+has Gram matrix $11(I_{10}+J_{10})$ on differences from one fixed
+label, of determinant $11^{11}\equiv-1$. The ambient determinant
+is one. Extend the image of $WC$ to a totally isotropic subspace
+$D$ of dimension $45$ in $T$. To do so pair a nonzero isotropic
+vector $e$ with $f$ of product one and replace $f$ by
+$f-(f\cdot f)e/2$. Split off this hyperbolic plane, subtracting
+multiples of $e$ from the other given vectors to make them
+orthogonal to $f$. After the given subspace is exhausted, any
+nondegenerate remaining dimension at least three has an isotropic
+vector by choosing opposite signs or three equal signs after
+diagonalization. The last binary form has determinant class $-1$
+since each removed plane has determinant $-1$, so it also splits.
+
+Let $\Lambda$ be the inverse image of $S\oplus D$ under reduction of
+$\mathbb Z_3^{121}$, with $\mathbb Z_3$ denoting the $3$-adic integers.
+This lattice contains the columns of $C$ and has index $3^{45}$.
+The pairing defined by $W/300$ is integral on it since the projected
+vectors are mutually orthogonal modulo three. Its determinant up to
+a unit square is
+\[
+       3^{90}\frac{3\cdot300^{30}\cdot25^{90}}{300^{121}}
+              =\frac{1}{25\cdot4^{91}} .
+\]
+This is a square unit. The given orthonormal columns split off by
+subtracting their orthogonal projections. Their complement remains
+unimodular with square determinant. In positive dimension a
+nondegenerate reduction has a vector of nonzero norm by polarization,
+so successively splitting such lifts diagonalizes the complement
+with unit coefficients. A unit congruent to one modulo three has
+a square root by successive lifting, since twice the current root
+is invertible modulo three. Scale each diagonal coefficient to $1$
+or $-1$. The negative signs occur in pairs by the determinant.
+In each pair take the sum and difference vectors, of common norm
+$-2\equiv1\bmod3$, and scale again. This supplies the remaining
+orthonormal columns, proving the assertion.
+\end{proof}
+\endgroup

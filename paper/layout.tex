@@ -1,0 +1,43 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=420pt,textheight=665pt,headheight=15pt,headsep=21pt,hcentering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,xcolor,enumitem,longtable}
+\usepackage{microtype,fancyhdr}
+\definecolor{sea}{HTML}{00645D}
+\definecolor{ink}{HTML}{162C42}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksnumbered,pdfencoding=auto,psdextra]{hyperref}
+\hypersetup{pdftitle={Completion, Stability, and Supersaturation in the Zarankiewicz Problem and Finite Projective Planes},pdfauthor={Yeongjun Kim},pdfsubject={Research report, version 2.0.0 (review copy)}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\small\sffamily\bfseries\color{sea}\thepage}
+\fancyhead[LO,RE]{\small\sffamily\color{ink}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{Section \thesection\quad\ReportPart}{}}
+\newcommand{\ReportPart}{Incidence geometry}
+\newcommand{\division}[2]{\clearpage\renewcommand{\ReportPart}{#1}\part{#2}\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheoremstyle{grid}{9pt}{7pt}{\itshape}{}{\color{ink}\bfseries}{.}{.55em}{}
+\theoremstyle{grid}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=4000
+\clubpenalty=4000
+\newcommand\unitfile[1]{\clearpage\input{sections/#1}}
+\newcommand\gridbib{\clearpage\markboth{References}{}\phantomsection\addcontentsline{toc}{section}{References}
+\bibliographystyle{plain}\bibliography{references}}
+\newcommand{\guideitem}[2]{\par\noindent\makebox[2.4em][l]{\bfseries\ref{#1}}\hyperref[#1]{#2}\nobreak\dotfill\nobreak\pageref{#1}\par\vspace{4pt}}

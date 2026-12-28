@@ -1,0 +1,415 @@
+\section{Restrictions on the two triangle squares}\label{sec:Cyclic}
+\begingroup
+Use the notation of Lemma~\ref{Early:latin}. A line through a vertex
+and its marker on the opposite side receive the same label.
+Consequently the two squares \(L,L^*\) on grid points and missing
+labels use three common label sets. In the dual plane the triangle
+with vertices \(BC,CA,AB\), in this order, interchanges \(L\) and
+\(L^*\). Indeed its grid points are the original lines avoiding
+\(A,B,C\), and incidence with the original markers gives the three
+missing labels. This duality statement requires no isomorphism of
+the plane with its dual.
+
+\subsection{An inner product for partial transversals}
+\begin{proposition}\label{Cyclic:gram}
+For any Latin square \(L\) of order eleven let \(B\) be the incidence
+matrix of its \(121\) cells against the \(33\) coordinate classes.
+Write \(d\) for the indicator of a block \(D\) and \(h_D\) for the
+indicator of its three missed classes. Then \(G=12I+J-BB^{\mathsf T}\)
+is positive definite and for blocks \(D,E\), with indicators \(d,e\),
+\[
+ d^{\mathsf T}G^{-1}e
+ =\frac{|D\cap E|+h_D^{\mathsf T}h_E-1}{12}.
+\]
+Thus extending each block by its three missing markers gives pairwise
+single intersections precisely when the indicators are orthogonal for
+\(G^{-1}\). They are all unit vectors for this form.
+\end{proposition}
+\begin{proof}
+The constant vector \(\mathbf1\) has \(BB^{\mathsf T}\)-eigenvalue
+\(33\). The three spaces of zero-sum functions of one coordinate
+are mutually orthogonal by the Latin property. Each has dimension ten
+and \(BB^{\mathsf T}\)-eigenvalue eleven. The remaining orthogonal
+complement is killed by \(B^{\mathsf T}\). Hence \(G\) has eigenvalues
+\(100,1,12\) with multiplicities \(1,30,90\). From
+\(B^{\mathsf T}e=\mathbf1-h_E\) we have \(Ge=12e+7\mathbf1+Bh_E\).
+The constant component of \(Bh_E\) is \(3\mathbf1/11\), giving
+\(G Bh_E=Bh_E+27\mathbf1\). Therefore
+\(G^{-1}e=(e-Bh_E+\mathbf1/5)/12\). Taking the product with \(d\)
+proves the formula. A set of 121 such orthogonal indicators gives
+a full packing by its size and the intersection condition.
+\end{proof}
+
+\subsection{Excluding a cyclic square}
+A square is \emph{isotopic} to another if one can pass between
+them by three independent permutations of rows, columns and symbols.
+For a cyclic square of prime order eleven one can use labels in
+\(\mathbb F_{11}\) to write the entry as \(y-x\).
+For context, Baumert and Hall \cite[abstract]{cyclicBH} discuss
+an elation group of order twelve for planes of order twelve and a
+multiplicative loop that is a group for planes of order ten.
+Here the condition is on the triangle square at order twelve, with
+no hypothesis on the collineation group.
+
+\begin{theorem}[Cyclic exclusion]\label{Cyclic:exclusion}
+In a projective plane of order twelve, neither square of any ordered
+triangle is isotopic to the group table of \(C_{11}\).
+\end{theorem}
+\begin{proof}
+Assume \(L(x,y)=y-x\), using independent labels at the vertices.
+A block missing \(a,b,c\) has ten entries in each projection. The
+three coordinate sums are \(-a,-b,-c\), so \(c=b-a\).
+Adding the missing pair \((a,b)\) to the block thus gives a full
+transversal of the cyclic square.
+
+\paragraph{Ten blocks through the origin.}
+The ten blocks on \((0,0)\) have distinct missing labels in each
+coordinate, since they have already met at the origin. These labels
+are nonzero. Extending their missing pairs by \((0,0)\) gives the
+graph of a member \(H\) of
+\[
+ \mathcal H=\{r:\mathbb F_{11}\to\mathbb F_{11}\mid
+ r(0)=0,\quad r,\ r-\mathrm{id}\text{ are permutations}\}.
+\]
+For \(1\le i\le10\) the block with missing pair \((i,H(i))\),
+after removing the origin, must therefore have the form
+\[
+ S_i=\{(x,r_i(x)):x\ne0,i\},\qquad r_i\in\mathcal H,\quad
+ r_i(i)=H(i).
+\]
+The ten sets \(S_i\) are disjoint. Their union consists of all
+90 pairs with \(x,y,y-x\) nonzero.
+
+\paragraph{Seven further blocks.}
+For \(b=0,\ldots,6\) the block missing \((0,b)\) has the form
+\(Q_b(r)=\{(x,r(x)+b):x\ne0\}\), with \(r\in\mathcal H\).
+This follows by adding its missing pair and subtracting \(b\) from
+the second coordinate. These blocks are mutually disjoint in the
+grid, since the extended lines already share a marker. An extended
+line of this family meets the extended line of \(S_i\) at a marker
+if their missing second or third labels coincide. Otherwise it meets
+it in the grid away from the origin. This gives the exact conditions
+\begin{equation}\label{Cyclic:cross}
+ |Q_b(r)\cap S_i|=\mathbf1\{b\notin\{H(i),H(i)-i\}\}.
+\end{equation}
+
+\paragraph{Reduction by relabelling.}
+Permute the entries of \((0,x,y)\), subtract the new first entry
+from each of the other two, and multiply both differences by the
+same nonzero scalar. The three new coordinates are a permutation of
+\(x,y,y-x\) with signs and common scaling. These transformations
+preserve the origin and act on graphs in \(\mathcal H\), including
+the graph of missing pairs. They come from reordering the triangle
+and relabelling the three pencils. Every realization has all eleven
+blocks on the selected marker after any such change, so testing the
+specified seven at a representative loses no realization.
+
+\paragraph{Finite check.}
+The enumerator \texttt{code/Cyclic/stars.cpp} assigns the unique pair
+with each difference \(1,\ldots,10\), rejecting reused inputs or
+outputs and reserving \((0,0)\). Each map occurs once. The resulting
+\(3\,441\) maps have respectively \(1,3,4,55\) orbits of sizes
+\(3,6,30,60\) under the sixty transformations. For the lexicographically
+least \(H\) in each orbit, form the ten lists of \(S_i\). Choose the
+shortest remaining list, try every element, and remove intersecting
+elements from the other lists. With deterministic ties this visits
+each disjoint family once. At a leaf, filter each list of \(Q_b\)
+by \eqref{Cyclic:cross}. For each prefix of the seven lists search
+afresh for disjoint choices by trying every set disjoint from those
+already selected. Stop on the first success for that prefix, or
+discard the family when a prefix has no solution. The depths of the
+two searches are at most ten and seven.
+
+The following sums over the 63 representatives count families of
+the ten sets admitting a prefix, regardless of the number of extensions.
+The prefix order need not be invariant under the transformations.
+\[
+\begin{array}{c@{\qquad}r|c@{\qquad}r}
+\text{Length}&\text{Families}&\text{Length}&\text{Families}\\
+\hline
+0&104\,452\,666&4&77\,632\\
+1&42\,570\,461&5&1\,366\\
+2&12\,089\,120&6&6\\
+3&1\,491\,890&7&0
+\end{array}
+\]
+The orbit counts and all length-six survivors are in
+\texttt{certificates/Cyclic/} as \texttt{counts.txt} and
+\texttt{stars.txt}. Direct set intersection gives just one six-line
+choice for each of the six families. In four there is no individually
+admissible seventh line, and in the other two each of the two candidates
+hits a chosen line. This contradicts the necessary conditions.
+The dual triangle gives the same exclusion for \(L^*\).
+\end{proof}
+
+\begin{corollary}\label{Cyclic:loop}
+The multiplicative loop in any planar ternary ring coordinatizing a
+plane of order twelve cannot be a group.
+\end{corollary}
+\begin{proof}
+Take as triangle the
+affine origin and the two points at infinity of the coordinate axes.
+The three coordinates away from the sides are nonzero abscissa,
+nonzero ordinate and nonzero slope of the line from the origin.
+Their relation is the multiplication table, up to assigning the
+three roles. A group of order eleven is cyclic, contrary to
+Theorem~\ref{Cyclic:exclusion}.
+\end{proof}
+
+\subsection{A permutation group at a triangle}
+\begin{corollary}\label{Cyclic:group}
+Assign the three coordinate roles in either square in any order.
+Let \(S\) be the eleven bijections from the first label set to the
+second obtained by fixing the third coordinate. For every \(s_0\in S\),
+the group \(\langle ss_0^{-1}:s\in S\rangle\) is \(A_{11}\) or
+\(S_{11}\) on the second label set.
+\end{corollary}
+\begin{proof}
+The eleven normalized permutations include the identity and are
+pointwise pairwise distinct. They therefore generate a transitive
+group. Changing the base permutation gives the same group by taking
+quotients. By Butler and McKay \cite[Table 11A]{cyclicBM}, apart from
+the two asserted groups the transitive groups in degree eleven have
+orders \(11,22,55,110,660,7920\), each unique up to conjugacy.
+The first four have representatives in the affine group over
+\(\mathbb F_{11}\), using translations and a multiplier subgroup of
+order \(1,2,5,10\), respectively. Their fixed-point-free elements
+are translations. Thus a normalized family there is the translation
+group.
+
+For the last two cases \texttt{code/Cyclic/groups.py} constructs a
+representative from the translation by one and, respectively, the
+following image lists on \(0,\ldots,10\),
+\[
+ (1,5,2,9,3,0,6,8,10,4,7),\qquad
+ (0,1,6,9,5,3,10,2,8,4,7).
+\]
+The translation gives transitivity. Closing under right multiplication
+by both generators until no new permutation appears checks the orders.
+Fix a second member \(p\) after the identity. Simultaneous conjugation
+and inversion of all graphs preserve disjointness, so try one \(p\)
+per orbit of derangements under these operations. Take as candidates
+the derangements disagreeing with \(p\) everywhere. Partition these by
+the image of zero. For every remaining image select one candidate,
+branching over the full current list and discarding intersecting
+graphs after each choice. All nine remaining images must occur, so
+the search is exhaustive. The counts of unordered completions with
+the two fixed members are as follows.
+\[
+\begin{array}{crrrr}
+ |G|& |p|&\text{Orbit size}&\text{Candidates}&\text{Completions}\\
+ \hline
+ 660&6&110&72&0\\
+ 660&11&120&75&1\\
+ 7920&6&1320&867&0\\
+ 7920&11&1440&867&1
+\end{array}
+\]
+In the rows with one completion, the powers of the eleven-cycle \(p\)
+already give one. Thus in all six smaller groups the normalized family
+would be cyclic and, after labelling along its cycle, consist of all
+translations. Restoring the original first labels is an independent
+permutation, which gives a cyclic isotope and contradicts
+Theorem~\ref{Cyclic:exclusion}.
+\end{proof}
+
+\subsection{A joint Hamming distance}
+\begin{theorem}\label{Cyclic:distance}
+For every common labelling of the two squares by \(\mathbb F_{11}\),
+\[
+ |\{(x,y):L(x,y)\ne y-x\}|
+ +|\{(a,b):L^*(a,b)\ne b-a\}|\ \ge\ 50 .
+\]
+At least one distance is at least 25. The estimate concerns a common
+choice of the three bijections for the two squares.
+\end{theorem}
+\begin{proof}
+Write \(f(x,y)=L(x,y)+x-y\) and \(g(a,b)=L^*(a,b)+a-b\).
+Extend \(f\) by zero on the sides. Its sum is zero on each side
+and each of the 33 other lines on the vertices. Indeed each of the
+two varying labels of a coordinate class runs through the field,
+and the constant label contributes eleven times its value.
+On the line through the block \(D_{ab}\) the sum is
+\(-L^*(a,b)-a+b=-g(a,b)\), by the three missing labels.
+Write \(s,t\) for the support sizes of \(f,g\) respectively. Exactly
+\(t\) projective lines have nonzero sum. Dualizing if necessary, we
+may assume \(s\le t\). If \(s+t\le49\), the cyclic exclusion gives
+\(1\le s\le24\).
+
+Let \(n_i\) count points with \(f=i\), \(1\le i\le10\).
+Summing \(f,f^2\) over the grid gives
+\[
+ \sum i n_i\equiv\sum i^2 n_i\equiv0\pmod{11}.
+\]
+Each one-coordinate term occurs eleven times for each label, and
+each pair of distinct coordinates runs through all ordered pairs,
+so the cross terms also vanish.
+
+\paragraph{Integer inequalities.}
+For a vector \(z\) of ten multiplicities, let \(P(z)\) consist of
+\(z_i z_j\) for \(i<j\) and \(\binom{z_i}{2}\) for \(i=j\), indexed
+by pairs \(i\le j\) in lexicographic order. For the profile \(z\)
+on a line put \(h=1\) for the 33 nonside lines on a vertex and
+\(h=0\) otherwise. The file \texttt{certificates/Cyclic/rules.txt}
+provides 31 integer rows \((d,e,A,B,C)\), with \(d>0\), that satisfy
+\[
+ A\cdot z+B\cdot P(z)+h C\cdot z
+ \ \le\ e+d\,\mathbf1\{\textstyle\sum i z_i\not\equiv0\pmod{11}\}.
+\]
+For \(h=0\), \(\sum z_i\le10\). For \(h=1\), \(\sum z_i\le11\)
+and the weighted sum vanishes modulo eleven. The program
+\texttt{code/Cyclic/distance.cpp} checks all \(184\,756\) and
+\(32\,066\) nonnegative profiles in these two respective ranges,
+testing both inequalities in case of overlap. Summing over all lines,
+each support point occurs thirteen times and on three lines with
+\(h=1\), and each pair occurs once. Thus every rule forces
+\[
+ 13 A\cdot n+B\cdot P(n)+3 C\cdot n
+ \ \le\ 157e+d t\ \le\ 157e+d(49-s).
+\]
+The checker generates all ten-vectors of the specified sizes and two
+moments by splitting the ten labels in half, joining all half-profiles
+with cancelling residue pairs and checking total size. There are
+\(1\,083\,704\) profiles. Scaling the three label sets by a common
+nonzero factor scales both \(f,g\) by it, preserving \(s,t\).
+Keep the lexicographically greatest profile in each scaling orbit
+and test every multiple against the rules. Of \(108\,433\) such
+representatives, seven survive.
+
+\paragraph{Latin constraints.}
+For each survivor translate rows and columns to place an occurrence
+of a least frequent positive-count residue at \((0,0)\), breaking ties
+by the smallest residue. Translating symbols by the difference of the
+column and row translations preserves the defect values. Assigning
+\(f(x,y)=r\ne0\) forces changes at \((x,y+r)\) and \((x-r,y)\), since
+the original symbol there in the same row or column would repeat the
+new symbol. Select the first forced unassigned cell and try all
+remaining nonzero residues of positive multiplicity. If no cell is
+forced but counts remain, try every unassigned location to start
+another component. Reject repeated row or column symbols and branches
+where the number of forced cells exceeds the remaining support.
+This never removes a valid solution. Each step decreases that support,
+and every leaf is tested against all rows and columns.
+\[
+\begin{array}{crr}
+s & (n_1,\ldots,n_{10}) & \text{Latin leaves}\\
+\hline
+19 &(10,0,0,0,0,0,0,0,1,8)&0\\
+21 &(10,0,1,0,0,0,1,0,0,9)&0\\
+22 &(9,1,1,0,0,0,0,1,1,9)&0\\
+22 &(11,0,0,0,0,0,0,0,0,11)&3\\
+23 &(10,2,0,0,0,0,1,0,0,10)&0\\
+24 &(10,1,1,0,0,0,0,0,3,9)&0\\
+24 &(11,0,0,0,1,0,1,0,1,10)&0
+\end{array}
+\]
+These are branch counts. In each of the three leaves the program
+checks that \(f\) depends on \(x\) alone, on \(y\) alone, or on
+\(y-x\) alone. In the first case \(x\mapsto x-f(x)\) is a bijection
+by the Latin column condition. In the second case \(y\mapsto y+f(y)\)
+is a bijection by the row condition. In the third case the symbol map
+\(z\mapsto z+f(z)\) is a bijection by either condition.
+Each case gives a cyclic isotope, contradicting
+Theorem~\ref{Cyclic:exclusion}.
+\end{proof}
+
+\subsection{Prescribed blocks at general order}
+The following reconstruction works at every order \(q\ge12\).
+Use the same triangle description with \(q-1\) labels of each type.
+There are \((q-1)^2\) points off the sides, and \(D_{ab}\) is the
+set of \(q-2\) such points on the join of \(X_a,Y_b\). Its missing
+third coordinate determines the point \(Z_c\) on the same line.
+
+\begin{theorem}\label{Cyclic:rectangle}
+Fix \(q\ge12\), a labelled Latin square \(L\) of order \(q-1\) for
+the grid and the blocks \(D_{ab}\) for a prescribed rectangle of
+\(q-3\) first labels and \(q-4\) second labels. There is a finite
+test for realization by a plane with these triangle coordinates.
+If realizable, the remaining blocks and \(L^*\) are unique.
+\end{theorem}
+\begin{proof}
+Reject any block of the wrong size, with a repeated coordinate, or
+with incorrect missing labels. Take \(BC\) as the line at infinity.
+The affine points are \(A\), the markers \(Y_b,Z_c\), and the grid.
+The directions \(B,C\) are known in full. For instance direction \(B\)
+consists of the affine part of \(AB\) and the second-coordinate
+classes with their \(Y\)-markers. Each selected direction \(X_a\)
+has a known line on \(A\) and \(q-4\) given lines obtained by
+appending \(Y_b,Z_c\) to the blocks. Temporarily leave aside the
+other two directions. Test disjointness within each direction and
+single intersections across directions.
+
+In a putative completion, the complement of the \(q-3\) known lines
+in a selected direction is a union of three disjoint lines
+\(E_1,E_2,E_3\). Denote their respective points on \(CA\) by
+\(Y_1,Y_2,Y_3\), reindexing locally. This same triple of unused
+markers occurs in each selected direction. Consider a \(q\)-set
+\(U\) in that complement meeting every known line at most once.
+The complete direction \(C\) forces it to contain precisely one
+point of \(CA\), say \(Y_j\). Put \(m_i=|U\cap E_i|\).
+
+For \(p\in U\cap E_i\) off \(CA\), the joins to points of
+\(U\cap E_k\), \(k\ne i\), have different directions. They use
+at most the two directions set aside and the directions of two
+further lines. Indeed a missing line of another selected direction
+must pass through one of the three unused markers, and \(pY_i=E_i\).
+Thus \(m_k\le4\). If the off-axis points use at least two lines
+\(E_i\), all three \(m_i\) are at most four. This forces \(q=12\)
+and \(m_i=4\) for each \(i\).
+
+In that case choose \(i\ne j\). Projection in one of the two
+directions set aside maps \(U\cap E_i\) bijectively onto \(U\cap E_j\).
+Indeed every point of the former needs all four possible joins
+to the latter, and projection between parallel lines is injective.
+Let \(p\) map to \(Y_j\). Then \(pY_j\) uses a direction set aside,
+and \(pY_i=E_i\), leaving only one marker for joins in other selected
+directions. At most three joins are possible, a contradiction.
+If all \(q-1\) off-axis points are in one \(E_i\), then \(j=i\),
+since otherwise the known line through \(Y_j\) in direction \(B\)
+meets \(E_i\) off \(CA\) and would meet \(U\) twice. Hence \(U=E_i\).
+
+Enumerate these \(q\)-sets on the \(3q\) remaining points of each
+selected direction. Require exactly three forming a partition, and
+check all intersections again. There are now \(q-1\) full directions.
+In a completion the graph of as yet unjoined pairs consists of the
+edges along the two missing directions. Its points form a \(q\) by
+\(q\) grid in those directions. Each edge together with its common
+neighbors is exactly its line of \(q\) points, since a point outside
+that line cannot share both of the two different transverse lines
+on the endpoints. Thus all missing lines are forced. Their two
+parallel classes are recovered by disjointness, and the prescribed
+lines on \(A\) in the two remaining directions identify the classes.
+Reinsert the line at infinity, check the plane axioms and the input
+labels, and read off the remaining blocks. Every test was necessary
+for a completion, and the final check suffices.
+\end{proof}
+
+At order twelve this uses a specified \(9\) by \(8\) rectangle of
+72 blocks. Theorem~\ref{Early:box} gives a smaller prescription for
+that order. The preceding argument is independent of a theorem on
+seven complete directions.
+
+\begin{corollary}\label{Cyclic:labelled}
+Let \(W\) count pairs of a labelled Latin square \(L\) of order eleven
+and realizable data in a fixed \(9\) by \(8\) rectangle. Let
+\(\mathcal P_{12}\) count incidence matrices of planes of order twelve
+on fixed point and line labels. Then
+\[
+ W=\mathcal P_{12}\,
+ \frac{157\cdot156\cdot144\,(11!)^3}{(157!)^2}.
+\]
+Pairs of \(L\) and an unordered packing of 120 blocks number \(121W\).
+\end{corollary}
+\begin{proof}
+Each labelled plane has \(157\cdot156\cdot144\) ordered triangles
+and \((11!)^3\) ways to label the three pencils off the sides.
+Conversely, the rectangle and \(L\) recover all coordinates by
+Theorem~\ref{Cyclic:rectangle}. They distinguish every point and
+line, so assigning the point and line labels gives exactly
+\((157!)^2\) choices. A symmetry fixing the triangle and the three
+pencil labellings fixes every grid intersection and marker, hence
+every point and every line. This proves the first count. By
+Lemma~\ref{Early:latin}, each packing of 120 blocks extends uniquely,
+and any of the 121 blocks in a full packing can be omitted.
+\end{proof}
+\endgroup

@@ -1,0 +1,194 @@
+\pagenumbering{roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{sea}RESEARCH REPORT\hfill VERSION 2.0.0 ~ / ~ REVIEW COPY}\par
+\noindent{\color{sea}\rule{\linewidth}{1.1pt}}\par
+\vspace*{23pt}
+{\raggedright\color{ink}\fontsize{26}{31}\selectfont\bfseries
+Completion, Stability, and\\
+Supersaturation in the\\
+Zarankiewicz Problem and\\
+Finite Projective Planes\par}
+\vspace{14pt}
+\noindent{\large\sffamily A research report with proofs and computational certificates\par}
+\vspace{16pt}
+\noindent{\large\bfseries Yeongjun Kim}\par
+\noindent Department of Mathematics Education, Seoul National University\par
+\noindent\href{https://orcid.org/0000-0001-8809-2154}{ORCID 0000-0001-8809-2154}\par
+\vspace{8pt}
+\noindent{\color{ink}\rule{\linewidth}{0.45pt}}
+\par\medskip
+\noindent{\sffamily\bfseries\color{sea}ABSTRACT}\par\smallskip
+\noindent
+For $q\ge7$ put $k=q+1$, $N=q^2+q+1$, $n=N+1$ and $P=kN$.
+We study rectangle-free binary boards of side $n$. With $e\ge P+3$
+marks, such a board has a regular completion exactly when all degrees
+are at most $k$ and the product of the numbers of deficient rows
+and columns is at least $kn-e$. The completion is unique. It is
+automatic at $P+4$. At $P+3$ we classify both failure families and
+recover a plane of order $q$ from either. Conversely every plane of
+that order gives a failure.
+
+On the $58$ by $58$ board the minimum number of rectangles is
+$\lfloor(e-458)^2/4\rfloor$ for $459\le e\le472$. At $472$ marks the
+minimum is $49$, with at least nineteen nonisomorphic minimizers.
+Further results concern distances between
+regular boards, partial planes, recovery from triples and signed
+designs. In order twelve we treat 134-line extension, selection of
+determining lines and obstructions from Latin squares. We make no
+existence claim for planes of that order. An independent supplement
+studies incidence matrices and arithmetic tensor geometry.
+\vfill
+\noindent{\sffamily\small\color{ink}Extremal combinatorics \quad
+Finite geometry \quad Combinatorial designs}\par\smallskip
+\noindent{\color{sea}\rule{\linewidth}{1.1pt}}\par
+\noindent{\sffamily\small AI-assisted research report\hfill \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\quad December 2026}
+\end{titlepage}
+\setcounter{page}{2}
+\renewcommand{\contentsname}{Contents}
+{\small\tableofcontents\par}
+\clearpage
+\pagenumbering{arabic}
+\markboth{Introduction}{}
+\phantomsection\addcontentsline{toc}{section}{Introduction and main results}
+\section*{Introduction and main results}
+
+How much of a projective plane survives if its incidence matrix is
+enlarged by one row and one column? This question has two different
+interpretations. One can ask how many entries can still be marked
+without forming a rectangle. One can also start with an arbitrary
+nearly extremal board and ask whether its missing incidences can be read
+from the board itself. The second question explains the gap between
+two possible extremal values in the first.
+
+Fix an integer $q\ge7$, set $k=q+1$, $N=q^2+q+1$, $n=N+1$ and
+$P=kN$. A projective plane of order $q$ has $P$ incidences on a square
+of side $N$. On the square of side $n$, write $z(n)$ for the maximum
+size of a rectangle-free board and $f_q(e)$ for the fewest rectangles
+possible with $e$ marks. A regular board has no rectangle and has
+degree $k$ on both sides. The labels of both sides are kept when
+a board is completed.
+
+\subsection*{The main threshold}
+Let $R,S$ count rows and columns of degree less than $k$. For a
+rectangle-free board with $e\ge P+3$ the entire decision procedure is
+\[
+ \boxed{\quad \text{all degrees}\le k\quad\text{and}\quad RS\ge kn-e .\quad}
+\]
+If both tests pass, fill every blank whose individual insertion creates
+no rectangle. These insertions are compatible and give the unique
+regular completion (Theorem~\ref{core:criterion}). At $P+4$ and above
+both tests always pass (Theorem~\ref{core:A}). At $P+3$ the failures
+are exhausted by two constructions, each reversible to an order-$q$
+plane (Theorem~\ref{core:boundary}). Thus the largest deficit at which
+completion is guaranteed is at least $q-3$, with equality precisely in
+plane orders (Theorem~\ref{core:B}).
+
+The product test measures only the space available for new incidences.
+Its sufficiency is more delicate. At small sums $R+S$, intersections
+with full lines identify the missing incidences. At large sums we
+allow an exchange before applying induction. A lower bound on the
+number of surviving paths then rules out a spurious solution of the
+exchanged problem. The proof of the threshold uses no enumeration.
+
+\subsection*{Values and stability}
+Theorem~\ref{ext:branches} gives $z(n)=kn$ in the regular case. In
+the absence of a regular board the value is $P+3$ in plane orders and
+at most $P+2$ otherwise. A determinant test rules out the first branch
+in many orders. In particular,
+\[
+ z(58)=459,\qquad z(158)\le2044,\qquad
+ z(158)=2044\ \Longleftrightarrow\
+ \text{a plane of order twelve exists}.
+\]
+For two regular boards we count the marks in one that are absent
+from the other. In the ranges of Theorem~\ref{Dist:factorial},
+including $0\le h\le4k-9$, the largest number of labelled completions
+after $h$ erasures is $\lfloor h/(k-1)\rfloor!$ whenever a regular
+board exists. The result holds for both side lengths $N$ and $N+1$.
+
+At $P+2$ the degree test alone can fail, even when there is a legal
+insertion (Example~\ref{core:439}). With degrees at most $k$ the
+number of individually legal insertions is $0$, $1$ or $k-2$.
+Exactly the last case yields completion (Theorem~\ref{Near:addable}).
+An alternative reconstruction keeps whole full columns and tests
+which short columns they can accommodate.
+
+\subsection*{Beyond the extremal size}
+If seven old points are chosen off seven old lines in a plane of order
+seven, adding a row through the points, a column through the lines and
+the new corner gives $471$ marks. The only rectangles come from pairs
+among the seven points or pairs among the seven lines. This gives
+$42$ rectangles. The lower bound takes substantially more work.
+Theorems~\ref{High:exact} and~\ref{Eq:class} give
+\[
+\begin{aligned}
+ f_7(e)&=\lfloor(e-458)^2/4\rfloor &&(459\le e\le472),\\
+ f_7(472)&=49 .
+\end{aligned}
+\]
+At $470$ and $471$ marks this construction, with six or seven
+points respectively, accounts for every minimizer up to labels and
+duality. At $472$ marks Corollary~\ref{Eq:many} distinguishes at least
+nineteen classes even with transposition. Their total number is open.
+For general $q$, assuming absence of a regular board, we
+obtain $f_q(P+7)\ge6$ for $q\ge64$ and $f_q(P+8)\ge9$ for $q\ge114$.
+Existence of a plane gives the matching constructions in these ranges
+(Corollary~\ref{Super:families}).
+
+\subsection*{Other incomplete incidence data}
+A different completion question starts with whole lines whose pairwise
+intersections have size one. General bounds on the number of missing
+lines appear in Theorem~\ref{Partial:general}. On 157 points, any
+134 distinct 13-sets meeting pairwise once extend to a unique plane
+(Theorem~\ref{Plane:order}). With 133 such sets we get a local decision
+test and at most two completions. A point of deficiency one forces
+a unique completion (Corollary~\ref{Edge:decision}).
+When only noncollinear triples are recorded, the link and codegree
+hypotheses of Section~\ref{sec:Hyper} force a unique embedding after
+$b$ deletions for $2b\le q$ and also for $(q,b)=(12,7)$.
+The eleven-point example in that section limits the range of this
+implication.
+
+If an affine plane of order twelve exists, 63 suitably chosen lines
+determine it (Theorem~\ref{Omit:sixtythree}). With six full parallel
+classes and prescribed disjoint lines of a seventh, ternary rank
+at least 71 gives uniqueness if an extension exists. At rank 70 the
+upper bound is 56 (Theorems~\ref{Rank:unique} and~\ref{Rank:count}).
+Further obstructions concern group tables and all 35 triples of
+directions in the specified McKay construction
+(Theorems~\ref{Latin:group} and~\ref{Latin:mckay}).
+
+For order seventeen we pass from a regular board to a symmetric
+$2$-$(154,18,2)$ design with signs on its flags. On a fixed support
+any 66 blocks distinguish the global switching classes
+(Theorem~\ref{Sign:66}). Inequivalent orthogonal signings differ on
+at least 382 flags (Theorem~\ref{Sign:distance}). Extending a partial
+signing and distinguishing two existing signings have different
+thresholds. Theorems~\ref{Restore:fixed} and~\ref{Restore:auto} give
+extension from 137 compatible columns on prescribed support and
+139 compatible columns with support unspecified.
+
+\subsection*{Relation to earlier work}
+The classical plane count at $N$ follows by counting pairs on lines.
+For smaller boards of side $N-r$ with $4\le r\le7$, see Davies \cite[Theorem 1]{daviesnear}.
+For the larger side $n$, Hatala, H\'eger and Mattheus
+\cite[Lemma 4.5]{hatala} give the upper bound $kn$ and the equality
+condition. The interpretation of equality by antipodal planes and
+the external exclusions in small orders are discussed in
+\cite{abw}. Section~\ref{sec:Ext} compares the reduction in
+\cite{yan}. The rectangular bounds used here come from
+Davies \cite{davies}. Section~\ref{ext:davies} singles out the precise
+application at $q^2-1$. Some later arguments use a further rectangular
+estimate with separate hypotheses. The references to external
+calculations identify results used as theorems. Their original searches
+are outside the accompanying software.
+
+Each part states the conventions that change with the input. In
+particular the missing objects in the line problem have no prescribed
+names, while the erasure problem keeps every label. The final part
+collects two independent studies. Its tensor results are logically
+separate from the geometric completion theorems. The accompanying
+index gives the section, printed page and proof dependencies for
+individual statements. The version number and the result number
+together specify a citation within this report.

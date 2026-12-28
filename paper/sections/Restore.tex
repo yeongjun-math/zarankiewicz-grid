@@ -1,0 +1,1441 @@
+\section{Completing partial signings at order seventeen}\label{sec:Restore}
+\begingroup
+\newcommand{\rone}{\mathbf{1}}
+\newcommand{\rZ}{\mathbb Z}
+\newcommand{\rR}{\mathbb R}
+\newcommand{\rtr}{^{\mathsf T}}
+\newcommand{\rsupp}{\operatorname{supp}}
+Call columns of length $154$ with entries in $\{0,\pm1\}$ \emph{compatible}
+if each has weight $18$, each two supports meet in two points, and
+the columns are mutually orthogonal. A full set has $154$ columns.
+The quotient description in Proposition~\ref{Sign:quotient} explains why this
+particular weighing matrix problem occurs. We distinguish three thresholds.
+A common set of $127$ blocks determines a completed support if there is one.
+On a prescribed design, $137$ compatible columns suffice for extension of
+the signs. With no design prescribed, $139$ compatible columns suffice for
+extension of both support and signs. None of these results produces an
+initial set of compatible columns.
+The script \path{code/Restore/run.py} checks numerical inequalities
+and the root model independently. The proofs do not depend on it.
+
+\subsection{Residual matrices and the unsigned distance}
+
+Write $m=154-t$, with $X$ the given $154\times m$ signed matrix,
+$C=|X|$ its entrywise absolute value and $f=18\rone-C\rone$.
+Use $J$ for an all-ones matrix of the indicated dimensions, and put
+\[
+ R=18I-XX\rtr,\qquad S=16I+2J-CC\rtr .
+\]
+These letters have local meanings throughout this section.
+
+\begin{lemma}[Residual identities]\label{Restore:gram}
+Both matrices are positive semidefinite of rank $t$ with diagonal $f$.
+Off the diagonal, $S_{ij}\in\{0,1,2\}$ and
+$|R_{ij}|=\mathbf1_{\{S_{ij}=1\}}$. For real factors
+$R=YY\rtr$, $S=ZZ\rtr$ with $t$ columns and $b=Z\rtr\rone/18$,
+\begin{align*}
+ Y\rtr Y&=18I,& X\rtr Y&=0,& Zb&=f,& \|b\|^2&=t,\\
+ Z\rtr Z&=16I+2bb\rtr,& C\rtr Z&=2\rone b\rtr,& S\rone&=18f,& Sf&=(16+2t)f .
+\end{align*}
+In particular,
+\begin{equation}\label{Restore:budget}
+ S^2=16S+2ff\rtr,\quad \sum_i f_i=18t,\quad
+ \sum_i f_i(f_i-2)=2t(t-10).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$X\rtr X=18I$ gives the projection formula for $R$.
+For $P=16I+2J$ of order $154$, one has $P^{-1}=(I-2J/324)/16$.
+Since $C\rtr C=16I+2J$ and $C\rtr\rone=18\rone$, the columns of
+$P^{-1/2}C$ are orthonormal, giving the assertion on $S$ by congruence.
+No two rows occur together in three columns, since on these two rows the
+three restrictions would be pairwise orthogonal nonzero vectors.
+Two common occurrences cancel in $XX\rtr$ by orthogonality of the two
+columns. This proves the entry assertions, in particular $R\equiv S\bmod 2$.
+Multiplication gives $S\rone=18f$, $SC=2f\rone\rtr$ and
+$S^2=16S+2ff\rtr$. Cancelling full-rank factors gives the stated factor
+identities. Finally $\rone\rtr f=18t$ by column sums, so that
+$\|b\|^2=t$ and $\|f\|^2=b\rtr Z\rtr Zb=t(16+2t)$.
+\end{proof}
+
+If $b_a=1$ and $Z_{\cdot a}$ is binary with $Z_{\cdot a}=|Y_{\cdot a}|$,
+we can append $Y_{\cdot a}$. Changing orthonormal coordinates independently
+in the two factors leaves the given columns untouched.
+If $f_i=1$, we may append $Re_i$. Indeed
+$\sum_j S_{ij}(S_{ij}-1)=0$ by \eqref{Restore:budget}, so
+$|Re_i|=Se_i$, of weight $18$ and meeting every given support twice.
+Also $X\rtr R=0$. This column is forced up to sign in any completion,
+being the only new column at $i$. In particular $0<t<10$ always permits
+this step by \eqref{Restore:budget}.
+
+\begin{lemma}[Small supports]\label{Restore:kernel}
+If a nonempty set of $r$ points meets no old block exactly once, then
+$2r(10-r)\le t$. This holds also for a partial unsigned family obtained
+by deleting $t$ blocks from a symmetric $2$-$(154,18,2)$ design.
+For $t\le17$ every nonzero vector in the kernel of $X\rtr$ or $C\rtr$
+over any field has weight at least ten.
+\end{lemma}
+\begin{proof}
+In the unsigned case $S=EE\rtr$ for the missing incidence columns $E$,
+and we may take $Z=E$, $b=\rone$. In either case, for the indicator $w$ and
+$s=w\rtr f$,
+\[
+ 2(18r-s)\le\|C\rtr w\|^2=16r+2r^2-\|Z\rtr w\|^2 .
+\]
+The result follows from $2s-\|Z\rtr w\|^2=t-\|Z\rtr w-b\|^2$.
+A kernel support cannot meet a column just once, and $2r(10-r)\ge18$
+for $1\le r\le9$.
+\end{proof}
+
+\begin{theorem}[Unsigned uniqueness]\label{Restore:unique}
+Two symmetric $2$-$(154,18,2)$ designs on the same labelled points
+sharing at least $127$ blocks have identical block sets.
+\end{theorem}
+\begin{proof}
+Remove all common blocks and suppose $t$ blocks remain in each family
+$\mathcal A,\mathcal B$, where $1\le t\le27$. Point counts $f_x$ and
+pair counts agree in the two families. For $P\in\mathcal A$, $Q\in\mathcal B$
+put $m(P,Q)=|P\cap Q|$. Counting with the residual pairs gives
+\[
+ \sum_{x\in P} f_x=16+2t\le70,\qquad
+ \sum_{Q\ni x}(m(P,Q)-2)=16\mathbf1_{\{x\in P\}}.
+\]
+Indeed replacing $\mathcal B$ by $\mathcal A$ in the second sum preserves
+it and leaves only the possible term $Q=P$. Interchanging the families
+shows $m(P,Q)\le 2f_x$ for $x\in P\setminus Q$, since each of the other
+$f_x-1$ terms is at least $-2$. Also $m(P,Q)\le13$.
+Otherwise the symmetric difference would have size $2,4,6$ or $8$
+and meet every common block evenly, contradicting
+Lemma~\ref{Restore:kernel} since $32>27$.
+
+An occurrence count one would force $m=18$. At a point of count two
+on $P$, the two opposite blocks through it cover $P$ by equality of
+pair counts. Their intersections with $P$ sum to $20$ and share two points.
+Write the sizes as $a+2,18-a$ with $5\le a\le11$. The pointwise bounds give
+\[
+ \sum_{x\in P} f_x\ge 4+a\lceil(18-a)/2\rceil+
+ (16-a)\lceil(a+2)/2\rceil\ge80.
+\]
+For the last bound use symmetry about $a=8$ and the values
+$83,80,91,84$ at $a=5,6,7,8$, respectively.
+Thus every positive count is at least three.
+
+Let $k$ points on $P$ have count three, so $72-k\le70$.
+The three opposite blocks through each such point have intersection sizes
+with $P$ summing to $22$. Any opposite block of intersection size at
+least seven contains all $k$ points. If $k\le3$, the total excess
+above four among the other points is at most one. Size at least nine
+would leave at least five points of count at least five, so all sizes
+are at most eight. Two sizes must reach seven, forcing $k=2$ since
+two blocks share just two points. For each of those two points the sizes
+are $8,8,6$, as a third large block would cover the same pair a third
+time. The two blocks of size eight are the same for both points.
+The four points of $P$ outside their union must lie in both distinct
+third blocks, an impossibility.
+
+If $k\ge4$, only one block $Q$ can have size at least seven, and it must
+have $m=m(P,Q)\ge10$. Hence
+\[
+ 70\ge72-k+(18-m)(\lceil m/2\rceil-4)
+ \ge72-m+(18-m)(\lceil m/2\rceil-4).
+\]
+The last expression is $70,75,72,74$ for $m=10,11,12,13$.
+Thus $m=k=10$ and $D=P\setminus Q$ consists of eight points of count five.
+For each $z\in D$ its five opposite blocks must cover the ten points of
+$P\cap Q$, hence do so exactly once. Through each $x\in P\cap Q$ the
+two opposite blocks besides $Q$ therefore partition $D$.
+Both have intersection size six with $P$ since the sizes sum to twelve and
+neither exceeds six. Each uses at most two points of $Q$, so both use
+four points of $D$ and two of $P\cap Q$. For one such block $U$ with
+$U\cap P\cap Q=\{x,y\}$, the third blocks through $x$ and $y$ are
+distinct yet share all four points of $D\setminus U$. This contradiction
+finishes the proof.
+\end{proof}
+
+\subsection{Prescribed supports}
+
+Henceforth exclude $f_i=1$ whenever we are seeking a single further
+column. Call rows with $f_i=2$ low and those with $f_i\ge3$ high.
+Denote their index sets by $L,H$ and write $\ell=|L|$, $h=|H|$.
+Rows of deficiency zero vanish in the two residual factors. We use
+\begin{equation}\label{Restore:low}
+ \ell=t(19-t)+\tfrac12\sum_{i\in H} f_i(f_i-3),\qquad
+ h\le 2t(t-10)/3,
+\end{equation}
+obtained by combining the last two sums of \eqref{Restore:budget}.
+Write $y_i$ for rows of $Y$. When supports are prescribed, let $E$ be
+the binary incidence matrix of the missing blocks, and $E_i$ the support
+of its $i$th row. Thus $Z=E$ is available. On the missing blocks form a
+multigraph $G$ whose edges are the low rows $E_i$.
+Every pair of vertices occurs twice in the missing point incidences,
+so edge multiplicities are at most two. Summing $f_i-1$ over the
+$18$ points of block $a$ gives $2(t-1)$, whence its degree is
+\begin{equation}\label{Restore:degree}
+ d_a=38-2t+\sum_{i\in H:\,a\in E_i}(f_i-3).
+\end{equation}
+
+\begin{lemma}[Orienting the low rows]\label{Restore:orient}
+For $10\le t\le17$ on prescribed supports, either a missing column
+can be signed compatibly, or orthogonal coordinates in $Y$ can be
+chosen so every low row has entries $\pm1$ on its edge and zero elsewhere.
+In these coordinates an entire component of $G$ gives compatible columns
+if the corresponding coordinates of all rows of $Y$ are integral.
+\end{lemma}
+\begin{proof}
+First suppose two doubled edges $ab,ac$ meet. For the rows $i,j$
+of $ab$, $u_\pm=(y_i\pm y_j)/2$ are orthogonal unit vectors.
+The columns $p_\pm=Yu_\pm$ are ternary, have weight $18$, and satisfy
+\[
+ |p_+|+|p_-|=E_{\cdot a}+E_{\cdot b}.
+\]
+Indeed an outside row meets $ab$ in at most one point of its edge
+because the two blocks meet only at $i,j$. Its two inner products
+are either both zero or both of absolute value one.
+Define $v_\pm,q_\pm$ likewise for $ac$. The matrix of cross inner
+products of the two pairs of low rows has entries $\pm1$.
+At rank two its rows are orthogonal and the four $u_\pm\cdot v_\pm$
+have absolute value $1/2$, by adding and subtracting rows and columns.
+The four support intersections of $p_\pm,q_\pm$ would then total at least
+$4\cdot9$, whereas their sum is
+$(E_{\cdot a}+E_{\cdot b})\rtr(E_{\cdot a}+E_{\cdot c})=24$.
+At rank one some $u$ equals a $v$ up to sign by the same transformation.
+The resulting common support lies in $a\cup(b\cap c)$, thus differs
+from $a$ in at most four positions. Its difference from $a$ modulo two
+lies in $\ker C\rtr$ by $X\rtr Y=0$ and $C\rtr E=2J$.
+Lemma~\ref{Restore:kernel} forces equality and we may append this column.
+
+Otherwise doubled edges form a matching. By \eqref{Restore:degree}
+each vertex has at least three distinct neighbours. At a vertex, any
+three edges to distinct neighbours have pairwise inner products of
+product $+1$. If the product were negative, row signs could make
+them all $-1$, so the signed rows would sum to zero. Pairing with
+every row and using $R\equiv EE\rtr\bmod2$ would make the four
+corresponding block columns sum to zero modulo two, impossible since
+each meets the other three in at most six points in total.
+We can therefore assign signs at this vertex to edge ends so that
+inner products between edges to different neighbours are the products
+of their signs. Use one representative per neighbour, fixing one sign
+and inferring the rest from it. For a second copy use a representative
+of a different neighbour. A third neighbour and the triple rule ensure
+consistency for all choices.
+
+Two copies $i,j$ of $ab$ must have opposite sign ratios at $a,b$.
+Otherwise make the two ratios both $+1$ by reorienting one row.
+Choose edges $ac,bd$ with $a,b,c,d$ distinct, corresponding to
+$p,q$. The unit vector $u=(y_i+y_j)/2$ has inner products of absolute
+value one with the two orthogonal rows $y_p,y_q$ of squared length two.
+Projection gives $2u=\pm y_p\pm y_q$, again yielding the impossible
+four-block relation modulo two. Thus assigned vectors have the entire
+low Gram matrix and an orthogonal change of coordinates realizes them.
+
+On a component of size $m$ where $Y$ is integral, parity of the inner
+products with the low rows shows the restriction of each row (modulo two)
+equals its prescribed support or the complement. The complementary rows
+$T$ satisfy $C\rtr\mathbf1_T=0$ modulo two, by comparing the two matrices
+on any one column. No low row belongs to $T$. If nonempty, $|T|\ge10$.
+For $c_i$ the number of prescribed positions in the component, comparison
+of total squared norms gives $\sum_{i\in T}c_i\ge m|T|/2$, since the
+lower bounds are $m-c_i$ on $T$ and $c_i$ elsewhere. But
+\[
+ 10(m/2)(m/2-1)\le\sum_{i\in T} c_i(c_i-1)
+ \le 2m(m-1)-\sum_{a\text{ in component}}d_a\le2m(m-3)
+\]
+is impossible by convexity and the ordered pair counts.
+Equality of the total norms now gives $|Y|=E$ on this component.
+\end{proof}
+
+On any component, vectors orthogonal to the incident low rows have
+all coordinates equal up to prescribed signs, by propagation along edges.
+If such a component has full low rank, some circuit reverses sign.
+For every row the coordinates of $y_i-E_{i,\cdot}$ satisfy the same
+edge relations modulo $2\rZ$ by inner-product parity. A sign reversal
+makes twice one coordinate an even integer, hence all coordinates are
+integral, and Lemma~\ref{Restore:orient} applies.
+Otherwise on each component $B$ the rank is $m_B-1$ where $m_B=|B|$.
+There are no doubled edges and we can flip coordinate signs so that
+every low row is a signed difference of basis vectors.
+Thus $m_B\ge39-2t$ and for any row
+\[
+ y_i=z_i+\sum_B\lambda_{iB}\rone_B,\quad z_i\in\rZ^t,\qquad
+ z_i\equiv E_{i,\cdot}\pmod 2,\qquad
+ l_{iB}=\sum_{a\in B}z_{ia},\quad |l_{iB}|\le m_B .
+\]
+Indeed coordinate differences after subtracting $E_{i,\cdot}$ are even
+along edges, and we may shift by even constants on each component.
+Take $z_i=y_i$ on low and zero rows. Let $\gamma_i,\rho_i$ denote
+the projections of $y_i,z_i$ on the span of the normalized vectors
+$\rone_B/\sqrt{m_B}$ in that basis. Then
+\begin{align}
+ g_i&=(\|z_i\|^2-f_i)/4\in\rZ_{\ge0},&
+ \|\gamma_i\|^2&=\|\rho_i\|^2-4g_i,\label{Restore:projections}\\
+ \gamma_i\cdot\gamma_j-\rho_i\cdot\rho_j&\in2\rZ,&
+ \sum_B|l_{iB}|&\le f_i+2g_i.\notag
+\end{align}
+These follow by parity and $2|x|\le x^2+(x\bmod2)$ on integers.
+Also $4g_i\le\|\rho_i\|^2=\sum_B l_{iB}^2/m_B\le\sum_B|l_{iB}|\le t$,
+where the last inequality uses $|l_{iB}|\le m_B$.
+If the two projected Gram matrices agree on some chosen rows, rotate the
+constant directions to match $\gamma$ to $\rho$ there. This fixes all
+low rows and leaves $z$ unchanged. For every chosen $j$ and arbitrary
+$i$ we then have
+\begin{equation}\label{Restore:congruences}
+ \sum_B l_{jB}\lambda_{iB}\in2\rZ,\qquad
+ \sum_B(m_B\lambda_{iB}^2+2l_{iB}\lambda_{iB})=-4g_i .
+\end{equation}
+In particular, obtaining $2e_B$ as an integral combination of the chosen
+coefficient rows makes the component $B$ integral.
+
+\begin{lemma}[One component]\label{Restore:connected}
+In the prescribed problem, a connected graph in the remaining case
+always yields a compatible next column.
+\end{lemma}
+\begin{proof}
+Drop the component index and set $\alpha_i=\sum_a y_{ia}$. Then
+\[
+ \alpha_i^2=l_i^2-4tg_i,\quad \alpha_i\alpha_j\equiv l_i l_j\pmod{2t},
+ \qquad \sum_i\alpha_i^2=18t .
+\]
+Here congruence means difference in $2t\rZ$ even before integrality.
+We have $|\alpha_i|\le f_i$. Indeed if $|l_i|>f_i$, then
+$4tg_i\ge2t(|l_i|-f_i)\ge l_i^2-f_i^2$.
+A single nonzero integral $\alpha_i$ makes all $\alpha_j$ rational,
+hence integral as their squares are integers. A common sign change of
+$\alpha$ is available by reflection. It suffices that $\alpha\equiv l$
+modulo $t$, since then every $\lambda_i$ is integral.
+
+Necessarily $13\le t\le17$ by $t\ge39-2t$. For $13\le t\le16$,
+$f\le5$ implies $g=0$, since $(5+2g)^2<4tg$ for
+$1\le g\le\lfloor t/4\rfloor$ (check the two endpoints by convexity).
+For $t=13,14$ there is a row with $f=3$. Indeed at least $t(19-t)$
+high incidences remain after the simple edges, and if all high rows had
+$f\ge4$ they would cost at least $2t(19-t)>2t(t-10)$ in
+\eqref{Restore:budget}. On this row $\alpha=\pm l$ with $|l|=1,3$,
+coprime to $2t$. Choose the sign for equality and use the product
+congruences.
+
+For $t=15$ the same incidence bound gives
+$\sum_H f(f-3)\le90$. Rows with $f\ge6$ contribute at most
+$2\cdot90$ to $\sum\alpha_i^2=270$, so integrality follows.
+Modulo five, the equal outer products $\alpha\alpha\rtr$ and $ll\rtr$
+give equality up to a common sign, by using a nonzero diagonal if
+available. Choose that sign. Parity gives equality modulo ten.
+If equality fails modulo three, the vectors are opposite modulo three,
+and $\alpha$ is nonzero there. For $f\le4$ the congruence modulo ten
+gives exact equality, so these rows vanish modulo three. Each remaining
+row costs at least ten in $\sum_H f(f-3)$, contradicting
+Lemma~\ref{Restore:kernel} for $X\rtr\alpha=0$ modulo three.
+
+For $t=16$, at $f=6$ the only possibility with $g>0$ is
+$g=1$, $|l|=8$, $\alpha=0$, by $(6+2g)^2\ge64g$.
+Rows with $f\ge7$ contribute at most $(7/5)192<288$ to the
+sum of squares. This again gives integrality. If some $\alpha_i$ is odd,
+the congruence of its square to $l_i^2$ modulo $64$ gives equality
+up to sign modulo $32$, since one of the sum and difference has
+exactly one factor of two. Propagate by the product congruence.
+If instead some $\alpha_i$ is twice an odd integer, divide this pair
+by two and use their square congruence modulo $16$ to obtain
+$\alpha_i=\pm l_i\bmod16$. After choosing the sign, dividing the
+product congruences by two gives equality for all rows modulo $16$,
+since here all $l_j$ are even.
+
+If every $\alpha_i$ is divisible by four, so is every $l_i$, and
+$\alpha_i/4,l_i/4$ have the same parity. For the two reflections put
+$\delta_\pm=(\pm\alpha-l)/8$, with odd sets $T_\pm$.
+The corresponding matrices are $z+\delta_\pm\rone\rtr/2$, where $z$
+has rows $z_i$. Thus $X\rtr\delta_\pm$ is even and each nonempty
+$T_\pm$ has size at least ten. Its size is divisible by four, since
+a column has integral squared norm and precisely those entries are
+half-integral. Each membership requires even $f\ge4$ and membership
+in both requires $f\ge6$, as $g=0$ at $f=4$. Consequently
+$8(|T_+|+|T_-|)\le192$. If both were nonempty there would be equality,
+forcing exactly $24$ high rows, each of deficiency four with
+$|\alpha_i|=|l_i|=4$, contrary to $\sum\alpha_i^2=288$.
+An empty set gives integral coordinates as required.
+
+For $t=17$ the total in \eqref{Restore:budget} is $238$, so $f_i\le16$.
+Some row has $g=0$ and $\alpha\ne0$. Otherwise $f\le6$ would give
+$g=\alpha=0$ since $(6+2g)^2<68g$ for $1\le g\le4$.
+For $f=7,8$ a nonzero $\alpha$ would satisfy
+$\alpha^2\le(f+2g)^2-68g\le13,32$, respectively, by convexity on
+$[1,4]$. At $f\ge9$ we use $f^2\le(9/7)f(f-2)$.
+Equality in $306=(9/7)238$ would then require every high row to have
+$f=9$, impossible since $63$ does not divide $238$.
+Choose the sign for equality on the indicated row with $0<|l|\le16$.
+The product congruence modulo $17$ now suffices.
+\end{proof}
+
+\begin{lemma}[Several components]\label{Restore:split}
+In the remaining disconnected case on prescribed supports at least one
+component can be made integral.
+\end{lemma}
+\begin{proof}
+The size bound $m_B\ge39-2t$ leaves only $t=16,17$.
+In all these cases $g=0$ for deficiency three. Indeed $4g\le3+2g$
+gives $g\le1$. At $g=1$ the vector $z$ would have one extra entry
+$\pm2$ outside its three odd entries. That vertex has at least four
+neighbours so the difference with a zero neighbour gives an impossible
+inner product with a low row.
+
+\paragraph{Two components at $t=16$.}
+Write $a,b$ for their sizes, $c,d$ for the two support counts in
+a high row. The sizes are $7,9$ or $8,8$. By counting cross pairs,
+$\sum_H cd=2ab$. We have
+$f(f-2)\ge3cd/2$, strictly for $f\ge4$ by $cd\le f^2/4$.
+For $8,8$ the total $192=3ab$ forces $64$ mixed rows of deficiency
+three. For $7,9$, every vertex on the smaller side has degree six
+by \eqref{Restore:degree}, so every high row meeting that side has
+deficiency three. The excess $192-3ab=3$ permits just one pure
+row of deficiency three besides the $63$ mixed rows.
+Both types $(1,2),(2,1)$ occur. Otherwise one side has at most $67$
+high incidences, although a side of size $a$ needs at least $a(19-a)$.
+
+The projected squared lengths in \eqref{Restore:projections} are at most
+$5/7$ on mixed rows and $9/7$ on all rows. Each projected inner
+product with a mixed row thus has absolute value at most $\sqrt{45}/7<1$,
+so the two projected systems agree on these inner products by parity.
+One row of each mixed type gives independent $\rho$ vectors, since
+the unscaled pairs of sums have opposite parity patterns.
+After aligning these two rows all projections must agree.
+
+\paragraph{Two components at $t=17$.}
+Here $a+b=17$ with $5\le a,b\le12$ and $\sum_H cd=2ab$.
+There is a mixed row of deficiency three, for otherwise $f(f-2)\ge2cd$
+on $H$, giving $238\ge4ab\ge240$. Moreover, for either specified side
+of size $a$ there is a row of deficiency three with $c\ge2$.
+If absent, simplicity within that side and \eqref{Restore:degree} give
+\[
+ a(a-1)\le\sum_{f\ge4}c(c-1),\qquad
+ \sum_{f\ge4}c(f-3)\le a(a-5).
+\]
+Since $c(c-1)\le3c(f-3)$, this requires $a\ge7$.
+Equality at seven would force $c=f=4$ on contributing rows, whereas
+$14$ is not a multiple of four. For $a\ge8$ use
+\[
+ f(f-2)-\tfrac32cd\ge\tfrac7{12}c(c-1)\qquad(f\ge4).
+\]
+Twelve times the difference is $11c^2+(7-18f)c+12f(f-2)$,
+equal to $(c-3)(11c-32)$ for $f=4$ and of negative discriminant
+for $f\ge5$. The left side is nonnegative also at $f=3$.
+This would give $238-3ab\ge7a(a-1)/12$, but the left sides at
+$a=8,9,10,11,12$ are $22,22,28,40,58$, all too small.
+
+Choose rows of types $(1,2)$ and $(2,1)$ or $(3,0)$, interchanging
+sides if needed. Their projected inner products have absolute value
+below one, since both mixed squared lengths are bounded by
+$1/a+4/b$ or $4/a+1/b$, both below one, and
+$(9/a)(1/a+4/b)<1$. The last expression is largest at an endpoint
+of $[5,12]$ by convexity of $a^{-2}$ and $1/[a(17-a)]$.
+By parity we can align the two rows. A coefficient row equal to a
+signed unit vector suffices by \eqref{Restore:congruences}.
+Otherwise, up to signs the rows are $(1,2s)$ and either $(3,0)$
+or $(2s',1)$ with $s,s'\in\{\pm1\}$.
+For any correction $(x,y)$ the first alternative yields
+$3x,x+2sy\in2\rZ$. Put $x=2u/3$, so $3y\equiv-su\bmod3$.
+Multiplying the norm equation in \eqref{Restore:congruences} by nine
+gives $(4a+b)u^2\equiv0\bmod3$, implying $3\mid u$.
+In the second alternative the absolute determinant is $p=3$ or $5$.
+Then $u=px/2$, $v=py/2$ are integers with $u\equiv-2sv\bmod p$.
+Multiplying the norm equation by $p^2$ gives $(4a+b)v^2\equiv0\bmod p$.
+Only $p=5$, $\{a,b\}=\{6,11\}$ can leave nonintegral corrections.
+
+Relabel the sides and the two mixed rows together to take $a=6$.
+The set $T$ where $5\nmid v$ has size zero or at least ten by
+reducing $X\rtr Y=0$ after multiplying a column on the larger side
+by five. We exclude rows with $f=3$ or $(f,c)=(4,0)$ from $T$.
+In both cases $g=0$. In the latter case $g=1$ gives only one extra
+$\pm2$, so $\|\rho\|^2\le\max(4/6+16/11,36/11)<4$.
+For $g\ge2$ the inequality $4g\le4+2g$ requires equality at two,
+with each $|l|$ zero or the component size and sum eight, impossible.
+On these rows
+\[
+ 6x^2+11y^2=\|\gamma-\rho\|^2\le4\|\rho\|^2\le6 .
+\]
+For $5\nmid v$, the congruence for $u$ makes the minimal absolute
+pairs $(4/5,2/5)$ or $(2/5,4/5)$ according as $v=\pm1$ or
+$\pm2$ modulo five. Only the first exact pair meets this bound.
+Its cost $28/5$ exceeds the maximum absolute linear term
+$24/5$ or $16/5$ in \eqref{Restore:congruences}. The remaining
+rows with $c>0$, $f\ge4$ number at most six by
+$\sum_{f\ge4}c(f-3)\le6$. Those with $c=0$, $f\ge5$ each consume
+at least $15$ of $\sum_H(f(f-2)-3cd/2)=40$. Hence $|T|\le8$,
+so it is zero.
+
+\paragraph{Three components at $t=17$.}
+The sizes are $5,5,7$ or $5,6,6$. Call a row using one position on
+each side transversal. In the first case vertices in a size five
+component have degree four, so rows of deficiency at least four lie in
+the size seven component and have deficiency at most five by
+\eqref{Restore:degree}. Write $n_j$ for the number of rows of
+deficiency $j$. The equation $238=3n_3+8n_4+15n_5$ forces
+$n_4\equiv2\bmod3$, so $n_3\le74$. The $190$ cross pairs counted
+with repetition need at least $190-2\cdot74=42$ transversals.
+In the second case there are $192$ cross pairs. A row of deficiency
+$f\ge4$ contributes at most $f^2/3\le2f(f-2)/3$, and for deficiency
+three only a transversal exceeds the latter bound, by one. Thus
+at least $\lceil192-2\cdot238/3\rceil=34$ transversals occur.
+
+The squared projected lengths of transversals are respectively $19/35$
+and $8/15$, below one, so their projected Gram matrices agree. They
+cannot lie on one line, since $42\cdot19/35$ and $34\cdot8/15$ both
+exceed $18$ whereas $Y\rtr Y=18I$. Align two nonproportional ones.
+Their coefficient rows in $\{\pm1\}^3$ have sum or difference equal
+to $\pm2e_B$ for some component, as required.
+\end{proof}
+
+\begin{theorem}[Prescribed extension]\label{Restore:fixed}
+On a fixed symmetric $2$-$(154,18,2)$ design, compatible signings
+on any $137$ or more blocks extend to the entire design. The extension
+is unique up to separate reversals of the new columns.
+\end{theorem}
+\begin{proof}
+Induct on $t\le17$ starting at zero. The forced column when $f_i=1$
+has the prescribed support $Se_i$. Otherwise for $t>0$ we have
+$t\ge10$ and Lemma~\ref{Restore:orient}, the subsequent full-rank
+argument and Lemmas~\ref{Restore:connected} and \ref{Restore:split}
+supply a next column. Within any new block the point pairs also
+occurring in old blocks determine sign ratios by orthogonality.
+The graph of these pairs lacks at most $t-1\le16$ edges of $K_{18}$,
+since each pair lies on one other block and distinct pairs use distinct
+other blocks. Every nontrivial cut has size at least $17$, so this graph
+is connected, proving uniqueness.
+\end{proof}
+
+\begin{corollary}[Deletion on one side]\label{Restore:cohom}
+Attach a face to every square of the incidence graph of such a design.
+After deleting any at most $17$ block vertices and incident cells,
+the class of the all-ones face cochain over $\mathbb F_2$ vanishes if
+and only if it vanished originally. If a full signing exists, restriction
+on $H^1$ is an isomorphism. Both assertions hold dually for point deletions.
+\end{corollary}
+\begin{proof}
+The coboundary equation with this right hand side says that the signs
+on each square have product $-1$. Apply Theorem~\ref{Restore:fixed}.
+In the inconsistent case, elimination over $\mathbb F_2$ gives an odd
+set of retained squares using each edge evenly. In the consistent case
+subtract a chosen full solution to identify solutions modulo vertex flips
+with $H^1$. Extension gives surjectivity. After extending vertex flips
+that align two restrictions, uniqueness up to new column flips gives
+injectivity. Transposition proves the dual assertion.
+\end{proof}
+
+\begin{corollary}[Distance on a prescribed support]\label{Restore:distance}
+Any two switching-inequivalent compatible signings of the same $137$
+blocks of a fixed design differ in at least $229$ incidences, for every
+choice of representatives.
+\end{corollary}
+\begin{proof}
+Extend both by Theorem~\ref{Restore:fixed}. Equivalent extensions
+would have equivalent restrictions. Orient the $17$ new columns to
+ensure at most nine disagreements per new column. The full distance
+bound of Theorem~\ref{Sign:distance} leaves at least $382-17\cdot9=229$
+disagreements on the prescribed blocks.
+\end{proof}
+
+\subsection{Unknown supports and the low-row lattice}
+
+We now prove automatic extension for $t\le15$, by induction, always
+taking the forced step first when available. For the rest of this
+argument $10\le t\le15$ and no $f_i=1$ occurs. Formula
+\eqref{Restore:low} gives $\ell\ge78$ for $t\le13$, $\ell\ge74$
+for $t=14$, and $\ell\ge60$ for $t=15$. At $t=14$ the cost $112$
+modulo three forces at least two high deficiencies congruent to one
+modulo three, giving the improvement from $70$ to $74$.
+
+For a low row $i$ we have $\sum_j S_{ij}(S_{ij}-1)=4$ and
+$\sum_j S_{ij}(f_j-2)=4(t-10)$ by Lemma~\ref{Restore:gram}.
+It has a unique off-diagonal partner with $S_{ij}=2$,
+and $32$ entries equal to one. Among the other low rows at least
+$32-4(t-10)\ge12$ are nonorthogonal to $y_i$. This becomes at least
+$14$ if the partner is high. A low partner has the identical row in
+$Z$ by equality in Cauchy--Schwarz and therefore the same nonorthogonal
+low neighbours in $Y$.
+
+We recall the small part of the classical $ADE$ argument needed here
+(for background see \cite[Lectures 19, 21, 24]{restoreADE}).
+The low $y_i$ generate an even integral lattice. It is discrete because
+it lies in the dual lattice of a real basis selected among them.
+Call the vectors of squared length two roots. They are finite in number,
+and the low rows lie on distinct root lines. Choose a linear functional
+nonzero on all roots. Every positive root is a sum of indecomposable
+positive roots by descent in the finite set of positive values.
+Two distinct indecomposables have inner product zero or $-1$, since an
+inner product one makes their difference a root. They are independent,
+since in a dependence the positive and negative parts would have equal
+vector sums whose mutual inner product is nonpositive, forcing both
+sums to vanish, against positivity. Thus they form a lattice basis.
+
+Join basis elements at inner product $-1$. Positive definiteness forbids
+a cycle (sum the corresponding roots), a vertex of degree four (use
+weight two there and one on four neighbours), and two vertices of
+degree three (weight two on the connecting path and one on the four
+external neighbours). Each component is a path or a tree with three
+arms. For arm lengths $a,b,c$ the determinant is
+\[
+ (a+1)(b+1)(c+1)
+ \left(2-\frac{a}{a+1}-\frac{b}{b+1}-\frac{c}{c+1}\right)
+\]
+by elimination, since a path on $j$ vertices has determinant $j+1$
+by the two-term determinant recurrence. Positivity leaves $(1,1,c)$
+or $(1,2,c)$ for $c=2,3,4$ in the latter case. A path of rank $d$
+is $A_d$, generated by successive differences on $d+1$ coordinates.
+The $(1,1,c)$ case is $D_d$ on $d=c+3$ coordinates, generated by
+successive differences and $e_{d-1}+e_d$. These are the sum-zero
+and even-sum integer lattices respectively, so their roots are
+$e_a-e_b$ and $\pm e_a\pm e_b$, respectively. The other cases
+are $E_6,E_7,E_8$ with determinants $3,2,1$. A root belongs to one
+component by evenness, so the low rows in each component generate its
+entire lattice. Their nonorthogonality graph is connected within that
+component, since any splitting would give an orthogonal lattice splitting
+and hence split the connected basis diagram.
+
+Read a classical component ($A$ or $D$) as a connected graph on its
+coordinates, with edges the two-position supports of the low rows.
+Multiplicity is at most two. For its binary edge matrix $U$ we have
+\begin{equation}\label{Restore:common}
+ S_{\text{component}}=UU\rtr
+\end{equation}
+on the indicated low rows. One shared endpoint gives entry one by
+parity. Disjoint edges cannot be partners, since at most eight edges
+meet both, counting multiplicity. Identical edges are orthogonal
+in $Y$ but share at least twelve nonorthogonal neighbours, precluding
+$S_{ij}=0$ since then $(S^2)_{ij}=8$. Across distinct components
+the $Z$ rows are orthogonal by the same neighbourhood observation.
+Consequently we may realize the corresponding $Z$ rows as $U$ on
+their span. This span has dimension the number of vertices in the
+nonbipartite case, and one less in the bipartite case, since sums
+across edges vanish only on alternating constants.
+Whenever this is a single component on $r\le t$ vertices, we may
+take $Z_L=(U,0)$ and $b=\rone$. Indeed $b$ and $\rone$ have the
+same projection there by the low row sums and the same length, so
+a rotation on the orthogonal complement suffices.
+
+\begin{lemma}[Binary coordinates]\label{Restore:binary}
+If at least $t-9$ columns of $Z$ are binary with the corresponding
+$b_a=1$, the supports and signs can be completed. This holds under the
+same hypotheses also at $t=16,17$.
+\end{lemma}
+\begin{proof}
+Write $V,c$ for the remaining columns and entries of $b$, of number
+$d\le9$. Then $VV\rtr$ is integral, $k_i=\|V_{i,\cdot}\|^2=(Vc)_i$,
+$\|c\|^2=d$, $V\rtr V=16I+2cc\rtr$ and $V\rtr\rone=18c$.
+Thus $\sum k_i(k_i-2)=2d(d-10)$. If $d>0$ a unit row exists.
+Take it as first coordinate direction in the remainder. The column
+is then integral with corresponding $c_a=1$, hence binary since its
+sum and squared norm both equal $18$. Iterate. The resulting $[C\ Z]$
+has row Gram $16I+2J$ and the required column weights, so gives
+the whole design. Use Theorem~\ref{Restore:fixed}.
+\end{proof}
+
+\begin{lemma}[Nonbipartite components]\label{Restore:nonbip}
+A nonbipartite $A$ component or a nonbipartite $D$ component with
+a doubled edge suffices for completion. The same holds for a sole
+nonbipartite $D$ component.
+\end{lemma}
+\begin{proof}
+Let $r$ be the number of vertices and $u,w$ the corresponding
+projections of rows of $Y,Z$. The $b$ entries here are one by the
+edge sums. For $A$ use the sum-zero realization in $\rR^r$.
+All differences of $u$ along edges are integral, so $u$ is integral
+after subtracting a common constant, giving a vector $v$.
+On each edge $ab$, $w_a+w_b\equiv v_a+v_b\bmod2$ by parity.
+An odd cycle and connectivity make $w-v$ integral.
+Thus $w$ is integral in every row and these columns are binary
+by equality of sums and squared norms. Here $2(r-2)\ge14$ since
+edges are simple and their partners are high. Use
+Lemma~\ref{Restore:binary}.
+
+For a double edge in type $D$, $u_a\pm u_b$ are integers of the
+same parity, by \eqref{Restore:common}. Thus $u$ is integral by
+propagation and $w$ is integral by the preceding odd-cycle argument.
+Conversely if $w$ is integral, then $u-w$ has even inner product
+with every selected root, hence with all $e_a\pm e_b$ as these
+belong to the generated lattice. So $u$ is integral, with parity
+equal or complementary to $w$ throughout. To rule out complementary
+rows $T$, comparison on a single column gives $C\rtr\rone_T=0$
+modulo two. If $k=|T|>0$, then $k\ge10$ by Lemma~\ref{Restore:kernel}.
+By equality of column squared norms at least $k/2$ of these positions
+in each binary column must be ones. If $a_i$ counts these ones across
+the $r$ columns in row $i$, convexity gives
+\[
+ kr(r-2)/8\le\sum_{i\in T}\binom{a_i}2\le r(r-1)-r .
+\]
+Indeed the low rows in this component already account for at least
+$r$ pairs by rank, and none of them lies in $T$. This contradicts
+$k\ge10$ since $r>2$. Consequently $|u|=w$ by column squared norms
+and a column can be appended.
+
+It remains to prove integrality of $w$ for a sole simple $D$ component.
+Here $\binom r2\ge60$, so $12\le r\le t\le15$. Every $w$ is integral
+or has all entries half-integral, by its integral edge sums.
+In the latter case the set of such rows has size at least ten by
+$C\rtr Z=2J$ and Lemma~\ref{Restore:kernel}.
+For $r=15$ a half-integral row has nonintegral squared norm.
+For $r=14$ any remaining coordinate is integral by the row sum and
+again the squared norm is nonintegral. For $r=13$ the ten rows each
+have deficiency at least four, giving $\ell\ge60+20>78$.
+For $r=12$ one needs $t=15$, and $\ell\le66$ gives at most three
+rows of deficiency at least four by \eqref{Restore:low}. At least
+seven half-integral rows therefore have deficiency three. These have
+twelve entries $\pm1/2$, the rest zero, so their three negative
+positions form a triangle of missing edges, since all edge sums are
+nonnegative. The triangles are distinct, as equal rows have inner
+product three. But at most six edges are missing, and none can belong
+to three triangles, which would need seven edges. At most four
+triangles are possible. This proves integrality.
+\end{proof}
+
+\begin{lemma}[Reduction to one bipartite component]\label{Restore:reduce}
+Apart from cases already giving a completion step, only a single
+bipartite $D_r$ component needs to be treated.
+\end{lemma}
+\begin{proof}
+We first bound the number of selected lines from an exceptional
+component of rank $d$. Its dual contains no unit vector. Indeed an
+integral-norm vector in the dual but outside the lattice would generate
+with it a larger integral lattice of index $j\ge2$ and determinant
+$\det(E_d)/j^2<1$, impossible for an integral Gram matrix. The original
+lattice is even. The index formula follows by changing basis, with
+absolute determinant of the change equal to the index by volume.
+If two low rows in the component were partners, their half-difference
+in $Y$ would be such a dual unit vector by equal parities against
+all low rows. Thus partners are high, and there are at least $14$
+nonorthogonal low neighbours. The outer products $y_i y_i\rtr$
+(here viewing rows as vectors) have Gram matrix $S_{\rm comp}+2I$
+under the trace inner product, by the off-diagonal rule.
+It is positive definite, so at most $d(d+1)/2$ lines are selected.
+
+For $E_6$ this bound of $21$ can be sharpened using a spectral estimate.
+Realize its simple roots in eight coordinates by the four successive
+differences on the first five coordinates, $e_4+e_5$, and
+$(-1,-1,-1,-1,-1,1,1,-1)/2$, which give exactly the arm lengths
+$1,2,2$. All lattice vectors have $x_6=x_7=-x_8$, even coordinate
+sum, and either integral or half-integral coordinates. Thus all root
+lines belong to a list of $36$ lines, namely the $20$ lines of $D_5$
+and $16$ half-sign lines satisfying these constraints.
+The sum of outer products on this list is $12I$ on the six-dimensional
+span. Indeed $D_5$ contributes eight on the first five axes. In the
+half-sign list fix the last sign, leaving five signs of fixed product,
+so single and distinct pair averages vanish, giving four on those
+axes and twelve on the remaining unit direction. Pairwise inner
+products are integral (two half-sign choices with the same last sign
+differ in an even number of places). The outer-product Gram matrix
+$P$ of the full list has row sums $24$, diagonal four, and off-diagonal
+entries zero or one. Thus $\operatorname{tr} P=144$,
+$\operatorname{tr}(P^2)=1296$ and $\operatorname{rank}P\le21$.
+Off the constant direction at most twenty positive eigenvalues have
+sum $120$ and squares summing to $720$, so all twenty equal six.
+For a subset of size $m\le21$ the indicator quadratic form is therefore
+at most $6m+18m^2/36$. Subtracting $4m$ and dividing by $m$ gives
+average degree at most $12.5$, a contradiction.
+
+A component $D_r$ requires $4(r-2)\ge12$. For $r\le7$ it cannot
+be simple or bipartite, since either condition bounds the degree by
+$2(r-2)$. Thus it gives a step by Lemma~\ref{Restore:nonbip}.
+An $A$ component has rank at least eight by the neighbour bound
+for simple edges. Consequently, if no step is available, all ranks
+are at least seven and a reducible system must include $E_7$.
+Two copies have at most $56$ rows. With $E_8$ the bound is $64$,
+forcing $t=15$ and a high row of deficiency three by
+\eqref{Restore:budget}--\eqref{Restore:low}, since if all high
+deficiencies were at least four they would cost at most
+$4(\ell-60)\le16$. This row would belong to the dual of
+$E_7\oplus E_8$ since its inner products are integral and the ranks
+fill all $15$ dimensions. The same determinant argument shows its
+integral squared norm must be even, a contradiction.
+An $A_8$ component would have nine vertices and be nonbipartite
+since a simple bipartite graph has at most $r-2$ nonorthogonal
+neighbours per edge on $r$ vertices. This already gives a step.
+
+With $E_7+D_8$ a simple $D_8$ has at most twelve neighbours per
+edge instead of the required fourteen, leaving only the doubled
+bipartite case. Since $28+2\cdot4^2=60$, we need $t=15$, $\ell=60$
+and every edge of $K_{4,4}$ twice. All $50$ high rows have deficiency
+three. On the $D_8$ coordinates each high $Y$ projection $u$ is
+integral by doubled edges, with $|u_a\pm u_b|\le1$ across the two
+sides. Thus it is ternary and supported on one side. Put $s=\|u\|^2$.
+The corresponding $Z$ projection on the seven-dimensional edge span
+is the projection of $|u|$ there, since the edge inner products are
+zero or one by the paired low rows and agree by parity. Its squared
+length is $s-s^2/8$ because the missing direction is the bipartition
+sign vector. The projection of $b$ on this span is the all-ones vector
+on the eight positions. Taking traces in Lemma~\ref{Restore:gram}
+and subtracting $64$ for the low rows gives
+\[
+ \sum_H s=18\cdot8-64=80,\qquad
+ \sum_H(s-s^2/8)=16\cdot7+2\cdot8-64=64.
+\]
+Then $\sum_H s^2=128$, forcing equality in $80^2\le50\cdot128$,
+although no integer equals $80/50$.
+
+A sole exceptional component supplies at most $36$ rows. A sole
+bipartite $A$ component has $r\le t+1\le16$ vertices and each edge
+has at least fourteen and at most $r-2$ neighbours. Hence $r=16$,
+$t=15$, and the graph is complete bipartite, of part sizes $p\ge q$.
+Realize its $Z$ span as $d^\perp\subset\rR^{16}$ where $d$ is
+$+1$ on one side and $-1$ on the other. Here $b$ must be the
+projection of $\rone$, so $15=16-(p-q)^2/16$, giving $(10,6)$.
+Again $\ell=60$ and all high deficiencies are three. A high $Z$ row
+has sums $3/2$ on each side and all cross sums nonnegative integers.
+Its entries are congruent to $c,-c$ on the two sides modulo one,
+with $10c\equiv6c\equiv1/2\bmod1$. Thus $c=1/4$ or $3/4$ modulo
+one. The larger side has a negative entry. At $c=1/4$ this forces
+all six other entries to be at least $3/4$, impossible. At $c=3/4$
+all six equal $1/4$, so the larger side has entries $-1/4$ plus
+nonnegative integers. These integers sum to four and their squares
+also sum to four by the norm. Hence every cross sum is at most one.
+No low row has its required partner. Together with
+Lemma~\ref{Restore:nonbip}, this leaves the stated case.
+\end{proof}
+
+\subsection{The bipartite case}
+
+Let the two part sizes be $p\ge q$, with $r=p+q$, $\Delta=p-q$,
+and let $d_0$ be $+1$ on the first part, $-1$ on the second.
+These parameters are local. Since $\ell\le2pq$ and $r\le t$,
+$t\le12$ is impossible. At $t=13$ one has $r=13$, $q=5,6$.
+At $t=14$ one has $r=13,14$, with $q\ge5$ by $\ell\le18q$
+(the low contribution to the squared norms on the smaller side).
+At $t=15$ one has $11\le r\le15$, $q\ge4$.
+There is a double edge as $pq\le56$. The first $r$ coordinates of
+$Y$ are integral by the double-edge argument, and $b=\rone$.
+When $r=t-1$ the last column $v$ of $Y$ is integral too. Indeed
+$vv\rtr$ is integral, so the nonzero $v_i^2$ have the same squarefree
+part. If it exceeds one, the squared norm $18$ gives weight at most
+nine, impossible by Lemma~\ref{Restore:kernel}.
+
+For a row of $Z$ restricted to the first $r$ positions, write
+\[
+ w=z+\lambda d_0,\qquad z\in\rZ^r,\qquad z\equiv y_{1:r}\pmod2 ,
+\]
+since across each edge the two entries of $w-y_{1:r}$ have sum in
+$2\rZ$. For $r=t$ write $d=d_0$. For $r=t-1$ extend the formula
+to all positions (retaining the symbols $w,z$ for the extended
+vectors) with $d=(d_0,-\Delta)$ by putting
+$z_t=f-\sum_{a\le r} z_a$ in a row of deficiency $f$. This is valid
+by the row sum, and parity follows from $\|y\|^2=f$.
+In both cases put $M=\|d\|^2$ and $l=z\cdot d$. Then
+\begin{equation}\label{Restore:quadratic}
+ M\lambda^2+2l\lambda+\|z\|^2-f=0 .
+\end{equation}
+A rational $\lambda$ has reduced denominator dividing $M$.
+If $\|z\|^2=f$, then $\lambda=0$ or $-2l/M$.
+Reflection of all $Z$ rows and $b$ in $d^\perp$ fixes the low rows
+and can thus align one such row to $z_*$. It then gives
+$\lambda l_*\in2\rZ$ for all rows by inner-product parity.
+
+We record a normalization used below. If $r\ge13$, $f\le4$ and
+$s$ of the first $r$ coordinates of $y$ are odd, put $a_j=d_{0j}z_j$.
+Then
+\[
+ \sum_{i<j}(a_i-a_j)^2\le rf
+\]
+by projection. If $1\le s\le4$, unequal even entries cost at least
+$s(r-s)+4(r-s-1)>4r$ including the opposite parities.
+Subtract their common even value, shifting $\lambda$ accordingly.
+All odd entries are now $\pm1$, since a larger one costs at least
+$s(r-s)+8(r-s)>4r$. For $s=0$ we can similarly normalize to zero
+or one entry $\pm2$. Indeed if no value occupies at least $r-1$
+positions, at least $2(r-2)$ unequal pairs cost at least four each,
+and a single exception differing by four would already cost $16(r-1)$.
+For $r\ge13$ each normalized choice has
+$|z_{1:r}\cdot d_0|<r$.
+
+\begin{lemma}[At most fourteen missing columns]\label{Restore:fourteen}
+In the bipartite case with $t=13,14$, the residual supports can
+be made binary.
+\end{lemma}
+\begin{proof}
+At $t=r=13$ the row sum forces $\Delta\lambda\in\rZ$.
+Since $\Delta=1,3$ and $M=13$, $\lambda$ is integral.
+Thus $Z$ is integral and binary by column sums and squared norms.
+
+At $t=14$, $r=13$, we have $\Delta=1,3$ and $\ell\le84$.
+Rows with $f\ge4$ consume at most $2\sum_H f(f-3)\le56$ of
+the total $112$, so there are at least nineteen rows with $f=3$.
+One avoids the last coordinate in $Y$, whose squared norm is $18$.
+At $r=14$ choose any row with $f=3$ if one exists.
+The selected $y$ has three nonzero entries $\pm1$ on the graph.
+Normalize $z$ as above. If there is a last entry $c$, it is even
+and nonnegative. The discriminant of \eqref{Restore:quadratic}
+requires $(13+\Delta^2)c^2\le(3+\Delta c)^2$, impossible for
+$c\ge2$ since $13c^2>9+6\Delta c$. Thus $\|z\|^2=3$ and
+$|l_*|=1,3$. Align this row. Now $M=14$ or $22$ is coprime
+to $l_*$, so all $\lambda$ are integral. When $r=13$ the reflection
+fixes $b$. When $r=14$ it could send $b$ to
+$\rone-(\Delta/7)d$, but $C\rtr Z=2\rone b\rtr$ requires $2b$
+integral, so such a reflection requires $\Delta=0$ since
+$\Delta\le6$. Again $Z$ is binary.
+
+If $r=14$ and no deficiency three occurs,
+$112\le4(\ell-70)\le112$. Thus $\ell=98$ and every edge of
+$K_{7,7}$ is doubled. For any double edge $ab$, also in the later
+cases with $t=15$, we have
+\begin{equation}\label{Restore:double}
+ |Y_{\cdot a}|+|Y_{\cdot b}|=Z_{\cdot a}+Z_{\cdot b}.
+\end{equation}
+Indeed on high rows $|y_a\pm y_b|\le1$ and the right side is zero
+or one since the low partner is already used, so parity suffices.
+Low rows satisfy this by construction. Here, by connectivity,
+$Z_{\cdot a}=|Y_{\cdot a}|+d_a\lambda$ for a common column
+$\lambda$, with $d_a$ denoting the sign of the part. Each high row has $f=4$
+by equality above, is supported in $Y$ on one side, and can use
+$z=|y|$ with $|l|=4$. Align one of these rows. Now $4\lambda_i$
+is even, so $\lambda_i$ is integral or half-integral. A strict half
+would make $14\lambda_i^2$ nonintegral in
+\eqref{Restore:quadratic}. Since the parts are equal, $b$ stays fixed,
+giving binary $Z$ as before.
+\end{proof}
+
+\begin{lemma}[Fifteen missing columns, large rank]\label{Restore:large}
+For $t=15$ and $r=14,15$ the residual supports can be made binary.
+\end{lemma}
+\begin{proof}
+In these cases the entire $Y$ matrix is integral. In a row of
+deficiency three or four it is ternary. Indeed an isolated entry
+of absolute value two on the graph violates the low-row inner products.
+If it is on the last position outside the graph, all other rows must
+vanish there by integrality and the inner-product bound, contradicting
+the column squared norm. Use the normalization above. Whenever $Z$
+has any nonintegral rows, there are at least ten. No old block meets
+their set exactly once, by $C\rtr Z=2J$, so Lemma~\ref{Restore:kernel}
+applies. Write $n_3$ for the number of rows of deficiency three.
+We will also use
+\[
+ \ell+2n_3\ge60+150/4>90 ,
+\]
+since $f(f-3)/2\ge f(f-2)/4$ at $f\ge4$.
+
+\paragraph{All fifteen coordinates on the graph.}
+Here $\Delta\in\{1,3,5,7\}$ and $\Delta\lambda\in\rZ$, so the
+denominator divides $\gcd(15,\Delta)$. Suppose there is a fractional
+row. If $\Delta=3$, every row with $f=3,4$ has $\|z\|^2=f$ and
+$|l|\le4$. Thus $\lambda=0$ or $-2l/15$, and $3\lambda\in\rZ$
+forces zero. At least ten rows must have $f\ge5$, giving
+$\ell\ge110>2pq=108$. If $\Delta=5$, then $(p,q)=(10,5)$.
+No row of deficiency three can be integral in $Z$, since it would
+be binary by its sum and norm, its product with $d$ would be
+$\pm1$ or $\pm3$, and its inner product with the fractional row
+would have denominator five. Hence on all rows of deficiency three
+$\lambda=\pm2/5$ by the formula $-2l/15$. The sum
+$\sum z_a=3-5\lambda\le3$ gives $\lambda=2/5$ and $l=-3$,
+requiring two positive entries on the smaller side and one negative
+entry on the larger side in $z$. Thus these $y$ rows each use two
+smaller-side coordinates. The squared norm available on that side
+gives $90\ge\ell+2n_3$, a contradiction.
+
+\paragraph{One coordinate off the graph.}
+Now $M=14+\Delta^2$ with $\Delta=0,2,4,6$, and all reflections
+fix $b$. In a row with $f=3,4$ put $a=|y_{15}|$ and $s=f-a$,
+so $s$ graph entries of $z$ are signs. Then $c=z_{15}\ge a$,
+$c\equiv a\bmod2$, and the discriminant condition reads
+\[
+ M(c^2-a^2)\le l^2\le (s+\Delta c)^2.
+\]
+If $c=a$ we have $\lambda=0$ or $-2l/M$.
+For $\Delta=0,2$ the inequality forbids $c\ge a+2$ (substitute
+$s\le4-a$ and $c=a+2$, after which the deficit increases).
+Here $|l|\le4,5$, respectively. Pick and align such a row with
+$l_*\ne0$ if one exists. The condition $\lambda l_*\in2\rZ$
+excludes nonzero $\lambda$ on these rows since no product of two
+numbers from $1$ to $4$ is divisible by $14$ and no product of two
+from $1$ to $5$ is divisible by $18$. If no such row exists,
+$\lambda=0$ already.
+
+For $\Delta=4$ the discriminant bound permits $c>a$ only at
+$a=0,c=2$. Indeed $14c^2\le s^2+8sc+30a^2$ fails at $c=4$ for
+$a=0$ and $c=3$ for $a=1$, and thereafter. When $f=3$ the only
+possible value is $l=-11$ since $l$ differs from $-8$ by at most
+three. The three graph signs sum to one and their signed sum against
+$d_0$ is $-3$, requiring two smaller-side positions. Choose a row
+of deficiency three avoiding this pattern, possible by
+$90<\ell+2n_3$ and the smaller-side norm $90$.
+Thus $c=a$ and $l_*\in\{3,1,-2,-4\}$. Align it. The exceptional
+$l=-11$ gives $\lambda=1/3$ or $2/5$ by
+\eqref{Restore:quadratic}, both forbidden by $\lambda l_*\in2\rZ$.
+At $f=4$ the exceptional case requires $l=-12$ by parity and
+the discriminant. Then $(w\cdot d)^2=144-120=24$, impossible
+since alignment makes every $\lambda$ rational. In the remaining
+cases $|l|\le7$ and $|ll_*|\le28<30$, again forcing zero.
+Thus for $\Delta=0,2,4$ fractional rows would all have $f\ge5$,
+forcing $\ell\ge110>2pq$.
+
+For $\Delta=6$ the smaller-side norm gives $\ell\le72$.
+By $150\le3n_3+4(\ell-60)$ we have $n_3\ge34$. At most $18$ rows
+use the final $Y$ coordinate, and at most $(72-\ell)/2\le6$ rows
+of deficiency three use at least two smaller-side coordinates.
+Choose one of deficiency three avoiding both. Here $a=0$.
+If $c>0$, then $14c^2\le9+36c$ gives $c=2$, and $l^2\ge200$
+requires $l=-15$. Again this uses two smaller-side positions.
+Hence $c=0$, $|l_*|\in\{1,3\}$. After alignment every denominator
+divides both $|l_*|$ and $50$, proving integrality. In all cases
+integral $Z$ is binary by its column sums and squared norms.
+\end{proof}
+
+\begin{lemma}[A connected set of double edges]\label{Restore:doublegraph}
+Let $t=15$ and $11\le r\le13$. If a connected component $B$ of the
+graph of double edges has $m\ge10$ vertices, a column can be appended.
+\end{lemma}
+\begin{proof}
+Both sides of $B$ have size at least two. Otherwise $p\ge9$, $q\ge4$
+would force $(p,q)=(9,4)$ and $B$ of sizes $9,1$, allowing at most
+$36+9<60$ edges with multiplicities.
+Write $d_a$ for the signs of $d_0$ here. At every vertex $a$ of $B$,
+$T_a=|Y_{\cdot a}|$ is binary by the double-edge inequalities.
+By \eqref{Restore:double} and connectivity there is a common column
+$\lambda$ with
+\[
+ T_a=Z_{\cdot a}+d_a\lambda,\qquad C\rtr T_a=2\rone+2d_a u,\qquad
+ 2u=C\rtr\lambda .
+\]
+The entries of $u$ are $0,\pm1$ since intersections are even by
+orthogonality and both sides occur. If $u=0$ we are done.
+
+As $T_a$ has sum and squared norm $18$, expanding gives
+\[
+ \|C\rtr T_a-2\rone\|^2+\|Z\rtr T_a-2b\|^2=256
+\]
+using $CC\rtr+ZZ\rtr=16I+2J$ and $C\rone+Zb=18\rone$.
+The second vector is $16e_a+d_a Z\rtr\lambda$.
+Writing $c=\|\lambda\|^2/2$, equality of the norms of $T_j$ and
+$Z_{\cdot j}$ gives $(Z\rtr\lambda)_j=-d_jc$ for $j\in B$.
+Consequently $4|\rsupp u|\le32c-mc^2\le256/m$, so at most six
+entries of $u$ are nonzero.
+
+Set $W_a=Z_{\cdot a}+d_a\lambda$ on all graph vertices.
+Across each edge the sum is the column of $S$ belonging to that
+low row. Starting on $B$ it follows by propagation that $W$ is
+integral and agrees in parity with $Y$ on the graph.
+The low rows have $\lambda_i=0$, so are unchanged.
+Every vertex outside $B$ has a neighbour in $B$.
+Indeed, suppose one has none, and take any incident edge.
+Use $P,Q$ for the sizes of its first and second sides, $P',Q'$
+for the corresponding sizes outside $B$. Both endpoints are outside.
+Their degrees counting multiplicity sum to at most $2Q'+P+P'$,
+since the second endpoint has no doubled edge to $B$.
+This is at most $2r-m-2\le14$. But a single edge has at least
+fourteen nonorthogonal neighbours (its partner is high), a double
+edge at least twelve, requiring degree sum at least sixteen in
+either case. Therefore $W_a\ge-1$ entrywise by the edge sums and
+the binary columns in $B$.
+
+Take an old column $j$ with $u_j=1$, exchanging sides if needed.
+Let $o$ count entries $-1$ of $u$, and $x$ be the size of the positive
+side in $B$. At a row of deficiency zero both $Z$ and $\lambda$ vanish,
+and $\rone\rtr\lambda=0$ by column sums. Hence
+$2(Cu)_i=(CC\rtr\lambda)_i=0$ there. Column $j$ has at most $2o$
+such rows since each needs a column of opposite sign, sharing at
+most two points with it. As $C\rtr f=2t\rone$, the number $k$ of
+low rows in $j$ satisfies $k\ge3(18-2o)-30=24-6o$.
+Along $j$, each negative-side $W$ column sums to zero.
+The $k$ negative-side ones of low rows must be offset by at least
+$k$ entries $-1$. The positive side of $B$ consumes another $4x$
+ones. All these entries are odd also in $Y$, so $30\ge4x+2k$.
+As $x\ge2$, this requires $o\ge3$. Applying the same argument
+to the other sign forces exactly three of each. Now $k\ge6$ gives
+$x\le4$ on both sides, contradicting $m\ge10$.
+\end{proof}
+
+\begin{lemma}[Small double-edge components]\label{Restore:residual}
+For $t=15$, $11\le r\le13$ and all double-edge components of size
+at most nine, a column can be appended.
+\end{lemma}
+\begin{proof}
+A component of size $m$ contains at most $\lfloor m^2/4\rfloor$
+double edges. This bound has nondecreasing first differences, so the
+total is at most $20+\lfloor(r-9)^2/4\rfloor$ by moving vertices to
+the largest component until full. For $r\le12$ this gives
+$\ell\le36+22<60$. Hence $r=13$ and $\ell\le42+24=66$.
+Thus $\sum_H f(f-3)\le12$, allowing only deficiencies $3,4,5$.
+The budget $\sum_H f(f-2)=150$ gives the three possible multiplicity
+triples $(n_3,n_4,n_5)=(50,0,0),(45,0,1),(42,3,0)$.
+On the first thirteen coordinates the high rows of $Y$ have squared
+norm sum $234-2\ell$, respectively $114,104,102$. If each deficiency
+three row spent at most two there, the totals would be at most
+$100,95,96$. Hence there is a row $i$ of deficiency three supported
+entirely on the first thirteen, with three signs.
+
+Use $d=d_0$ in these thirteen coordinates and write
+$w_j=z_j+\lambda_jd$ there for every row, choosing
+$l_j=z_j\cdot d$ with $|l_j|\le13$ by shifts of $2d$.
+Normalize at $f_j\le4$ as above, keeping low rows unchanged.
+Writing $U$ for the matrix of rows $z_j$,
+\[
+ C\rtr U=2J+v d\rtr
+\]
+for an even integral column $v$, by $C\rtr Z=2J$ and parity
+with $Y$. At every endpoint $a$ of a doubled edge, the normalized
+$z_{ja}$ equals $|Y_{ja}|$ for $f_j\le4$. Indeed the endpoint sum
+across such an edge agrees with \eqref{Restore:double}. In a high
+row at most one endpoint is odd. A lone even entry $\pm2$ from
+the normalization cannot occur at an endpoint either.
+
+Now $|l_i|=1$ or $3$. The integers $D_j=S_{ji}-z_j\cdot z_i$ are
+even because the selected row of $Y$ has no remaining coordinates.
+Project the full $Z$ rows onto $d^\perp$ in the first thirteen
+coordinates, retaining the two extra dimensions in the orthogonal
+complement. The squared residual length of the selected row is
+$l_i^2/13$. Subtracting the projected inner product and applying
+Cauchy--Schwarz to the rest gives
+\[
+ |D_j|\le\frac{|l_i|}{13}
+ \left(|l_j|+\sqrt{13(f_j-\|z_j\|^2)+l_j^2}\right).
+\]
+For $f_j\le4$ with $s$ normalized sign entries and no other nonzero
+entries, the parentheses are bounded by
+$s+\sqrt{13(4-s)+s^2}\le8$ for $0\le s\le4$
+(square after subtracting $s$). For a single $\pm2$ the bound is
+four. Thus $|D_j|\le24/13<2$ and it vanishes.
+For the possible single row of deficiency five the bound in parentheses
+is at most $13+\sqrt{65}<26$ by $l_j^2\le13\|z_j\|^2$,
+so $|D_j|<2|l_i|$. But
+\[
+ C\rtr D=2(3-\rone\rtr z_i)\rone-l_i v .
+\]
+Subtract entries for old columns containing and avoiding the
+exceptional point, possible since its old degree is thirteen.
+This makes the last possible $D_j$ a multiple of $2l_i$, hence zero.
+In particular $v$ is constant.
+
+There are at least $60-42=18$ double edges, requiring at least nine
+endpoints by the bipartite bound. On the possible exceptional row,
+$\|z_j\|^2\le5+13=18$ by projection. At most five entries are odd
+by parity with the integral part of $Y$. If $s$ are odd, at most
+$s+\lfloor(18-s)/4\rfloor\le8$ endpoints can have a nonzero entry
+of $z_j$ or $Y$ there, since $Y$ is ternary at such endpoints.
+Thus one endpoint $a$ satisfies $U_{\cdot a}=|Y_{\cdot a}|$ in all
+rows. This binary column of weight $18$ meets every old column in
+the same even count because $v$ is constant. The sum of intersection
+sizes lies between $18(18-5)$ and $18^2$ by the row degrees,
+forcing the count to be two. We can append $Y_{\cdot a}$.
+\end{proof}
+
+\begin{theorem}[Automatic extension]\label{Restore:auto}
+Any compatible family of at least $139$ columns extends to a full
+family. The only freedoms are permutation and separate sign reversals
+of the new columns. In particular, existence of a regular board at
+order seventeen is equivalent to existence of $139$ compatible columns.
+\end{theorem}
+\begin{proof}
+Induct on $t$, with $t=0$ immediate. Lemma~\ref{Restore:gram}
+and the forced step handle a deficiency one.
+Otherwise Lemmas~\ref{Restore:nonbip} and \ref{Restore:reduce}
+give a completion or an appendable column, or leave one bipartite
+component. The rank and size bounds at the start of this subsection
+leave precisely the cases of Lemmas~\ref{Restore:fourteen},
+\ref{Restore:large}, \ref{Restore:doublegraph} and
+\ref{Restore:residual}. A binary support realization gives a signing by
+Lemma~\ref{Restore:binary}, and each appended column decreases $t$.
+Theorem~\ref{Restore:unique} gives uniqueness of the completed support,
+and Theorem~\ref{Restore:fixed} gives the claimed sign uniqueness.
+Use the full quotient correspondence of Proposition~\ref{Sign:quotient}
+and restrict a full family for the converse.
+\end{proof}
+
+\subsection{Conditional extension from 138 columns}
+
+\begin{theorem}[Conditional extension in the reducible case]\label{Restore:reducible}
+Let $138$ compatible columns have no row of deficiency one.
+If the lattice generated by the low rows of $Y$ is reducible,
+the columns extend to a full family unless that lattice consists
+of two $D$ components, at least one with bipartite edge graph.
+Here we use the classical coordinates described above, with the
+choice for $D_4$ specified below. This condition for failure is
+only necessary.
+\end{theorem}
+\begin{proof}
+Put $t=16$. Now $\ell\ge48$ and $h\le64$.
+Every low row has at least eight nonorthogonal low neighbours,
+at least ten if its partner is high. Distinct components still give
+orthogonal $Z$ spans.
+
+\paragraph{Matching the supports.}
+We first establish \eqref{Restore:common} in suitable coordinates.
+If two disjoint edges are partners they need all four possible
+connecting edges doubled to supply the eight common neighbours.
+No edge can leave the four vertices since it would meet only one
+partner. If the original edge multiplicities are $a,b$, a connecting
+edge has $4+a+b$ nonorthogonal neighbours, forcing $a=b=2$.
+Also, if two copies of an edge are not partners, then
+$(S^2)_{ij}=8$ forces exactly eight common neighbours, hence their
+partners are low and disjoint. Thus only a complete doubled $D_4$
+can cause difficulty. In that component the high projections of $Y$
+have total squared norm $18\cdot4-24=48$. Take a nonzero one $u$.
+All $u_i\pm u_j$ are integers in $[-1,1]$, so it is a signed unit
+coordinate or has four entries $\pm1/2$. In the latter case make
+the signs positive and use the orthogonal matrix with rows
+$(++++),(++--),(+-+-),(+--+)$ divided by two, with signs standing
+for units. This sends $u$ to a coordinate and preserves the set of
+roots since any two matrix columns agree twice. In these coordinates
+disjoint edges have different parities against this high row. All
+partners must be low, so every doubled pair now matches.
+
+A nonbipartite $A$ component has at least seven vertices by the ten
+neighbours on each simple edge. The proof of
+Lemma~\ref{Restore:nonbip} with Lemma~\ref{Restore:binary} therefore
+still applies. So does its proof for a nonbipartite $D$ component
+with a doubled edge, or with integral $Z$ projections, since a single
+new column suffices by Theorem~\ref{Restore:auto}.
+Suppose none applies. Every remaining $D$ component is either simple
+nonbipartite of rank at least seven or bipartite of rank at least six,
+since $2(r-2)\ge8$ is necessary even with double edges in the latter
+case. An $A$ component would have
+to be bipartite and have at least twelve vertices by the ten-neighbour
+bound, requiring rank at least eleven. The remaining possible ranks
+are at least six, so there is no such $A$ in a reducible system.
+
+\paragraph{Exceptional components.}
+For an exceptional component in $Y$, the proof of
+Lemma~\ref{Restore:reduce} still shows every partner is high.
+The corresponding low rows of $Z$ form a connected set generating
+another even lattice of the same general kind, since entry one
+in $S$ detects exactly the nonorthogonal pairs and there are
+no equal low vectors here. This second lattice must also be exceptional.
+Otherwise its classical support graph is simple, as two rows on the
+same edge would give at least ten common neighbours with
+$(S^2)_{ij}=8$. At a star of three edges the product of the three
+$Y$ inner products is positive. Indeed a negative product gives a
+signed dependence with coefficients $\pm1$. Every edge from these
+four vertices to the outside has odd total inner product with the
+three corresponding $Z$ rows, impossible by parity. The connected
+graph would then have at most four vertices, contradicting the
+neighbour bound. Assigning endpoint signs by the star rule as in
+Lemma~\ref{Restore:orient} realizes the $Y$ rows on these edges.
+Orienting a spanning tree to give differences by coordinate flips
+generates a sum-zero lattice, enlarged to the even-sum lattice if
+there is a sum edge. This contradicts the exceptional type. Indeed
+the determinants of $A_d,D_d$ are $d+1,4$, respectively, distinct
+from the exceptional determinants of equal rank.
+
+The exceptional dual lattices have no nonzero squared lengths
+in $[2,3]$ except two. More precisely, off the root lattice squared
+lengths are $4/3$ or $3/2$ modulo $2\rZ$ in $E_6$ or $E_7$,
+respectively, while $E_8$ is self-dual. To see this, the dual vector
+at a longest arm endpoint has squared length the principal cofactor
+divided by the determinant, giving $4/3$ and $3/2$ by the arm formula.
+It and its negative represent all nonzero dual cosets, since the
+dual quotient has order the determinant by the Gram basis formula.
+Adding a lattice element changes the squared length by an even integer.
+In particular the minimum nonzero squared length is at least $4/3$.
+
+A low row $i$ in the exceptional component cannot have a partner $j$
+of deficiency three. The exceptional $Z$ projection of row $j$ lies
+in the dual and has squared length between two and three by its inner
+product two with the low row. Thus it equals the low vector itself.
+For the corresponding $Y$ projection $u$, parity then gives
+$u-y_i\in2E^*$, where $E^*$ is the dual of the exceptional $Y$
+lattice. But $u\perp y_i$ and $0<\|u-y_i\|^2\le5<16/3$.
+Hence such a low row has at least twelve nonorthogonal low neighbours,
+since its high partner consumes at least four of
+$\sum_j S_{ij}(f_j-2)=24$. Also a high row has
+$\binom{f_j}{2}$ off-diagonal entries two, by \eqref{Restore:budget}
+and the row sum. The total number $m_E$ of exceptional low rows satisfies
+\[
+ m_E\le\sum_{f_j\ge4}\binom{f_j}{2}
+ \le\tfrac32\sum_H f_j(f_j-3)=3(\ell-48).
+\]
+
+Neither exceptional factor can have type $E_6$. For either factor the
+Gram matrix of the outer products is $S_0+2I$, where $S_0$ is the
+low principal submatrix on the component. If rank six, its size
+$m\le21$ by independence. The spectral bound in
+Lemma~\ref{Restore:reduce} gives $S_0\preceq4I+J/2$, whence
+\[
+ 16m\le\operatorname{tr} S_0^2\le8m+\tfrac12\rone\rtr S_0\rone
+ \le(10+m/4)m<16m .
+\]
+Here the lower bound uses the twelve neighbours and the upper bound
+takes the trace against positive semidefinite $S_0$.
+
+For an exceptional $Z$ component put $b_E$ equal to the projection
+of $b$ onto its span, $\beta=b_E/2$, $\gamma=\|b_E\|^2$,
+$g=Zb_E$. Then $\beta$ lies in its dual by the low row sums, and
+Lemma~\ref{Restore:gram} gives
+\[
+ \sum_i g_i(g_i-2)=2\gamma(\gamma-10).
+\]
+This identity also holds for projection onto any subspace.
+There is another component. Its contribution to $\|b\|^2$ is at least
+$10/3$. For an exceptional one use the exceptional dual norms, for a
+nonbipartite one count its coordinates, and on a bipartite component
+of sizes $p,q$ project the ones vector off the bipartition sign
+direction to get $4pq/(p+q)\ge4(r-1)/r\ge10/3$.
+Thus $\|\beta\|^2\le19/6$. If $\beta$ belongs to the
+lattice then it has squared length two, so $\gamma=8$ and every
+$g_i$ is even, contradicting the identity. It follows that this
+is $E_7$ with $\gamma=6$. The $Y$ component is also $E_7$ since
+the low Gram matrices have equal rank modulo two by parity. For
+either lattice this rank equals that of its basis Gram matrix since
+the selected rows generate integrally. The determinant two gives rank
+six modulo two in type $E_7$ by integral row reduction, whereas the
+rank is eight in type $E_8$.
+
+Two exceptional components would give $\ell\le56$ whereas
+$\ell=m_E\le3(\ell-48)$ requires $\ell\ge72$. With just one,
+the other component has type $D$ with at least
+$48-2m_E/3\ge48-56/3>29$ low rows.
+If simple nonbipartite this requires rank at least nine, hence exactly
+nine. The two $Z$ spans would fill all sixteen dimensions but give
+$\|b\|^2=6+9=15$, impossible.
+
+For a bipartite companion, $2pq\ge30$ requires rank eight or nine
+and there is a doubled edge since $pq\le20$. Thus the $Y$ projections
+on it are integral. On the exceptional components denote corresponding
+row projections by $u,v$ in $Y,Z$ respectively. If $u$ belongs to
+its root lattice, express it as an integral combination of the low
+roots and form the same combination $v_0$ in $Z$. By parity,
+$v-v_0$ belongs to twice the dual of the second $E_7$ lattice,
+which lies in that lattice by index two. Hence $v$ belongs to the
+lattice and $g_i=2\beta\cdot v$ is even. In general $g_i$ is integral
+since $2\beta$ belongs to the lattice. The moment identity at
+$\gamma=6$ forces at least $48$ rows with $g_i=1$. On each,
+$u$ lies in the nontrivial dual coset, so its squared length is
+half-integral. The whole squared length is integral and the companion
+projection integral. The remaining at most one dimension must therefore
+account for at least $48/2=24$ in total squared length, exceeding $18$.
+This excludes the last exceptional case. All remaining components have
+type $D$, and there are exactly two by the rank bound.
+
+\paragraph{Two simple nonbipartite components.}
+Both have rank at least seven. Each must have a half-integral
+$Z$ row on its coordinates. As in Lemma~\ref{Restore:nonbip},
+each such set has size at least ten. Ranks $7,7$ allow only $42$
+low rows. At ranks $7,9$, the half-integral sets coincide by integrality
+of full squared lengths, since the fractional contributions are
+$7/4,9/4$ modulo one. Thus at least ten rows have deficiency at
+least four, giving $\ell\ge68>21+36$.
+
+At ranks $7,8$ or $8,8$ split the coordinates of $Z$ into two groups
+of eight, adjoining the one unused coordinate to the rank seven group
+if necessary and choosing its sign so $b=\rone$. Both group sums
+$g_1,g_2$ on each row are integers. This holds for the rank eight
+group by common fractional part and for the other by $g_1+g_2=f$.
+Hence the added coordinate also shares its group's fractional part.
+The preceding moment identity with $\gamma=8$ forces at least
+$32$ rows of sum one for each group. These are disjoint sets of
+high rows. Thus $h=64$, every high deficiency is three, $\ell=48$,
+and the group sums are $1,2$ in either order, $32$ times each.
+
+The rank seven graph must be $K_7$ by the ten-neighbour bound.
+In rank eight, writing $c_i$ for the missing degree of vertex $i$,
+we have $c_i+c_j\le2$ on each present edge. Thus every $c_i\le2$,
+and if one is two its five neighbours are universal, leaving at most
+three missing edges. Otherwise the missing edges form a matching.
+At ranks $7,8$ exactly one edge is missing on the rank eight side.
+At $8,8$ both graphs have $24$ edges and in each the missing edges
+form a perfect matching.
+
+Consider the $32$ high rows with sum one in the first group, taking
+the rank seven group first if present. This group is integral on these
+rows. Otherwise all eight entries must be $\pm1/2$ by the norm bound
+(a larger absolute value costs at least two extra), with three negative.
+Two of the three are adjacent even when one coordinate was adjoined,
+giving a negative low-row product. The other group must be half-integral,
+since otherwise the row would have nonintegral inner product with a
+row half-integral on the first group, by its sums $1,2$. Thus this
+other group has two negative halves at a missing edge and six positive
+halves. With a single missing edge this projection $w$ repeats $32$
+times, giving $128\le\|Zw\|^2=16\|w\|^2+2(\rone\rtr w)^2=40$
+after zero padding. With missing perfect matchings, in either group
+the sum-one projections are unit coordinate vectors by integrality,
+since the sum-two half-signs already use squared length two.
+For a fixed missing edge, its two entries have equal signs on all
+$32$ sum-two rows, contributing eight to their column inner product.
+All other contributions are nonnegative, contradicting inner product
+two. This finishes the conditional proof.
+\end{proof}
+
+\subsection{Identifying a column under the promise of a completion}
+
+We finish by asking which individual columns can be recovered
+when a completion is promised in advance.
+Here allow any weight $k\ge18$, with length $v=1+\binom{k}{2}$.
+The words compatible and full now use weight $k$ and $v$ columns
+for a full family, with the same intersection and orthogonality rules.
+
+\begin{theorem}[Column recognition]\label{Restore:recognize}
+Delete $t\le2k-4$ columns from a full family. Any new compatible
+column is a deleted column up to overall sign and changes of signs
+on rows unused in the retained part. At $t=2k-3$ this conclusion
+fails precisely when the deleted set consists of all columns
+distinguishing two rows by incidence, together with one of the two
+columns containing both rows.
+\end{theorem}
+\begin{proof}
+The full signed matrix has orthogonal rows as it is square. Its
+support matrix $B$ also has row Gram $(k-2)I+2J$.
+Indeed $B\rtr B=(k-2)I+2J$ is nonsingular and $B\rtr\rone=k\rone$,
+so $B\rone=k\rone$ by $k^2=k-2+2v$, and conjugation by $B$ preserves
+this Gram matrix. Thus every two rows occur together twice with
+opposite sign products.
+
+Take both orientations of every column as sets of signed positions.
+Any two positions on different rows occur in precisely one oriented
+set, by the opposite products. A candidate's $k$ signed positions
+meet each orientation of a retained column once. Hence their
+intersections with the oriented deleted columns partition their
+pairs, and the sum of sizes, including singletons, is
+$k^2-2(v-t)=k-2+2t\le5k-8$.
+
+Let a largest intersection have size $m$. If $m\le5$, each position
+needs at least $\lceil(k-1)/4\rceil\ge5$ intersections. If
+$6\le m\le k-4$, each outside position needs $m$ distinct intersections
+to reach the largest one and each inside position needs at least
+two intersections. The total is at least $m(k-m+2)\ge6(k-4)>5k-8$.
+If $m=k-3$, each intersection joining inside to outside uses one
+inside and $d\ge1$ outside positions. Then $\sum d=3m$ and
+$\sum(d-1)\le\sum\binom d2\le3$, giving total at least
+$m+3m+3m-3>5k-8$. Therefore some oriented deleted column $w$
+agrees with the candidate $y$ on at least $k-2$ signed positions.
+
+If two support positions move, the four rows in the symmetric
+difference force deletion of all columns using precisely one of
+them. There are at least $4(k-6)>2k-3$ such columns since each
+other row accounts for at most two overlaps.
+If one position moves from $p$ to $q$, all $2k-4$ distinguishing
+columns are deleted by the intersection counts. At most one common
+support position $z$ has opposite signs in $w,y$.
+If it exists, for each of the $k-2$ agreeing positions take the
+other column through it and $z$. They are distinct and avoid $p$,
+since they already meet $w$ twice. At most two contain $q$ and at
+most one further column is deleted. A retained one avoiding both
+would have its inner product changed in exactly one position,
+impossible. Thus the signs agree on the common support.
+If both common columns $b,c$ through $p,q$ remain, subtract the
+inner products with $w,y$ to get $w_pb_p=y_qb_q$ and
+$w_pc_p=y_qc_q$, contradicting the opposite sign products.
+Hence one common column must also be deleted.
+
+For identical supports at most two signs differ. A single difference
+requires an unused row. Two differences force deletion of all
+distinguishing columns and of $w$ itself, which contains both rows.
+Conversely in the indicated exceptional deletion let $b$ be the
+retained common column and $\varepsilon=b_pb_q$. Swapping the two
+rows while multiplying both by $\varepsilon$ fixes every retained
+column. A deleted column formerly using just one row now shares
+$k-1$ positions with its former support yet differs from it. Its
+support therefore occurs nowhere in the original family.
+\end{proof}
+
+\begin{corollary}[A finite test from 122 columns]\label{Restore:test}
+For $k=18$ there is a completion test from any $122$ or more
+compatible columns. A completion, if present, is unique up to reordering
+and reversing new columns and reversing unused rows.
+\end{corollary}
+\begin{proof}
+\enlargethispage{2.3\baselineskip}
+Enumerate all $18$-subsets meeting every old support twice. On each
+solve for the sign ratios of the two shared entries prescribed by each
+old column, keeping all solutions modulo column sign and individual
+signs at unused rows. Theorem~\ref{Restore:recognize} requires exactly
+$t$ resulting classes with distinct supports. With a completion at
+most one row is unused, since two would require $34$ deletions.
+If one is unused, any two new columns through it share one more
+point, so the signs fixed at that second point prescribe their
+relative signs at the unused point. Choose one initial sign and
+propagate, rejecting contradictions. Check every final pair for
+compatibility, rejecting any incorrect intersection size before
+using the corresponding sign equation. These conditions are
+necessary by the theorem and sufficient by the final check.
+No efficiency or existence assertion is implicit in this test.
+\end{proof}
+\endgroup

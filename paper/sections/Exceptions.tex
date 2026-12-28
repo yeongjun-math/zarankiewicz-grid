@@ -1,0 +1,328 @@
+\section{A failed vacancy test determines a plane}\label{sec:Exceptions}
+\begingroup
+\newcommand{\ExcMiss}[1]{\mathcal P_{#1}}
+Assume throughout this section that the board is admissible, all degrees
+are at most \(k\), \(k=q+1\ge8\), \(1\le\delta\le k-3\), and \(R\ge S\).
+The vacancy test \(\mathrm{(D)}\) asks for \(u_i+J_i\le S\) on every
+deficient line \(i\). We apply it in this direction only.
+The strategy is to locate the points missed by a full point of a violating
+line. A unique line contains all the full points it misses. Comparing
+these lines at several points will leave a configuration of three
+distinguished lines, which can be merged to recover a projective plane.
+The argument uses only incidence counts and requires no assumption of
+saturation.
+
+Write \(\ExcMiss{x}\) for the set of points other than \(x\) that are
+not collinear with \(x\). Put
+\[
+ a_x=|\{j\in X:x\in j\}|,\qquad
+ F_x=\sum_{j\ni x}u_j,\qquad E_j=\sum_{x\in j}v_x .
+\]
+A full point on a deficient line is \emph{ordinary} there if it lies on
+no other deficient line. A clean line is full and has only full points.
+By Lemma~\ref{base:local}, a full point misses \(1+F_x\) points and a
+full line avoids \(1+E_j\) lines. Call the unique line disjoint from
+a clean line its \emph{mate}.
+
+\subsection{Where the missed points lie}
+
+\begin{lemma}\label{Exceptions:mate}
+Suppose \(i\in X\) violates \(\mathrm{(D)}\) and let \(t=u_i\).
+For each full \(x\in i\), the clean lines through \(x\) have a common
+mate \(H_x\) and
+\[
+ \ExcMiss{x}\setminus Y=(H_x\setminus i)\setminus Y .
+\]
+Moreover \(J_i\le1\), at least \(3-J_i\) points of \(i\) are ordinary,
+\(R\le t\le k-R-2\), and each ordinary point of \(i\) misses at least
+\(R+1\) full points.
+\end{lemma}
+\begin{proof}
+Write \(b=t+J_i-S\ge1\). Since \(t\le\delta-(R-1)\le k-R-2\), the
+number \(m=k-t-J_i\) of full points of \(i\) is at least
+\(R+2-S\ge2\). For such a point \(x\), put
+\(G_x=F_x-t\) and \(T_x=|\ExcMiss{x}\cap Y|\). Then
+\(T_x\le S-J_i\), so
+\[
+ \ell_x=|\ExcMiss{x}\setminus Y|=1+t+G_x-T_x\ge1+b+G_x\ge2.
+\]
+Every full line through \(x\) that is not clean uses a distinct
+deficient point outside \(i\) collinear with \(x\). Hence the number
+\(K_x\) of clean lines through \(x\) satisfies
+\begin{equation}\label{Exceptions:clean}
+ K_x\ge k-a_x-S+J_i+T_x=k-t-a_x+b+T_x\ge 2+b,
+\end{equation}
+where \(a_x-1\le\delta-t\). Each full point missed by \(x\) must lie
+on the mate of every such clean line. Indeed, the \(k\) lines through
+the missed point can meet that clean line at only \(k-1\) possible
+points, each available at most once. Two missed full points determine
+at most one line, giving a common mate \(H_x\), with \(x\notin H_x\).
+
+Suppose a full \(w\in H_x\setminus i\) is collinear with \(x\).
+Only the \(k-1\) lines through \(w\) other than \(H_x\) can meet any
+given clean line through \(x\). Thus \(w\) misses at least one point on
+each such line. The missed points are distinct since none equals \(x\).
+Of the \(a_x-1\) deficient lines through \(x\) other than \(i\), at most
+one passes through \(w\), and \(i\) itself does not. Consequently
+\[
+ K_x\le 1+F_w\le1+\delta-t-\max(0,a_x-2)\le k-t-a_x,
+\]
+contradicting \eqref{Exceptions:clean}. This proves the set equality.
+
+For this \(x\) write \(H=H_x\), \(h=u_H\), \(L=k-t-h\), and let
+\(\eta\) be 1 if \(i,H\) meet at a full point and 0 otherwise.
+The remaining deficient lines cost at least \(R-2\) units of deficit
+if \(h>0\), and at least \(R-1\) if \(h=0\). Hence \(L\ge R+1\),
+improving to \(L\ge R+2\) if \(h=0\).
+Counting the full points on \(H\) outside \(i\) gives
+\(\ell_x=k-h-J_H-\eta\). Using \(J_i+J_H\le S+1-\eta\), we obtain
+\begin{equation}\label{Exceptions:key}
+ G_x=L-1-J_H-\eta+T_x
+ \ \ge\ L-S-2+J_i+T_x\ \ge\ R-S-1+J_i+T_x .
+\end{equation}
+No deficient line other than \(i\) contributes to \(G_x\) at two
+points of \(i\). Therefore
+\[
+ m(J_i-1)\le\sum_{x\in i\setminus Y}G_x
+ \le\delta-t\le m+J_i-3.
+\]
+If \(J_i\ge2\), the left side exceeds the right side by
+\((m-1)(J_i-2)+1>0\). Thus \(J_i\le1\) and at least \(3-J_i\)
+of the \(G_x\) vanish. At each such point,
+\(J_i+T_x+R-S\le1\) by \eqref{Exceptions:key}, whence
+\(t\ge S+1-J_i\ge R+T_x\) and \(\ell_x\ge R+1\).
+\end{proof}
+
+\subsection{The two exceptional deficit patterns}
+
+\begin{theorem}\label{Exceptions:shape}
+Under the hypotheses of this section the following conditions are equivalent.
+\begin{enumerate}
+\item The vacancy test \(\mathrm{(D)}\) holds.
+\item Every line has deficit at most \(S\).
+\item \(\delta\le RS\).
+\item \((\delta,R,S)\) is neither \((k-3,1,1)\) nor \((k-3,2,2)\).
+\end{enumerate}
+If the test fails, choose any violating line \(i\). There are distinct
+lines \(i,H,T\), distinct points \(r,p,p'\), and pairwise disjoint
+sets \(A,C,Z\) avoiding these three points, such that
+\begin{equation}\label{Exceptions:triangle}
+\begin{aligned}
+ i&=\{r,p\}\cup A,& H&=\{r,p'\}\cup C,& T&=\{p,p'\}\cup Z,\\
+ |A|&=h+1,& |C|&=t+1,& |Z|&=k-2.
+\end{aligned}
+\end{equation}
+Here \(u_i=v_{p'}=t>0\), \(u_H=v_p=h\ge0\), \(t+h=k-3\), and all
+other deficits vanish. No point of \(A\) is collinear with any point
+of \(C\), and \(r\) misses all of \(Z\). Apart from the three displayed
+lines, the lines through \(p\) are exactly the joins to \(C\), and
+those through \(p'\) are exactly the joins to \(A\).
+\end{theorem}
+
+\begin{proof}
+The first condition implies the second by \(J_i\ge0\), the second
+implies the third by summation, and the third implies the fourth
+since \(k-3>4\). Suppose the first fails. We prove the structural
+assertions and the failure of the fourth condition. Use the notation
+of Lemma~\ref{Exceptions:mate}, writing \(O_j\) for the ordinary
+points on each deficient line \(j\).
+
+\medskip\noindent\textit{At least two deficient lines.}
+Here \(2\le R\le t\le k-4\).
+For distinct \(x,x'\in O_i\), both \(\ExcMiss{x}\) and
+\(\ExcMiss{x'}\) have size \(t+1\). We claim that their intersection
+has size at least \(t\). If \(w_i\) deficient lines avoid \(i\), the
+number of full lines avoiding \(i\) is
+\[
+ M_i=n-1-\sum_{z\in i}(\deg z-1)-w_i
+     =1+(k-1)t+E_i-w_i .
+\]
+Each such full line meets both missed sets, since at most \(k-1\) of
+the lines through \(x\) can meet it, and likewise for \(x'\).
+A point outside \(i\) lies on at most \(k-1\) of these full lines.
+For a deficient point this follows from its degree. A full point \(z\)
+there misses at most \(1+\delta-t<|i|\) points, so some line through
+it meets \(i\). If the intersection size were \(t-s\), \(1\le s\le t\),
+then
+\[
+ M_i\le (t-s)(k-1)+(s+1)^2 .
+\]
+In fact every line avoiding the intersection must contain a point
+from each of the two set differences, and a pair determines at most
+one line. The true count exceeds the proposed upper bound by
+\(s(k-s-3)+E_i-w_i\), which is positive since
+\[
+ s(k-s-3)=(k-4)+(s-1)(k-4-s)\ge k-4,\qquad
+ w_i\le\delta-t\le k-5 .
+\]
+This proves the claim.
+
+The intersection contains at least \(\ell_x-1\ge R\ge2\) full points,
+so all \(H_x\) for \(x\in O_i\) coincide with one line \(H\).
+This line must be deficient. Otherwise two ordinary points give
+disjoint families of clean lines through them, all avoiding \(H\).
+There are at least \(2(k-1-S)\ge k\) of these by \(2S\le2R\le k-2\),
+whereas \(1+E_H\le k-2\).
+
+Put \(h=u_H>0\) and retain \(L,\eta\) from \eqref{Exceptions:key}.
+There are at least \(R+1\) full points of \(H\) outside \(i\).
+At most \(R-1\) can lie on other deficient lines, so choose one,
+\(y\), ordinary on \(H\). It misses all of \(O_i\) by
+Lemma~\ref{Exceptions:mate}. For any \(x\in O_i\), the equality in
+\eqref{Exceptions:key} gives
+\[
+ h+J_H=k-t-1-\eta+T_x\ge R+1-\eta\ge S.
+\]
+Thus \(y\) lies on at least \(k-1-S+J_H\ge k-h-1\) clean lines.
+Their mates all contain \(O_i\) by the same counting argument used
+for \(H_x\), hence equal \(i\). If a full \(w\in i\setminus H\) were
+collinear with \(y\), it would miss a distinct point other than \(y\)
+on each of those clean lines, giving
+\(k-h-1\le1+F_w\le1+\delta-h\le k-h-2\). Therefore
+\(\ExcMiss{y}\setminus Y=(i\setminus H)\setminus Y\).
+
+As \(|\ExcMiss{y}|=1+h\) and \(|\ExcMiss{x}|=1+t\), counting full
+points in the two directions yields \(J_i,J_H\ge L-1-\eta\). Thus
+\[
+ 2(R-\eta)\le2(L-1-\eta)\le J_i+J_H\le S+1-\eta .
+\]
+It follows that \(R\le1+\eta\), forcing \(\eta=1\) and \(R=S=2\).
+Then \(L=3\) and \(J_i=J_H=1\). In particular \(t+h=k-3=\delta\).
+
+Name the common full point \(r\), and the deficient points of \(i,H\)
+respectively \(p,p'\). Removing these named points from the lines
+leaves \(A=O_i\) and \(C=O_H\) of sizes \(h+1,t+1\).
+Every point of \(A\) misses all of \(C\), exhausting the missed sets
+on both sides. The point \(r\) misses \(1+t+h=k-2\) full points \(Z\).
+The \(k-2\) lines through \(r\) other than \(i,H\) are clean,
+since \(r\) already meets \(p,p'\) on \(i,H\). Their mates contain
+\(Z\), so coincide with a line \(T\) distinct from \(i,H\).
+It is full, and \(k-2\le1+E_T\le1+\delta=k-2\). Hence it contains
+both deficient points, giving \eqref{Exceptions:triangle}.
+
+Every point of \(C\) is collinear with \(p\), since it misses only
+\(A\). The joining lines are distinct as \(p\notin H\), and none is
+\(i\) or \(T\). Thus \(\deg p\ge t+3\), giving \(v_p\le h\).
+Likewise \(v_{p'}\le t\). Equality holds in both by the deficit sum,
+so these joins account for every remaining line through \(p,p'\).
+
+\medskip\noindent\textit{One deficient line.}
+Now \(R=S=1\), every full point of \(i\) is ordinary, and \(h=0\)
+for each \(H_x\). At least two such points exist by
+Lemma~\ref{Exceptions:mate}.
+In \eqref{Exceptions:key}, \(L\ge3\) and \(G_x=0\) force \(L=3\)
+and \(J_i=T_x=0\). Thus \(t=k-3=\delta\), and \(i\) has exactly
+three points, all full. For each of them the same equation forces
+\(J_{H_x}=\eta=1\). Each \(H_x\) contains the sole deficient point \(p'\)
+and a point \(f(x)\in i\setminus\{x\}\), with
+\(\ExcMiss{x}=H_x\setminus\{p',f(x)\}\).
+If two values of \(f\) agreed, the corresponding mates would coincide.
+At least \(2(k-2)\) distinct clean lines would then avoid a full line
+whose avoidance count is at most \(1+\delta=k-2\). Thus \(f\) is a
+fixed-point-free permutation of three points, a cycle.
+
+Write this cycle as \(a\mapsto r\mapsto p\mapsto a\).
+Set \(A=\{a\}\), \(C=\ExcMiss{a}\), \(Z=\ExcMiss{r}\),
+\(H=H_a\) and \(T=H_r\). The two mates meet only at \(p'\), so the
+sets are disjoint as required. Every point of \(C\) is full and lies
+outside the sole deficient line, hence misses only \(a\). Its join to
+\(p\) exists, and the \(t+1\) such joins together with \(i,T\)
+exhaust the \(k\) lines through \(p\). The join from \(p'\) to \(a\)
+is \(H_p\), accounting with \(H,T\) for all three lines through \(p'\).
+This proves the assertions also for \(h=0\).
+\end{proof}
+
+\subsection{Merging and splitting}
+
+\begin{theorem}[Bounded modification]\label{Exceptions:restore}
+Failure of the vacancy test under the hypotheses of this section is
+equivalent to the following construction, up to relabelling.
+
+In a projective plane of order \(q\), choose a line \(j\), a point
+\(r\in j\) and a point \(d\notin j\). Write \(T'=rd\),
+\(Z=T'\setminus\{r,d\}\) and partition
+\(j\setminus\{r\}=A\sqcup C\) with \(1\le a=|C|\le q-1\).
+Split \(d\) into \(p,p'\) and replace \(j,T'\) by
+\[
+ i=\{r,p\}\cup A,\qquad H=\{r,p'\}\cup C,\qquad
+ T=\{p,p'\}\cup Z .
+\]
+On each other line through \(d\), replace \(d\) by \(p\) if the
+line meets \(C\), and by \(p'\) if it meets \(A\). Leave all remaining
+lines unchanged.
+
+The resulting board has \(P+3\) marks, with
+\(u_i=v_{p'}=a-1\), \(u_H=v_p=q-a-1\) and no further deficits.
+Every empty cell has at least two paths, so the board is saturated.
+The family is closed under transposition, and one may normalize to
+\(1\le a\le\lfloor q/2\rfloor\).
+\end{theorem}
+
+\begin{proof}
+First suppose the test fails and use the three lines of
+Theorem~\ref{Exceptions:shape}. To merge the points \(p,p'\) we must
+check that doing so creates no double intersection.
+Let \(W\) be the points outside \(i\cup H\cup T\), of size
+\(n-2k=(k-1)(k-2)\). There are \(k-1\) joining lines from \(p\) to
+\(C\) and from \(p'\) to \(A\) in total. Each is full and has exactly
+two points in \(i\cup H\cup T\), since it already meets all three
+lines in its two defining points. Every point of \(W\) is full and
+lies on no deficient line, hence misses just one point. It is
+collinear with at least one of \(p,p'\), so lies on a joining line.
+The number of incidences of these lines with \(W\) is precisely
+\((k-1)(k-2)=|W|\). Thus each point of \(W\) lies on just one, and
+lines from the two different families are disjoint.
+
+Identify \(p,p'\) to a point \(d\), and replace the three lines by
+\(j=\{r\}\cup A\cup C\) and \(T'=\{r,d\}\cup Z\).
+The disjointness just proved shows that any two retained lines
+meet at most once after identification. No retained line contains
+two points of \(j\), since these were either joined on \(i\) or \(H\),
+or belonged to opposite sets \(A,C\) and were noncollinear.
+On \(T'\), the points of \(Z\) were joined in pairs on \(T\), and
+\(r\) missed all of \(Z\). Each pair involving \(d\) there comes from
+pairs involving \(p,p'\) already joined on one of the three removed
+lines. Thus \(T'\) also meets each retained line at most once, and
+\(j\cap T'=\{r\}\). Both new lines have size \(k\), and the merged
+structure has \(N\) points and \(N\) lines. Lemma~\ref{base:plane}
+gives the plane. Its \(k-1\) lines through \(d\) other than \(T'\)
+are precisely the joining lines, so the stated split recovers every
+incidence, with \(a=t+1\).
+
+Conversely, perform the split. Retained lines cannot acquire an extra
+intersection, since any common new point comes from \(d\). A retained
+line formerly through \(d\) now has its point of \(j\) and its new
+point on opposite lines \(i,H\), and meets \(T\) only at the new
+point. Every other retained line meets \(i,H\) only within its former
+intersection with \(j\) and meets \(T\) only within its former
+intersection with \(T'\). The three new lines intersect pairwise at
+\(r,p,p'\). This proves admissibility. The point \(r\) exchanges two
+incidences for two, and the remaining old points other than \(d\)
+keep their degrees. The degrees of \(p,p'\) are \(a+2,q-a+2\)
+respectively. Counting \(i,H,T\) gives the stated row deficits as
+well, whence \(\delta=q-2=k-3\) and \(e=P+3\). Since \(RS\le4<\delta\),
+the vacancy test fails.
+
+The only possible empty cells with both ends deficient are
+\((i,p')\) and \((H,p)\). All lines through \(p'\) meet \(i\), at
+the points of \(A\) and at \(r,p\). The analogous intersections on
+\(H\) are \(C\) and \(r,p'\). Thus
+\(\kappa(i,p')=q-a+2\) and \(\kappa(H,p)=a+2\).
+For any empty cell \((l,x)\) with \(x\) full,
+\(|\ExcMiss{x}|\le1+\delta-u_l\le |l|-2\), giving at least two
+paths. Transposition treats the case of a full line.
+
+To see duality explicitly, keep the original labels \(j,d\) for
+\(i,p'\), respectively, and regard \(H,p\) as new. The removed
+incidences are \((j,c),(dc,d)\) for \(c\in C\), and \((rd,r)\).
+The new row has points \(C\cup\{d,r\}\) and the new column has
+lines \(\{dc:c\in C\}\cup\{j,rd\}\). In the dual plane the same
+recipe uses \(d^*,(rd)^*,j^*\) for the line, its chosen point and
+the outside point, with selected subset \(\{(dc)^*:c\in C\}\).
+These choices transpose the coordinates of every deleted and every
+added incidence. Finally exchanging \(A,C\) and simultaneously
+\(i,H\) and \(p,p'\) gives the same board with parameter \(q-a\).
+When \(h=0\) the recovery first gives \(a=q-1\), and this exchange
+then gives \(a=1\).
+\end{proof}
+\endgroup

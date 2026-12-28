@@ -1,0 +1,356 @@
+\section{Weight gaps for binary transversal covers}\label{sec:Parity}
+\begingroup
+
+Fix $1\le r\le13$ parallel classes on $144$ points in order twelve,
+meeting once across classes. Use all common transversals as columns
+and all point pairs missed by the given lines as rows of the inclusion
+matrix $M$. Write $w$ for the weight of a binary solution to
+$Mz=\mathbf1$ over $\mathbb F_2$, and put $w_0=12(13-r)$.
+The numerical gap below concerns solutions even when there is no
+plane. We use multiplicities over the integers after selecting the
+support of a binary vector.
+
+\begin{lemma}[Basic weights]\label{Parity:basic}
+Every such solution has $w\ge w_0$ with $w-w_0$ even. Equality holds
+precisely for an exact cover, which gives an affine plane. If $r\ge7$
+and equality occurs, this is the unique binary solution.
+\end{lemma}
+\begin{proof}
+There are $792(13-r)$ rows and each column has weight $66$.
+Positive odd coverage gives the bound and its equality criterion.
+Exact coverage gives thirteen lines through each point and exactly
+one parallel to any given line through each exterior point.
+In the union of the old lines and the selected columns, all pair
+multiplicities $\lambda_{xy}$ are positive and odd. The degree
+$d_x$ satisfies $11d_x=\sum_{y\ne x}\lambda_{xy}$, so
+$d_x=13+2u_x$ with $u_x$ a nonnegative integer. Every old line $L$
+has $\sum_{x\in L}d_x=12r+w$, counting its own twelve points and
+one intersection with every line outside its class. Thus
+$\sum_{x\in L}u_x=(w-w_0)/2$. For an exact cover with $r\ge7$,
+any common transversal determines at most six directions. By
+Theorem~\ref{Affine:G} it must be a line of that plane. Each missed
+pair forces its unique column in the binary system.
+\end{proof}
+
+\subsection{Excluding two excess columns}
+
+\begin{theorem}\label{Parity:two}
+For all $1\le r\le13$ the weight $w_0+2$ is impossible.
+\end{theorem}
+\begin{proof}
+At this weight the support together with the old classes has
+$158$ lines. By Lemma~\ref{Parity:basic} the points where $u=1$
+form a common transversal $T$, and $u=0$ elsewhere. Every pair
+with an endpoint outside $T$ is covered exactly once. For $x,y$
+distinct in $T$ consider the old line through $y$ in a fixed class.
+Fourteen lines through $x$ meet it. Eleven meetings are outside $T$,
+so $\lambda_{xy}=3$.
+
+Remove $T$ if selected. Let $\alpha=1$ in that case and $\alpha=2$
+otherwise. For the point-by-line incidence matrix $B$ of the remaining
+$156+\alpha$ lines set $t=\mathbf1_T$, $k=B^\top t$, $z=k-\mathbf1$
+and $W=12I-B^\top B+J$, with $J$ an all-ones matrix of the
+appropriate size. Then $k_L\le11$ and
+\[
+ BB^\top=12I+J+\alpha tt^\top,\quad
+ B\mathbf1=13\mathbf1+\alpha t,\quad BW=J-\alpha tz^\top.
+\]
+Call a line clean if $k_L=0$. Its row of $W$ is the indicator of
+itself and all lines missing it. Take representatives $L_i$ of the
+$m$ distinct clean rows and denote their transposes by $v_i$.
+The identities above and the column sums of $B$ give
+\[
+ Bv_i=\mathbf1+\alpha t,\quad
+ \|v_i\|^2=12+\alpha,\quad Wv_i=12v_i-\alpha z .
+\]
+Thus $v_j^\top v_i=12v_i(L_j)+\alpha$.
+If $v_i(L_j)=1$ the rows coincide by equality of their norms.
+Consequently $v_j^\top v_i=12[i=j]+\alpha$.
+
+Put $p=\sum_i v_i$, so $p_L=1$ on clean lines. For any line $L$
+choose $x\in L\setminus T$. The other twelve lines through $x$
+have $k$-sum $12-k_L$, so at least $k_L$ are clean. Their rows
+are distinct since they meet at $x$, and are zero at $L$.
+Hence $k_L+p_L\le m$. Summing over lines gives
+\begin{align*}
+ \sum p_L(p_L-1)&=\alpha m(m-1),&
+ \sum k_L(k_L-1)&=132(1+\alpha),\\
+ \sum(k_L-1)(p_L-1)&=11\alpha(m-1).
+\end{align*}
+The first equation sums the off-diagonal inner products, the second
+counts ordered pairs in $T$, and the last uses
+$k^\top v_i=12(1+\alpha)$, $\sum k_L=12(13+\alpha)$ and
+$\sum p_L=m(12+\alpha)$. We have $m\ge2$ since some $k_L\ge2$.
+Then some $p_L\ge2$, forcing $k_L\ge1$ there and $m\ge3$.
+Where $p_L\ge2$ we have $k_L-1\le m-3$, while elsewhere the mixed
+summand is nonpositive. Thus
+$11\alpha(m-1)\le(m-3)\alpha m(m-1)/2$, giving $m\ge7$.
+
+Centre the columns with $H=I-J/144$, and set $C=HB$, $h=Ht$,
+$A=12(1+\alpha)/\alpha\in\{24,18\}$. Then
+$CC^\top=12H+\alpha hh^\top$, $\|h\|^2=11$,
+$C^\top h=z$ and $W=12I-C^\top C$. Hence
+\[
+                     S=W+zz^\top/(A-1)
+\]
+is twelve times the orthogonal projection onto $\ker C$. Indeed
+$CS=0$ since $Cz=(12+11\alpha)h$, and $S$ acts by twelve on
+$\ker C$. Its rank is $13+\alpha$. On the representatives its
+principal submatrix is $I+J/(A-1)$, so $m\le15$.
+Write $k,p$ locally for $k_L,p_L$. The coupling vector to this
+submatrix is $v=(v_i(L))_i-(k-1)\mathbf1/(A-1)$. The Schur
+complement gives
+\[
+  1+\frac{(k-1)^2}{A-1}\ \ge\
+      v^\top\left(I-\frac{J}{m+A-1}\right)v .
+\]
+Using $\sum_i v_i(L)^2=p$ yields
+$(p-1)(m+A-1)\le(k+p-1)^2$. Thus for $p\ge2$,
+$(p-1)(A-k)\le k^2$ by $m\ge k+p$.
+
+On every line with $p\ge2$ we claim
+\[
+           k(k-1)m(m-1)>11A\,p(p-1).
+\]
+Here $k\ge4$. For $k=4$ we have $A=18$, $p=2$, and $504>396$
+suffices. At $k=5,6$ the respective bounds $p\le2,4$ give
+$k(k-1)>(12-k)p$. For $7\le k\le11$ the same follows from
+$p\le15-k\le8$ and $42>40$. Thus
+$(k-1)(k+p)>11p$, and the projection bound gives
+$k(k+p-1)\ge A(p-1)$. Multiply and use $m\ge k+p$.
+The weak inequality holds on all other lines, so summation and the
+first two identities above give $132(1+\alpha)>11A\alpha$,
+a contradiction.
+\end{proof}
+
+\subsection{Excluding four excess columns with seven classes}
+
+\begin{theorem}\label{Parity:four}
+If $7\le r\le13$ the weight $w_0+4$ is impossible. In particular
+for seven given directions either the system has a single solution
+of weight $72$, or it is inconsistent, or it is consistent and
+all solutions have weight at least $78$.
+\end{theorem}
+\begin{proof}
+Move all but seven old classes to the selected list, keeping the same
+lines and all odd pair multiplicities. Each moved line is a common
+transversal of the seven retained classes. The resulting weight is
+$76$, with $160$ lines altogether.
+
+\paragraph{Forcing two transversals.}
+Let $D_0$ be the full incidence matrix with points as rows. The matrix
+$E=(D_0D_0^\top-12I-J)/2$ is nonnegative and integral, with diagonal
+$u$ as in Lemma~\ref{Parity:basic}. Each old line has $u$-sum two,
+so $\sum u_x=24$. For its indicator $l$, $El=u$.
+Indeed an exterior point $x$ has $12+2u_x$ lines meeting that line,
+and pairs within an old line have multiplicity one.
+Zero-degree-excess points have zero rows in $E$ since all their pairs
+have multiplicity one. A column with $u_x=2$ equals $u$.
+Join the points with $u_x=1$ when on an old line together. Each has
+seven neighbours and adjacent columns sum to $u$. Odd cycles are
+impossible since they would force a half-integral diagonal entry.
+Each bipartite component has at least fourteen points, so the graph
+is connected if nonempty.
+
+Two distinct common transversals meet in at most five points. The
+seven old lines through a point of the first outside the second meet
+the second at seven distinct points outside the first. If the graph
+is empty, the twelve points with $u_x=2$ form a transversal $T$.
+At any of its points the other eleven require $55$ pair incidences,
+since each such pair has multiplicity five. Its ten selected lines
+provide at most $11+9\cdot4=47$.
+
+Thus the two bipartition classes, each augmented by the points with
+$u_x=2$, are transversals $T_1,T_2$. Write $t_i=\mathbf1_{T_i}$
+and $b=|T_1\cap T_2|\le5$. Columns on the same side agree, have
+diagonal one there, and are complementary across sides. It follows
+that $E=t_1t_1^\top+t_2t_2^\top$. A point in $T_i\setminus T_{3-i}$
+requires $33$ pair incidences with the rest of $T_i$.
+Its eight selected lines could supply only $32$ without $T_i$.
+Both transversals therefore occur.
+
+\paragraph{Representatives.}
+Remove both. Denote the old incidence matrix by $O$, the $74$
+remaining selected columns by $B$ and set $D=[O,B]$. Then
+\[
+ DD^\top=12I+J+t_1t_1^\top+t_2t_2^\top,\qquad
+ D\mathbf1=13\mathbf1+t_1+t_2 .
+\]
+For a column $A$ of $B$, write
+$x=|A\cap T_1|$, $y=|A\cap T_2|$, $j=|A\cap T_1\cap T_2|$.
+Both $x,y$ are at most five. A column $L$ with $x=y=0$
+is clean. With $L$ also denoting its indicator,
+$v_L=12e_L+\mathbf1-D^\top L$ indicates itself and the columns
+missing it, with all old coordinates zero. Multiplication gives
+$Dv_L=\mathbf1+t_1+t_2$, so $v_L$ has weight fourteen.
+For clean $L,K$ the inner product is $12v_K(L)+2$.
+Represent the distinct such indicators by $m$ clean lines.
+Let $\ell_A$ be their column of entries at $A$ and $p=|\ell_A|$.
+Then
+\[
+ \sum_A p(p-1)=2m(m-1),\qquad
+ x=y=0\ \Longrightarrow\ p=1 .
+\]
+The first equality sums the overlaps of distinct indicators.
+
+Classify points by their two membership bits in $T_1,T_2$.
+For the columns of $B$ through such a point the following are totals.
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+Bits & Columns & $\sum x$ & $\sum y$ & $\sum p$ & $\sum j$\\
+\midrule
+00 &6&5&5&$m$&$\le b$\\
+10 &7&29&$5+b$&$2m$&$2b$\\
+01 &7&$5+b$&29&$2m$&$2b$\\
+11 &8&$29+b$&$29+b$&$3m$&$5+3b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $B\mathbf1=6\mathbf1+t_1+t_2$ and the representative identities
+give the $p$ column. Apply $DD^\top-OO^\top$ to $t_i$, using
+$OO^\top t_i=7\mathbf1$. For the intersection indicator the old
+contribution is nonnegative at $00$, zero at $10,01$, and seven
+at $11$, giving the last column.
+
+Every column has a $00$ point. The other five there each have
+$x+y+p\ge1$, so $x+y+p\le5+m$. At a common point this implies
+$18+2b\le5m$ when $b>0$ and
+$x+y+p\ge23+2b-4m$ on each column with $j>0$.
+For $b=0$ we have $\sum x=84$, $\sum x(x-1)=264$, $\sum xy=60$
+by the point totals. At most $84-264/5$ columns have $x>0$ since
+$x(x-1)\le5(x-1)$ there. The same applies to $y$.
+At least three columns have $xy>0$, so at least $74-62+3=15$
+are clean. If $m\le2$, each representative supports fourteen
+columns of total $x+y$ equal to $48$, by $Dv_L$, and each such
+column has $x+y\le4+m\le6$. Thus at most six clean lines occur
+in each support, which cannot cover all fifteen. Hence $m\ge3$
+in all cases.
+
+\paragraph{Residual Gram constraints.}
+Centre columns of $B$ and $[t_1,t_2]$ by subtracting $\mathbf1/12$,
+giving $C,H$ respectively. The centred columns of each old class
+span an eleven-dimensional subspace on which their frame operator
+is twelve times the identity, by disjointness and line size.
+Different classes give orthogonal subspaces. Let $P$ project onto
+the complement of these seven spaces and the constants, of dimension
+$144-77-1=66$. Every centred transversal is in that complement.
+Centring $DD^\top$ now yields $CC^\top=12P+HH^\top$. Thus
+$\dim\ker C=8$ and
+\[
+ G=12I-C^\top C+C^\top H M_*^{-1}H^\top C,\qquad
+ M_*=12I+H^\top H=
+ \begin{pmatrix}23&b-1\\b-1&23\end{pmatrix}
+\]
+is twelve times the orthogonal projection onto $\ker C$ since multiplying
+by $C$ on the left gives zero, and $G$ acts by twelve on the kernel.
+
+Write $G$ as a Gram matrix of vectors $g_A$, and put
+$w_*=\sum_A g_A/12$. Since $C\mathbf1=H\mathbf1$ and
+$H^\top C_A=(x-1,y-1)^\top$, we have
+$g_A\cdot w_*=1-(x+y-2)/(22+b)$. Also $\sum_A x=\sum_A y=84+b$
+by the degree identity for $B$. Hence $\|w_*\|^2=6+2/(22+b)$.
+Distinct clean representatives meet in one point, so the Gram
+matrix on the representatives followed by $w_*$ equals
+\[
+ R_*=\begin{pmatrix}I_m&\mathbf1\\ \mathbf1^\top&6\end{pmatrix}
+         +\frac2{22+b}J .
+\]
+The representatives are independent, giving $m\le8$. The squared
+length of $w_*$ perpendicular to them is
+$\Delta=6-m+2(m-1)^2/N_*$ with $N_*=22+b+2m$,
+by inverting the leading block as $I-2J/N_*$. This is positive
+for $3\le m\le8$ (at $m=7,8$ use $b\le5$), so $m\le7$.
+
+For each column put
+\[
+ s_A=x+y-2+2p,\quad d_A=x-y,\quad
+ a_A=1-p+(m-1)s_A/N_* .
+\]
+After removing the components along the representatives and $w_*$
+the residual squared norm and the off-diagonal entries are
+\begin{align*}
+ f(A,K)&=\frac{s_As_K}{2N_*}+\frac{d_Ad_K}{2(24-b)}
+                              -\frac{a_Aa_K}{\Delta},\\
+ q_A&=1-p+f(A,A),\\
+ \langle g'_A,g'_K\rangle&=f(A,K)-n_{AK},\qquad
+ n_{AK}=|A\cap K|-1+\ell_A^\top\ell_K\quad(A\ne K).
+\end{align*}
+Indeed the eigenvalues of $M_*$ on the sum and difference directions
+are $22+b$ and $24-b$. The vector of inner products with the
+representatives is $\ell_A-(x+y-2)\mathbf1/(22+b)$.
+Subtracting the form with inverse $I-2J/N_*$ replaces
+$(x+y-2)(x_K+y_K-2)/(2(22+b))$ by
+$s_As_K/(2N_*)-\ell_A^\top\ell_K$, and leaves inner product
+$a_A$ with the perpendicular component of $w_*$. Projecting off
+that component gives the displayed formulas.
+Thus $q_A\ge0$, with equality required at $m=7$.
+
+For two different columns through the same point of type $10$,
+$n_{AK}$ is nonnegative and
+\[
+    \sum_{K\ne A} n_{AK}=x_A+p_A-1,\qquad
+    (f(A,K)-n_{AK})^2\le q_Aq_K .
+\]
+The sum is over the other six columns at the point. In $A$ the
+additional pair multiplicities from that point sum to $x_A-1$
+by $DD^\top$, and each representative containing $A$ supplies one
+other column there. The inequality is Cauchy--Schwarz.
+
+\paragraph{Finite elimination.}
+The following relaxation suffices. The inputs are $0\le b\le5$,
+$3\le m\le7$ with $5m\ge18+2b$ if $b>0$, giving nineteen pairs.
+Use all integer types $(x,y,p,j)$ with
+$0\le x,y\le5$, $0\le p\le m$, $0\le j\le\min(x,y,b)$ satisfying
+the preceding clean, $x+y+p$ and squared-norm restrictions.
+Run the following tests simultaneously and iterate on retained types.
+
+\begin{enumerate}
+\item At a $10$ point list seven triples $(x,y,p)$ with repetition
+from types with $x>j$, requiring totals $(29,5+b,2m)$.
+The code orders them by decreasing $x$ and increasing $y,p$.
+The remaining deficit in $\sum(5-x)=6$ bounds the next choice since
+later deficits cannot decrease. Negative remainders are impossible.
+For each pair try all integers $n$ between zero and the smaller
+of its two row targets $x+p-1$. Keep the extremes allowed by
+Cauchy--Schwarz. Reject an empty interval or a row target outside
+the sum of its intervals. Test $\sum j=2b$ against the sum of
+the minimum and maximum available $j$ at each position.
+Mark each value supported by this last test with that position
+fixed. Every actual type with $x>j$ must be marked. Reflect $x,y$
+for the $01$ test, valid because the input and both deletions are
+symmetric.
+\item Every column contains a $00$ point. For a fixed type the
+other five columns there must reach totals $(5-x,5-y,m-p)$ with
+$j$-sum at most $b-j$. Starting at $(0,0,0)$ with cost zero,
+add any available triple five times, retaining minimum accumulated
+$j$ at each total. Since costs and increments are nonnegative it
+suffices to use the box $[0,5]^2\times[0,m]$. Remove types failing
+this test.
+\end{enumerate}
+
+The implementation \texttt{code/Parity/gap.cpp} clears denominators
+by $2N_*(24-b)(N_*\Delta)$ before testing squared inequalities.
+The Python driver independently recovers the initial norm tests
+by rational inversion of $M_*,R_*$. For sixteen parameter pairs
+there is no admissible seven-triple list at the first pass.
+For $(b,m)=(0,3),(0,4),(1,4)$ the maximum surviving $p$ is one
+after respectively two, three and two passes. The former outcome
+contradicts the presence of a point of type $10$, and the latter
+contradicts $\sum_A p(p-1)=2m(m-1)$. Each deletion used only
+necessary conditions, so this rules out all arrangements. The final
+weight alternatives follow from Lemma~\ref{Parity:basic} and
+Theorem~\ref{Parity:two}.
+\end{proof}
+
+\begin{corollary}\label{Parity:consequences}
+With seven classes and at most $77$ common transversals, binary
+consistency is equivalent to completion. For each of the $35$
+McKay triples every binary solution has weight at least $124$.
+\end{corollary}
+\begin{proof}
+The first assertion follows from Theorem~\ref{Parity:four}.
+For the second, Theorem~\ref{Latin:mckay} rules out equality at
+$120$, and Theorem~\ref{Parity:two} rules out $122$.
+\end{proof}
+\endgroup

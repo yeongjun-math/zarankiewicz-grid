@@ -1,0 +1,499 @@
+\section{Completion from ordinary points}\label{sec:Small}
+
+Call a point \emph{ordinary on} $i$ if it is a full point of $i$ on no
+deficient line other than possibly $i$. Write $O_i$ for these points and
+$H_i=|O_i|$. Let $P_x$ consist of all points distinct from $x$ that are
+noncollinear with $x$. We say that $x$ \emph{misses} these points.
+Whenever $H_i>0$, set
+\[
+ C_i=\bigcap_{x\in O_i}P_x.
+\]
+This intersection has a simple interpretation when a completion is known
+to exist.
+
+\begin{lemma}[Recovery from two ordinary points]\label{Small:recovery}
+Suppose an admissible board has a regular completion and
+$0\le\delta\le k-2$. For every line $i$ one has $H_i\ge k-\delta$.
+The set of points added to $i$ is $C_i$, and even
+$P_x\cap P_y=C_i$ for any distinct $x,y\in O_i$.
+\end{lemma}
+\begin{proof}
+View the original board as the result of erasing $\delta$ flags of the
+completion. For a fixed completed line, an erasure on that line removes
+one of its points. An erasure on a different line can spoil ordinariness
+only at the intersection with that line, if it exists. This covers both
+a possible drop in point degree and the creation of a deficient line.
+Hence at least $k-\delta$ of the original $k$ points remain ordinary.
+In the completion each point misses exactly one point by
+Lemma~\ref{base:local}. The resulting pairing is injective by symmetry.
+For $x\in O_i$, all lines through $x$ other than $i$ are unchanged, and
+no new line through $x$ is possible. Thus $P_x$ is the disjoint union of
+the points added to $i$ and the single point paired with $x$ in the
+completion. Intersecting two such sets proves the claim.
+\end{proof}
+
+We now construct a completion without assuming one exists. Take an
+admissible board with degrees at most $k$ on both sides,
+$1\le\delta\le k-3$, and orient it so that $R\ge S$. Assume $R+S<k$
+and impose the vacancy condition
+\[
+ \mathrm{(D)}\qquad u_i+J_i\le S \qquad(i\in X).
+\]
+Only the displayed orientation is used. We will show that $C_i$ consists
+of exactly $u_i$ deficient points for each deficient $i$, and then check
+all pairs of lines after the simultaneous insertion.
+
+\subsection{Counting missing points}
+
+Put $B=k-R-S$, $a=k-S=R+B$ and $\eta_i=S-u_i-J_i$.
+Then $B\ge1$, $a\ge(k+1)/2$, $a\ge5$, and $\eta_i\ge0$ even on full
+lines. Let $w_i$ and $M_i$ count deficient and full lines, respectively,
+disjoint from $i$. Set $E_i=\sum_{z\in i}v_z$ and
+$F_x=\sum_{j\ni x}u_j$. Writing $t=u_i$, we have
+\begin{equation}
+ M_i=1+(k-1)t+E_i-w_i,\qquad
+ H_i\ge B+\eta_i+\mathbf1_{i\in X}+w_i.
+ \label{Small:counts}
+\end{equation}
+Indeed $\sum_{z\in i}(k-1-v_z)$ counts the other lines meeting $i$.
+Of the $k-t-J_i$ full points, at most
+$R-\mathbf1_{i\in X}-w_i$ lie on another deficient line. In particular,
+$H_i\ge1$ always and $H_i\ge2$ when $i\in X$. By the dual count,
+$|P_x|=1+F_x$ for a full point, so $|P_x|=1+t$ on $O_i$.
+
+For any full $x\notin j$, exactly
+\begin{equation}
+ u_j+|P_x\cap j| \label{Small:avoid}
+\end{equation}
+lines through $x$ avoid $j$, since every point of $j$ collinear with $x$
+uses a different line through $x$. Hence every full line avoiding $i$
+meets each $P_x$ for $x\in O_i$. The unique line avoided by a clean
+line is its \emph{mate}. If $x$ lies on a clean line, every full point
+missed by $x$ lies on its mate by \eqref{Small:avoid}. For $x\in O_i$
+the number $K_i(x)$ of clean lines through $x$ other than $i$ satisfies
+\begin{equation}
+ K_i(x)\ge a-1+J_i+|P_x\cap Y|. \label{Small:clean}
+\end{equation}
+In fact, the $k-1$ lines other than $i$ are full and each that fails to
+be clean uses a different point of $Y\setminus(i\cup P_x)$.
+
+\begin{lemma}[Common missing points]\label{Small:intersection}
+One has $t\le |C_i|\le t+1$, apart from a possible failure of the
+lower bound when $t=1$, $w_i=k-4$ and $E_i=0$.
+\end{lemma}
+\begin{proof}
+The upper bound and the case $t=0$ follow from $|P_x|=t+1$. Every point
+outside $i$ lies on at most $k-1$ full lines avoiding $i$. Indeed, for a
+deficient point use its degree. A full point $p$ outside $i$ has
+$|P_p|\le1+\delta-t<k-t$, so some line through $p$ meets $i$.
+
+Suppose two sets $P_x,P_y$ with $x,y\in O_i$ meet in $c=t-s<t$
+points. A full line avoiding $i$ must use a common point or one point
+from each difference. Any pair of points determines at most one line, so
+\begin{align*}
+ M_i &\le c(k-1)+(s+1)^2,\\
+ M_i-c(k-1)-(s+1)^2 &=s(k-s-3)+E_i-w_i.
+\end{align*}
+For $1\le s\le t\le S\le(k-1)/2$ the last expression is nonnegative,
+since
+\[
+ s(k-s-3)-(k-4)=(s-1)(k-4-s)\ge0,\qquad
+ w_i\le\delta-t\le k-3-t.
+\]
+It is positive outside the stated exception.
+
+It remains to show, even in the exception, that pairwise intersections
+of size at least $t$ suffice. If all sets coincide there is nothing to
+show. Take two different sets $T\cup\{b\}$ and $T\cup\{c'\}$ with
+$|T|=t$. A set missing a point of $T$ must contain both $b,c'$ and all
+but one point of $T$. If such a set exists, comparison with it forces
+every set containing $T$ to use $b$ or $c'$ as its extra point. Thus if
+the common intersection has size $c=t-s<t$, the union has size $t+2$.
+A full line avoiding both $i$ and the common intersection needs at least
+two of the remaining $s+2$ points, as no single point meets every set.
+This gives
+\[
+ M_i\le c(k-1)+\binom{s+2}{2}<c(k-1)+(s+1)^2,
+\]
+contrary to the nonnegative difference just proved.
+\end{proof}
+
+\subsection{How many full points can an ordinary point miss?}
+
+Write $\ell(x)=|P_x\setminus Y|$. If $x\in O_i$ and $\ell(x)\ge2$,
+then $i$ is deficient and all $K_i(x)$ clean lines have the same mate
+$M$, determined by two full points missed by $x$. In particular $x\notin M$
+and $M\ne i$. A full point $w\in M$ collinear with $x$ misses at least
+one point on each of those clean lines by \eqref{Small:avoid}. These
+missed points are full, distinct and different from $x$. Thus
+\begin{equation}
+  1+F_w\ge\ell(w)\ge K_i(x)\ge a-1+J_i.
+  \label{Small:obstruction}
+\end{equation}
+
+\begin{lemma}\label{Small:mate}
+If $x\in O_i$ and $\ell(x)\ge2$, its common mate $M$ is deficient.
+For every ordinary point $z$ one has $\ell(z)<a-1$.
+In particular $O_M\subseteq P_x$.
+\end{lemma}
+\begin{proof}
+If $M$ were full, at most one full point of $M\setminus i$ could be
+collinear with $x$. Two such points would account for at least
+$2(a-2)\ge k-3>\delta-t$ units of deficit outside $i$ by
+\eqref{Small:obstruction}, since their only common line is full.
+Consequently $\ell(x)\ge k-S-2=a-2\ge3$. Now $t\ge2$, so
+Lemma~\ref{Small:intersection} places at least two of these full points
+in $C_i$. For every $x'\in O_i$ all $K_i(x')$ clean lines therefore
+avoid $M$. Lines counted from distinct points are distinct, since $i$
+is excluded. This gives at least $2(a-1)\ge k-1$ lines avoiding a full
+line, whereas $1+E_M\le1+\delta\le k-2$.
+
+Write $h=u_M>0$. The remaining $R-2$ deficient lines imply
+\begin{equation}
+ t+h\le\delta-(R-2)\le S+B-1\le a-1. \label{Small:budget}
+\end{equation}
+If $\ell(x)\ge a-1$, then $t\ge a-2$, forcing equality throughout,
+$t=a-2$, $h=1$, $R=S$, and deficit one on every deficient line except
+$i$. Again at least two full points lie in $C_i$, so all $x'\in O_i$
+give the same $M$. For $y\in O_M$, $|P_y|=2<a-1$, hence
+\eqref{Small:obstruction} precludes collinearity with any $x'\in O_i$.
+It follows that $H_i=2$ and $P_y=O_i$.
+By \eqref{Small:counts}, $B=1$ and $\eta_i=w_i=0$. Thus
+\[
+ k=2S+1,\qquad S\ge4,\qquad t=S-1,\qquad J_i=1.
+\]
+Of the $S+1$ full points on $i$, the $S-1$ outside $O_i$ must be met
+by the other $S-1$ deficient lines at distinct points.
+
+If a full $w\in M\setminus i$ were collinear with $x$, then
+$1+F_w\ge S+1$ by \eqref{Small:obstruction}, giving
+$F_w-h\ge S-1>\delta-t-h$. Hence at least $k-1-J_M-1$ full points of
+$M$ lie in $P_x$, of size $S$. Thus $J_M\ge S-1$. Take $y\in O_M$.
+Since $P_y=O_i$, the common mate for $y$ is $i$. Choose a full point
+$z\in i$ met by a deficient line other than $i,M$. It is collinear
+with $y$ and $F_z=t+1$. Applying \eqref{Small:obstruction} from $y$
+gives
+\[
+ S+1=1+F_z\ge a-1+J_M\ge2S-1,
+\]
+which is impossible. This proves $\ell(z)<a-1$ for every ordinary $z$.
+The last assertion follows by applying this bound to $O_M$ in
+\eqref{Small:obstruction}.
+\end{proof}
+
+\begin{lemma}\label{Small:ordinary}
+Every line has at least two ordinary points, and every ordinary point
+misses at most one full point.
+\end{lemma}
+\begin{proof}
+Only a full line $L$ could have $H_L=1$. Equality in
+\eqref{Small:counts} would require $B=1$, $J_L=S$, and all deficient
+lines meeting $L$ at distinct full points. Since $\delta\le R+S-2<2R$,
+one of these lines, say $j$, has deficit one. Then $z=j\cap L$ is
+ordinary on $j$ and misses two full points, as $Y\subseteq L$.
+Its common mate $M$ is deficient by Lemma~\ref{Small:mate}. It meets
+$L$ at a full point, so $J_M=0$. Since $u_M\le\delta-R+1\le S-1$,
+\eqref{Small:counts} gives $H_M\ge3$, contradicting $O_M\subseteq P_z$.
+
+Suppose now that $x\in O_i$ misses at least two full points and let $M$
+be its common mate. We show that every point of $O_i$ misses every
+point of $O_M$. If $\ell(x)\ge3$, then $t\ge2$, so
+Lemma~\ref{Small:intersection} gives two full points in $C_i$.
+All points of $O_i$ therefore have the same mate $M$ and
+Lemma~\ref{Small:mate} gives the assertion.
+
+When $\ell(x)=2$, we have $O_M=P_x\setminus Y$, $H_M=2$ and
+$\eta_M=0$ by \eqref{Small:counts}. For $y\in O_M$, suppose $x$ is the
+only full point it misses. Then $|P_y\cap Y|=h=u_M=S-J_M$, so all
+$k-1$ lines through $y$ other than $M$ are clean. Their mates pass
+through $x$. None of these mates can be clean, for every clean line
+through $x$ avoids only $M$. A full mate cannot be used twice. If it
+were, each of its ordinary points would miss a point on each of the
+two clean lines. Its unique missed point would have to be their
+intersection $y$, contradicting $\ell(y)=1$ since the full mate has
+at least two ordinary points. By \eqref{Small:clean} the number of
+nonclean full lines through $x$ is at most $S-J_i-t+1$. The sole
+deficient line through $x$ is $i$. Since $y\notin i$, it can be used
+at most $t+|P_y\cap i|\le t+1+J_i$ times by \eqref{Small:avoid}.
+The total is at most $S+2<k-1$. Thus every $y\in O_M$ misses at
+least two full points. Its common mate is deficient, contains $x$ and
+must be $i$. Lemma~\ref{Small:mate} gives $O_i\subseteq P_y$.
+
+We now have two deficient lines whose ordinary points miss all the
+ordinary points on the opposite line. Each family of clean lines
+through an ordinary point has the opposite line as common mate.
+Interchange $i,M$ if needed so that $(J_i,t)\le (J_M,h)$ in
+lexicographic order, with $t=u_i$, $h=u_M$. Put $L_0=k-t-h$.
+Fix $y\in O_M$. At least $L_0-J_i-2$ full points $w$ of $i\setminus M$
+are collinear with $y$, after allowing for one intersection and the
+$h+1$ points missed by $y$. For each,
+\[
+ F_w-t\ge a-t-2+J_M\ge1+J_i.
+\]
+Here we used \eqref{Small:obstruction}. If $t>a-3$, then
+\eqref{Small:budget} gives $t=a-2$, $h=1$ and the ordering forces
+$J_M>J_i$. Also $L_0-J_i\ge a-h\ge3$ by (D) unless $h=a-2$.
+In that case $t=1$ and $J_i\le J_M\le S-h\le1$, so
+$L_0-J_i\ge S\ge h\ge3$.
+
+In summing $F_w-t$, we count neither $i$ nor $M$ and no other
+deficient line occurs twice. We obtain the contradiction
+\begin{align*}
+ L_0-3\ge\delta-t-h&\ge(L_0-J_i-2)(1+J_i)\\
+ &=L_0-2+J_i(L_0-J_i-3)\ge L_0-2.\qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Excluding a common full point}
+
+\begin{lemma}\label{Small:labels}
+For every line $i$, $C_i\subseteq Y$. Distinct clean lines have
+distinct mates.
+\end{lemma}
+\begin{proof}
+Label a line $i$ by a full point $p$ if $p\in C_i$.
+By Lemma~\ref{Small:ordinary} there is at most one label on $i$.
+Whenever two full points of $i$ miss a full point $p$, every clean
+line through $p$ has $i$ as mate. Indeed, its mate must contain
+both those points. There are at least $k-a_p-S\ge B$ such clean
+lines, where $a_p$ counts the deficient lines on $p$. Thus each label
+is used on at most one line. Moreover a label has $a_p\ge2$.
+Otherwise $p$ is ordinary on some line but misses the at least two
+full points of $O_i$. Since any two deficient lines meet at most once,
+the number $b$ of labelled lines satisfies $b\le\binom R2$.
+
+If two distinct clean lines have a common mate $M$, each point of
+$O_M$ misses a full point on each of them by \eqref{Small:avoid}.
+These must be the same point by Lemma~\ref{Small:ordinary}.
+Consequently the clean lines intersect and their intersection labels
+$M$. In particular they cannot meet at an ordinary point, since a
+label misses at least two full points.
+
+Suppose now that $p$ labels $i$. Then $i$ cannot be clean, since
+\eqref{Small:avoid} would give at least two lines through $p$ avoiding
+it. Put $\eta=\eta_i\le S-1$ and $H=H_i$. For $x\in O_i$ all but
+one of its $t+1$ missed points are deficient. By \eqref{Small:clean}
+we have $K_i(x)\ge k-1-\eta$. These clean lines have distinct mates
+through $p$ for each fixed $x$. The groups of clean lines from distinct
+$x$ are disjoint. Every mate used by two or more groups is labelled by
+the preceding paragraph. If $m$ mates are so used, counting the
+occurrences among the $k$ lines through $p$ yields
+\[
+ H(k-1-\eta)\le k+(H-1)m,\qquad
+ m\ge k-1-\eta-\left\lfloor\frac{1+\eta}{H-1}\right\rfloor.
+\]
+When $B\ge2$, $H\ge2+\eta$ gives $m\ge k-S-1\ge R+1$.
+When $B=1$, $H\ge\max(2,1+\eta)$ gives $m\ge k-S-2=R-1$,
+and $R\ge4$ in this case.
+
+Let $m_0$ denote $R+1$ or $R-1$ respectively. Each of the $b$
+distinct labels lies on at least $m_0$ labelled lines. Counting pairs
+of such lines at the labels gives $b\binom{m_0}{2}\le\binom b2$.
+If $b>0$, then $b\ge m_0(m_0-1)+1>\binom R2$, where for $B=1$
+the strict difference is $(R-2)(R-3)/2$. This contradiction excludes
+both labels and repeated mates.
+\end{proof}
+
+\begin{lemma}\label{Small:exact}
+For every deficient line $i$, $|C_i|=u_i$.
+\end{lemma}
+\begin{proof}
+First resolve the exception in Lemma~\ref{Small:intersection}.
+If $t=1$, $w_i=k-4$ and $E_i=0$, then $R=\delta=k-3$ and all
+other deficient lines avoid $i$. Hence $H_i=k-1$, $S\le2$ and
+$M_i=4$. Each $P_x$ with $x\in O_i$ is a pair meeting all four full
+lines avoiding $i$. It includes at least one deficient point by
+Lemma~\ref{Small:ordinary}. A full point $p$ cannot occur in two
+such pairs. Indeed $p\notin i$, so $a_p\le R-1$, and at least
+$B+1\ge2$ clean lines through $p$ would have mate $i$.
+
+If two pairs are disjoint, then each contains exactly one deficient
+point and together they contain $Y$. The four full lines realize the
+four cross pairs bijectively, since they must all join the two sets
+and no cross pair can be repeated. A third set $P_z$ contains one of
+the two deficient points, say that of $P_x$. The two lines through the
+full point of $P_x$ realizing cross pairs cannot contain its deficient
+point, by bijectivity. Hence the other point of $P_z$ must be their
+intersection, repeating that full point. This is impossible, so the sets
+are pairwise intersecting. The last paragraph of
+Lemma~\ref{Small:intersection} now gives the lower bound even here.
+
+For the upper bound suppose $|C_i|=t+1$. Then $P_x=C_i\subseteq Y$
+for all $x\in O_i$, by Lemma~\ref{Small:labels}. We have
+$1\le\eta=\eta_i\le S-1$ since $C_i$ lies outside $i$. Fix $y\in O_i$.
+Each other $x\in O_i$ gives at least $k-\eta$ clean lines through $x$
+by \eqref{Small:clean}, all with distinct mates across all choices of
+$x$. A mate $M$ is different from $i$ and cannot contain $y$. If $M$
+is deficient, use ordinariness of $y$. If $M$ is full, it meets
+$P_x=P_y$ by \eqref{Small:avoid}, precluding $y\in M$.
+
+By \eqref{Small:avoid}, equal numbers of lines through $x$ and $y$
+avoid $M$. The possible contribution of $i$ is the same for both.
+Thus some line through $y$ other than $i$ avoids $M$. It is full and
+cannot be clean by distinctness of mates. There are at most $\eta-1$
+such nonclean lines, and their $E$ values sum to at most $\delta$,
+as they share no deficient point. Counting all lines avoided by them
+gives
+\[
+ (1+\eta)(k-\eta)\le(H_i-1)(k-\eta)\le \eta-1+\delta.
+\]
+But the left side exceeds the right by
+$k+1-\delta+\eta(k-2-\eta)>0$, a contradiction.
+\end{proof}
+
+\subsection{Simultaneous insertion}
+
+The insertion step has no bound on the total deficit. Its hypotheses
+are stated separately for later use.
+
+\begin{lemma}[Simultaneous insertion]\label{Small:insert}
+Suppose an admissible board has both degrees bounded by $k$ and
+$H_i\ge2$ for every line, including full lines. If $C_i\subseteq Y$
+and $|C_i|=u_i$ for every deficient line, the unique regular completion
+adds exactly $C_i$ to each deficient line.
+\end{lemma}
+\begin{proof}
+Put $Q_i=C_i$ on deficient lines and $Q_i=\varnothing$ otherwise.
+Set $\widehat i=i\cup Q_i$, of size $k$. For a deficient $j$, at most
+one full line avoids $\widehat j$. Indeed, each full line avoiding $j$
+meets $P_x$ for every $x\in O_j$ by \eqref{Small:avoid}.
+If two of them also avoid $Q_j$, both must contain the sole point
+of $P_x\setminus Q_j$ for every such $x$. Their intersection then
+belongs to $C_j\setminus Q_j$, a contradiction. Denote the exceptional
+line, if present, by $m_j$.
+
+Consider any $i\ne j$. If $i=m_j$, it remains unchanged and disjoint
+from $\widehat j$. Otherwise choose $x\in O_i$ off $m_j$, possible
+because $H_i\ge2$ and $i$ meets $m_j$ at most once. If no $m_j$
+exists, take any $x\in O_i$. Then $x\notin j$ by ordinariness, and
+$x\notin Q_j$ since $x$ is full. Every line through $x$ other than
+$i$ that avoids $j$ is full and must meet $Q_j$. Points of
+$Q_j\cap i$ can be joined to $x$ only on $i$ and points of
+$Q_j\cap Q_i$ are missed by $x$. Thus each of these lines needs a
+distinct point of $Q_j\setminus\widehat i$. Counting by
+\eqref{Small:avoid} gives
+\[
+ u_j+|Q_i\cap j|\le u_j+|P_x\cap j|
+ \le \mathbf1_{i\cap j=\varnothing}+u_j-|Q_j\cap\widehat i|.
+\]
+It follows that
+$|\widehat i\cap\widehat j|
+=|i\cap j|+|Q_i\cap j|+|Q_j\cap\widehat i|\le1$.
+Two full lines are unchanged, so all pairs have been checked.
+
+A column of new degree $c$ now satisfies $c(k-1)\le n-1=k(k-1)+1$,
+by counting other points on its lines. Thus $c\le k$ and the total
+$nk$ forces every column degree to be $k$. In any completion each
+point added to $i$ must be missed by every original ordinary point
+on $i$, since a previous joining line would create a rectangle.
+This confines all additions to $C_i$ and proves uniqueness.
+\end{proof}
+
+\begin{theorem}[Completion for small $R+S$]\label{Small:step}
+Let $k\ge8$ and let an admissible board have both degrees bounded
+by $k$, $1\le\delta\le k-3$, $R\ge S$ and $R+S<k$.
+It has a regular completion if and only if (D) holds. When it exists
+the completion is unique, obtained by adding $C_i$ on each deficient
+line. In particular (D) guarantees at least one singly addable cell.
+\end{theorem}
+\begin{proof}
+The $u_i$ new marks of $i$ must use distinct points of $Y$ outside
+$i$, proving necessity. For sufficiency apply
+Lemmas~\ref{Small:ordinary}, \ref{Small:labels} and
+\ref{Small:exact} in Lemma~\ref{Small:insert}. Positive deficit
+ensures a nonempty set of additions, any one of which can be made first.
+\end{proof}
+
+\subsection{Two refinements of the small-sum argument}
+
+\begin{proposition}[A sufficient test using only deficits]\label{Small:test}
+Let $k\ge8$, and take an admissible board with both degrees bounded
+by $k$ and $1\le\delta\le k-3$. Use any orientation and write
+$u^{(1)},u^{(2)}$ for the two largest row deficits, including zeros.
+With $B=k-R-S$ and $g=k-\delta$, condition (D) in this orientation
+follows if
+\[
+ k-S-u^{(1)}-u^{(2)}>2,\qquad k+B+g-2u^{(1)}-S>4.
+\]
+For $R\ge S$ and $R+S<k$ this gives a unique completion by
+Theorem~\ref{Small:step}.
+\end{proposition}
+\begin{proof}
+Suppose $t+J_i>S$ for some deficient line $i$ of deficit $t$.
+It has $m=k-t-J_i\ge3$ full points by the first inequality.
+Any such point $z$ misses at least $1+F_z-(S-J_i)\ge2$ full points.
+If there are clean lines through $z$, they therefore have the same
+mate $M\ne i$. Their number is at most $u_M+1+F_z$ by
+\eqref{Small:avoid}. If $z$ is ordinary on $i$, their number is at
+least $k-1-S>0$, contradicting the first inequality.
+
+Otherwise all $m$ full points lie on other deficient lines. Fix one
+of the points $z$ and choose one such line through each of the other
+$m-1$ points. The chosen lines are distinct and avoid $z$. Thus $z$
+lies on at most $R-m+1$ deficient lines and at least
+$k-(R-m+1)-S+J_i=k+B-t-1$ clean lines. This last bound is
+$(k-R)+(k-S-t-1)\ge g+2$, so the mate $M$ exists.
+At most one chosen line is $M$, so $F_z+u_M\le\delta-m+2$. Combining
+the bounds gives
+\[
+ k+B-t-1\le\delta-m+3=t+J_i+3-g,
+\]
+contrary to the second inequality.
+\end{proof}
+
+\begin{proposition}[Larger deficits with fewer deficient lines and points]
+\label{Small:wide}
+Let $k\ge13$. Suppose an admissible board has both degrees bounded
+by $k$, $R\ge S$, and satisfies (D). It has a unique regular completion
+by the same insertion whenever either
+\[
+ 1\le\delta\le k-2,\quad B\ge3,\qquad\text{or}\qquad
+ 1\le\delta\le k,\quad B\ge10.
+\]
+\end{proposition}
+\begin{proof}
+We give the changes to the counts above. In both ranges
+$a\ge S+B$, $2a\ge k+B$ and $H_i\ge3+\eta_i+\mathbf1_{i\in X}$.
+In Lemma~\ref{Small:intersection} use the degree bound $k$ in place
+of $k-1$ on each common point. If $t\ge1$ and $1\le s\le t$, then
+\[
+ M_i-(t-s)k-(s+1)^2=s(k-s-2)-t+E_i-w_i\ge B-2>0.
+\]
+Indeed, $s(k-s-2)-(k-3)=(s-1)(k-3-s)\ge0$ and
+$t+w_i\le S+R-1$. This handles both the pairwise and total intersection
+counts, with no exceptional case.
+
+If $x\in O_i$ misses two full points, \eqref{Small:obstruction} still
+applies. Its mate $M$ must be deficient by the first paragraph of the
+proof of Lemma~\ref{Small:mate}. The inequalities used there hold since
+$2(a-2)\ge k+B-4>\delta-t$ and $2(a-1)\ge k+B-2>1+\delta$ in the
+respective ranges. Every ordinary $z$ satisfies
+$\ell(z)\le S+1<a-1$ by (D), so $O_M\subseteq P_x$. Now $H_M\ge4$,
+and the common intersection on $i$ includes at least three full
+points. As in Lemma~\ref{Small:ordinary}, all points of $O_i$ miss
+all points of $O_M$, forcing the opposite line as mate on each side.
+
+Again order the two lines by $(J_i,t)\le(J_M,h)$ and put $L_0=k-t-h$.
+Then $L_0\ge B+J_i+J_M$. The same $L_0-J_i-2$ or more points $w$
+in the last count of Lemma~\ref{Small:ordinary} satisfy
+\[
+ F_w-t\ge a-t-2+J_M\ge2+J_i.
+\]
+For $B\ge10$ or $J_M\ge1$ this follows from $a-t\ge B+J_i$.
+Otherwise $J_i=J_M=0$, $\delta\le k-2$ and
+$2t\le t+h\le\delta-(R-2)\le k-R\le a$. Thus $a-t\ge a/2\ge4$.
+Summation gives
+\[
+ \delta-t-h\ge 2(L_0-2)+J_i(L_0-J_i-4).
+\]
+The last term is nonnegative, since $J_i>0$ implies $J_M>0$.
+In the first range $L_0\ge3$ and the left side is at most $L_0-2$.
+In the second $L_0\ge10$ and it is at most $L_0$. Both are impossible.
+
+This proves the two conclusions of Lemma~\ref{Small:ordinary}.
+The proof of Lemma~\ref{Small:labels} now applies using $B\ge3$.
+For Lemma~\ref{Small:exact} only the upper bound is needed, and
+$k+1-\delta+\eta(k-2-\eta)>0$ still holds for $\delta\le k$.
+Lemma~\ref{Small:insert} completes the argument.
+\end{proof}
+

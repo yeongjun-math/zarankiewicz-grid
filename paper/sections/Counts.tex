@@ -1,0 +1,481 @@
+\section{Counting boundary boards and their first rectangles}\label{sec:Counts}
+\begingroup
+Fix \(q\ge7\). Let \(\mathcal R_q\) count regular boards and
+\(\mathcal P_q\) count projective-plane matrices of order \(q\).
+Both axes have fixed labels, of size \(n\) for the first count and
+\(N\) for the second. We take no quotient by permutations or duality.
+Write \(t(A)\) for the number of all-marked two-by-two submatrices
+of \(A\), counting unordered pairs on each axis, and put
+\(f_q(e)=\min_{e(A)=e}t(A)\). Define
+\[
+ r=q-1,\qquad Z=n^2\mathcal P_qNq^2 .
+\]
+Our starting point is the boundary classification in
+Theorem~\ref{core:boundary}. We first count labelled realizations
+and then count the ways to insert one or two marks. This distinguishes
+the first values above \(P+3\) from the value at \(kn+1\), which
+we treat separately.
+
+\subsection{Multiplicity of the constructions}
+
+\begin{theorem}\label{Counts:labelled}
+For \(0\le d\le k-4\), the number of admissible boards with
+\(kn-d\) marks is \(\mathcal R_q\binom{kn}{d}\).
+At \(P+3\) marks the count is
+\[
+ \mathcal R_q\binom{kn}{k-3}+Z(H_q+B_q),
+\]
+where the two coefficients for the split and bounded modification
+constructions are respectively
+\[
+\begin{aligned}
+ H_q&=1+k(2^{2r-1}-1)+kq(3^r-2^{r+1}+1),\\
+ B_q&=k\left(2^{q-1}-1-\frac{2q}{3}\right).
+\end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+The coefficient \(B_q\) can be fractional. Considering \(q\) modulo
+three gives \(3\mid kNq^2\), so \(ZB_q\) is integral.
+A regular completion determines both the regular board and the set
+of deleted marks, by uniqueness. Conversely, any \(d\) deletions
+are possible. This proves the first statement by Theorem~\ref{core:A}
+and accounts for the first term at \(P+3\).
+For each other type, choosing the labels of a new row and a new
+column, a plane on the remaining labels, and a nonincident line
+and point of that plane gives \(Z\) choices before the local
+operations. We must correct for multiplicity.
+
+\emph{Split type.}
+Recall its description with unique long line \(L\) and long point
+\(T\), which are nonincident. Deleting \(L\), the lines on \(T\),
+the point \(T\) and the points of \(L\) leaves the \(q\)-regular
+core \(C\) of side \(kr=q^2-1\). Its row classes \(X_i\) and
+column classes \(Y_i\), \(1\le i\le k\), have size \(r\).
+Two distinct rows in the same class are disjoint, and rows in
+different classes intersect. The dual statement holds for points.
+The classes and their pairing are intrinsic, since
+\(C[X_i,Y_i]\) is empty and \(C[X_i,Y_j]\) is a perfect matching
+for \(i\ne j\).
+
+There are \(k+1\) pairs \((D_h,x_h)\) consisting of a line
+through \(T\) and its unique intersection with \(L\). The core rows
+on \(x_h\) form a piece \(B_h\), and the core points on \(D_h\)
+form a piece \(A_h\). These pieces partition the two sides, allowing
+empty pieces. Each lies in one class, and \(C[B_h,A_h]\) is empty.
+In the original plane there were \(k\) such pairs with
+\((B_i,A_i)=(X_i,Y_i)\). To recover it, choose the new pair, remove
+its labels and return its pieces to the respective original classes.
+The remaining labels then specify all incidences of the plane.
+The possible choices follow from the two ways to split classes.
+
+\begin{itemize}
+\item If both pieces at one pair are empty, that pair is the new one
+in our convention. The remaining pairs are intact. This contributes
+one choice.
+\item Otherwise, if a single direction \(i\) is used, distribute
+the \(2r\) members of \(X_i,Y_i\) between two pairs, one of which
+is designated new. Exclude the two distributions leaving a pair
+empty on both sides. The other \(k-1\) intact pairs are recognizable,
+so either of the two affected pairs can and does serve as new.
+This gives \(k(2^{2r}-2)/2\).
+\item For distinct directions \(i,j\) the affected pieces are
+\[
+ (X_i\setminus U,Y_i),\quad (X_j,Y_j\setminus V),\quad (U,V)
+\]
+with nonempty \(U\subset X_i,\ V\subset Y_j\) and \(C[U,V]\)
+empty. The last pair is uniquely characterized by both pieces
+being proper nonempty parts of classes. Each of the \(r\) matching
+edges between \(X_i\) and \(Y_j\) allows at most one selected end.
+For each ordered pair of directions this leaves \(3^r-2^{r+1}+1\)
+choices, by excluding either set being empty.
+\end{itemize}
+In particular the all-empty pair is counted once even though it
+can be viewed as a split in any direction. These counts give \(H_q\).
+
+\emph{Bounded modification.}
+Use the deletion description of Theorem~\ref{Exceptions:restore}.
+Write \(j\) for the old line, \(d_0\) for the outside point,
+\(c\) for the distinguished point on \(j\) and \(F\) for the selected
+\(a\)-set in \(j\setminus\{c\}\). Put \(b=q-a\), taking \(a\le b\).
+For the new row \(I\) and new column \(p\), their incident sets are
+\[
+ U=F\cup\{c,d_0\},\qquad
+ V=\{j,d_0c\}\cup\{d_0x:x\in F\},
+\]
+where juxtaposition of points denotes their joining line. In the
+old plane we delete \((j,x),(d_0x,d_0)\) for \(x\in F\) and
+\((d_0c,c)\). This identifies which labels play the two new roles.
+
+For fixed \(I,p\), the original plane is forced. All changes in
+the old rectangle of labels are in \(V\times U\). For each
+\(y\in V\) choose an old point \(z\in y\setminus U\). Such a point
+exists since \(j\) has \(b\) of them and each other line in \(V\)
+has \(k-2\). No other line of \(V\) contains \(z\), since their
+pairwise intersections in the plane belong to \(U\).
+For \(x\in U\) the plane has \(x\in y\) precisely when no line
+outside \(V\) in the old rectangle of labels contains both \(x,z\).
+This follows from uniqueness of their join and recovers the missing
+incidences without any choices.
+
+The multiset of deficits on each side is \(a-1,b-1\) after
+discarding zeros. Thus \(a\) is determined, and when \(a<b\)
+the maximum deficits determine \(I,p\). If \(a=b\), exactly
+two nonincident deficient row-column pairs can be \(I,p\).
+Both work by the parameter exchange in
+Theorem~\ref{Exceptions:restore}. For fixed \(I,p\) with \(a\ge2\),
+only \(j\) in \(V\) originally contained at least three points of \(U\).
+Then \(d_0\) is the point of \(U\) off \(j\), and \(c\) its only
+point of \(U\) retained on \(j\). If \(a=1\), the three lines
+of \(V\) are the sides of a triangle on \(U\), each retaining one
+distinct vertex. Choosing any side as \(j\) determines \(d_0\) opposite
+it, \(c\) as its retained vertex and \(F\) as the other vertex on it.
+The remaining two retentions are forced by distinctness, so all
+three descriptions work.
+
+For fixed \(j,d_0\) there are \(k\binom qa\) choices before dividing
+by these multiplicities. Halving the central binomial term for even
+\(q\) gives a half-sum over all nonempty proper subsets, and
+the term \(a=1\) needs the additional correction \(-2q/3\) inside
+that sum. This gives \(B_q\).
+\end{proof}
+
+\subsection{Blanks that create exactly one rectangle}
+
+\begin{lemma}\label{Counts:one}
+In an admissible board with \(P+3\) marks, blanks with
+\(\kappa=1\) occur only in the split type. There they belong to
+two families, of the forms \((D_h,c)\) and \((b,x_h)\), where
+\(c,b\) are a core point and row respectively. In the first family
+all the rectangles produced individually share a fixed mark on \(T\),
+and in the second they share a fixed mark on \(L\).
+\end{lemma}
+\begin{proof}
+For a completable board apply Lemma~\ref{base:force}, using
+\(k-1-\delta=2\). For the bounded modification use
+Theorem~\ref{Exceptions:restore}.
+
+In the split type the blank \((L,T)\) has \(k+1\) paths.
+Every line on a core point meets \(L\), giving \(k\) paths
+from \(L\) to that point, and the dual assertion holds at \(T\).
+At \((D_i,x_j)\) with \(i\ne j\) we can connect through both
+\(D_j\) and \(L\). At a blank in the core, at most \(r-1\)
+of the \(q\) core rows on its point miss its row, leaving at
+least two paths.
+
+For \(c\in A_j\), \(j\ne h\), there is always the path
+\(D_h,T,D_j,c\). It is unique exactly when
+\begin{enumerate}[label=(\roman*)]
+\item no core row contains \(c\) and a point of \(A_h\), and
+\item no row of \(B_h\) contains \(c\).
+\end{enumerate}
+These tests rule out the connections through \(A_h\) and \(x_h\),
+respectively. The other points of \(A_j\) are already noncollinear
+with \(c\) in \(C\). Hence \(|A_h|+|A_j|\le r\).
+As \(\sum_s(r-|A_s|)=r\), every \(s\) with \(|A_s|<r\)
+belongs to \(\{h,j\}\). Fix any such \(s\) to obtain the common
+mark \((D_s,T)\). Transposition gives the second family.
+\end{proof}
+
+\begin{corollary}[First three steps]\label{Counts:small}
+In the absence of a regular board,
+\[
+ f_q(P+4)\ge1,\qquad f_q(P+5)\ge2,\qquad f_q(P+6)\ge4 .
+\]
+All three equalities hold if a plane of order \(q\) also exists.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{ext:branches} the maximum admissible size is at
+most \(P+3\). Deleting a mark from every rectangle gives the first
+two bounds and a lower bound of three at \(P+6\).
+If exactly three rectangles occur there, they are pairwise disjoint
+in marks, since a shared mark would allow a deletion of size two.
+Delete one mark in each. Each deleted mark, reinserted alone,
+restores exactly its own rectangle. This contradicts
+Lemma~\ref{Counts:one}.
+
+For equality, start with a plane and choose a flag \(x\in L\).
+Adjoin a new row and column with marked corner. Mark \(a\) points
+of \(L\setminus\{x\}\) in the new row and \(b\) lines through
+\(x\) other than \(L\) in the new column. None of the chosen
+points lies on a chosen line. Only pairs of chosen points and pairs
+of chosen lines contribute, each once by the plane axioms. The
+choices \((a,b)=(1,2),(2,2),(2,3)\) give the desired counts.
+\end{proof}
+
+\begin{theorem}[Labelled counts for one and two rectangles]\label{Counts:two}
+Let \(T_j\) count boards with \(P+3+j\) marks and exactly \(j\)
+rectangles. Then
+\[
+\begin{aligned}
+ 4T_1 &= Zkr\bigl(4^r+4q(3^{r-1}-2^{r-1})\bigr),\\
+ 16T_2 &= Z\bigl(kr^2 4^r/2+4kqr(r-1)3^{r-2}\bigr).
+\end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+If the two rectangles shared a mark, deleting it would give an
+admissible board with \(P+4\) marks. This board completes by
+Theorem~\ref{core:A}. Lemma~\ref{base:force} gives either zero
+or at least three paths at the erased mark, a contradiction.
+Consequently each final board admits \(4^j\) distinct deletions
+of one mark per rectangle. Reinserting any deleted mark alone
+makes exactly one rectangle.
+
+By Lemma~\ref{Counts:one} we start with a split board. Let
+\(d_1,d_2\) be the numbers of blanks in the two families of that
+lemma. To make two disjoint rectangles we must choose one from each
+family. The two individual rectangles then have disjoint marks,
+as their paths have the forms \(D_i,T,D_h,c\) and \(b,x_s,L,x_j\).
+An additional rectangle must use both new marks \((D_i,c),(b,x_j)\).
+It occurs precisely when \(i=j\) and \(b\) is incident with \(c\)
+in \(C\). Denote the number of such conflicting choices by \(w\).
+Our weights for one and two insertions are therefore
+\(d_1+d_2\) and \(d_1d_2-w\).
+
+\emph{A pair empty on both sides.}
+All \(kr\) core points and \(kr\) core rows are available at that
+pair. No other pair offers a choice. Thus \(d_1=d_2=kr\) and
+\(w=qkr\), the number of incidences of \(C\).
+
+\emph{Single direction with neither pair wholly empty.}
+Let \(x,y\) be the sizes of the row and point pieces at the designated
+new pair. Set
+\[
+ \alpha=(r-x)\mathbf 1_{y=0}+x\mathbf 1_{y=r},\qquad
+ \beta=(r-y)\mathbf 1_{x=0}+y\mathbf 1_{x=r}.
+\]
+Then
+\[
+ d_1=r+q\alpha,\qquad d_2=r+q\beta,\qquad
+ w=q(\alpha+\beta),\qquad \alpha\beta=0.
+\]
+Indeed, for a nonempty point piece \(A_h\), the candidates \(c\)
+are the points in the complementary piece of the same class.
+They avoid \(B_h\), since it is in the paired row class.
+When \(A_h\) is empty, all \(kr-q|B_h|\) points outside the
+disjoint rows of \(B_h\) qualify. This exceeds \(r\) by
+\(q(r-|B_h|)\). In this case the second-family candidates at the
+same pair are the \(r-|B_h|\) complementary rows, and all their
+\(q\) incidences are conflicts. The transposed case gives the
+other term of \(w\). If neither piece is empty, candidates at that
+pair lie in the two paired classes with no incidence between them.
+Positivity of both \(\alpha,\beta\) would require an excluded
+wholly empty pair.
+
+\emph{Distinct directions.}
+With \(u=|U|,v=|V|\) in the notation of
+Theorem~\ref{Counts:labelled},
+\[
+ d_1=r-u,\qquad d_2=r-v,\qquad w=r-u-v.
+\]
+For the first family the pair with point piece \(Y_j\setminus V\)
+offers \(v\) choices. At the pair with point piece \(V\) we can
+use the \(r-u-v\) points outside \(V\) unmatched to \(U\).
+All other point pieces are whole classes. The dual count gives \(d_2\).
+Only the pair \((U,V)\) can offer both types of choice, with one
+conflict per matching edge having neither end selected.
+
+\emph{Summation.}
+Write \(A=4^r-2,\ B=3^r-2^{r+1}+1\). In the \(A\) ordered
+single-direction distributions, \(\sum(\alpha+\beta)=2r(2^r-2)=F\).
+For example at \(y=0\) the sum is \(r2^{r-1}-r\) by summing
+the sizes of complements of all nonempty subsets. Each of the other
+three endpoint cases gives the same contribution. In the \(B\)
+two-direction choices,
+\[
+ \sum u=\sum v=r(3^{r-1}-2^{r-1})=G,\qquad
+ \sum uv=r(r-1)3^{r-2}=J .
+\]
+For the first identity fix one selected end and exclude choices
+making the other set empty. For the second fix opposite ends of
+distinct matching edges.
+Accounting for multiplicities as in Theorem~\ref{Counts:labelled},
+the total weights per factor \(Z\) are
+\[
+\begin{aligned}
+ &2kr+\frac{k}{2}(2rA+qF)+kq(2rB-2G),\\
+ &(kr)^2-qkr+\frac{k}{2}\bigl(r^2A+q(r-1)F\bigr)\\
+ &\hspace{35mm}{}+kq\bigl(r(r-1)B-2(r-1)G+J\bigr).
+\end{aligned}
+\]
+Substitution and \(k=q+1\) give the stated expressions after
+multiplication by \(Z\), including when no plane exists.
+\end{proof}
+
+\subsection{One mark above regular size}
+
+For ordinary graphs on \(N\) vertices, He, Ma and Yang
+\cite{extHMY21} proved that for sufficiently large even \(q\),
+\(\tfrac12 q(q+1)^2+1\) edges force at least \(q-1\) four-cycles.
+Their stability analysis uses containment in polarity graphs
+and a reduction to maximum degree \(q+1\)
+\cite[Theorems 1.3--1.5 and Section 4]{extHMY23}.
+The bipartite double cover at \(\tfrac12 q(q+1)^2\) edges
+has \(N\) vertices in each part and \(P-k\) edges.
+For balanced bipartite graphs at that side length, Nagy
+\cite[Theorem 3.1 of the preprint]{extNagy} obtained exact minima
+for prime powers \(q\) and up to \(N\) extra edges above \(P\).
+Here both parts have size \(N+1\). The next result concerns
+the reference size \(kn\), which can exceed \(z(n)\).
+
+\begin{theorem}[One extra mark]\label{Counts:S}
+Every board with \(kn+1\) marks has at least \(q\) rectangles.
+Equality holds precisely when one starts with a regular board,
+chooses a line \(L\) and a point \(T\) on its disjoint mate,
+and adds \((L,T)\). The added mark is unique. Consequently
+\(nk\mathcal R_q\) labelled boards give equality, and
+\(f_q(kn+1)\ge q+1\) in the absence of regular boards.
+\end{theorem}
+
+\begin{proof}
+Suppose \(t=t(A)\le k-1\). There must be a long row and a long
+column. We may keep any long row \(L\) intact while eliminating
+all rectangles, choosing a mark outside it from each rectangle.
+The remaining board has at least \(P+2\) marks. Lemma~\ref{core:long}
+shows that the long row has degree exactly \(k+1\) and that we
+must delete at least \(k-2\) marks. The same conclusions hold for
+a long column.
+
+\emph{When a deletion saves a mark.}
+If \(t=k-2\), preserving \(L\) gives a split board of size \(P+3\).
+Its long point \(T\) is also long in \(A\), and \((L,T)\) is
+empty in \(A\), since no mark on \(L\) was removed.
+A mark shared by two rectangles would allow all rectangles to be
+destroyed by at most \(k-3\) deletions preserving \(L\) or \(T\).
+Indeed, choose the shared mark first, then preserve whichever of
+\(L,T\) avoids it. This is impossible, so all rectangles are
+pairwise disjoint in marks. Upon reinserting the erased marks
+individually we would get \(k-2>2\) such rectangles, contrary to
+Lemma~\ref{Counts:one}.
+
+Now \(t=k-1\). Suppose a mark outside some long row \(L\) belongs
+to two rectangles. Delete it, then cover the remaining rectangles
+by one deletion each, all outside \(L\). Necessarily there are
+exactly \(k-2\) deletions, so the first mark met exactly two
+rectangles. Again the remaining board has a long point \(T\)
+off \(L\), with \((L,T)\) empty also in \(A\).
+No mark can lie in three rectangles of \(A\), since we could
+then save two deletions while preserving \(L\) or \(T\).
+
+Each of the last \(k-3\) deleted marks, reinserted alone, makes
+at most one rectangle. Indeed, two such rectangles would both
+have survived the first deletion and both require this same mark
+among the remaining deletions. Each of the remaining rectangles
+already has its own distinct deleted mark. It makes at least one,
+since otherwise \(P+4\) admissible marks would coexist with a long
+row. The rectangles so obtained are distinct, as each contains
+exactly one deleted mark. By Lemma~\ref{Counts:one} these rectangles
+fall into two families sharing a mark within each family, hence
+there can be at most four. This contradicts \(k-3\ge5\).
+
+Thus every shared mark lies on every long row and, by transposition,
+on every long column. If there is a shared mark, there is exactly
+one long row and one long column. Their crossing is the shared mark,
+and all other degrees are \(k\) by the total size. For a long row
+\(L\) the number of rectangles using it satisfies
+\[
+ \sum_{y\ne L}\binom{|L\cap y|}{2}
+ \ \ge\ \sum_{p\in L}(\deg p-1)-(n-1),
+\]
+since \(\binom b2\ge b-1\) for each intersection size \(b\).
+Here the right side is \((k+1)(k-1)+1-(n-1)=k-1\).
+The same argument for the long column shows that all rectangles
+contain their crossing. Deleting it gives a regular board.
+
+\emph{Ruling out pairwise disjointness in marks.}
+It remains to exclude \(t=k-1\) rectangles with no shared mark.
+Let \(m,\ell\) be the numbers of long rows and columns. For each
+point \(p\) put \(v_p=k-\deg p\) and let \(a_p\) be the number
+of long rows through it. Define \(I=\sum_p\max(v_p,0)a_p\)
+and let \(J\) denote the transpose analogue. Let \(h\) count
+marks common to a long row and a long column.
+Summing the preceding rectangle bound over the \(m\) rows shows
+that the total number of appearances of long rows in rectangles
+is at least \(m(k-2)-I+h\). The dual lower bound is
+\(\ell(k-2)-J+h\). If a rectangle uses \(b\) long rows and \(c\)
+long columns, \(b+c\le2+bc\) for \(0\le b,c\le2\). The sum of
+\(bc\) is at most \(h\) by disjointness. Hence
+\begin{equation}\label{Counts:weight}
+ I+J\ \ge\ (m+\ell)(k-2)-2t+h .
+\end{equation}
+
+We bound \(m,\ell\) before estimating \(I,J\).
+Since \(\sum v_p=-1\) and negative terms equal \(-1\),
+\(\sum_p\max(v_p,0)=\ell-1\). Each long row thus lies in at least
+\(k-2-(\ell-1)\) rectangles and at most
+\(\lfloor(k+1)/2\rfloor\), since they use distinct marks on it.
+By duality,
+\[
+ m,\ell\ge k-1-\lfloor(k+1)/2\rfloor .
+\]
+Counting intersections and using \(b\le1+\binom b2\) gives
+\[
+ \sum_p\deg p\,(\deg p-1)\le n(n-1)+2t,\qquad
+ \sum_p\binom{a_p}{2}\le\binom m2+t .
+\]
+Expanding with \(\bar a=m(k+1)/n\) and \(t=k-1\) yields
+\[
+ \sum_p v_p^2\le n-1,\qquad
+ \sum_p(a_p-\bar a)^2\le mk+2t-\frac{3k-1}{n}m^2 .
+\]
+The long rows have at most \(2t\) appearances. It follows that
+\[
+ m(k-2)-2t\le I-h
+ =\sum_p v_p(a_p-\bar a)-\bar a.
+\]
+If \(m\ge k+6\) the left side is positive, so Cauchy--Schwarz
+forces
+\[
+ F(m)=\bigl[m(k-2)-2t\bigr]^2-n(mk+2t)+(3k-1)m^2<0 .
+\]
+But for \(s\ge0\) expansion gives
+\[
+ F(k+6+s)=27k^2+38k+68+(k+7)(k^2+4)s+(n+1)s^2>0.
+\]
+Thus \(m,\ell\le k+5\).
+
+For integers \(v,a\ge0\) with \(v+a\le k\) we claim that
+\[
+ va\le\lambda v+\mu\binom a2,\qquad
+ (\lambda,\mu)=
+ \begin{cases}
+ (21/5,6/25)&k=8,\\
+ (k/2,3/10)&k\ge9.
+ \end{cases}
+\]
+Only \(a>\lambda\) needs checking, and then \(v=k-a\) is worst.
+For \(k=8\) the four values of \(25(k-a)(a-\lambda)\) at
+\(a=5,6,7,8\) are \(60,90,70,0\), bounded respectively by
+\(60,90,126,168\). For \(k\ge9\) we have
+\((k-a)(a-k/2)\le a^2/8\), with difference \((3a-2k)^2/8\).
+This suffices for \(a\ge6\) since \(a^2/8\le(3/10)\binom a2\).
+At \(k=9,\ a=5\), the required inequality is \(2\le3\).
+
+The claim applies to \(v_p,a_p\) at each deficient point. Therefore
+\(I\le\lambda(\ell-1)+\mu(\binom m2+t)\). Adding the dual
+inequality contradicts \eqref{Counts:weight} if
+\[
+ G(z)=\lambda(z-1)+\mu\left(\binom z2+t\right)-z(k-2)+t
+\]
+is negative at \(z=m,\ell\). For \(k=8\), \(3\le z\le13\) and
+\(25G(z)=3z^2-48z+112\) is \(-5\) at both ends. For \(k\ge9\),
+\(20G(z)=3z^2+(37-10k)z+16k-26\).
+The bounds above place \(z\) in \([(k-3)/2,k+5]\), with
+\[
+ 80G((k-3)/2)=-17k^2+180k-299,\quad
+ 20G(k+5)=-7k^2+33k+234 .
+\]
+Both expressions are negative at nine and decreasing thereafter.
+Convexity proves the desired strict inequality throughout.
+
+\emph{Equality.}
+The shared-mark case is the only remaining possibility. In a regular
+board all \(k\) lines through an off-line point \(T\) meet \(L\)
+except possibly its unique mate. Thus adding \((L,T)\) makes
+\(k-1=q\) rectangles exactly when \(T\) is on that mate.
+Their other marks are pairwise disjoint by Lemma~\ref{base:force},
+so the added mark is recovered uniquely. There are \(n\) choices
+of \(L\) and \(k\) choices of \(T\) on its mate for each regular board.
+\end{proof}
+\endgroup

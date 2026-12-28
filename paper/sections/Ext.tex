@@ -1,0 +1,295 @@
+\section{Extremal values at the next side length}\label{sec:Ext}
+\begingroup
+
+Write \(z(s)\) for the maximum number of marks in an admissible
+\(s\times s\) board. Two existence questions govern \(z(n)\).
+Let \(\Pi_q\) mean the existence of a projective plane of order \(q\),
+and let \(\mathsf A_q\) mean the existence of a regular board. Throughout
+this section \(q\) is an integer at least seven.
+
+Hatala, H\'eger and Mattheus \cite[Lemma 4.5]{hatala} prove the bound
+\(z(n)\le kn\) and regularity at equality for \(q\ge5\).
+In the language of incidence geometry, a regular board is a regular
+antipodal plane of order \(q\) \cite[Section 1]{abw}. Indeed, every
+line has exactly one disjoint mate and every point exactly one
+noncollinear mate. Yan \cite[Theorem 1.1 and Sections 3--7]{yan}
+uses the three-mark construction and, under a rectangular bound,
+reduces the problem at \(P+4\) to regular boards and maximal
+degree-bounded systems of positive deficit. Here the completion and
+boundary theorems give the following further distinction.
+
+\begin{theorem}[Three extremal alternatives]\label{ext:branches}
+The outcomes are
+\[
+\begin{array}{ccl}
+\mathsf A_q & \Pi_q & z(n)\\ \hline
+\text{yes}&\text{either}&kn\\
+\text{no}&\text{yes}&P+3\\
+\text{no}&\text{no}&\le P+2 .
+\end{array}
+\]
+If \(\mathsf A_q\) fails then \(D(q)=kn-z(n)-1\).
+If \(\mathsf A_q\) holds and \(\Pi_q\) fails then \(D(q)=q-2\).
+Whenever \(\Pi_q\) holds, \(D(q)=q-3\).
+\end{theorem}
+\begin{proof}
+Theorem~\ref{core:A} forces any admissible board with at least \(P+4\)
+marks to lie in a regular one, which has \(kn\) marks. If there are
+no regular boards, no admissible board completes. The defining
+universal assertion for \(D(q)\) then holds precisely at thresholds
+strictly above \(z(n)\), giving the formula. By Theorem~\ref{core:B},
+\(D(q)=q-3\) in the plane case and \(D(q)\ge q-2\) otherwise.
+This yields the second and third rows, since \(kn=P+k\).
+
+To obtain the remaining assertion, suppose a regular board exists.
+Choose a line \(L\), its mate \(L^*\), and \(T\in L^*\). Erase
+all \(k-1\) marks in column \(T\) outside \(L^*\), then mark
+\((L,T)\). The only two lines on \(T\) were disjoint, so admissibility
+persists. The new degree \(k+1\) of \(L\) prevents completion.
+This board has \(P+2\) marks and deficit \(k-2\), hence
+\(D(q)\le k-3=q-2\). The lower bound when \(\Pi_q\) fails now
+gives equality.
+\end{proof}
+
+\subsection{Arithmetic obstructions}
+
+The following classical obstruction is included to specify precisely
+which exclusions use only the determinant. Compare
+\cite[Theorem 4.7, parts (1)--(2)]{hatala},
+\cite[Section 2, Theorem 2.6]{abw} and
+\cite[Proposition 6.1]{yan}. Payne \cite[pp.~277--278]{payne}
+gives the determinant obstruction and two further arithmetic tests
+(Theorems 5.1 and 5.2) without a cyclicity assumption.
+At the foot of p.~278 he assumes cyclicity. The check through order
+$401$ reported on p.~280 after Theorem 5.6 excludes cyclic examples
+for $4\le q\le401$. We use no general exclusion on this interval.
+See also \cite[p.~5, footnote 1]{abw}.
+
+\begin{lemma}[Determinant test]\label{ext:det}
+For a regular board with incidence matrix \(H\) put \(m=n/2\).
+Then
+\[
+ (\det H)^2=k^2(q-1)^{m-1}(q+1)^m .
+\]
+In particular, \(q-1\) is a square if \(q\equiv1,2\pmod4\), and
+\(q+1\) is a square if \(q\equiv0,3\pmod4\).
+\end{lemma}
+\begin{proof}
+Every row meets \(k(k-1)=n-2\) others, once each. Pairing
+the disjoint rows gives a permutation matrix \(M\) for which
+\(HH^{\mathsf T}=qI+J-M\), with \(J\) the all-ones matrix.
+On constant vectors the eigenvalue of this Gram matrix is
+\(q+n-1=k^2\). On vectors constant on pairs and of sum zero
+it is \(q-1\), with multiplicity \(m-1\). On vectors opposite
+on each pair it is \(q+1\), with multiplicity \(m\).
+The dimensions sum to \(n\), so taking the product gives the
+identity. Exactly one exponent among \(m-1,m\) is odd. Removing
+the even powers leaves a square by unique factorization.
+Finally \(m=1+q(q+1)/2\) is even precisely for \(q\equiv1,2\pmod4\).
+\end{proof}
+
+\begin{corollary}[Simultaneous exclusion]\label{ext:br}
+If \(q\equiv1,2\pmod4\) and \(q\) is not a sum of two integer squares,
+then \(z(n)\le P+2\) and \(D(q)\ge q-2\).
+In particular this holds throughout \(q\equiv6\pmod8\).
+\end{corollary}
+\begin{proof}
+A regular board would give \(q=(q-1)+1^2\) with \(q-1\) square.
+For the plane exclusion apply Bruck and Ryser
+\cite[Theorem 1]{bruckryser}, with their order parameter equal to \(q\).
+Their second hypothesis is that some prime \(p\equiv3\pmod4\)
+occurs to odd exponent in \(q\). To see that this follows, recall
+that \(\mathbb Z[i]\) is Euclidean for the norm \(x^2+y^2\)
+by rounding both coordinates of a quotient to the nearest integers.
+For each prime \(p\equiv1\pmod4\), pairing the nonzero residues
+with their inverses gives \((p-1)!\equiv-1\pmod p\), whence
+\(\big(((p-1)/2)!\big)^2\equiv-1\pmod p\). Thus \(p\) divides a product
+\((x+i)(x-i)\) without dividing either factor in \(\mathbb Z[i]\).
+It factors there into nonunits whose norms must both equal \(p\).
+Also \(2\) is a norm. If all primes \(3\bmod 4\) had even exponent,
+multiplicativity would make \(q\) a norm, contrary to hypothesis.
+Now apply Theorem~\ref{ext:branches}. The special class follows
+since the squares modulo eight are \(0,1,4\).
+\end{proof}
+
+For explicit applications the indicated prime occurs to odd exponent.
+Its divisibility of a sum of two squares would force divisibility of
+both entries, since \(-1\) is a nonsquare modulo that prime
+(an element of order four would force \(4\mid p-1\)).
+Repeated division would therefore give even exponent.
+\[
+\begin{array}{r|rrrrrr}
+ q&14&21&22&30&33&77\\
+ p&7&3&11&3&3&7\\
+ n&212&464&508&932&1124&6008\\
+ P+2&3167&10188&11663&28863&38184&468548
+\end{array}
+\]
+
+\subsection{Prime powers and the size of the exceptional set}
+
+\begin{theorem}[Exact values for families of orders]\label{ext:families}
+Let \(q\ge7\) be a prime power. Then \(D(q)=q-3\).
+Unless \(q=8\) or \(q\) is a prime of the form \(4s^2+1\),
+the determinant excludes a regular board and
+\[
+ z(q^2+q+2)=(q+1)(q^2+q+1)+3 .
+\]
+This covers, in particular, all square prime powers in range,
+\(2^a\) for \(a\ge4\), and \(7^{2a+1}\) for \(a\ge0\).
+\end{theorem}
+\begin{proof}
+Write \(q=p^h\) with \(p\) prime. The roots of \(X^q-X\) in
+a splitting field over \(\mathbb F_p\) form a field of size \(q\).
+Indeed the derivative is \(-1\), and taking \(q\)-th powers
+preserves sums, products and inverses of nonzero elements.
+In a three-dimensional vector space over this field, the
+one- and two-dimensional subspaces, ordered by inclusion, give
+a plane. There are \((q^3-1)/(q-1)=N\) points and, by duality,
+as many lines. Each line has \(k\) points, and span and intersection
+give the unique joins and meets. Theorem~\ref{ext:branches} now
+reduces the question to Lemma~\ref{ext:det}.
+
+If \(q+1=b^2\) with \(b>0\) then \((b-1)(b+1)=p^h\), with both factors
+greater than one. Their difference is two, hence \(p=2\), and the only
+two powers of two greater than one differing by two are \(2,4\).
+This gives \(q=8\).
+
+Suppose the test instead requires \(q-1=x^2\), so that
+\(q\equiv1,2\pmod4\). Here \(p\) is odd since powers of two
+in range are multiples of four. Thus \(x\) is even.
+Even \(h\) is impossible since consecutive positive squares differ
+by more than one. If \(h>1\) is odd, the Gaussian integers \(x+i\)
+and \(x-i\) are coprime, as a common divisor would have norm
+dividing both \(4\) and \(p^h\). Their product is \(p^h\).
+Unique factorization and the bijection \(u\mapsto u^h\) on the four
+units give \(x+i=(a+bi)^h\). The imaginary part is divisible by \(b\),
+so \(b=\pm1\). The norm gives \(a^2+1=p\), with \(a\) even and nonzero.
+Expanding the imaginary part gives
+\[
+ 1+\sum_{j=1}^{(h-1)/2}(-1)^j\binom h{2j}a^{2j}=\pm1 .
+\]
+The left side is \(1\bmod 4\), so the sum must vanish.
+Write \(\nu\) for the exponent of two. The first term in the sum
+has valuation \(\nu(h-1)-1+2\nu(a)\). For \(j\ge2\), the identity
+\[
+ 2j(2j-1)\binom h{2j}=h(h-1)\binom{h-2}{2j-2}
+\]
+gives valuation at least \(\nu(h-1)-1-\nu(j)+2j\nu(a)\),
+strictly larger since \(\nu(j)\le j-1\). A sum with a unique term
+of minimum valuation cannot vanish. Consequently \(h=1\), leaving
+only the primes \(4s^2+1\).
+\end{proof}
+
+\begin{corollary}\label{ext:density}
+The exact formula in Theorem~\ref{ext:families} holds for a set
+of relative density one among prime powers ordered by \(q\).
+Along that set,
+\[
+ z(n)=n^{3/2}+\tfrac12 n-\tfrac{15}{8}\sqrt n
+       +\tfrac52+\frac{63}{128\sqrt n}+O(n^{-3/2}) .
+\]
+\end{corollary}
+\begin{proof}
+There are \(O(\sqrt X)\) possible exceptions up to \(X\). For comparison,
+\(\binom{2a}{a}\ge4^a/(2a+1)\), by maximality among the coefficients.
+In this binomial coefficient each prime \(p\le 2a\) occurs with
+exponent at most \(\lfloor\log_p(2a)\rfloor\), since for each
+\(p^j\) the difference
+\(\lfloor 2a/p^j\rfloor-2\lfloor a/p^j\rfloor\) is at most one.
+Thus \(\binom{2a}{a}\le(2a)^{\pi(2a)}\), where \(\pi\) counts primes.
+Taking \(a=\lfloor X/2\rfloor\) gives \(\pi(X)\gg X/\log X\),
+enough for the ratio to tend to zero. Substitute
+\(k=1/2+\sqrt{n-7/4}\) in \(z(n)=k(n-1)+3\) and use
+\(\sqrt{1-u}=1-u/2-u^2/8+O(u^3)\) at \(u=7/(4n)\).
+\end{proof}
+
+\subsection{Numerical consequences and conditional equivalences}
+
+\begin{corollary}\label{ext:58}
+We have \(z(58)=459\) and \(D(7)=4\).
+\end{corollary}
+\begin{proof}
+Here \(m=29\) and \(q+1=8\) fails the square test.
+The plane of order seven exists by the field construction.
+Now \(P=456\), so Theorem~\ref{ext:branches} gives both claims.
+\end{proof}
+
+The next table specializes Theorem~\ref{ext:families}. Its test columns
+give the required square from Lemma~\ref{ext:det}, and the value of
+\(z(n)\) is obtained by adding three to \(k(n-1)\).
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\qquad}rrrrr}
+\toprule
+\(q\)&\(n\)&Test&\(D(q)\)&\(z(n)\)&
+\(q\)&\(n\)&Test&\(D(q)\)&\(z(n)\)\\
+\midrule
+7&58&8&4&459&27&758&28&24&21199\\
+9&92&8&6&913&29&872&28&26&26133\\
+11&134&12&8&1599&31&994&32&28&31779\\
+13&184&12&10&2565&32&1058&33&29&34884\\
+16&274&17&13&4644&73&5404&72&70&399825\\
+19&382&20&16&7623&79&6322&80&76&505683\\
+23&554&24&20&13275&128&16514&129&125&2130180\\
+25&652&24&22&16929&&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Two applications of external computer-assisted results.}
+For \(q=8,10\) the determinant permits the square \(9\).
+Adriaensen, Bamberg and Williford \cite[Theorem 2.8]{abw} exclude
+regular antipodal planes at these two orders by the signing test
+on biplanes. An order-eight plane exists, so Theorem~\ref{ext:branches}
+gives \(z(74)=660\) and \(D(8)=5\).
+Yan \cite[Theorem 1.2]{yan} also states the values for \(58,74,92\).
+For order ten the plane is excluded by the resolution of Lam's
+problem, see Bright et al.\ \cite[Sections 5.2 and 6]{bright}.
+Thus \(z(112)\le1223\) and \(D(10)\ge8\). These applications use
+the cited exclusions as external theorems. The associated biplane
+and order-ten computations have not been repeated here.
+
+\begin{corollary}[Order twelve]\label{ext:12}
+One has \(z(158)\le2044\) and
+\[
+ z(158)=2044\ \Longleftrightarrow\ D(12)=9\
+ \Longleftrightarrow\ \Pi_{12}\
+ \Longleftrightarrow\ z(157)=2041 .
+\]
+\end{corollary}
+\begin{proof}
+Now \(m=79\), and \(13\) fails the square test. Apply
+Theorem~\ref{ext:branches} with \(P=2041\). For the last equivalence
+use the classical pair count on the smaller board. On \(N\) points,
+the lengths \(d_i\) of \(N\) lines satisfy
+\[
+ \frac{e^2}{N}-e\le\sum_i d_i(d_i-1)\le N(N-1)
+\]
+by Cauchy--Schwarz and admissibility. The positive root of the
+quadratic bound is \(kN\). Equality forces \(d_i=k\) for every
+\(i\), hence a plane by the incidence count in
+Lemma~\ref{base:plane}. A plane realizes equality.
+\end{proof}
+
+\begin{corollary}[Orders fifteen and seventeen]\label{ext:open}
+At order fifteen \(z(242)=3872\) if a regular board exists.
+Otherwise it is \(3859\) in the plane case and at most \(3858\)
+in the absence of a plane.
+At order seventeen \(D(17)=14\) and
+\[
+ z(308)=
+ \begin{cases}5544&\text{if a regular board exists},\\
+               5529&\text{otherwise}.\end{cases}
+\]
+\end{corollary}
+\begin{proof}
+In both cases the necessary square is \(16\). At order fifteen
+we have \(k=16\) and \(P=3856\). At order seventeen \(k=18\),
+\(P=5526\), and the field construction supplies a plane.
+Substitution in Theorem~\ref{ext:branches} gives the assertions.
+\end{proof}
+Neither the arithmetic test nor these alternatives settle the
+existence of a plane of order twelve or a regular board of order
+seventeen.
+\endgroup

@@ -1,0 +1,4 @@
+records 41
+deletion 12
+support 28
+star 1

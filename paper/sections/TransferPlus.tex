@@ -1,0 +1,316 @@
+\section{Consequences of complementary ranks}\label{sec:TransferPlus}
+\begingroup
+\subsection{Candidate counts and a ninth common line}
+\begin{proposition}[Projection estimate]\label{Transfer:projection}
+Let two different completions of the same six classes agree on
+exactly nine lines of a seventh direction. On the remaining 36 points
+let $P_A,P_B$ be the real orthogonal projections onto the two-dimensional
+spaces of functions constant on the three residual lines of the respective
+partitions and orthogonal to constants. If $c$ other lines outside the
+seven classes agree, then
+\[
+ c+36\operatorname{tr}(P_AP_B)\le18 .
+\]
+For $m$ completions with precisely those nine lines common in the
+seventh direction for each pair, $\sum_{A<B}c(A,B)\le m(m+27)$.
+\end{proposition}
+\begin{proof}
+Let $M$ be the table of intersection sizes between the two partitions
+and $\tau=\operatorname{tr}(P_AP_B)$. Normalizing the three indicators
+by $\sqrt{12}$ and removing the common constant gives
+$\tau=\sum M_{ij}^2/144-1$. Each entry is at most six by the
+transversal intersection bound. Also $c\le18$ by
+Theorem~\ref{Transfer:distance}.
+
+Suppose a row has entries $6,a,6-a$. Every point on this row
+outside the large cell needs all six outside directions of $B$
+to join it to the large cell. Thus common outside lines meet this
+row on its large cell only. At a point there, its six outside lines
+see six other row points in groups of size zero, one or two.
+The numbers of zeros and twos agree. Each two uses a distinct pair
+across the smaller cells. Hence $c\le a(6-a)\le9$. The square
+sum in any row is therefore at most 72 for $c=0$, 62 for
+$1\le c\le7$ and 56 for $8\le c\le9$, since a row with no six
+has square sum at most 54. These bounds give the first inequality
+by substitution.
+
+If there is no six and $c\le11$, use 54 per row again. For $c\ge12$,
+each of the 72 outside lines of $B$ takes three points. Let $a,b,t$
+count those with row distributions $111,210,300$. Then $a\ge c$
+and $b+3t=198-\sum p_i$ for $p_i=\sum_j\binom{M_{ij}}2$, by counting
+row pairs from distinct columns. Thus $2b=18+\sum p_i-3a$.
+A row of type $552,543,444$ has $p_i=21,19,18$ and uses at most
+$10,12,16$ lines of type $300$ respectively, by the pair budget of
+its two smallest cells. Hence its contribution to $b$ is at least
+$15,11,0$. Two uniform rows force a third by column sums. If a
+$552$ occurs then $b\ge26$ while $2b\le18+63-36=45$. Otherwise
+a $543$ forces $b\ge22$ while $2b\le18+57-36=39$. So the table
+is uniform and $\tau=0$.
+
+For the summed estimate restrict the 72 input lines to the 36 points
+in a real incidence matrix $H$. Each row has three entries one,
+each column six. Then $H^{\mathsf T}H$ has trace 216 and trace of
+its square $36(36+12)=1728$ by counting off-diagonal ones.
+Cauchy's inequality gives rank at least 27. The images of all
+projections lie in $\ker H$, of dimension at most nine, so
+$2m+2\sum\tau_{AB}\ge4m^2/9$ by the same trace estimate on the
+sum of the projections. Summing the pair bounds now gives the claim.
+For actual completions Theorem~\ref{Affine:R} also gives $m\le2$.
+\end{proof}
+
+\begin{corollary}[Ternary rank seventy]\label{Transfer:rankcount}
+Prescribe six full classes and part of a seventh, with joint ternary
+rank 70. In the notation of Section~\ref{sec:Transfer}, if $t\le173$
+there are at most two completions, and if $t\le204$ at most four.
+\end{corollary}
+\begin{proof}
+For $m\ge3$ different completions the seventh lines in the input
+span are fixed in every completion by Lemma~\ref{Affine:code}.
+No other seventh line is shared by any pair since adjoining it
+would give rank 71, forcing uniqueness by Theorem~\ref{Rank:unique}.
+Thus precisely $12-s$ lines of the seventh direction are fixed.
+We have $4\le s\le9$ by Theorem~\ref{Affine:R} and the six-class
+rank bound 67. A fixed seventh line separates seventh lines from
+outside ones by disjointness or equality. By
+Theorem~\ref{Transfer:distance} each pair shares at most $15+s$
+outside lines. If $h$ outside lines are used with multiplicities $d_j$,
+then $\sum d_j=72m$ and
+$\sum\binom{d_j}2\le(15+s)\binom m2$. Thus for every integer $k\ge1$,
+using $\binom{d_j}2\ge kd_j-\binom{k+1}2$, we have
+\[
+ t\ge12-s+sm+
+ \left\lceil\frac{72km-(15+s)\binom m2}{\binom{k+1}2}\right\rceil .
+\]
+For $m=3$ take $k=1$, obtaining $183-s\ge174$.
+For $m=5$ take $k=2$, giving
+$12+4s+\lceil(570-10s)/3\rceil\ge205$. Selecting any three or
+five completions from a larger family would impose the same bounds.
+\end{proof}
+
+\subsection{The least possible maximum over six directions}
+\begin{theorem}\label{Transfer:low}
+Some six directions of any affine plane of order twelve have ternary
+rank at least 56, with complementary seven of rank at least 62.
+If the maximum over six is 56, then for $3,\ldots,9$ directions the
+respective ranks are always
+\[
+ 34,\quad44,\quad50,\quad56,\quad62,\quad68,\quad74.
+\]
+There are fixed totally isotropic 5-spaces $B_i\subset E_i$ containing
+the respective components of all relations on at most nine directions.
+The spaces $\Phi(B_i)$ together span a space of dimension 19, generated
+by any four of them.
+\end{theorem}
+\begin{proof}
+Use the notation of Proposition~\ref{Transfer:kernel} and suppose all
+six-direction ranks are at most 56. Normalize by
+\[
+ x(S)=\ell(S)-5|S|+19,\qquad
+ b_i(S)=\dim P_i(S)=5+x(S\cup\{i\})-x(S).
+\]
+Then $x(S)=x(D\setminus S)$, and $x$ is supermodular since the
+relation spaces of two subsets intersect in that of their intersection
+and their sum lies in that of their union. Thus increments of $x$
+cannot decrease on enlarging a set. For size six we have $x\ge0$.
+For size four $x\le1$ by the four-direction bound
+\ref{Four:relation}. Mark $(A,i)$, $i\in A$, for a four-set $A$
+if $P_i(A\setminus\{i\})$ contains a vector of nonzero norm.
+When $x(A)=1$, at least three of its four incidences are marked,
+since a frequency pattern $(4,4,4)$ has norm $8\ne0$ in the field.
+
+If a five-set $F$ has $x(F)<0$, then $b_i(F)\ge6$ at all
+$i\notin F$. Choose a disjoint five-set $G$ and a direction $i$
+outside both. Orthogonality in Proposition~\ref{Transfer:kernel} gives
+$b_i(G)\le4$, hence $x(G)\ge1$. For $j\in G$ this implies
+$b_j(G\setminus\{j\})\ge5$, impossible since $b_j(F)\ge6$.
+Now the same argument starting with a negative four-set applies
+because all five-sets are nonnegative. Thus four-sets have values
+zero or one.
+
+For $x(A)=1$ and a marked $i\in A$, take disjoint sets $F,G$
+outside $A$. The mutually orthogonal projections $P_i(F),P_i(G)$
+lie in the nondegenerate nine-dimensional perpendicular of a
+nonzero-norm vector at $i$, so $b_i(F)+b_i(G)\le9$. In particular
+two disjoint four-sets of value zero force all four-sets disjoint
+from both to have value zero, since the corresponding two dimensions
+are at least five. Thus we obtain three disjoint zero four-sets with
+one spare direction. Interchanging the spare direction with any member
+of any of the three preserves this property by using the other two
+sets. Such swaps generate all permutations. Hence all four-sets then
+have value zero.
+
+If a zero four-set $F$ has no disjoint zero four-set, every four-set
+$A$ outside $F$ has a mark and $x(A)=1$. With
+$G=D\setminus(A\cup F)$ the dimension bound just proved gives
+$b_i(G)\le4$ since $b_i(F)\ge5$. Hence $x(G)\ge1$ for every
+five-set in $D\setminus F$. Supermodularity implies that after
+the fourth element all further increments within $D\setminus F$
+are nonnegative. This contradicts $x(D\setminus F)=x(F)=0$.
+
+It remains to exclude the case of all ones on four-sets. Call
+$(i,G)$ exceptional for $|G|=5$, $i\notin G$ if $b_i(G)<5$.
+For a six-set $T$ at most one of its six choices $G=T\setminus\{i\}$
+is exceptional. Two would give
+\[
+ 2x(T)+2\le x(T\setminus\{i\})+x(T\setminus\{j\})
+ \le x(T)+1,
+\]
+impossible. Randomly order the thirteen directions uniformly as
+$i,a,b,c$, then two four-sets $F,H$, then $u$. Put $A=\{i,a,b,c\}$
+and consider
+\[
+ H\cup\{u\},\quad F\cup\{a\},\quad H\cup\{b\},\quad F\cup\{u\}.
+\]
+Consecutive sets are disjoint. Unless one of the four pairs with $i$
+is exceptional, the projections for consecutive sets are orthogonal
+of dimensions at least five in a nondegenerate 10-space, hence exact
+orthogonal complements. The first and last are therefore also
+complements. The projection from $A$ at $i$ is orthogonal to both
+and thus totally isotropic. The probability of a mark is at most
+$4/6$ by the union bound on the four uniform pairs, contradicting
+the required minimum $3/4$.
+
+Thus $x=0$ on four-sets. For $F$ of size four,
+$b_i(F)\ge5$, with equality by pairing with a disjoint four-set
+avoiding $i$. So $x=0$ on five-sets and the same reasoning gives
+zero on six-sets. Complementation extends this to nine-sets and
+gives all asserted ranks for sizes four through nine. In particular
+the maximum cannot be below 56.
+
+For fixed $i$ the projections from four-sets avoiding $i$ have
+dimension five and are equal, since replacing one member gives a
+union of size five with the same projection dimension. Denote the
+common space by $B_i$. It is totally isotropic by taking disjoint
+sets. Larger sets up to size eight have the same projection by
+inclusion and dimension. Smaller sets have projection contained in
+$B_i$. In particular every nonzero relation on four directions must
+have all components of type $(6,3,3)$ by the four-direction frequency
+classification \ref{Four:profiles}. Thus three directions have
+no nonzero relation, giving rank 34. Finally any four spaces $B_i$
+have joint image dimension $20-\ell(S)=19$ and any five have
+dimension $25-6=19$. This proves the spanning assertion.
+\end{proof}
+
+\begin{corollary}[6-secants at the lower rank bound]\label{Transfer:rank6}
+If the maximum ternary rank of six directions is 56, the number of
+pairs determined in any one direction by a candidate is divisible by
+three. A candidate having a 6-secant cannot have a nonparallel
+6-secant. Thus the bound $43\,992$ in Theorem~\ref{Transfer:two}
+improves to $10\,296$ and the corresponding average bound to six.
+\end{corollary}
+\begin{proof}
+For the seven directions outside the input give each line its
+intersection size with the candidate as coefficient. Each directional
+sum is zero modulo three and the induced point sums are 18 or 6.
+Thus these coefficients give a relation. By Theorem~\ref{Transfer:low}
+the norm in each direction is zero, giving the asserted divisibility
+by subtracting twelve and dividing by two. The six input directions
+have no pairs.
+
+If $L$ is a 6-secant, write $R$ for the six candidate points off
+$L$. The divisibility holds also for $R$. Indeed remove fifteen
+pairs in the direction of $L$ and six in each other determined
+direction, since each point of $R$ sees the six on $L$ in six
+distinct directions. Thus $R$ determines at most five directions.
+If collinear, $R$ is parallel to $L$ since two nonparallel 6-secants
+meet on the candidate. If noncollinear, a line through $k\ge2$
+of its points forces at least $k+1$ directions. Even $k=4$ is
+impossible, since the six pairs on that line leave nine for four
+more directions. Hence no other nonparallel 6-secant is possible.
+The bounds now follow from the parallel case and
+$10\,296=6\binom{13}6$.
+
+For completeness the noncollinear $R$ has an additional restriction.
+If it determines four directions the pair counts must be $6,3,3,3$.
+The first comes from two parallel triples, so each other direction
+is a perfect matching. Fewer than four directions are impossible,
+since without triples each direction contributes at most three pairs.
+With five directions each contributes three pairs, hence gives a
+triple and three singles or a perfect matching. If there are $a$
+triple directions a point on $e$ triples satisfies
+$2e+5-a=5$. Thus $a=0,2,4$ and at least one matching occurs.
+
+In such a matching direction $i$ the positive intersection pattern of
+the whole candidate is $6222$ in the direction of $L$, or $333111$
+otherwise, since every pair off $L$ in that direction then lies on a
+line through a point of the candidate on $L$. Up to sign the coefficient
+vector modulo three is a triple indicator. The inverse image of $B_i$
+in the zero-sum coefficient space is a six-dimensional self-orthogonal
+space containing the constants. It contains precisely four triple
+indicators, with mutually disjoint supports. Indeed restriction to
+the first triple has rank at most two by orthogonality, leaving
+dimension at least four on the remaining nine coordinates. If no
+weight-three vector were there, one more coordinate could be set
+to zero leaving a three-space of length eight with every nonzero
+weight at least six, since all weights are multiples of three.
+But $26\cdot6>8\cdot18$, contradicting the total weight bound obtained
+by summing over coordinates. A weight-three vector is a triple indicator
+up to sign by its zero sum. Restricting to zero on both triples leaves
+dimension at least two on the last six coordinates and includes their
+constant word. Subtract a constant from a nonconstant vector to make
+one entry zero. Its weight must be three and its complement supplies
+the fourth triple. Orthogonality forces all distinct triple indicators
+to be disjoint.
+\end{proof}
+\endgroup
+
+\begingroup
+\subsection{Rectangles in balanced partitions of retained points}
+We now allow any affine order $q\ge4$. A modification of the parallel
+classes used in \cite[Sections 2.1--2.2]{balancedRyser}
+preserves coverage of point pairs. We count the rectangles forced
+by this operation whenever the specified data exist.
+
+\begin{proposition}\label{Transfer:balanced}
+Let $X$ be a subset of the points of an affine plane of order $q\ge4$.
+In each direction $g$ choose four distinct lines. Merge the traces
+on $X$ of the first two into one block. Each of the other two,
+called split lines, must contain exactly four points of $X$. Divide
+each such trace into two blocks of size two. Keep all other line
+traces unchanged. Assume that each point of $X$ lies on at most one
+split line and that every pair of points of $X$ occurs together
+in some resulting block.
+
+The incidence matrix with rows indexed by $X$ and distinct column
+labels for the $q+1$ blocks in each direction has at least $56(q+1)$
+all-one rectangles.
+\end{proposition}
+\begin{proof}
+Before modification each pair of points of $X$ occurs once, on its
+joining line. A split separates four pairs. These pairs are distinct
+over the $2(q+1)$ split lines. By coverage each separated pair
+occurs in a block of another direction. Its endpoints lie on distinct
+lines of that direction, so the block must be a merge. Assign each
+separated pair to one such merge.
+
+Write $A_g,B_g$ for the traces merged in direction $g$, and $r_g$
+for the number of pairs assigned to this merge. Each assigned pair
+has one endpoint in each trace. These pairs form a matching. Indeed,
+an endpoint in $A_g$ lies on a unique split line, which meets the
+line supporting $B_g$ at most once. The same holds with the traces
+interchanged. Thus $|A_g||B_g|\ge r_g^2$ and
+$\sum_g r_g=8(q+1)$.
+
+For an unordered point pair $e$ let $t_e$ count its final blocks.
+Each merge adds exactly $|A_g||B_g|$ pair occurrences. Counting
+rectangles by their two rows and applying Cauchy's inequality gives
+\[
+\begin{aligned}
+ \sum_e\binom{t_e}{2}
+ &\ge \sum_e(t_e-1)
+ =\sum_g |A_g||B_g|-8(q+1)\\
+ &\ge \frac{(\sum_g r_g)^2}{q+1}-8(q+1)
+ =56(q+1).
+\end{aligned}
+\]
+\end{proof}
+
+In the construction cited above, compatibility keeps each of the
+four designated points on a split line off all other split lines.
+The retained set consists of the designated points and the points
+outside all split lines. Splitting a cyclic list of four designated
+points into opposite pairs separates just the consecutive pairs.
+The two points of each consecutive pair lie on different constituents
+of a prescribed merge, giving the required coverage. The count uses no assumption
+on the minimum size of a cover by blocks.
+\endgroup

@@ -1,0 +1,1132 @@
+\section{Extending partial projective planes}\label{sec:Partial}
+\begingroup
+Fix an integer $q\ge2$. In this section there are exactly
+$N=q^2+q+1$ labelled points. A \emph{partial plane} consists of $b$
+distinct lines of size $k=q+1$ meeting pairwise in exactly one point.
+A completion adds lines on the same points, with no ordering of the
+lines. The parameter $t=N-b$ counts missing lines. The incidence
+identity below depends on exact intersection, so the arguments do not
+apply directly to square boards on $N+1$ points.
+
+Dow \cite[Theorems A and B]{partialDow} gives a sufficient condition
+$b>q^2-2\sqrt{q+3}+6$ for extension and proves uniqueness whenever
+$b>q^2-q+1$, equivalently $t<2q$. We give a self-contained proof of
+uniqueness that also covers fractional completions. For existence, our
+method is to recover a single line from a real Gram representation,
+then repeat. The general bound is Theorem~\ref{Partial:general}.
+We also describe the change in the completion problem at $t=2q$.
+
+\paragraph{A finite comparison.}
+Let $T(q)$ be the largest deficit covered by the two general bounds
+in Theorem~\ref{Partial:general}, without the special result at $q=12$.
+Set $Y=(1+\sqrt5)q/2-17\sqrt{q/5}$. For integer $q\ge12$ compare
+$T(q)$ with the largest integer deficit allowed by any of
+\[
+ t\le q+3,\quad t<q+2,\quad t<q-5+2\sqrt{q+3},\quad
+ t<1+7q/6,\quad t<Y,\quad t<Y+1\ \ (q\ge3900).
+\]
+The first benchmark comes from the dual design bound of
+McCarthy and Vanstone \cite[Section 3]{mv}. To pass to the dual,
+first add forced lines at deficiency-one points. Otherwise each
+positive deficiency $f_x$ satisfies $f_x\le t-q$ by summing
+$f_y-2$ over uncovered neighbours of $x$ as below. Thus for
+$t\le q+3$ each dual block has at least $q-2$ points. The given
+lines are dual points of replication $q+1$ and each pair lies in
+one block. This avoids empty or singleton blocks in the comparison.
+
+The next four benchmarks are the inequalities printed by Grace,
+Metsch and Van de Voorde \cite[Theorem 1]{gmv}. The last is the
+form printed by He, Ma and Yang \cite[Theorem 2.1]{extHMY23}.
+We compare these formulations separately and make no inference
+about the wording of the earlier sources they cite.
+The general bound gives a strict gain for
+$12\le q\le5428$ and $q=5430,5432,5434$ among these comparisons.
+For $12\le q\le6000$ the integer check in \path{code/Partial}
+tests the strict inequalities before rounding. For larger $q$,
+$Y-50q/33>\sqrt q(0.102\sqrt q-7.61)>1$, so the comparison gives
+no asymptotic improvement. At $q=12$ the benchmark allows $15$
+missing lines. Section~\ref{sec:Plane} gives existence for up to
+$23$ missing lines, precisely the range of Dow's conditional
+uniqueness criterion. These implications do not assert existence
+of the input configurations.
+
+\subsection{An integral direction in the residual space}
+Write $X$ for the point-by-line incidence matrix, $\mathbf 1$ for a
+vector of ones of the appropriate size, and $J$ for the all-ones matrix.
+Set
+\[
+ f=k\mathbf1-X\mathbf1,\qquad H=qI+J-XX^{\mathsf T}.
+\]
+We call $f_z$ the deficiency of $z$. Lines through $z$ have disjoint
+sets of $q$ other points, so $f_z\ge0$. Write $y\sim z$ when the two
+points are distinct and no given line contains both. This defines
+the uncovered graph $G$. The diagonal of $H$ is $f$ and its
+off-diagonal entries are the adjacency indicators of $G$.
+
+\newpage
+\begin{lemma}[Residual representation]\label{Partial:gram}
+We have $b\le N$. If $t=0$ the plane is complete. Otherwise $H$ is
+positive semidefinite of rank $t$. Write $H=VV^{\mathsf T}$ with
+$V$ of full column rank, and write $v_z$ for its rows, viewed as
+vectors in $\mathbb R^t$. There is a vector $w$ with
+\begin{align}
+ \|w\|^2&=t,\qquad v_z\cdot w=\|v_z\|^2=f_z,\qquad
+ \sum_z v_zv_z^{\mathsf T}=qI+ww^{\mathsf T}, \label{Partial:frame}\\
+ \sum_z v_z&=k w,\qquad \sum_{z\in L}v_z=w\quad\text{for every given line }L.
+ \label{Partial:sum}
+\end{align}
+A unit vector $e$ with $w\cdot e=1$ and $v_z\cdot e\in\mathbb Z$
+for all $z$ produces an additional line, the support of $Ve$.
+In particular, every point of deficiency one forces a line.
+\end{lemma}
+\begin{proof}
+The columns are independent because $X^{\mathsf T}X=qI+J$.
+Multiplying by $\mathbf1$ and using $X^{\mathsf T}\mathbf1=k\mathbf1$ gives
+\begin{align*}
+ \mathbf1^{\mathsf T}f&=kt,& X^{\mathsf T}f&=t\mathbf1,&
+ \|f\|^2&=t(q+t),\\
+ H\mathbf1&=kf,& HX&=f\mathbf1^{\mathsf T},&
+ Hf&=(q+t)f .
+\end{align*}
+Consequently $H^2=qH+ff^{\mathsf T}$ by expanding the right-hand
+factor. If $t=0$ then $f=0$ and $H\mathbf1=0$ counts no uncovered
+pairs. Otherwise the eigenvalues on $f^\perp$ lie in $\{0,q\}$.
+The trace $kt$ gives multiplicity $t-1$ for $q$. Taking $Vw=f$ and
+cancelling the full-rank factors in $H^2=qH+ff^{\mathsf T}$ gives
+the frame identity. The equations for $Hf,H\mathbf1,HX$ give the rest.
+The entries of $Ve$ have sum and sum of squares both $k$. Each integer
+$r$ satisfies $r(r-1)\ge0$, so all entries are binary. Equation
+\eqref{Partial:sum} ensures one intersection with each given line.
+For $f_z=1$, take $e=v_z$. Its support in $Ve$ is $z$ together with its
+$q$ uncovered neighbours, the only possible new line through $z$.
+\end{proof}
+
+We record the counts used below. For $U_z=\{y:y\sim z\}$, removing
+diagonal contributions in $H\mathbf1,Hf,H^2$ gives
+\begin{align}
+ |U_z|&=q f_z,\qquad \sum_{y\sim z}(f_y-2)=f_z(t-q-f_z),
+ \label{Partial:mom}\\
+ |U_y\cap U_z|&=f_y f_z+(q-f_y-f_z)H_{yz}\quad(y\ne z).
+ \label{Partial:common}
+\end{align}
+If deficiency one is absent and $t>0$, every positive deficiency is
+between $2$ and $t-q$, since a zero-deficiency point has no neighbours.
+Still assuming that deficiency one is absent, put $W=\{z:f_z=2\}$, $m=|W|$, $x=2q+3-t$ and
+\begin{equation}\label{Partial:US}
+ U=\sum_z f_z(f_z-2)=t(t-q-2),\qquad
+ S=\sum_{f_z\ge4} f_z(f_z-3)=2m-tx .
+\end{equation}
+These identities follow by subtracting multiples of $\sum f_z$ from
+$\sum f_z^2$. By \eqref{Partial:mom} a point of deficiency $h>0$ has
+\begin{equation}\label{Partial:Wdeg}
+ |U_z\cap W|=h(x+h-3)+\sum_{\substack{y\sim z\\ f_y\ge4}}(f_y-3).
+\end{equation}
+
+\begin{proposition}[Contrast with the extra point]\label{Partial:matrix}
+Suppose $X_0$ consists of all but $s$ columns of a rectangle-free
+$k$-regular square board of size $N+1$, and put $B=qI+J-X_0X_0^{\mathsf T}$.
+Then $B+I$ is positive semidefinite, $B$ has at most $s$ eigenvalues
+above one counting multiplicities, and
+$\operatorname{rank}(B^2-I)\le2s$.
+\end{proposition}
+\begin{proof}
+Each row meets exactly $k(k-1)=N-1$ others, missing exactly one.
+Thus the nonmeeting relation is a perfect matching with matrix $M$.
+Writing $Y$ for the remaining columns gives $B=M+YY^{\mathsf T}$.
+The symmetric involution $M$ has eigenvalues in $\{1,-1\}$.
+On $\ker Y^{\mathsf T}$, of codimension at most $s$, the quadratic
+form of $B$ is at most the squared norm. A larger space of eigenvectors
+with eigenvalues above one would have nonzero intersection with this
+kernel. Finally expansion using $M^2=I$ gives
+$\operatorname{im}(B^2-I)\subseteq\operatorname{im}Y+\operatorname{im}(MY)$.
+\end{proof}
+
+\subsection{A fractional criterion and its boundary}
+Assign a weight $\lambda_C\ge0$ to each $k$-clique $C$ in $G$.
+A fractional completion is a solution of
+\begin{equation}\label{Partial:LP}
+  \sum_{C\supseteq\{y,z\}}\lambda_C=1\qquad(y\sim z).
+\end{equation}
+A $k$-clique is called a \emph{candidate} if it meets every given line.
+Each such intersection is necessarily unique.
+
+\begin{lemma}[Candidate lines]\label{Partial:clique}
+For a $k$-clique $C$ write $d(C)$ for the number of given lines it
+misses. Then $d(C)=\sum_{z\in C}f_z-q-t$. If $t<2k$ and deficiency
+one is absent, every $k$-clique is a candidate. For any $t$, if a
+completion exists then $G[W]$ is the line graph of a simple graph
+on $t$ vertices and contains no induced claw.
+\end{lemma}
+\begin{proof}
+Every given line meets $C$ at most once. Thus
+$\sum_{z\in C}f_z=k^2-(N-t-d(C))=q+t+d(C)$.
+Now suppose deficiency one is absent and $t<2k$. If $L$ misses
+$C$, a point on $L$ of deficiency zero would have only $q$ other
+lines to cover $C$, each meeting it at most once. Thus all deficiencies
+on $L$ would be at least two, contradicting $\sum_L f_z=t$.
+
+In a completion index the new lines by $t$ vertices. Each point
+of $W$ lies on exactly two new lines, giving an edge. These edges
+are distinct because two lines cannot share two points. Adjacency
+in $G[W]$ means precisely that two such edges share an endpoint.
+Among any three neighbours of one edge, two must meet it at the
+same endpoint, ruling out an induced claw.
+\end{proof}
+
+The hypothesis matters. In a plane take $q$ points of a line $D$ and
+one exterior point $y$, then erase $D$ and the $q$ joins to $y$.
+The chosen set becomes a clique and misses $q-1$ remaining lines
+through the omitted point of $D$.
+
+The pair-load formulation is motivated by the Pair theorem in
+\cite[Part I, \S 1]{partialKoch}, which considers intersecting
+families on at most $N+1$ vertices with total weight one. Here we
+use uniform sets on $N$ vertices, with the prescribed lines already
+given positive weight, and make no intersection assumption on
+the additional sets.
+
+\begin{proposition}[A weighted pair condition]\label{Partial:load}
+Assign nonnegative weights of total $N$ to all $k$-sets on the $N$
+points, giving each prescribed line weight one. Then every pair of
+points meets sets of total weight at most $2q+1$ if and only if the
+remaining weights form a fractional completion, extended by zero
+outside the uncovered cliques.
+\end{proposition}
+\begin{proof}
+Each $k$-set meets $\binom N2-\binom{N-k}2$ unordered pairs. Thus
+the average load of a pair is exactly $2q+1$, forcing equality for every
+pair under the bound. If $d$ is the total weight at a fixed point, summing
+over its possible partners gives
+$(N-1-k)d+kN=(N-1)(2q+1)$, hence $d=k$. The weight through both
+points of any pair is then $2k-(2q+1)=1$. Given lines exhaust this
+weight on covered pairs. Conversely, \eqref{Partial:LP} together with
+the given lines gives weight one through each pair, and summation at
+a point gives point weight $(N-1)/q=k$. Subtracting the common
+weight gives the required pair load.
+\end{proof}
+
+\begin{theorem}[Fractional uniqueness]\label{Partial:frac}
+For $0\le t<2q$, a feasible system \eqref{Partial:LP} has just one
+solution, which is binary and gives a projective completion.
+\end{theorem}
+\begin{proof}
+Summing first at a point and then over points gives
+$\sum_{C\ni z}\lambda_C=f_z$ and $\sum_C\lambda_C=t$.
+Hence $\sum_C\lambda_C d(C)=\|f\|^2-t(q+t)=0$ and positive
+weights occur only on candidates. A binary solution covers every
+pair once, with $k$ lines through each point. Each line meets
+$k(k-1)=N-1$ distinct other lines, as required.
+
+The assertion holds for $t=0$. If $f_z=1$ the forced clique through
+$z$ has weight one. No other positive clique shares two points with
+it. The weighted intersection sum with that clique is $q+t$ by the
+point equations, of which $k$ comes from the clique itself. The
+remaining weight $t-1$ therefore meets the clique once throughout its
+support. Adjoin this line and apply induction to the remaining weights.
+
+Now all positive deficiencies are at least two. An exterior point $y$
+has exactly $f_y$ uncovered neighbours in a candidate $C$, since its
+given lines meet $C$ in distinct points. For distinct candidates $C,D$
+with $s=|C\cap D|$ this implies
+\begin{equation}\label{Partial:overlap}
+ q+t=\sum_{z\in D} f_z\ge 2s+s(k-s)=s(q+3-s).
+\end{equation}
+On $3\le s\le q$ the last expression is at least $3q$, so $s\le2$.
+For fixed $C$ put $j_D=|C\cap D|$. Summing the pair and point
+equations on $C$ gives $\sum_D\lambda_D j_D(j_D-1)=kq$ and
+$\sum_D\lambda_D j_D=q+t$. It follows that
+\[
+ q^2=\sum_D\lambda_D(j_D-1)^2\le q^2\lambda_C+t-\lambda_C .
+\]
+For $q\ge4$ we get $\lambda_C\ge(q^2-t)/(q^2-1)>1/2$.
+Thus no two candidates can cover the same pair, and each candidate
+has weight one.
+
+For $q=2$ the required $t\ge q+2$ is impossible. For $q=3$ only
+$t=5$ remains, with all positive deficiencies two by \eqref{Partial:US}.
+If two candidates share $z$ and one other point, their union contains
+five of the six neighbours of $z$. A positive clique covering $z$
+and its sixth neighbour must take one point from each set difference
+to avoid triple overlap. Yet a point of one difference already has both
+its uncovered neighbours in the opposite candidate at the two common
+points. This rules out a shared pair. Finally, two different binary
+solutions would have a nonbinary mean.
+\end{proof}
+
+\begin{theorem}[The first possible ambiguity]\label{Partial:edge}
+Let $q\ge7$ and $t=2q$. A nonempty solution set of
+\eqref{Partial:LP} is either a single binary solution or the segment
+joining two distinct binary solutions. The latter case occurs exactly
+when deficiency one is absent and the maximum deficiency is $q$.
+These two deficiency conditions already imply existence.
+\end{theorem}
+\begin{proof}
+A point of deficiency one reduces the problem by one forced line.
+Otherwise all positive deficiencies lie in $[2,q]$, and each candidate
+has a point of deficiency two since its total deficiency is $3q$.
+By \eqref{Partial:overlap} distinct candidates meet in at most three
+points or in $q$ points. In the latter case equality forces deficiency
+$q$ at both points of their symmetric difference. When this case
+does not occur, sum the pair equations joining a deficiency-two
+point on $C$ to the other $q$ points of $C$. Outside $C$ every
+clique through the point contributes at most twice its weight. Hence
+$q(1-\lambda_C)\le2(2-\lambda_C)$, giving
+$\lambda_C\ge(q-4)/(q-2)>1/2$ and the same integrality conclusion.
+
+Suppose now $f_y=q$ and there is no deficiency one. The only line $L$
+through $y$ leaves $q^2$ exterior points, all of deficiency two by
+\eqref{Partial:mom}. Each has precisely two uncovered neighbours in
+$L$, including $y$. Two distinct points of positive deficiency on
+$L$ other than $y$ would have a common uncovered neighbour by
+\eqref{Partial:common}, which is impossible. Thus there is exactly
+one other such point $z$, with $f_z=q$ by the line sum.
+
+On the exterior points the uncovered graph has degree $2(q-1)$.
+Common-neighbour counts are $q-2$ for adjacent vertices and two
+otherwise, by subtracting $y,z$ in \eqref{Partial:common}.
+In the neighbourhood of a vertex, three pairwise nonadjacent vertices
+would have closed neighbourhoods of size $q-1$ each, overlapping by
+at most one pairwise. Their union would exceed $2(q-1)$. Hence the
+complement of this local graph is triangle-free and $(q-1)$-regular
+on $2(q-1)$ vertices. The two neighbourhoods at the ends of an edge
+are disjoint independent sets covering all vertices, so this complement
+is complete bipartite. The local graph is two disjoint cliques.
+
+Consequently each exterior edge lies in a unique $q$-clique, each
+vertex lies in two, and there are $2q$ such cliques. Their intersection
+graph is $q$-regular and triangle-free. Indeed, no point belongs to
+three, and three distinct pairwise intersections would form a triangle
+that the local description puts in a single $q$-clique, contradicting
+edge uniqueness. The same degree argument gives $K_{q,q}$. Every
+candidate consists of one of the $2q$ cliques with $y$ or $z$ appended,
+since there is no larger exterior clique and $y,z$ are covered together.
+Both choices work by the clique criterion above. The two weights on
+one clique sum to one by an internal pair. The $y$-weights on
+intersecting cliques sum to one by their point of intersection.
+Thus the two parts have constant $y$-weights $\lambda$ and
+$1-\lambda$ respectively, and every $\lambda\in[0,1]$ works.
+\end{proof}
+
+Whenever a plane exists, deleting all lines through exactly one of two
+fixed points gives this ambiguity. Swapping the points interchanges
+the two completions. No assumption of existence at order twelve is
+involved.
+
+\subsection{Reduction to bipartite graphs}
+
+A key step in the existence argument is to pass from uncovered
+pairs to ordinary graph edges. We give details of the lattice
+reduction so that no classification theorem is needed as an input.
+
+\begin{theorem}[Bipartite representation]\label{Partial:roots}
+Let $q\ge12$ and $1\le t<2q$. Suppose that no new line can be
+added. Then $W$ is nonempty. Each component of $G[W]$ is the line
+graph of a connected simple bipartite graph. More precisely, in
+each component the vectors $v_z$ for $z\in W$ can be identified
+isometrically with the edge vectors $e_i+e_j$ of this graph, in the
+space they span. Different components span orthogonal spaces.
+
+For part sizes $a,b$ and $p=a+b$, this space is
+$D=\epsilon^\perp\subset\mathbb R^p$ with
+$\epsilon=(\mathbf1_a,-\mathbf1_b)$. The projection of $w$ onto it
+is the projection of $\mathbf1_p$, of squared norm $4ab/p$.
+For each edge the sum of endpoint degrees is at least $2x$,
+where $x=2q+3-t$.
+\end{theorem}
+\begin{proof}
+There is no deficiency one. Equations \eqref{Partial:US} and
+\eqref{Partial:Wdeg} give $m>0$ and minimum degree at least
+$2x-2\ge6$ in $G[W]$. Nonadjacent vertices in this graph have
+only four common neighbours even in $G$ by \eqref{Partial:common}.
+
+\smallskip
+\noindent\emph{The lattice of one component.}
+Fix a component and call its $a_0$ vectors the generators. Their
+integer span $\Lambda$ is an integral lattice with even squared norms.
+Indeed the inner products are integers and each generator has squared
+norm two. Taking independent generators as a real basis shows that
+lattice elements have integer coordinates in the dual basis, proving
+discreteness. Call all lattice vectors of squared norm two roots.
+There are finitely many. For every root $r$ the number $m_r=w\cdot r$
+is even. Integrality and \eqref{Partial:frame}--\eqref{Partial:sum} give
+\[
+ (q+1)|m_r|\le\sum_z(v_z\cdot r)^2=2q+m_r^2,\qquad
+ |m_r|\le\sqrt{2t}<2\sqrt q.
+\]
+The convex polynomial $s^2-(q+1)s+2q$ is negative at $4$ and
+$2\sqrt q$ for $q\ge12$. Thus $m_r\in\{0,\pm2\}$.
+
+Perturb $w$ slightly to order the roots by a linear functional nonzero
+on each and preserving every nonzero sign. A positive root is simple if
+it is no sum of two positive roots. Repeated decomposition terminates
+because the functional strictly decreases through a finite set.
+Distinct simple roots have inner product $0$ or $-1$. A positive
+inner product would be one, making the difference a root and the
+larger root decomposable. The simple roots are independent. In a
+relation, moving negative coefficients to the other side gives equal
+nonnegative combinations whose mutual inner product is nonpositive.
+Their common vector is then zero, and positivity of the functional
+forces triviality. They thus form a lattice basis.
+
+Join simple roots with inner product $-1$. This graph is connected,
+since different components would give orthogonal even lattices and
+a root could have nonzero projection to only one of them. The generating
+roots are connected and span the space. Its Gram matrix $C=2I-A$
+with adjacency matrix $A$ is positive definite. A cycle would violate
+positivity on its indicator. A vertex with four neighbours would do
+so on the vector with value two there and one on four neighbours.
+Two branching vertices would do so on the vector equal to two on
+their connecting path and one on two off-path neighbours at each end.
+All unspecified entries are zero.
+
+The graph is thus a path or has three arms of lengths
+$b_1\le b_2\le b_3$ excluding the centre. The determinant on a path
+of length $b$ in vertices is $b+1$ by the recurrence
+$D_b=2D_{b-1}-D_{b-2}$ with $D_0=1,D_1=2$. Its inverse has end
+diagonal entry $b/(b+1)$ by deleting that vertex. Taking the Schur
+complement of the arms yields
+\[
+  \det C=\prod_i(b_i+1)\left(\sum_i\frac1{b_i+1}-1\right)>0.
+\]
+Thus the possibilities are $(1,1,b)$ or $(1,2,j)$ for $j=2,3,4$,
+called $D_{b+3}$ and $E_{j+4}$ respectively.
+
+\smallskip
+\noindent\emph{Excluding the three exceptional diagrams.}
+Let $P_0$ project onto the component span, and set $\omega=P_0w/2$.
+Its inner products with the simple roots are zero or one, with at
+least one equal to one because it pairs to one with each generator.
+In each row of the following table the displayed coefficients on the
+simple roots, read outwards along each arm, give a root $\theta$.
+Indeed, the sum of squares minus the sum of products across edges is
+one in each row.
+\[
+\begin{array}{c|c|c|c|c}
+ &\text{centre}&\text{first}&\text{second}&\text{third}\\ \hline
+ E_6&3&2&(2,1)&(2,1)\\
+ E_7&4&2&(3,2)&(3,2,1)\\
+ E_8&6&3&(4,2)&(5,4,3,2)
+\end{array}
+\]
+Since $\omega\cdot\theta\le1$, the only possible nonzero pairing
+occurs at a single endpoint of coefficient one. This excludes $E_8$.
+For $E_6,E_7$ the determinant formula gives respectively $3,2$ for
+$C$ and $4,3$ for the endpoint minors. Thus the dual basis vector
+$\omega$ has squared norm $4/3,3/2$ respectively.
+
+All $P_0v_z$ lie in $\Lambda^*$, the lattice of vectors pairing
+integrally with $\Lambda$. In simple root coordinates this is
+$C^{-1}\mathbb Z^{\dim\Lambda}$ and its quotient by $\Lambda$ has
+prime order $\det C$. As $\omega\notin\Lambda$, each nonzero coset
+has representative $\pm\omega$. Squared norms in that coset differ
+from $\|\omega\|^2$ by even integers and are therefore at least
+$\|\omega\|^2$.
+
+For $E_6$ put $c_z=3\omega\cdot v_z$, an integer by the coset
+description. Equations \eqref{Partial:frame}--\eqref{Partial:sum} give
+\[
+ \sum_z c_z=8(q+1),\quad \sum_z c_z^2=12q+64,\quad
+ \sum_z\|P_0v_z\|^2=6q+16/3.
+\]
+We have $\|P_0v_z\|^2\ge2c_z-2c_z^2/3$. The right side is positive
+only at $1,2$, when the projection lies outside $\Lambda$ and the
+bound is $4/3$. Each generator has $c_z=3$ and contributes a surplus
+of two. Summation yields $6q+16/3\ge8q-80/3+2a_0$, impossible as
+$a_0\ge6$ and $q\ge12$.
+
+For $E_7$ use $c_z=2\omega\cdot v_z$. This is an integer, odd precisely
+off $\Lambda$. The three sums are now $6(q+1),6q+36,7q+6$.
+The bound $\|P_0v_z\|^2\ge2c_z-c_z^2/2$ requires only the coset
+minimum at $1,3$ and the nonzero lattice minimum at $2$. Summing
+gives $7q+6\ge9q-6$, again impossible.
+
+\smallskip
+\noindent\emph{Excluding the diagrams $D_s$.}
+Their simple roots can be realized as $e_i-e_{i+1}$ for
+$1\le i<s$ and $e_{s-1}+e_s$, by matching the Gram matrix.
+They generate exactly the integer vectors of even coordinate sum,
+since consecutive differences generate all vectors of sum zero.
+Thus every root is $\pm e_i\pm e_j$. Two generators on the same
+support could, by signs and permutations, be written $e_i+e_j,e_i-e_j$.
+No further generator could use $j$, as inner products must be zero
+or one. These two nonadjacent generators would have identical
+neighbourhoods of size at least six, contradicting the common-neighbour
+bound. With distinct supports, all signs at a given coordinate agree
+by nonnegativity. Change axis signs to obtain $e_i+e_j$.
+
+The supports give a connected simple graph $F$ on all $s$ coordinates,
+with $a_0$ edges. It is nonbipartite because otherwise the signed
+part indicator would be perpendicular to every generator. Hence
+$a_0\ge s$. The equations $w\cdot(e_i+e_j)=2$ along an odd cycle
+and then along paths give $w\cdot e_i=1$ on every coordinate.
+Moreover each edge has endpoint degree sum at least $2x\ge8$,
+so $s\ge5$.
+
+For each $z$ let $\alpha_{zi}=v_z\cdot e_i$. All coordinates are
+integers or all are half-odd-integers because their pairwise sums and
+differences are integral. Write $B$ for the set of the latter points,
+$u=|B|$. It is nonempty by Lemma~\ref{Partial:gram}. For fixed $i$,
+$\sum_z(\alpha_{zi}^2-\alpha_{zi})=0$. On $B$ the summands equal
+$\ell_{zi}^2-1/4$, with $\alpha_{zi}=\ell_{zi}+1/2$,
+$\ell_{zi}\in\mathbb Z$. Thus $4\mid u$,
+$\sum_B\ell_{zi}^2\le u/4$ and
+$\sum_B\alpha_{zi}\ge u/4$ by $\ell\ge-\ell^2$.
+
+Each given line meets $B$ evenly by \eqref{Partial:sum}. Therefore
+the number of covered ordered pairs within $B$ is at least
+$(q+1)u-\sum_B f_z$, since $j(j-1)\ge j$ for even $j\ge0$.
+Expanding a squared norm and bounding its first $s$ coordinates gives
+\[
+ s(u/4-1)^2\le\left\|\sum_Bv_z-w\right\|^2
+ \le u(u-q-2)+t\le u(u-14)+23.
+\]
+This excludes $u=4,8,12$. Let $c_z=\sum_i\alpha_{zi}$. By the frame
+identity, $\sum_z(c_z^2-c_z)=s(s-1)$. Off $B$ the summands are
+nonnegative and those for the generators equal two. On $B$ the mean
+of $c_z$ is at least $s/4$. Convexity now gives
+\[
+ 2a_0+us(s-4)/16\le s(s-1),\qquad u\le16(s-3)/(s-4).
+\]
+When $s\ge9$, divisibility by four forces $u=16$, contradicting
+$9s\le55$ from the norm bound. For $s=7,8$ only $u=20$ remains,
+and $a_0=s$ by the preceding inequality and integrality. The sole
+cycle, of length $c$, has degree sum at least $4c$ by adding the
+edge bounds. At most $s-c$ other edges meet it, so $4c\le2c+s-c$,
+impossible. For $s=5,6$ minimum degree is at least $9-s$. The
+inequality above gives $a_0\le7,9$ respectively. The first contradicts
+minimum degree four, the second would force a cubic graph, violating
+the edge bound.
+
+\smallskip
+\noindent\emph{The remaining path.}
+A path on $p-1$ vertices is represented by consecutive differences
+in $\mathbb R^p$. Its roots are $e_i-e_j$ since the lattice consists
+of zero-sum integer vectors. Nonnegative inner products prevent a
+coordinate from carrying both signs. The two signs give a bipartition,
+and reversing all negative axes identifies the generators with the
+asserted edge vectors. Connectedness of their intersection graph and
+the dimension ensure every coordinate belongs to this connected
+graph. A vector perpendicular to every edge vector must alternate
+sign along paths, so their span is precisely $\epsilon^\perp$.
+The vector $\mathbf1_p$ has the required inner product two on all
+edges and its projected squared norm is $p-(a-b)^2/p=4ab/p$.
+The degree sum is two plus the corresponding degree in $G[W]$.
+\end{proof}
+
+\begin{lemma}[Deficiency three]\label{Partial:star}
+Under the hypotheses of Theorem~\ref{Partial:roots}, in any one
+component let $i,j$ range over opposite parts, including pairs that
+are not edges. For $f_z=3$ the values $v_z\cdot(e_i+e_j)$ are zero
+or one. They are the incidences of a subset of a single part, in the
+sense that the projection of $v_z$ onto $D$ is the projection of the
+indicator of that subset.
+\end{lemma}
+\begin{proof}
+The vector $u=e_i+e_j$ is an alternating sum of edge vectors along
+a path. Its inner products with point vectors are integers, and
+$u\cdot w=2$. Thus $v_z\cdot u\le2$ by Cauchy--Schwarz. Equality
+would make $v_z-u$ an integral direction as in
+Lemma~\ref{Partial:gram}. A negative value would give $v_z+u$ of
+squared norm at most three with $w$-product five. Its integer inner
+products with point vectors would have sum $5(q+1)$ and sum of
+squares at most $3q+25$, impossible for $q\ge12$.
+The binary table of products is a row term plus a column term.
+Two different rows must differ by a nonzero constant, forcing all
+columns identical. If all rows agree, the table depends only on the
+column. These are exactly the asserted indicators on the edge span.
+\end{proof}
+
+\subsection{A uniform sufficient bound for extension}
+Define
+\[
+ T_0=(4q+3)/3,\qquad T_1=(16q+24)/11,\qquad T_2=50q/33 .
+\]
+In the next three lemmas assume that no new line can be added
+and that one of the following two parameter conditions holds.
+\[
+  q\ge12,\quad 1\le t\le T_0\qquad\text{or}\qquad
+  q\ge20,\quad 1\le t\le\max(T_1,T_2).
+\]
+These ranges
+have $t<2q$. We use Theorem~\ref{Partial:roots} to obtain a large
+coordinate space. A single point of deficiency three or four will fix
+one further direction, forcing small denominators in all other vectors.
+
+\begin{lemma}[Size of the underlying graph]\label{Partial:size}
+Necessarily $q\ge20$, $t>T_0$ and there is a single bipartite
+graph with part sizes $a\le b$ and $p=a+b\le t+1$. We use $b$
+locally for a part size. The following bounds hold.
+\begin{enumerate}
+\item If $t\le T_1$, then $t\ge28$, $x\ge3t/8$, $p\ge28$.
+\item If $T_1<t\le T_2$, then $q\ge39$, $t\ge59$ and $p>177t/200$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each component has at least $2x$ underlying vertices by the degree
+sum, so has dimension at least $2x-1$. In the first range
+$x\ge3t/8$. In the second $x\ge8t/25+3$. These imply
+$4x-2>t$, since $t\ge q+2$. Thus there is only one component and
+$p-1\le t$. If $t\le T_0$ then
+\[
+  4m-(t+1)^2\ge t(4q+4-3t)-1>0,
+\]
+contrary to $m\le ab$. This also gives $q\ge20$ and $t\ge28$ in
+the remaining cases. For $t\le T_1$, the function
+$u(2q+3-u)$ decreases for $u\ge q+2$. Thus
+$p^2\ge4m\ge2tx\ge192(q+3/2)^2/121>27^2$.
+
+In the second range the interval is empty for $q\le36$ and its
+endpoints have equal integer parts at $37,38$. Hence $q\ge39$,
+$t\ge59$. Let $d_i$ be the graph degrees. Summing
+\eqref{Partial:Wdeg} for $h=2$ over edges gives
+\[
+ 4m^2/p-2xm\le\sum_i d_i^2-2xm
+ =\sum_{f_z\ge4}(f_z-3)|U_z\cap W|\le qS=q(2m-tx).
+\]
+Write $P=p/t$, $Q=q/t$, $\xi=x/t$, so that
+$33/50\le Q<11/16$ and $\xi\ge2Q-1$.
+If $P\le177/200$, then $p<q+x$, so
+$4m^2/p-2(q+x)m+qtx$ decreases up to $m=p^2/4$.
+At this endpoint its value times $4/t^3$ gives
+\begin{align*}
+ 0&\ge4Q\xi-P^2(2Q+2\xi-P)\\
+  &\ge4Q(2Q-1)-P^2(6Q-2-P)\ge4533/1600000.
+\end{align*}
+Indeed $4Q-2P^2>0$, and the second line increases in $Q$ and
+decreases in $P$, by the derivatives $16Q-4-6P^2>0$ and
+$P(3P-12Q+4)<0$. The final value uses $Q=33/50$, $P=177/200$.
+\end{proof}
+
+Let $D$ denote the edge span and $D^\perp$ its complement inside
+the $t$-dimensional Gram space. The symbol $\epsilon$ denotes the
+normal in the auxiliary space $\mathbb R^p$. Until the next lemma
+is proved we identify only $D$, without assuming a copy of
+$\mathbb R^p$ inside $\mathbb R^t$.
+
+\begin{lemma}[Fixing one more direction]\label{Partial:extra}
+There is a point of deficiency $h=3$ or $4$ whose projection onto
+$D$ equals that of an indicator $n$ of size $h$ with
+$n\cdot\epsilon\ne0$. When $t\le T_1$ one can take $h=3$.
+\end{lemma}
+\begin{proof}
+First let $t\le T_1$. Write $j=t-2x=3t-4q-6\le t/4$.
+The projected norm bound $4ab/p\le t$ gives $4m\le t(t+1)$
+and $2S\le t(j+1)$. If deficiency three were absent then
+$U\le2S$, but $t-q-2=(q+j)/3>j+1$ since
+$2j+3\le(8q+45)/11<q$.
+For each deficiency-three point use Lemma~\ref{Partial:star},
+with $r$ selected coordinates in one part. We have
+$a\ge m/b\ge3t^2/(16(t+1))>5$, so $p-r\ge6$.
+As $r-r^2/p\le3$, we have $r\le3$. Indeed on $4\le r\le p-6$
+the concave lower bound takes values greater than three at both
+ends. In particular the projection has squared norm less than
+three, so $p\le t$.
+
+If none has $r=3$, each must select two coordinates in the smaller
+part, because at least $3x\ge9t/8>t$ edges are incident with its
+selected coordinates by \eqref{Partial:Wdeg}. A single coordinate or
+two from the larger part cannot supply that many. Thus
+$b\ge b_0=\lceil3x/2\rceil$. Project onto the $(b-1)$-space of
+zero-sum vectors supported in the larger part. This space lies in
+$D$ and is orthogonal to $w$. Its total projected energy, the sum
+of squared norms, is $q(b-1)$ by \eqref{Partial:frame}. Edge vectors
+supply $m(1-1/b)$, deficiency-three points supply zero, and the
+rest contribute at most $S$, since $f\le f(f-3)$ for $f\ge4$.
+Therefore
+\[
+ tx\le(3a-q)b+q-a\le[3(t-b)-q]b+q-(t-b).
+\]
+The last expression decreases for $b\ge b_0\ge9t/16$.
+Let $\Delta$ be $tx$ minus this expression at $b=b_0$. Then
+\[
+ 2\Delta=(2x-5b_0+1)t+6b_0^2+(x-5)b_0-x+3 .
+\]
+The coefficient of $t$ is negative. For odd $x\ge11$ insert
+$t\le8x/3$ and $b_0=(3x+1)/2$, giving
+$2\Delta\ge x^2/3-3x+2>0$. For even $x\ge12$ use that
+$t+x=2q+3$ is odd, so $t\le(8x-1)/3$. Now $b_0=3x/2$ gives
+$2\Delta\ge(x^2-12x+8)/3>0$. Both contradict the inequality.
+Thus an indicator of size three exists and its imbalance is nonzero.
+
+Now let $T_1<t\le T_2$. Here $p\ge53$ and $a\ge m/b\ge
+4t^2/(25(t+1))>9$. For a point of deficiency $h=3,4$ write its
+projection as $n+\beta\epsilon$ with $n$ integral,
+$|\beta|\le1/2$ and $\beta=-(n\cdot\epsilon)/p$. This is possible
+by propagating the integral sums on edges along paths. If
+$|n_i|\ge2$, some neighbour must have nonzero integer part, since
+the edge products are zero or one. All other coordinates have
+absolute value at least $|\beta|$. The squared norm would be at least
+\[
+ (2-|\beta|)^2+(1-|\beta|)^2+(p-2)\beta^2
+ \ge5-9/p>4 .
+\]
+Thus $n_i\in\{0,\pm1\}$. For $r=|\operatorname{supp}n|$ the
+inequalities $r/4\le h$, $r-r^2/p\le h$ imply $r\le h$, since
+$r\le16$ and the latter quadratic increases up to $16$ with
+$(h+1)-(h+1)^2/p>h$.
+
+In fact $n$ is nonnegative. For any opposite pair the vector
+$u=e_i+e_j$ belongs to the integer span of edges. If
+$v_z\cdot u<0$, then $v_z+u$ has squared norm at most $h$ and
+pairs to $h+2$ with $w$. Its integer inner products with the point
+vectors would have sum $(q+1)(h+2)$ and sum of squares at most
+$q h+(h+2)^2$, smaller because $2q>(h+1)(h+2)$. Thus
+$n_i+n_j\ge0$ across all opposite pairs. A negative coordinate
+would require at least $a$ positive coordinates, exceeding $r$.
+
+Suppose no indicator has the asserted property. For $r<h$ the
+squared projection to $D^\perp$ is at least one. For $r=h$ we
+must have $n\cdot\epsilon=0$, so $h=4$ and the entire vector is the
+balanced indicator with two choices in each part. Its four opposite
+pairs are nonedges, and no other such point can use any of them,
+since distinct point vectors have inner product at most one.
+There are at most $(ab-m)/4$ such points. If $n_j$ counts points of
+deficiency $j$, then $n_3+n_4\ge U/3-S/2$, by comparing the
+coefficients $j(5-j)/6$ at $j\ge3$. Taking the trace of
+\eqref{Partial:frame} on $D^\perp$ therefore gives
+\begin{align*}
+ q(t+1-p)+t-4ab/p
+ &\ge n_3+n_4-(ab-m)/4\\
+ &\ge U/3+tx/2-ab+3(ab-m)/4 .
+\end{align*}
+Yet the last lower bound minus the left side, using $ab\le p^2/4$,
+is at least
+\[
+ t^2\bigl[Q(P-1/3)-1/6-P^2/4\bigr]+t(P-Q-1/6)>0 .
+\]
+Here $P=p/t$, $Q=q/t$ as before. The bracket increases with $P,Q$
+because $P\le1+1/t<2Q$, and at $177/200,33/50$ it is $781/480000$.
+Also $177/200-11/16-1/6>0$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}[Eliminating denominators]\label{Partial:int}
+The vector in Lemma~\ref{Partial:extra} forces an integral direction
+as in Lemma~\ref{Partial:gram}.
+\end{lemma}
+\begin{proof}
+Identify the selected point vector with $n$ itself. Its norm and
+inner products with all edges are correct, so this preserves the
+Gram matrix. Since $n\cdot\epsilon\ne0$, these vectors span
+$\mathbb R^p$ and $p\le t$. The first $p$ coordinates of $w$
+are ones by its products with this spanning set. Write the first
+$p$ coordinates of any point as $n'+\beta\epsilon$ with $n'$
+integral and $|\beta|\le1/2$. Now $\beta(n\cdot\epsilon)$ is
+integral. Thus nonzero $|\beta|$ belongs to
+$\{1/2,1/3,1/4\}$, and must equal $1/3$ if $t\le T_1$.
+
+Suppose there are points with nonzero $\beta$, and let $h$ be the
+least deficiency among them. Each of the $q+1-h$ given lines
+through a point attaining $h$ must contain another such point by
+\eqref{Partial:sum}. These other points are distinct, so once $h\ge4$
+we have
+\[
+ F(h):=(q+2-h)h(h-3)\le S\le p^2/2-tx .
+\]
+The function $F$ increases on $[4,t-q]$. Its derivative is
+$h(q+2-h)+(h-3)(q+2-2h)$, positive since $3(t-q)<2q+4$
+in both ranges.
+
+For $t\le T_1$, $h\ge p/9>3$. If $h=4$, at least
+$4(x+1)>3t/2$ edges must touch the support of $n'$ by
+\eqref{Partial:Wdeg}. Each coordinate accounts for at most
+$b\le3t/4$ edges since $ab\ge3t^2/16$ and $a+b\le t$.
+Thus the support has size at least three. Each such coordinate
+contributes at least $4/9$ to the norm, the others at least $1/9$,
+giving $4\ge(p+9)/9>4$. Hence $h\ge5$.
+We have $S\le p^2/8$ since $x\ge3t/8$.
+For $28\le p\le44$ this contradicts
+$F(5)=10(q-3)\ge110p/16-45>p^2/8$, by checking the two
+endpoints of the concave difference. For $p\ge45$ we have
+\[
+ F(h)\ge (83p/144+1/2)(p/9)(p/9-3)>p^2/8
+\]
+using $q\ge11p/16-3/2$. The difference divided by $p$ is a
+convex quadratic with value $1/4$ and positive derivative at $45$.
+
+For $T_1<t\le T_2$, $h\ge p/16>177t/3200$. Thus
+$x+h-3\ge8t/25+h>(q+1)/2$ by $q<11t/16$ and $t\ge59$.
+If the minimizing point has $|\beta|=1/4$, each coordinate in the
+support of $n'$ adds at least $1/2$ to the baseline squared norm
+$p/16$. Each underlying degree is at most $q+1$, by
+\eqref{Partial:frame} on its coordinate. Its support thus has size at
+least $h(x+h-3)/(q+1)>h/2$, giving $h>p/12$.
+For the other denominators $h\ge p/9$. In particular $h\ge5$, and
+$S\le9p^2/50-3p$ because $x\ge8t/25+3$.
+If $p\ge69$, then
+\[
+ F(h)>(173p/300+2)(p/12)(p/12-3)>9p^2/50-3p.
+\]
+Here $q\ge33p/50$, and the final difference divided by $p$ is
+a convex quadratic with value $251/1600$ and positive derivative
+at $69$. If $53\le p\le68$ and $h\ge6$, then
+$F(h)\ge18(33p/50-4)>9p^2/50-3p$ by concavity of the difference
+and its endpoint values. For $h=5$, the denominator must be four
+and the support has size at least three. Hence $p\le16h-24=56$.
+But $x\ge22$ implies $S\le56^2/2-59\cdot22=270$, whereas
+$F(5)\ge360$. This excludes all nonintegral points.
+Any one of the first $p$ coordinate axes now supplies the direction.
+\end{proof}
+
+\begin{theorem}[General line extension]\label{Partial:general}
+A partial plane has exactly one completion if either
+\[
+ \begin{array}{ll}
+ q\ge12,& t\le\lfloor(4q+3)/3\rfloor,\\[2pt]
+ q\ge20,& t\le\max\{\lfloor(16q+24)/11\rfloor,\lfloor50q/33\rfloor\}.
+ \end{array}
+\]
+Its possible first additional lines are precisely the $t$ missing
+lines of that completion.
+\end{theorem}
+\begin{proof}
+If $t>0$ and no line could be added, Lemmas~\ref{Partial:size},
+\ref{Partial:extra} and \ref{Partial:int} would contradict
+Lemma~\ref{Partial:gram}. Adding any available line preserves the
+hypotheses with $t$ smaller by one. Induction from $t=0$ gives a
+completion, unique by Theorem~\ref{Partial:frac}. Thus every first
+choice occurs in that same completion.
+\end{proof}
+
+For instance, the allowed values of $t$ reach $59$ at $q=39$ and
+$109$ at $q=72$. At $q=12$ this general argument reaches $17$.
+
+\subsection{A proof without enumeration through 136 lines}
+
+\begin{theorem}[A hand bound in order twelve]\label{Partial:136}
+On $157$ points, at least $136$ lines of size $13$ meeting pairwise
+once have a unique completion to a projective plane of order twelve.
+\end{theorem}
+\begin{proof}
+By Theorems~\ref{Partial:general} and \ref{Partial:frac} it suffices
+to show that another line can be added for $18\le t\le21$.
+Suppose the contrary. Apply Theorem~\ref{Partial:roots}. There is one
+component, since $4x-2>t$ with $x=27-t$. With part sizes $a\le b$,
+we have $p=a+b\le t+1$. Equality would force $4ab/p=t$ and hence
+$(b-a)^2=p$, impossible for $19\le p\le22$. Place $D$ in the first
+$p$ coordinates, taking $w=\mathbf1_t$ since this has the correct
+projection and norm.
+
+Write $\delta=b-a$. By propagation along edges, the first $p$ coordinates of any point vector
+are $n+c\epsilon$ with $n$ integral. For $p=t$ we have
+$\delta c\in\mathbb Z$. If $c$ is rational its reduced denominator
+divides $p$, by multiplying
+$p c^2+2c(n\cdot\epsilon)\in\mathbb Z$ by the squared denominator
+and reducing modulo the denominator. For $p=t-1$ the full vector is
+$Z+c\rho$, with $Z$ integral of sum $f$ and
+$\rho=(\epsilon,\delta)$. The analogous divisor is $\|\rho\|^2$.
+
+\smallskip
+\noindent\emph{The cases $t=18,19$.}
+At $18$, $m\ge81$ forces $a=b=9$ and all $81$ edges.
+By \eqref{Partial:US} the other positive deficiencies are $24$
+threes. Lemma~\ref{Partial:star} represents each by a three-element
+indicator in one part, since $w\in D$. Each vector is that indicator
+or its reflection in $D$, changing it by $\pm\epsilon/3$.
+On every line the difference of the counts of reflected indicators
+from the two parts is divisible by three by \eqref{Partial:sum}.
+The same holds for unreflected ones after global reflection.
+If both groups occur, choose the smaller, of size at most twelve.
+Through each group member, each of its ten given lines must have
+another member by divisibility. At least nine lines have exactly
+one more, necessarily from the opposite part. Applying this to an
+opposite member would require nine from each part in this group.
+Thus after one common choice of orientation all vectors are integral.
+
+At $19$ we have $m\ge76$, hence $p\ge18$. If $p=18$, the mean
+endpoint degree sum on edges is at least $4m/18$. By
+\eqref{Partial:Wdeg} it is at most $16+S/4=16+(m-76)/2$.
+Hence $80\le m\le81$. For $m=80$, $S=8$ requires two fours,
+whereas $m=81$, $S=10$ requires one five. Neither leaves a multiple
+of three in $U=95$ after these contributions. Thus $p=19$, and
+$0<\delta<19$ forces integral $c$ by primality.
+
+\smallskip
+\noindent\emph{The case $t=20$.}
+Now $m\ge70$, $U=120$ and
+\[
+ m(1/a+1/b)\le14+S/4=m/2-21
+\]
+by the same mean bound using Cauchy--Schwarz in each part.
+Since $m\le ab$, this implies $ab\ge2p+42$. Thus $p=18,19,20$
+with $a\ge8,7,6$ respectively. If $p<20$ then $m\le90$ and
+there must be deficiency three since otherwise $120\le2S\le80$.
+A deficiency-three indicator from Lemma~\ref{Partial:star} has
+size $r\le3$ since $p-r\ge6$ and $r-r^2/p\le3$. Also at least
+$21$ edges meet the indicator by \eqref{Partial:Wdeg}.
+
+If $p=18$, then $b\le10$, forcing $r=3$. Each such vector has
+squared projection $1/2$ onto $D^\perp$, since the imbalance of
+its support is $\pm3$. The mutual products of these projections
+are congruent to $1/2$ modulo one by subtracting the products on $D$
+from the integral Gram entries. Hence the projections are collinear
+by equality in Cauchy--Schwarz. The vectors of deficiencies two and
+three span at most eighteen dimensions, so the trace on two orthogonal
+remaining directions is at least $24$ by \eqref{Partial:frame}.
+But points of higher deficiency have total squared norm at most
+$S\le22$.
+
+If $p=19$, choose a deficiency-three indicator of size $r=2,3$
+and append $3-r$. This gives a full indicator $Z$ with the same
+norm, projection to $D$ and product with $w$ as the chosen point.
+Align that point with $Z$ by an isometry fixing $D$ and $w$.
+Its product with $\rho$ is $\pm3$ for $r=3$, and $2+\delta$ for
+$r=2$ since the latter support must be in the smaller part.
+In all cases it is coprime to $19+\delta^2$ for $\delta=1,3,5$.
+The product of every other vector with $Z$ is integral, so the
+denominator rule makes all coordinates integral.
+
+For $p=20$ and $a<b$, the denominator divides
+$\gcd(\delta,20)$, hence divides four. Denominator four is impossible
+as $20c^2+2c(n\cdot\epsilon)$ could not be integral. If points of
+denominator two occur, their least deficiency $h$ satisfies
+$5\le h\le8$ by their squared norms and \eqref{Partial:mom}. Each
+line through a minimizing point contains another such point.
+But $(14-h)h(h-2)>120$ on these four integers, contradicting $U$.
+For $a=b=10$, a deficiency-three point can be aligned as an
+indicator by $w\in D$. Its product $\pm3$ with $\epsilon$ forces
+the denominators to divide both $3$ and $20$. If there is no such
+point, $120\le2S\le120$ forces $K_{10,10}$ with all higher
+deficiencies four. The full table of edge products is binary, so the
+row-plus-column argument of Lemma~\ref{Partial:star} gives a
+four-element indicator in one part. Aligning one such indicator
+forces denominators dividing four, already excluded unless integral.
+
+\smallskip
+\noindent\emph{The case $t=21$.}
+Here $S=2m-126$, $U=147$. We first show that the only possible
+part sizes are
+\[
+ (8,13),\ (9,12),\ (10,11),\ (9,11),\ (10,10).
+\]
+Otherwise $1/a+1/b\ge5/24$ and $m\le96$. Indeed $p\le19$ gives
+the reciprocal bound by $4/p$ and $m\le90$, while $p=20$ requires
+$a\le8$ outside the list. For $p=21$, $a\le7$, use $m\le13a$
+by the coordinate energy in \eqref{Partial:frame}. Thus $S\le66$
+and $f\le8$, because $f=9$ would require $108$ neighbours in $W$.
+
+For $f_i\ge4$ put $e_i=f_i-3$, $\ell_i=|U_i\cap W|$ and
+$E=\sum e_i$. Summing endpoint degree sums over edges and using
+\eqref{Partial:Wdeg} twice gives
+\begin{align*}
+ 5m^2/24-34m+1386
+ &\le \sum e_i(\ell_i-11f_i)\\
+ &\le\sum e_i\bigl(E-e_i-f_i(8-f_i)\bigr).
+\end{align*}
+Indeed the total degree square sum is $12m+\sum e_i\ell_i$,
+and $\ell_i\le f_i(3+f_i)+E-e_i$.
+For $f_i=4,\ldots,8$ the parentheses are $E$ minus
+$17,17,15,11,5$ respectively. Their weighted sum is nonpositive,
+as follows from $\sum f_i e_i=S\le66$.
+\begin{itemize}
+\item An eight is unique and leaves $E\le11$ with other deficiencies
+at most six. If a six occurs then $E\le10$. In both cases the other
+parentheses are at most $-5$, offsetting $5(E-5)$.
+\item Two sevens give $E\le10$. A sole seven as maximum gives
+$E\le13$, so the sum is at most $4(E-11)-2(E-4)\le0$.
+\item Otherwise $E\le16$, or $E\le15$ if a six occurs.
+\end{itemize}
+The left quadratic has minimum $-6/5$ and can be nonpositive only
+at integers $80\le m\le84$. There $34\le S\le42$, $E\le10$
+and eights are excluded. A seven contributes at most $-4$,
+and without a seven at least one term contributes at most $-5$.
+This proves the list.
+
+For $(8,13),(10,11)$ the denominator divides both $21$ and
+$\delta=5,1$, respectively. For $(10,10)$ the last coordinate
+is integral from the coordinate sum. It remains to find a coordinate
+integral on $W$ and on all but at most four deficiency-three points
+in each of $(9,12),(9,11)$. Their deficiency-three indicators have
+size $r=2$ or $3$, using $r-r^2/p\le3$, $p-r\ge9$ and at least
+$18$ incident edges.
+
+For $(9,12)$, the indicator $n$ gives $v=n+c\epsilon$ and
+$r-3c=3$. When $r=2$, $c=-1/3$ and the norm equation
+$3=2-2(n\cdot\epsilon)/3+21/9$ forces both choices in the first part. Two such vectors have product one plus
+the number of common choices. Hence there are at most four such
+points. When $r=3$ the vector is integral.
+
+For $(9,11)$, append $3-r$ to the indicator, giving $Z$. Then
+$v=Z+c\rho$ with $\rho=(\epsilon,2)$ and $\|\rho\|^2=24$.
+As $\|v\|=\|Z\|$, each vector is $Z$ or its reflection in
+$\rho^\perp$. The value $d=Z\cdot\rho$ is $\pm3$ if $r=3$, or
+$0,4$ if $r=2$. For a reflected and an unreflected point,
+$dd'/12$ must be integral by expanding the product. Thus all
+points with $|d|=3$ have a common orientation. Reflect globally,
+fixing $w$ and the edges, to make them integral. Points with $d=0$
+are fixed, leaving only the reflected points with $d=4$. Their
+indicators share the last coordinate, so their two-element choices
+in the first part are disjoint by preservation of products. Again
+there are at most four.
+
+Take a first-part coordinate and let $B$ be the set of points where
+it is nonintegral. Suppose $u=|B|>0$, and set $g=\sum_B f_i$.
+We have $g\ge4u-4$ and $147\ge8u-20$ by the bound of four
+exceptional threes. No given line meets $B$ once, hence
+$5\le14-f_i\le u\le20$ for $i\in B$, with at most
+$u-14+f_i$ uncovered neighbours in $B$. Consequently
+\[
+  g^2/21-2g\le\left\|\sum_B v_i\right\|^2-2g\le u(u-14).
+\]
+For $5\le u\le7$ the left side is at least $-21$, too large.
+For $8\le u\le20$ substitute $4u-4>21$ for $g$ to obtain
+$5u^2-94u-184\ge0$, impossible by convexity and evaluation at the
+endpoints. In every case we have obtained an integral coordinate
+or a contradiction. Lemma~\ref{Partial:gram} completes the proof.
+\end{proof}
+
+\subsection{Local tests at the boundary}
+
+\begin{lemma}[A test at a point of deficiency two]\label{Partial:local}
+Suppose $1\le t\le2q$ and deficiency one is absent. The set $W$ is
+nonempty. For $z\in W$ form a graph $H_z$ on $U_z$ by joining the
+pairs \emph{covered} by given lines. It has $2q$ vertices,
+$q^2+2-t$ edges and degrees $k-f_y$ at $y\in U_z$.
+There is an additional line through $z$ if and only if $H_z$ is
+bipartite. In that case both colour classes have size $q$ and give
+two simultaneous additions by adjoining $z$ to each. A new line
+anywhere is possible if and only if at least one such $H_z$ is
+bipartite.
+\end{lemma}
+\begin{proof}
+By \eqref{Partial:US}, $2m\ge tx>0$. Every given line missing $z$
+meets the $q-1$ lines through $z$ at distinct points, leaving two
+points in $U_z$. These give an edge, with no repetitions. Each given
+line through $y\in U_z$ supplies one edge there. Any additional line
+through $z$ must select one end of every edge and therefore defines a
+bipartition. Conversely the maximum degree is at most $q-1$ and
+there are more than $(q-1)^2$ edges, so each part has at least $q$
+vertices. Each class with $z$ meets every given line once, and
+the two resulting sets meet just at $z$. Finally a new line has
+total deficiency $q+t\le3q$, with every point of positive deficiency,
+so it must contain a point of $W$.
+\end{proof}
+
+\begin{proposition}[Obstructions on 133 lines]\label{Partial:odd}
+Take $q=12$, $b=133$ and no deficiency one. There are at least
+$36$ points in $W$. For each such $z$, if $H_z$ is nonbipartite,
+it contains a triangle $C$ with $\sum_{y\in C}(f_y-2)\ge2$ or
+an induced five-cycle $C$ with $\sum_{y\in C}(f_y-2)\ge7$.
+If no new line can be added, this holds at every such centre.
+\end{proposition}
+\begin{proof}
+Here $t=24$, $x=3$, so $2m\ge72$. Take a shortest odd cycle $C$
+in $H_z$. It has no chord. If it has length at least five then an
+exterior vertex has at most two neighbours on it. For three, the
+three cyclic gaps would be at least two by absence of triangles.
+One gap would be odd and at most $|C|-4$, producing a shorter odd
+cycle. Thus the degree sum on $C$ is at most
+$2|C|+2(24-|C|)=48$. By \eqref{Partial:mom} the deficiency
+excess over two on the whole neighbourhood is $20$, so
+$11|C|-20\le48$. This forces length five with excess at least seven.
+
+For a triangle write $s=\sum_{y\in C}(f_y-2)$ and
+$d=\mathbf1_C-\mathbf1_{\{z\}}$. The three internal pairs are
+covered and the three pairs to $z$ are uncovered. Thus
+$d^{\mathsf T}Hd=2+s$ and $d^{\mathsf T}f=4+s$. The vector $Hd$
+is integral. Consequently
+\[
+ 0\le\|Hd\|^2-\mathbf1^{\mathsf T}Hd
+   =12(2+s)+(4+s)^2-13(4+s)=s^2+7s-12,
+\]
+forcing $s\ge2$. The last assertion follows from
+Lemma~\ref{Partial:local}.
+\end{proof}
+
+\subsection{Three parallel classes and 96 additional transversals}
+On $144$ points let three parallel classes each partition the points
+into twelve sets of size twelve, lines of different classes meeting
+once. Consider $96$ distinct common transversals of size twelve
+meeting pairwise at most once. Suppose their disjointness graph is
+a disjoint union of at most ten complete graphs, counting isolated
+vertices. Add thirteen points on a line at infinity and allocate
+distinct points to the original classes and to the graph components.
+Attach the allocated point to each line of its class or component.
+This gives $1+36+96=133$ projective lines as above.
+
+\begin{proposition}[A necessary distribution at 96]\label{Partial:sat}
+Suppose this projective family admits no further line. Then all ten
+additional directions are used, each with $1$ to $10$ or exactly
+$12$ transversals. At least $30$ affine points lie on exactly eight
+additional transversals, and each such point satisfies the obstruction
+in Proposition~\ref{Partial:odd}. The number $z$ of affine points
+on ten additional transversals satisfies $16\le z\le38$.
+\end{proposition}
+\begin{proof}
+Write $b_j$ for the number of missing lines in direction $j$
+including empty directions, and $d_y$ for the affine deficiency.
+The $b_j$ are the deficiencies on the line at infinity, with three
+specified zeros. Their sum is $24$. There is no deficiency one by
+Lemma~\ref{Partial:gram}. No $b_j$ equals twelve, since then
+Theorem~\ref{Partial:edge} gives a completion. This proves the
+direction assertion. The affine deficiencies sum to $288$. Since
+$\sum_j b_j^2\ge60$ by balancing $24$ among ten entries, the
+contribution of the points at infinity to $U=240$ is at least
+$60-48=12$. Thus affine points with deficiency at least three have
+total deficiency at most $228$. At least $30$ have deficiency two,
+and Proposition~\ref{Partial:odd} applies.
+
+Let $M_j$ be the set of affine points missed in direction $j$.
+Counting covered points and intersections of covered lines gives
+$|M_j|=12b_j$ and $|M_i\cap M_j|=b_i b_j$ for $i\ne j$.
+Each point belongs to $d_y$ such sets. Let $m'$ count positive
+$b_j$ and put $h_y=\max(0,d_y-2)\le m'-2$. Counting memberships
+and ordered pairs of memberships gives
+\[
+ \sum_y h_y=2z,\qquad
+ \sum_y h_y^2=288-\sum_j b_j^2-4z .
+\]
+Indeed $\sum d_y^2=288+24^2-\sum b_j^2$ and $d_y=2+h_y$
+off the $z$ points of deficiency zero. Hence $6z\le288-60$,
+giving the upper bound.
+
+On a given affine line $L$ of direction $j$, the affine
+deficiencies sum to $24-b_j$. Therefore
+\[
+ 2|\{y\in L:d_y=0\}|=b_j+\sum_{y\in L}h_y,\qquad
+ \sum_{y\notin M_j} h_y=2z-b_j(12-b_j).
+\]
+At a point with $h_y=h>0$, its $11-h$ given lines use disjoint
+sets of deficiency-zero points, at least $\lceil(h+b_j)/2\rceil$
+in direction $j$.
+
+Suppose $z\le15$. For odd $b_j$ the line sum of $h$ must be odd,
+so $(b_j+\mathbf1_{b_j\ {\rm odd}})(12-b_j)\le30$. The only
+positive entries are $2,9,10,11$. At most two exceed two and at
+least one must do so since $m'\le10$. The sum $24$ leaves just
+the following possibilities.
+\begin{itemize}
+\item For $(11,11,2)$ and $(11,9,2,2)$, the bound
+$6z\le288-\sum b_j^2$ gives $z\le7,13$ respectively, whereas the
+line bounds for $2,9$ give $z\ge10,15$ respectively.
+\item For $(10,10,2,2)$ the same upper bound gives $z\le13$.
+Each of the two sets $M_j$ with $b_j=2$ has $h$-sum $20$.
+Their intersection must have sum at least $40-2z\ge14$ but has
+only four points and $h\le2$.
+\item For one $10$ and seven $2$'s, a point of positive $h$ on an
+existing line of the first direction must have $h\le5$, since it
+can miss only seven other directions. It would require at least
+\[
+ \lceil(h+10)/2\rceil+5\lceil h/2\rceil+
+ (5-h)\lceil(h+2)/2\rceil
+\]
+points of deficiency zero, using the five complete directions.
+For $h=1,\ldots,5$ these lower bounds are $19,17,23,20,23$.
+Thus no such point occurs, so $2z=20$ and
+$\sum h_y^2=120=6\sum h_y$. All positive $h_y$ must equal six,
+incompatible with sum $20$.
+\enlargethispage{3.6\baselineskip}
+\item For $(9,9,2,2,2)$ we have $z=15$ by the odd line bound.
+The eight complete directions rule out $h=3$, which would require
+at least sixteen deficiency-zero points. Then
+$\sum h_y=30$, $\sum h_y^2=54$ give six ones and twelve twos.
+In each direction with $b_j=9$ the three given lines have total
+$h$-sum three, hence one each. The twelve points with $h=2$ miss
+both these directions and exactly two of the three directions with
+$b_j=2$. They exhaust the $3\cdot4=12$ pairwise intersection
+memberships of the last three missing sets. Yet a point of $h=1$
+on a given line of a direction with $b_j=9$ misses three directions,
+at least two of them with $b_j=2$. This is a contradiction.
+\end{itemize}
+This proves the lower bound without asserting realizability.
+\end{proof}
+\endgroup

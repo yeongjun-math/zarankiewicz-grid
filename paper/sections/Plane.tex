@@ -1,0 +1,826 @@
+\section{Unique extension from 134 lines in order twelve}\label{sec:Plane}
+\begingroup
+We prove that any partial plane of order twelve on the specified
+157 points with at least 134 lines extends uniquely. Our contribution
+here is the existence step for this range. For uniqueness we use
+Theorem~\ref{Partial:frac}, consistent with the general uniqueness
+bound of Dow discussed in Section~\ref{sec:Partial}. The argument
+establishes no instance of such a plane.
+
+We use the notation of Section~\ref{sec:Partial}, with $q=12$.
+Theorem~\ref{Partial:136} gives a separate hand proof through
+136 lines. We retain all $t$ in the calculation to expose each
+numerical boundary.
+Suppose that $1\le t\le23$ and that no line can be added. Our strategy
+is to find an integral direction as in Lemma~\ref{Partial:gram}.
+Represent $W$ by bipartite graphs using Theorem~\ref{Partial:roots}.
+Connected graphs allow a choice of coordinates with very restricted
+denominators. For disconnected graphs the key is to pin down a
+rational space of codimension one before comparing the possible
+projections. All numerical exclusions below can be recomputed by
+\texttt{python3 code/Plane/run.py verify} from the repository root.
+The input consists only of the parameters and equations proved here.
+
+\subsection{Dimension, divisibility and the list of records}
+
+Use subscripts $j=1,\ldots,c$ for the graphs, with part sizes
+$a_j\le b_j$, $p_j=a_j+b_j$ and $m_j$ edges. Set
+\[
+ D_j=\epsilon_j^\perp,\quad
+ \epsilon_j=(\mathbf1_{a_j},-\mathbf1_{b_j}),\quad
+ D=\bigoplus_j D_j,\quad P=\sum_j p_j,\quad r=t-P+c.
+\]
+Here $P$ is local to this section. Put
+$\tau_j=4a_jb_j/p_j$ and $R=t-\sum_j\tau_j$.
+Thus $r$ is the dimension of $D^\perp$ in the residual space and
+$R$ the squared length of the projection of $w$ there.
+
+\begin{lemma}[Rational volumes]\label{Plane:volume}
+For any $t$ rows that are rational linear combinations of the $v_z$,
+the determinant in orthonormal coordinates is rational. If $t-1$
+independent such rows have rational coordinates, so does every $v_z$.
+In particular, for $r=0$ the product $\prod_jp_j$ is a square, and
+for $r=1$, $R>0$ the same holds for $R\prod_jp_j$.
+\end{lemma}
+\begin{proof}
+The square matrix $[X,V]$ has row Gram matrix $12I+J$ and absolute
+determinant $13\cdot12^{78}$. If $F$ has the indicated rows, then
+$[X,VF^{\mathsf T}]$ is rational by the integral Gram products.
+Taking determinants proves the first claim. Given the $t-1$ rows,
+their inner products with a further point vector and the determinant
+after adjoining it are rational. The determinant is a nonzero rational
+linear functional vanishing on their span. These $t$ independent
+linear equations therefore give rational coordinates.
+
+For each component take the vectors of a spanning tree. Reversing the
+signs in the second part makes them differences. Differences along
+paths generate the basis $e_i-e_{p_j}$, $1\le i<p_j$, integrally
+and conversely. The Gram determinant is consequently
+$\det(I+J)=p_j$. Appending $w=\sum_z v_z/13$ if required multiplies
+the Gram determinant by $R$. The resulting rational square in each
+case is integral, hence an integer square.
+\end{proof}
+
+Write $T=\{z:f_z\ge3\}$ and $n_i=|\{z:f_z=i\}|$. There are no points
+of deficiency one. By \eqref{Partial:mom}--\eqref{Partial:US},
+$14\le t\le23$, $f_z\le t-12$ and
+\[
+ \sum_T f_z(f_z-2)=t(t-14),\qquad
+ 2m=13t-\sum_T f_z,\qquad m=|W|=\sum_jm_j .
+\]
+For odd $t$ each given line has a point of odd deficiency because
+the sum on that line is $t$. Thus $\sum_{i\ \mathrm{odd}}(13-i)n_i
+\ge157-t$. With $E=\sum_T(f_z-3)$ and $L_z=f_z(24-t+f_z)$,
+equation \eqref{Partial:Wdeg} yields, for $z\in T$,
+\[
+ L_z\le |U_z\cap W|\le B_z=\min(m,12 f_z,L_z+E-f_z+3).
+\]
+Put $\sigma=54-2t$. For an edge $ij$ corresponding to $x\in W$,
+write $d_i,d_j$ for its endpoint degrees. The same equation gives
+\begin{equation}\label{Plane:edge}
+ d_i+d_j=\sigma+\sum_{\substack{z\in T\\z\sim x}}(f_z-3),
+ \qquad \sum_i d_i^2\le\sigma m+\sum_T(f_z-3)B_z ,
+\end{equation}
+where the second inequality sums over all edges.
+
+\begin{proposition}[Numerical profiles]\label{Plane:profiles}
+The following are the counts of numerical records surviving the
+tests below. A record specifies the multiset of deficiencies in $T$
+and the unordered list of triples $(a_j,b_j,m_j)$.
+\[
+\begin{array}{c|rrr}
+ t & c=1 & c=2 & c=3\\ \hline
+ 14\text{--}17&0&0&0\\
+ 18&1&0&0\\
+ 19&6&0&0\\
+ 20&99&0&0\\
+ 21&221&0&0\\
+ 22&1925&1&0\\
+ 23&2811&1183&1
+\end{array}
+\]
+Every counterexample gives such a record. These numbers count neither
+planes nor isomorphism classes.
+\end{proposition}
+\begin{proof}
+Apply the displayed deficiency and degree tests above, the square
+tests of Lemma~\ref{Plane:volume}, and $r,R\ge0$, with $R=0$ if $r=0$.
+For every component use
+\[
+ p_j\ge\sigma,\qquad
+ \max\{p_j-1,a_j(\sigma-a_j),b_j(\sigma-b_j)\}\le m_j\le a_jb_j .
+\]
+The bounds follow from connectedness and the endpoint degree sums,
+as a neighbour of a vertex of the first part has degree at most $a_j$.
+In particular $c\le\lfloor t/(\sigma-1)\rfloor$.
+
+For $m=ah+s$ with $0\le s<a$, set $Q(m,a)=ah^2+(2h+1)s$.
+Moving one unit from a larger to a smaller degree when they differ
+by at least two strictly decreases the sum of squares. Hence
+$C_j=Q(m_j,a_j)+Q(m_j,b_j)$ bounds that sum from below within
+component $j$. Compare $\sum_j C_j$ to the upper bound in
+\eqref{Plane:edge}. Moreover
+\[
+ t(C_j-12m_j)\le4m_j^2,\qquad
+ (C_i-12m_i)m_j^2+(C_j-12m_j)m_i^2\le0\quad(i\ne j).
+\]
+Indeed $H\preceq12I+ff^{\mathsf T}/t$ by its spectrum and
+$\|f\|^2=t(12+t)$. Test on the indicator of the points corresponding
+to the edges of one component, and on the difference of two such
+indicators divided individually by their sizes. Their vector sums
+are degree vectors in mutually orthogonal spaces.
+
+The function \texttt{multisets} chooses the multiplicity of each
+deficiency from $t-12$ down to 3, starting at zero and ending at
+the remaining budget divided by $f(f-2)$ rounded down. It requires
+zero budget at termination. The functions \texttt{patterns} and
+\texttt{records} try every $p_j$ from $\sigma$ to $t+1$ and every
+$a_j$ from 1 to $\lfloor p_j/2\rfloor$. They order components by
+$(p_j,a_j)$, then by $m_j$ for ties, with all edge counts in the
+stated intervals and sum $m$. Permutations of parts and components
+preserve all tests. These loops give the table. Additional restrictions
+on these records used below are checked by \texttt{connected},
+\texttt{special} and \texttt{preliminary} in the same pass.
+\end{proof}
+
+\subsection{Arithmetic for one component}
+
+Suppress component subscripts when $c=1$ and put $\Delta=b-a$.
+The profile calculation gives the following exhaustive list.
+\[
+\begin{array}{c|l}
+ t &(p,\ \text{possible }a)\\ \hline
+ 18&(18,9)\\
+ 19&(19,9)\\
+ 20&(20,8\text{--}10)\\
+ 21&(20,9\text{--}10),\ (21,8\text{--}10)\\
+ 22&(20,9\text{--}10),\ (21,9\text{--}10),\ (22,8\text{--}11)\\
+ 23&(21,9\text{--}10),\ (22,8\text{--}11),\ (23,8\text{--}11)
+\end{array}
+\]
+Since $p\le t$, place $D$ in the first $p$ coordinates with
+$w=\mathbf1_t$. The prescribed projection on $D$ agrees and the
+remaining lengths agree, so such an isometry exists. Every row $v$
+of deficiency $f$ starts with $z+c_v\epsilon$, $z\in\mathbb Z^p$,
+by integrality of edge products and connectedness. When $f=3$ we
+may use the indicator $z$ of Lemma~\ref{Partial:star}. Its support
+size $s$ satisfies
+\begin{equation}\label{Plane:support}
+ s-s^2/p\le3,\qquad sb\ge3(27-t).
+\end{equation}
+The first inequality bounds its projected norm and the second counts
+neighbours. For $p\ge20$ we have $1\le s\le3$, since $b\le p-8$
+and $s-s^2/p>3$ from $4$ to $p-8$ by concavity.
+
+An integral coordinate across all rows suffices by Lemma~\ref{Partial:gram}.
+For $p=t$, $\Delta c_v\in\mathbb Z$ by the sum of coordinates. For
+$p=t-1$ the last coordinate differs from $\Delta c_v$ by an integer.
+In the latter case set $\rho=(\epsilon,\Delta)$. For $p=t$ balanced
+set $\rho=\epsilon$. Both have the following useful form.
+\begin{lemma}[A common direction]\label{Plane:direction}
+Suppose $w=\mathbf1_t$, $0\ne\rho\in\mathbb Z^t$, $\rho\perp w,D$,
+and every row admits $v=Z+c_v\rho$, $Z\in\mathbb Z^t$. Put
+$L=\|\rho\|^2$, $d=\rho\cdot Z$, $M=\sum Z_i(Z_i-1)$.
+Then $M$ is even and nonnegative and
+\begin{align}
+ Lc_v^2+2dc_v+M&=0,\qquad
+ D_v=(\rho\cdot v)^2=d^2-LM,\label{Plane:quadratic}\\
+ \sum_v D_v&=12L,\qquad
+ (\rho\cdot v)(\rho\cdot v')\in\mathbb Z .\label{Plane:products}
+\end{align}
+Any rational $c_v$ has reduced denominator dividing $L$, odd if
+$L\equiv2\bmod4$. If $M=0$ for some row with $d\ne0$, one may
+arrange that all denominators divide $\gcd(|d|,L)$.
+\end{lemma}
+\begin{proof}
+Use $\sum Z_i=f=\|v\|^2$ for \eqref{Plane:quadratic}. Use
+\eqref{Partial:frame} for the sum and expand the product as
+$dd'+L(v\cdot v'-Z\cdot Z')$. Clearing denominators in
+\eqref{Plane:quadratic} and reducing modulo the denominator proves
+divisibility. For even denominator and $L\equiv2\bmod4$ the first
+term after clearing is $2\bmod4$ and both others vanish modulo four.
+These denominator tests also apply when $p=t$ is unbalanced, with
+$L=p$, $d=\epsilon\cdot z$, $M=\|z\|^2-f$, since only integrality
+of $M$ was used. Returning to the hypotheses of the lemma,
+if $M=0$, $Z$ is binary and $v$ equals $Z$ or its
+reflection across $\rho^\perp$. A simultaneous reflection fixes
+$w,D$ pointwise and preserves the representation. Align that row
+with $Z$. Its integral products with all other rows give the claim.
+\end{proof}
+
+We can change $Z$ by an integer multiple of $\rho$ to have
+$|d|\le L/2$, hence $M\le L/4$. For $\rho=(\epsilon,\Delta)$,
+writing $h=Z_t$ gives
+\begin{equation}\label{Plane:d}
+ |d|\le f+M+\Delta |h|-h^2 ,
+\end{equation}
+since $|Z_i|\le Z_i^2$.
+If a prime $\ell$ equals some $D_v$, \eqref{Plane:products} forces
+$\ell$ to divide every $D_{v'}$ and thus $12L$.
+
+A further bound applies to any nonempty set $F$ of rows nonintegral
+at a fixed coordinate. Put $u=|F|$, $g=\sum_F f$. No given line
+contains exactly one member by \eqref{Partial:sum}. A point in $F$
+lies on $13-f$ lines giving distinct covered neighbours in $F$, so
+$u\ge14-f$. By counting uncovered neighbours and projecting onto $w$,
+\begin{equation}\label{Plane:F}
+ g^2/t\le\Big\|\sum_F v\Big\|^2\le 2g+u(u-14).
+\end{equation}
+
+\begin{proposition}[Connected exclusion]\label{Plane:connected}
+There is no one-component record realizable without an additional line.
+\end{proposition}
+\begin{proof}
+We consider the preceding table in order. The stated checks on the
+numbers $n_i$ are applied to every profile in the indicated cases.
+
+\paragraph{At most twenty missing lines.}
+For $(9,10)$ integrality follows from $\Delta=1$. For the unbalanced
+pairs at $t=20$ the denominator divides 4. A reduced denominator 4
+is impossible since $20u^2+8du$ is $4\bmod8$ for odd $u$, contradicting
+the norm equation. Half-integral rows would have deficiency at least
+$20/4=5$. For least such deficiency $h$, $5\le h\le8$, we would have
+$\sum f(f-2)\ge(14-h)h(h-2)>120$ by \eqref{Plane:F} and its preceding
+bound.
+
+For $(10,10)$, if $n_3>0$, a deficiency-three indicator has exactly
+three coordinates because $w\in D$. Its projection leaves precisely
+the choice of the indicator or its reflection. Lemma~\ref{Plane:direction}
+with $|d|=3$ gives integrality. Otherwise $m=100$, $T$ consists of
+15 points of deficiency four. For $(9,9)$, $m=81$ and $T$ consists of
+24 points of deficiency three. In both cases the graph is complete
+bipartite. For any row in $T$ its products with the edges form a
+binary table of row terms plus column terms. As in
+Lemma~\ref{Partial:star} it is constant along one of the two parts.
+For $a=b=h$, the row is consequently the indicator of $f$ entries
+of one part or its reflection, since $w\in D$ and the norm is fixed.
+For $h=10,f=4$ mixed orientations are impossible as the product of
+oppositely oriented rows differs from an integer by $\pm16/10$.
+
+For $h=9,f=3$ the reflection changes a row by $\pm\epsilon/3$.
+On each given line the signed count of reflected rows is divisible
+by three. The same holds for unreflected rows by reversing the
+orientation globally. If both groups occur, the smaller has at
+most twelve points. Through any one of these points each of its ten
+lines has another group member. At least nine lines have just one
+other, necessarily selecting the opposite part. Repeating at one of
+those opposite points gives at least nine members on each side, a
+contradiction. Thus a single orientation makes all rows integral.
+
+\paragraph{Twenty-one missing lines.}
+At $p=21$ the denominator divides $\gcd(21,\Delta)$, which is one
+except for $(9,12)$ where it divides three. At $p=20$, $(10,10)$
+already has an integral last coordinate. For $(9,11)$, a deficiency-three
+row has an indicator on $s=2$ or $3$ entries of one part by
+\eqref{Plane:support}. Append $3-s$, obtaining an indicator $Z$.
+The row is $Z+c_v(\epsilon,2)$ by its coordinate sum, so $M=0$.
+Some row has $s=3$. Otherwise every such $Z$ has last coordinate
+one and $d=0$ or $4$. Rows with $d=0$ are fixed by reflection and
+two with $d=4$ cannot have mixed orientations, as $2\cdot16/24$
+is nonintegral. Once aligned, all these rows share the last coordinate
+and their two-element supports elsewhere are disjoint. This gives
+$n_3\le10$ whereas $n_3\ge15$. The row with $s=3$ has $|d|=3$,
+so all denominators divide three after alignment.
+
+In both remaining cases take $F$ at the first coordinate. For
+$v\in F$ of deficiency three take $c_v=\pm1/3$. Each coordinate
+contributes at least $1/9$ to the squared norm, and each nonzero
+entry of $z$ contributes at least $1/3$ extra. Thus at most two such
+entries occur. At least 18 adjacent edges are required, each meeting
+a positive entry, and the maximum degree is at most 12. Both entries
+must therefore be positive ones, with equality in the norm bound.
+If $p=21$ the sum gives $c_v=-1/3$, and if $p=20$ the last coordinate
+$1+2c_v$ has absolute value $1/3$, again giving $c_v=-1/3$.
+Both ones are in the part of size nine. Two such rows have product
+one plus their support intersection, so at most four occur.
+
+If $F$ is nonempty then $g\ge4u-4$, $147\ge8u-20$ and $u\ge5$
+since $f\le9$. For $5\le u\le7$, $g^2/21-2g\ge-21>u(u-14)$.
+For $8\le u\le20$, substituting $4u-4>21$ in \eqref{Plane:F}
+requires $5u^2-94u-184\ge0$, impossible by convexity and the two
+endpoint values. This finishes the case.
+
+\paragraph{Twenty-two missing lines.}
+At $p=20$ the records are $(a,b,m)=(9,11,99),(10,10,99)$ with
+$n_4=22$, and $(10,10,98)$ with $(n_3,n_4,n_5)=(3,19,1)$, exhausting
+$T$. At most two edges are missing. Join vertices untouched by a
+missing edge on each side. The edge has degree sum 20, giving
+18 neighbours in $W$ and six in $T$. The latter contribute at most
+$6\cdot2+1=13$ to the left side of the second identity of
+\eqref{Partial:mom}, which must equal 16. For $p=22$ unbalanced the
+denominator divides $\gcd(22,\Delta)=2$ and is odd.
+
+For $(11,11)$ and $(10,11)$ the vector $\rho$ has eleven signs of
+each kind and $L=22$. Normalize $|d|\le11$. For $3\le f\le5$,
+$M\le5$ is even and $|d|\le f+M$. If $M>0$, then $M=4$ gives
+$9^2<88$, while $M=2$ forces $f=5, |d|=7$ and $D_v=5$, contrary
+to $5\nmid264$. Hence $M=0$. Any such $d\ne0$ gives denominator
+one, since $|d|\le5$ and even denominators are excluded.
+Otherwise $n_3=n_5=0$ and each deficiency-four row selects two
+of each sign. Its four opposite-sign pairs cannot be edges or be
+repeated by another row since either event gives product at least
+two. Thus $4n_4\le121-m$, excluded in the profiles with $n_3=n_5=0$.
+
+For $(9,12)$ we have $\rho=(\epsilon,3)$ and $L=30$. For $f=3,4$
+normalize $|d|\le15$. Then $M\le6$ is even, $|d|\le f+M+2$ by
+\eqref{Plane:d}, and $d^2\ge30M$. Thus $M=0$ except possibly
+$f=4,M=2,|d|=8$, since $10^2<120$ and $12^2<180$.
+If $n_3>0$, align one such row. It has $|d|=1,3$ or 5.
+For $1,3$ the last coordinate is integral on all rows. For 5 write
+$c_v=u/5$ for every row, using $u=0$ for integral rows. Suppose
+some row is nonintegral. Then $5\mid d$ on every integral row by
+pairing it with that row. For $5\nmid u$, \eqref{Plane:quadratic}
+gives $5M+2du+6u^2=0$, so $5\mid d+3u$. Thus a simultaneous
+reflection sends every coefficient to $c'_v=-2d/30-c_v$ with
+$3c'_v=-(d+3u)/5\in\mathbb Z$, as required.
+
+If $n_3=0$, the profiles give $m\ge99,n_4\ge12$.
+A deficiency-four row with $M=d=0$ selects two of each part, or
+three of the second and the last coordinate. At most $(108-m)/4$
+of the first kind occur by the missing pairs, and at most four of
+the second since their triples are disjoint. There is another row
+of deficiency four. For $M=0,d\ne0$, $|d|\in\{2,4,6\}$, and
+Lemma~\ref{Plane:direction} gives $3c_v\in\mathbb Z$ throughout.
+For $M=2,|d|=8$ choose the root $c_v$ of absolute value $1/3$ by
+reflection. Then $|d+30c_v|=2$. Pairing with every other row gives
+$(d+30c_v)c_{v'}+d'c_v\in\mathbb Z$, so $6c_{v'}$ is integral.
+Again denominators are odd, giving an integral last coordinate.
+
+\paragraph{Twenty-three missing lines with $p\ge22$.}
+For $p=23$, $\gcd(23,\Delta)=1$. For $p=22,\Delta=0$ the last
+coordinate is integral. Otherwise $\Delta=2,4,6$ with
+$L=26,38,58$ respectively, each twice an odd prime.
+
+For $\Delta=4,6$ a deficiency-three row exists by the profile tests.
+Use the one-part indicator $z$ in \eqref{Plane:support} and append
+$3-s$ to form $Z$. If $s=1$, its vertex must have degree at least
+12, so lies in the smaller part. Here $D_v=(1+2\Delta)^2-2L$
+equals 5 or 53, a prime not dividing $12L$. Thus $s=2,3$.
+Then $M=0$ and $0<|d|\le8$ by $d=\pm s+\Delta(3-s)$.
+Alignment and odd denominators give integrality.
+
+For $\Delta=2$, normalize $|d|\le13$. If $3\le f\le5$, then
+$M\le6$ is even and $|d|\le f+M+1$. The inequalities
+$10^2<104$, $12^2<156$ exclude $4,6$. Thus $M=0$ or
+$f=5,M=2,|d|=8,D_v=12$. As above $M=0,d\ne0$ would suffice
+since $|d|\le6$. Otherwise each deficiency-three row selects two
+positions in the second part and the last coordinate, giving
+$n_3\le6$. The profiles then give
+\[
+ (n_3,n_4,n_5,n_6)\in\{(4,0,13,0),(6,0,11,1),(6,3,11,0)\}
+\]
+and no higher deficiency. All edges have $D_v=0$. Cauchy--Schwarz
+on deficiency-six rows now gives
+$\sum_v D_v\le12n_5+26\cdot6n_6<312$, contradicting
+\eqref{Plane:products}.
+
+\paragraph{Twenty-three missing lines with $p=21$.}
+Here $\Delta=1,3$ and $n_3\ge10$. Write the final coordinates as
+$U,V'$. For each deficiency-three row choose $z$ as in
+\eqref{Plane:support}, and write $d_0=\epsilon\cdot z=\pm s$.
+
+If a row $x$ has $s=1$ or $3$, put $h=3-s$. We may set
+$x=(z,h/2,h/2)$ since this preserves norm, projection on $D$ and
+product with $w$. Indeed residual vectors of equal length are related
+by an orthogonal transformation fixing the prescribed span. When
+$s=1$, the degree bound 12 forces $\Delta=3,d_0=1$. Thus
+$d_0+\Delta h/2$ is 4 or $\pm3$. This nonzero value proves
+$x-(h/2)w\notin D$, so $D,w,x$ span the 22-dimensional hyperplane
+of equal last coordinates. All rows are rational by
+Lemma~\ref{Plane:volume}. For any row $v$ with first coordinates
+$z_v+c_v\epsilon$,
+\[
+ U+V'=f-\sum_i z_{v,i}+\Delta c_v,\qquad
+ (d_0+\Delta h/2)c_v\in\mathbb Z
+\]
+by pairing with $x$. For reduced denominator $e$ of $c_v$, both
+$e(U+V')$ and $e^2(U^2+V'^2)$ are integral. Therefore $e(U-V')$
+has integral square, is rational and hence integral, and has the
+same parity as $e(U+V')$. Thus $eU,eV'$ are integers.
+If $e=2,4$, all first 21 coordinates of $ev$ are odd, and the
+last two have odd sum since $\Delta=3$. Then $\|ev\|^2\equiv2
+\bmod4$, impossible. If $e=3$ the first 21 squares sum to zero
+modulo three. Both last coordinates of $ev$ are divisible by three
+since two squares sum to zero modulo three only in that case.
+So $U,V'$ are integral throughout.
+
+It remains that all such rows have $s=2$. Choose $x$ with
+$d=\epsilon\cdot z_x=-2$ if available, otherwise $d=2$.
+Arrange $x=(z_x,1,0)$ by the same isometry argument. Since
+$U+dc_v$ is integral we obtain the setting of
+Lemma~\ref{Plane:direction} with
+\[
+ \rho=(\epsilon,-d,\Delta+d),\quad
+ L=21+d^2+(\Delta+d)^2,\qquad \rho\perp D,w,x .
+\]
+For another deficiency-three row $y$ write
+$Z=(z_y,n,1-n)$ where $n=x\cdot y-z_x\cdot z_y\le1$.
+If $n<0$ the supports overlap, so $\epsilon\cdot z_y=d$.
+Then $d_y=\rho\cdot Z=(1-n)(2d+\Delta)$, $M=2n(n-1)$.
+Equation \eqref{Plane:quadratic} implies
+$(2d+\Delta)^2\ge2L(-n)/(1-n)\ge L$. For $(\Delta,d)$ equal
+to $(1,-2),(1,2),(3,-2),(3,2)$ the left sides are $9,25,1,49$
+and $L=26,34,26,50$, respectively. Hence $n=0,1$ and $M=0$.
+
+If some $d_y\ne0$, then $|d_y|\le7$ and in the first three cases
+alignment suffices since each $L$ is twice a prime greater than
+seven. In the fourth, the choice of $x$ forces
+$\epsilon\cdot z_y=2$, hence $d_y=7$ when nonzero, again sufficient.
+If all vanish then $n=1$ as $n=0$ gives odd $d_y$. Every row of
+deficiency three is then fixed by reflection and shares coordinate
+22 with $x$, and all the pairs selected in a single part must be
+disjoint. This gives $n_3\le6$, a contradiction.
+\end{proof}
+
+\subsection{Several components}
+
+Let $w_j$ be the projection of $w$ onto $D_j$. For each point
+write $e_j=w_j\cdot v_z$, suppressing $z$. On $W$ this is two
+in component $j$ and zero elsewhere. Hence
+\eqref{Partial:frame}--\eqref{Partial:sum} give
+\begin{align}
+ \sum_T e_j&=13\tau_j-2m_j,\qquad
+ \sum_T e_j^2=12\tau_j+\tau_j^2-4m_j,\label{Plane:moments}\\
+ \sum_T e_j(3-e_j)/2&=\tau_j(27-\tau_j)/2-m_j .\label{Plane:cap}
+\end{align}
+
+\begin{lemma}[Projection tests]\label{Plane:stars}
+A row of deficiency three has, in each component, the projection
+of an indicator on one part. Let $d_j$ be its support size with
+positive sign for the first part, negative for the second, and
+$l=\sum_j|d_j|$. Its possibilities are contained in the following
+finite list.
+\begin{align*}
+ -b_j&\le d_j\le a_j,\qquad
+ \sum_j\max(b_jd_j,-a_jd_j)\ge3(27-t),\\
+ e_j&=|d_j|+(b_j-a_j)d_j/p_j,\quad
+ N_0=3-l+\sum_j d_j^2/p_j,\quad E_0=3-\sum_j e_j,\\
+ N_0&\ge0,\qquad N_0R\ge E_0^2 .
+\end{align*}
+Put $B_0=N_0-E_0^2/R$ for $R>0$, and $B_0=N_0$ otherwise.
+Put $r'=r-\mathbf1_{\{R>0\}}$. Require $B_0=0$ if $r'=0$.
+If $r'=1$ require $B_0\prod_jp_j$, multiplied also by $R$ when
+$R>0$, to be a rational square.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{Partial:star}. The degree bound counts all edges
+incident with a selected vertex. Projection subtracts
+$d_j\epsilon_j/p_j$ from each indicator. Thus in $D^\perp$ the
+projection $H_0$ of this row has squared norm $N_0$ and product
+$E_0$ with the projection $w_0$ of $w$. This proves the inequalities.
+After removing the component along $w_0$ the remaining squared
+norm is $B_0$. Adjoin this row to the tree rows and, when $R>0$,
+to $w$ as well. For $r'=1$ the square test follows from
+Lemma~\ref{Plane:volume}. The function \texttt{star\_data} scans
+the entire integer box, keeping either description if a projection
+admits two.
+\end{proof}
+
+\begin{lemma}[Small residual cases]\label{Plane:special}
+A disconnected counterexample requires $t=23$, two components,
+$P\in\{22,23\}$ and $R>0$.
+\end{lemma}
+\begin{proof}
+At $t=22$ the sole disconnected record has parts $(5,5),(6,6)$,
+edge counts $25,32$, $n_3=56,n_4=1$. Then $\tau_1=10$ and
+$e_1$ is integral on deficiency-three rows. Equation \eqref{Plane:cap}
+requires $60\le56+9/8$, impossible since $x(3-x)/2$ has real
+maximum $9/8$ and integer maximum 1.
+
+At $t=23$, the two-component records have $P=22,23,24,25$
+with counts $27,679,276,201$ respectively. The first two sizes have
+$R>0$. For the last two sizes, the profile and projection tests give
+the following list and bounds for deficiency-three rows.
+\[
+\begin{array}{c|l|c}
+ (a_1,b_1)&(a_2,b_2)& e_1\\\hline
+ (3,5),(4,4)&(6,10)&0\ \text{or}\ \ge3\\
+ (3,6)&(6,9),(7,8),(6,10)&0\ \text{or}\ 2
+\end{array}
+\]
+In the first row of the table, $p_1=\sigma=8$. By
+\eqref{Plane:edge} no edge in that component can be adjacent in
+$G$ to a point of deficiency at least four. Such rows are orthogonal
+to $D_1$. Thus the left side of \eqref{Plane:cap} is nonpositive,
+whereas the right side is positive since $\tau_1\in\{15/2,8\}$
+and $m_1\le16$. In the second row, $\tau_1=8$ and
+\eqref{Plane:moments} gives $\sum_T e_1(2-e_1)=48$.
+Only deficiencies at least four contribute, each at most one.
+There are at most 16 such points by $m\le18+60$ and
+$\sum_{f_z\ge4} f_z(f_z-3)=2m-92$.
+
+For three components the only record has parts $(3,5),(3,5),(4,4)$,
+edge counts $15,15,16$ and $T$ consists of 69 deficiency-three rows.
+Here $R=0$, $r=2$. The projection tests give $e_3=0,1,3$, with
+$e_3=3$ only for $d=(0,0,\pm3)$, $N_0=9/8$. The sums of $e_3$
+and $e_3^2$ are $72,96$ by \eqref{Plane:moments}, so four rows
+have $e_3=3$. Multiply their $H_0$ by the sign of $d_3$ to get
+vectors $U$. Products between such vectors lie in $9/8+\mathbb Z$
+by subtracting the indicator products and accounting for the normal
+component. Cauchy--Schwarz leaves $9/8,1/8,-7/8$. The middle value
+would give Gram determinant $8^3((9/8)^2-(1/8)^2)=640$ on adjoining
+both rows to the tree basis, impossible by Lemma~\ref{Plane:volume}.
+Distinct $U$ therefore have product $-7/8$, so there are at most
+two distinct vectors since three would have a sum of negative
+squared norm. Equal $U$ with the same sign require two triples
+in four positions, giving row product at least two. Distinct $U$
+with opposite signs give product $9/8+7/8=2$. With one vector
+value there are thus at most two signs, and with two values
+each admits only the same one sign. Neither allows four rows.
+\end{proof}
+
+\subsection{Rational coordinates and compatible types}
+
+\begin{lemma}[Two-component screen]\label{Plane:screen}
+The remaining records must have parts $(4,5),(6,8)$, $m_1=20$,
+and $(m_2,n_3,n_4,n_5)$ equal to
+\[
+ (32,61,3,0),\qquad(37,56,3,1),\qquad(38,53,6,0).
+\]
+There are no higher deficiencies. Coordinates can be chosen with
+$w=\mathbf1_{23}$ in which every row has integral coordinates
+after multiplication by five. In these coordinates, five times
+the sums on the four parts for a deficiency-three row belong to
+\begin{equation}\label{Plane:eight}
+\begin{array}{rrrr@{\qquad}rrrr}
+ -4&5&-2&16&0&5&0&10\\
+ 0&10&5&0&2&10&6&-3\\
+ 5&0&10&0&8&0&-1&8\\
+ 10&0&0&5&12&5&6&-8
+\end{array}
+\end{equation}
+where each half-row represents one vector.
+\end{lemma}
+\begin{proof}
+We detail the checks in \texttt{survivors} so that the construction
+of the finite type space can be separated from its enumeration.
+
+\paragraph{First screen.}
+Any component of sizes $(4,5)$ misses at most one edge. Two absent
+edges at one vertex would give degree sum at most seven on any
+incident edge. If two disjoint edges are absent, a cross pair is
+present by the preceding observation, also giving sum at most seven.
+An edge between unaffected vertices has degree sum nine, forcing
+a deficiency-four neighbour by \eqref{Plane:edge}.
+
+Let $h=|T|-n_3$. All profiles here have $n_3\le69$. Given upper
+capacities for deficiency-three types, take for each $j$ the $n_3$
+largest values of $e_j(3-e_j)/2$ with repetition up to those capacities.
+Reject if there are too few values or if their sum plus $9h/8$
+is less than the right side of \eqref{Plane:cap}. This is
+\texttt{moment}. Initially use capacity 69 per admissible $d$.
+The two tests leave 16 records for $P=22$, 323 for $P=23$.
+
+\paragraph{Fixing a rational hyperplane.}
+Embed the two components in consecutive coordinate groups, appending
+one coordinate if $P=22$. Again take $w=\mathbf1_{23}$. Identify
+$D^\perp$ with coordinates on $\epsilon_1,\epsilon_2$ and the extra
+unit vector if present. The inner product is diagonal with weights
+$p_1,p_2$ and possibly 1. Here $w_0$ has entries $(a_j-b_j)/p_j$
+and possibly a final 1. When $P=23$ the span of $D,w$ already has
+dimension 22.
+
+When $P=22$, an anchor is a deficiency-three row with $l=2$ or $3$
+and $B_0>0$. Without anchors the other types must pass the moment
+test and must satisfy
+\[
+ n_3\max_{\rm other}B_0+\sum_{f_z\ge4} f_z\ge24
+\]
+with maximum zero for an empty list. Indeed the frame identity on
+the two-dimensional space perpendicular to $D,w$ has trace 24.
+The code excludes this combination in each of the 16 records.
+For each possible anchor $x$ put it in indicator form with last
+coordinate $3-l_x$. This preserves its projections on $D$, its
+product with $w$ and its norm, so an isometry fixing $D,w$ permits
+this choice. Its residual vector $H_x$ has entries $d_{xj}/p_j$
+and $3-l_x$. Now $D,w,x$ span dimension 22. The support positions
+need not be fixed because we allow every possible intersection size
+below.
+
+In either case 22 independent rational rows from the tree vectors,
+$w$ and the anchor when used are available. Lemma~\ref{Plane:volume}
+makes all rows rational. For a type with support counts
+$u=(\max(d_j,0),\max(-d_j,0))_{j=1,2}$, compute all rational
+vectors $H_0$ satisfying the prescribed product $E_0$ with $w_0$
+and squared norm $N_0$. With an anchor impose also
+\[
+ H_0\cdot H_x=\sum_j d_j d_{xj}/p_j+k,\qquad
+ -\sum_i\min(u_i,u_{xi})\le k\le1,\quad k\in\mathbb Z .
+\]
+Here $k$ is the row product minus the size of the intersection of
+the indicators. The anchor itself is covered by $k=3-l_x$.
+The function \texttt{solutions} projects onto the span of $w_0$
+and, if present, $H_x$ by orthogonalization. The remaining direction
+is one-dimensional. Use a rational perpendicular vector in the
+weighted inner product and both signs of the remaining coefficient
+when its square is a nonnegative rational square. This also
+describes a single reflection fixing the prescribed span, common
+to all types.
+
+\paragraph{Compatibility and capacity.}
+Take vertices $(d,H_0)$ and join distinct types when
+$H_0\cdot H'_0-\sum_j d_jd'_j/p_j$ is an integer between
+$-\sum_i\min(u_i,u'_i)$ and 1. By the same intersection argument
+all types used must form a clique. For two rows of identical type,
+their product equals the support intersection plus $3-l$. They
+cannot share an $(l-1)$-subset. Thus, writing $s_i$ for the four
+part sizes, an upper bound on a type's multiplicity is
+\[
+ \min\left(69,\ \min_{i:u_i>0}
+ \left\lfloor\frac{\prod_k\binom{s_k}{u_k}}{s_i-u_i+1}\right\rfloor
+ \right).
+\]
+Indeed delete one of the $u_i$ entries in part $i$ and count the
+possible smaller supports, dividing by $u_i$. In particular when
+$l=4$ this allows intersections of size two.
+
+For each coordinate group the offset from integrality is given,
+up to sign, by $H_{0j}-d_j/p_j$ in component $j$, and by the
+extra coordinate itself if present. In the absence of an additional
+line, every group must have nonintegral entries in at least 14 rows.
+To see this use \eqref{Plane:F} on one coordinate, with $u=|F|$.
+We have $u\ge14-11=3$. For $3\le u\le12$,
+$\|\sum_F v-w\|^2\le u(u-14)+23<0$. For $u=13$,
+$g\ge39$ contradicts $g^2/23-2g\le-13$. Therefore the capacity
+sum of nonintegral types plus $h$ must be at least 14 in each group
+both before and after the common reflection. Reapply the moment
+test with the new capacities.
+
+Every clique extends to a maximal clique and adding types only
+weakens these tests. The routine \texttt{maximal} keeps a chosen
+clique, the unvisited possible extensions and the previously visited
+extensions adjacent to all its members. If both extension sets are
+empty it emits the clique. It selects a pivot in their union and
+branches on unvisited extensions outside its open neighbourhood.
+Otherwise a new maximal clique would omit the pivot but allow its
+addition. After taking one extension, intersect both sets with
+its neighbours, then on return transfer it to the visited set to
+prevent duplication. Each recursive step grows the chosen clique.
+
+Across 562 choices of record and anchor, none survives with $P=22$.
+For $P=23$ exactly two maximal cliques survive for each of the
+three stated records. In each, deleting $d=\pm(2,-1)$ leaves
+capacity less than $n_3$. Align one occurrence of such a type with
+its three-entry indicator. This is possible since its projection,
+product with $w$ and norm match, so at most the common reflection
+is needed. Substituting $\gamma_j=H_{0j}-d_j/p_j$ gives the list
+\eqref{Plane:eight} in both orientations by taking, in each component,
+\[
+ 5\big(\max(d_j,0)+a_j\gamma_j,\ \max(-d_j,0)-b_j\gamma_j\big).
+\]
+Finally each row has integral parts plus $\alpha\epsilon_1$ and
+$\beta\epsilon_2$ by edge integrality. Pairing it with the aligned
+indicator and $w$ gives $2\alpha-\beta,\alpha+2\beta\in\mathbb Z$.
+Thus $5\alpha,5\beta$ are integers for all rows.
+\end{proof}
+
+\begin{lemma}[Two quadratic tests]\label{Plane:last}
+None of the three records in Lemma~\ref{Plane:screen} is realizable
+without an additional line.
+\end{lemma}
+\begin{proof}
+Write $(x,y,z,u)$ for the scaled part sums. Each of the eight vectors
+in \eqref{Plane:eight} annihilates both
+\[
+ Q_1=y(x+4y-8z-2u),\qquad
+ Q_2=-2x^2-8xy+17xz+4xu+4yz-8z^2-2zu .
+\]
+These evaluations are checked in \texttt{exhaust}. With
+$S=(4,5,6,8)^{\mathsf T}$ the sum of the outer products of the scaled
+part sums is $25(12\operatorname{diag}(S)+SS^{\mathsf T})$ by
+\eqref{Partial:frame}. Remove 20 copies of $(5,5,0,0)$ and $m_2$
+of $(0,0,5,5)$ from the calculation to account for $W$. Evaluating
+the two linear combinations of entries now gives a required total
+of $(-1500,250m_2-9800)$ from deficiencies four and five.
+
+The first component is complete bipartite. Every edge has degree
+sum nine, so by \eqref{Plane:edge} it has exactly one deficiency-four
+neighbour and no deficiency-five neighbour. Each such neighbour
+selects all edges on a subset of one part by the binary table argument.
+If a single row selects every edge, either full part can represent it.
+As these edge sets partition the component, nonempty selections
+must all be on the same side. The signed sizes $i$ therefore partition
+4 or $-5$ into $n_4$ terms of the same weak sign. Use $i=0$ for
+deficiency five.
+
+The first component is the chosen indicator plus
+$\alpha\epsilon_1$. Put $a=5\alpha$. At least four scaled coordinates
+have absolute value $|a|$, so $4a^2\le125$ and $|a|\le5$. The first
+two sums and the scaled sum of squares there are
+\[
+ x=5\max(i,0)+4a,\quad y=5\max(-i,0)-5a,\quad
+ 25|i|+10ia+9a^2 .
+\]
+The other six and eight scaled entries are congruent to $2a$ and
+$-2a$ modulo five respectively, since $2\alpha-\beta$ is integral.
+Each lies in $[-11,11]$ by the total squared norm $25f\le125$.
+Starting with the zero pair, \texttt{part} appends each allowed
+integer, retaining every possible sum and sum of squares with the
+latter at most 125. The routine \texttt{row\_set} combines the parts
+at total sum $5f$ and total squared norm $25f$, retaining every
+resulting pair of quadratic values. This relaxes any further adjacency
+constraints in the second component. Finally \texttt{final\_test}
+takes all sums of one pair per row, uniting over signed partitions.
+Rows of like deficiency can be reordered. Keeping a sum only once
+does not affect any possible continuation. The resulting counts are
+\[
+\begin{array}{c|r|r|r}
+ m_2&\text{distinct totals}&\text{first target met}&\text{both met}\\\hline
+ 32&526&0&0\\
+ 37&3450&4&0\\
+ 38&11968&149&0
+\end{array}
+\]
+Thus neither the geometric restrictions relaxed during this last
+test nor further information on the second component is needed.
+\end{proof}
+
+\subsection{Extension and two incidence applications}
+\begin{theorem}[Order twelve]\label{Plane:order}
+Let $134\le b\le157$. Any $b$ distinct 13-element subsets of a
+fixed 157-element set, every two intersecting in exactly one point,
+extend to a unique projective plane of order twelve on that set.
+There are exactly $157-b$ possible next lines. The fractional system
+\eqref{Partial:LP} has one solution, the indicator of these lines.
+\end{theorem}
+\begin{proof}
+When $t=0$ use Lemma~\ref{Partial:gram}. Otherwise, if no line can
+be added, Theorem~\ref{Partial:roots} and
+Proposition~\ref{Plane:profiles} apply. Proposition~\ref{Plane:connected}
+excludes a single component. Lemmas~\ref{Plane:special},
+\ref{Plane:screen} and \ref{Plane:last} exclude all other records.
+Thus one can adjoin a line and apply induction on $t$. The resulting
+completion supplies a fractional solution. By
+Theorem~\ref{Partial:frac} this solution and the completion are unique.
+Every possible next line extends by the same induction, proving the
+count.
+\end{proof}
+
+\begin{corollary}[Local recovery]\label{Plane:recover}
+In Theorem~\ref{Plane:order}, if $t>0$ and deficiency one is absent,
+the graph $H_z$ of covered pairs in $U_z$ for any deficiency-two
+point $z$ is connected and bipartite. The completion can be found by
+repeated forced lines and two-colourings.
+\end{corollary}
+\begin{proof}
+A deficiency-two point exists by \eqref{Partial:US}. The two added
+lines through it give a bipartition. Every bipartition gives a pair
+of candidates by Lemma~\ref{Partial:local},
+so the theorem forces the same unordered pair in every colouring.
+A disconnected graph would allow a component to be recoloured
+independently. At each step a deficiency-one point instead gives its
+forced line by Lemma~\ref{Partial:gram}. Each addition decreases $t$.
+The function \texttt{extend} implements this procedure, validating
+the raw input before forming sets.
+\end{proof}
+
+\begin{corollary}[Latin squares of order eleven]\label{Plane:blocks}
+Write the cells of a Latin square of order eleven as triples
+$(x,y,L(x,y))$. A block consists of ten cells with distinct entries
+in each coordinate. Let $h_i(B)$ be the omitted value in coordinate
+$i$. Require distinct blocks to satisfy
+\[
+ |B\cap B'|+|\{i:h_i(B)=h_i(B')\}|=1 .
+\]
+Any 98 such compatible blocks have a unique extension to 121.
+The maximum family size is at most 97 or equals 121.
+\end{corollary}
+\begin{proof}
+Take the 121 cells, three vertices and 11 internal points on each
+opposite side, indexed by values in its coordinate. Use the three
+sides with their endpoints and the 33 lines consisting of a vertex,
+a point on its opposite side and the 11 cells of the corresponding
+coordinate value. The Latin property gives one common cell for
+constraints in different coordinates. Lines from the same vertex
+meet just there. Each block with its three omitted side points gives
+a line meeting every side once and intersecting a coordinate line
+in the omitted point or one cell. The assumed equality handles
+block pairs. We have $36+98=134$ lines. Theorem~\ref{Plane:order}
+applies. Each vertex is already on 13 lines. Every new line therefore
+takes one internal point per side and ten cells, using each
+non-omitted value once by the coordinate lines. This gives precisely
+the promised extension. Any larger compatible family containing the
+98 is contained in the same completion.
+\end{proof}
+
+\begin{corollary}[Affine transversals]\label{Plane:affine}
+On 144 points take $1\le r\le11$ partitions into twelve 12-point
+lines each, with lines from different partitions meeting once.
+Prescribe also $133-12r$ common transversals of size twelve, any two
+meeting at most once. A completion to an affine plane exists exactly
+when the disjointness graph on these transversals is a union of at
+most $13-r$ disjoint cliques, counting isolates. It is unique if it
+exists. For $r=3,6$ the transversal counts are 97 and 61 respectively.
+\end{corollary}
+\begin{proof}
+Parallelism gives necessity. Conversely add a line of 13 new points
+and assign distinct new points to the partitions and to the clique
+components. Extend every given line and transversal by its assigned
+point. The intersection conditions hold and the total is
+$1+12r+(133-12r)=134$. Apply Theorem~\ref{Plane:order} and remove
+the new line and its points. Every affine completion admits the
+reverse construction with the prescribed assignments, since unused
+directions may be assigned arbitrarily to unused points. Thus
+projective uniqueness gives affine uniqueness.
+\end{proof}
+\endgroup

@@ -1,0 +1,770 @@
+\section{Distance and list recovery for six parallel classes}\label{sec:Transfer}
+\begingroup
+We work on 144 labelled points with six partitions $F$ into twelve
+12-point lines each, lines of different partitions meeting exactly once.
+A \emph{candidate} is a common transversal of these partitions, regarded as
+a set of twelve points. Write $t$ for their total number. A completion is
+an affine plane of order twelve containing $F$, counted without ordering its
+lines. Equivalently one must choose seven groups of twelve candidates,
+disjoint within groups and meeting once across groups. Indeed these groups
+are partitions, and the thirteen lines on a point then meet all 143 other
+points once. The distinction between these two intersection relations
+allows one to exclude small changes of a completion. All the results here
+are conditional on the input geometry specified in each statement.
+
+There is a related construction in complex dimension 144.
+Placing a normalized Fourier basis on every line gives one orthonormal
+basis per parallel class by disjoint supports. Between classes the
+absolute inner products are $1/12$ since supports meet once.
+This is the net construction of Wocjan and Beth
+\cite[Theorem~3]{TransferWB}. Our distance argument uses only point
+incidences and requires no bounds for mutually unbiased bases.
+
+\subsection{The incidence count for one false candidate}
+In a fixed completion let $S$ be a candidate which is not a line.
+Use just the seven directions outside $F$. Call a line of intersection
+size $j$ with $S$ a $j$-secant, allowing also $j=0,1$. Put
+\[
+ N_i=\sum_{L\text{ in direction }i,\ |L\cap S|\ge2}|L\cap S|,
+ \qquad I=\sum_i N_i.
+\]
+The seven lines through any point have total intersection size 18 on $S$
+and 6 off $S$, by counting the other points and subtracting the six
+transversality contributions. Hence nonparallel lines with sizes summing
+to more than six meet on $S$. The largest size $k$ is at most six, since
+a point of $S$ off a largest line needs $k$ other directions to see its
+$k$ points.
+
+\begin{lemma}[Large secants]\label{Transfer:five}
+If $k=6$ then $I\ge63$. If $k=5$, fix a 5-secant $L$, put $R=S\setminus L$
+and let $a$ count points of $R$ on secants of size at least two parallel
+to $L$. Each of the five points on $S\cap L$ partitions $R$ by the
+lines through that point. Write $g$ for the total number of parts.
+Then $I=40+g+a$, with $g\ge18$. The following refinements hold.
+\begin{enumerate}[label=(\roman*)]
+\item If $g=18$, then $a\in\{0,2,4\}$.
+\item A second parallel 5-secant forces $g\ge25$. A second nonparallel
+5-secant with $g\le19$ forces $a\le2$.
+\item If $I=58$ and the 5-secant is unique then every $N_i<12$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For either $k$ all nonparallel secants of size at least two meet $L$ on
+$S$, explaining the count $I=k+k(12-k)+g+a$. Parts of size $h$
+use $\binom h2$ pairs, without repetition. For $k=6$ the bound
+$\binom h2\ge h-1$ gives $g\ge36-15=21$. For $k=5$ the inequality
+$\binom h2\ge2h-3$ gives $g\ge17$.
+
+Suppose $g=17$. Total slack $\sum(h-2)(h-3)/2$ is at most
+$21-70+51=2$. Parts have size at most four and at most two have
+size one or four. Every partition into at least four parts requires
+at least one singleton, or at least three if there are five parts.
+Thus the only way to reach seventeen is twice $1222$ and three
+times $223$, where digits give part sizes. These cover all 21 pairs.
+Each point needs a triple to meet six partners in five parts. The three
+triples meet pairwise, since a triple disjoint from another cannot
+use three different parts among the two complementary pairs. As they
+cover seven points they have a common point $c$. It has met all its
+partners and is a singleton twice. All twelve 3-secants arising from the
+two-element parts therefore miss $c$. The parallel to $L$ through $c$
+is a 1-secant and must meet them in eleven available points. Two meeting
+there would give at least $3+3+1$ off $S$, a contradiction.
+
+When $g=18$ the least pair cost is $3\cdot3+2\cdot5=19$. Indeed for
+one through seven parts the minima are $21,9,5,3,2,1,0$ by balancing,
+with nondecreasing successive differences. This leaves at most two
+pairs for the parallel direction, proving (i). Another parallel 5-secant
+requires five parts in each partition. A nonparallel one gives a
+four-element part $U$. Each other partition needs at least four parts.
+If $g\le19$, the partition containing $U$ has two or three parts.
+In the latter case the other four partitions each have four parts and
+use all twelve pairs between $U$ and its complement. Of the three pairs
+within the complement at least one has already been used, so no triple
+or two disjoint pairs remain for the parallel direction. In the former
+case all three complementary pairs are used and at least eleven of the
+twelve cross pairs are used, since at most one other partition has five
+parts, the rest four. This proves (ii).
+
+For (iii), $g=18$, $a=0$ and all pairs of $R$ occur. Uniqueness of the
+5-secant gives part sizes at most three. Counting parts, entries and
+pairs gives five singletons, nine pairs and four triples. A point in $d$
+triples belongs to $6-2d$ pairs and $d-1$ singletons, so $d\ge1$.
+The seven $d$'s sum to twelve. Between five and six pairs of triples
+meet, by summing $\binom d2$. If six meet the degrees are
+$3,2,2,2,1,1,1$. The fourth triple meets the three on the degree-three
+point in three distinct points. In its partition the degree-three point
+must be alone, leaving three degree-one points that can neither form
+another triple nor occur singly.
+
+For five meetings, label the four triples
+\[
+ A=abc,\quad B=def,\quad C=adw,\quad D=bew.
+\]
+Here $c,f$ alone have degree one. The pair $cf$ belongs to the partition
+of $C$ or $D$, for otherwise its 3-secant must be parallel to both of
+their intersecting 4-secants. Take its partition to be that of $C$.
+There $b,e$ must be singletons since $be$ occurs in $D$. If $A,B$
+belonged to different partitions, in that of $A$ the remaining
+$d,e,f,w$ would require $fw$ since $f$ cannot be alone and pairs
+within $B$ cannot repeat. This would leave $e$ alone a second time.
+Thus $A,B$ occur together with singleton $w$.
+
+Every 4-secant misses some 3-secant on $S$. Indeed those of $A,B$
+meet at most $2+2+4=8$ of the nine on $R$ and none at their base
+on $L$. Those of $C,D$ meet at most $2+2+2$ on $R$ and two at their
+base. A missed 3-secant must be parallel. A direction with $N_i=12$
+would use each of the five bases once, hence be $42222$ or $33222$.
+The first has no parallel 3-secant for its 4-secant. The second uses
+the singleton $w$ at the base of $A,B$. Covering $c,f$ requires pairs,
+and any such pair must meet both $C,D$ on their 4-secants, so its base
+must be that of $C$ or $D$ unless the pair uses $w$. In the partition
+of $D$ the remaining points are $a,c,d,f$, with $ad,cf$ unavailable.
+The only way to pair both $c,f$ is $af,cd$. Selecting one leaves
+the other of $c,f$ to the pair $cf$ at $C$, causing overlap.
+\end{proof}
+
+\begin{lemma}[Small secants]\label{Transfer:four}
+One always has $I\ge58$. If $k\le4$ and $I=58$ there are
+seven 4-secants, six 3-secants and six 2-secants.
+Their directions, ignoring 2-secants for the moment, have types
+$44$, four copies of $43$, one $4$ and one $33$. If $k\le4$
+and $I=59$ the counts are instead $5,11,3$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{Transfer:five} it suffices to consider $k\le4$.
+For $k\le3$ every point on $S$ needs at least six secants of size
+at least two. For $k=4$ denote the counts of sizes $4,3,2$ by
+$f,v,u$. Then
+\[
+ 6f+3v+u=66,\qquad I=66-2f+u,\qquad 3\mid u.
+\]
+Eight 4-secants would have at least $2\cdot32-3\cdot12=28$
+intersecting pairs on $S$, by $\binom d2\ge2d-3$ at each point.
+They would all have different directions. Thus $f\le7$.
+At a point write $d,e,l$ for the three local counts. We have
+$3d+2e+l=11$. For $n_j$ points of degree $d=j$ this gives
+\[
+ \sum n_j=12,\quad \sum jn_j=4f,\quad n_0+n_2\le2u,\quad
+ n_2+3n_3\le\binom f2 .
+\]
+For $I\le59$ the possibilities are
+\[
+\begin{array}{c|c|l}
+ I&(f,u)&(n_0,n_1,n_2,n_3)\\\hline
+55&(7,3)&(0,1,6,5)\\
+57&(6,3)&(0,3,6,3)\\
+58&(4,0)&(0,10,0,2)\\
+58&(7,6)&(0,0,8,4),\ (0,1,6,5)\\
+59&(5,3)&(0,5,6,1),\ (0,6,4,2).
+\end{array}
+\]
+For reconstruction of the table take $4\le f\le7$, $0\le u\le2f-7$
+in steps of three, substitute $n_2=4f-12+n_0-2n_3$, and use
+\[
+ \max(0,4f-24+2n_0,2f-6+n_0-u)
+ \le n_3\le \min\!(2f-6+\lfloor n_0/2\rfloor,
+ \tbinom f2-4f+12-n_0).
+\]
+These bounds force $n_0=0$ in every surviving case.
+
+In the first two rows all 4-secants meet pairwise, and the six
+endpoints of 2-secants go one each to the degree-two points. Thus
+$e=4,2,1$ at degrees $1,2,3$. For $f=7$ the degrees on each
+3-secant sum to six since it meets all nonparallel 4-secants on $S$.
+Types $321,222$ would give equal incidences with degrees three and
+one, whereas there are five and four. For $f=6$ the degree sum is
+at least five. Every 4-secant has one more degree-three point than
+degree-one points, by its five meetings. Consequently the three
+degree-one points are on separate 4-secants, each containing two of
+the three degree-three points. Two such secants together contain all
+three. Their degree-one points must be joined by a 3-secant whose
+third point has degree three, forcing a repeated pair. The $f=4$
+row would put two points on at least two common 4-secants.
+
+For $f=7,u=6$, first suppose all 4-secants are nonparallel. There
+is one point of degree one, on a line $A$ with three degree-three
+points. Each other 4-secant has two degree-three points. Thus the
+two degree-three points off $A$ partition the other six line names
+into triples. A 3-secant using a degree-three point needs the degree-one
+point and a degree-two point. It cannot use a degree-three point on
+$A$. Off $A$ its degree-two point would use two names of the other
+triple, already intersecting there. So the five degree-three points
+need ten endpoints of 2-secants, besides at least six for degree two.
+
+The remaining case has one parallel pair $A,B$, four degree-three
+points and eight degree-two points. Each of $A,B$ has one degree-three
+point and the other five lines have two each, by counting meetings.
+Writing each point by its incident line names gives
+\[
+ \begin{array}{l}
+ x=APQ,\quad y=BRS,\quad z=PRT,\quad w=QST,\\
+ PS,\quad QR,\quad AR,\quad AS,\quad AT,\quad BP,\quad BQ,\quad BT .
+ \end{array}
+\]
+Indeed the five lines correspond to the five pairs other than $xy$
+of the degree-three points. The remaining name pairs are then forced.
+
+On any 3-secant the name sets are disjoint and precisely the names
+of parallel 4-secants are absent. A triple using a degree-three point
+must use every name. For $x$ the leftover $B,R,S,T$ cannot be
+paired from the list, and likewise for $y$. Thus $x,y$ each use
+two endpoints of 2-secants. The eight degree-two points use the
+other eight. The 3-secants at $z,w$ are forced to be
+$(z,AS,BQ),(w,AR,BP)$ in the one remaining direction with no
+4-secant. The other four triples each omit one name, necessarily
+outside $A,B$. Each uses one of $PS,QR$ and one of $AT,BT$,
+since it must use both $A,B$ and the latter two points need two
+triples each but cannot occur together. This yields the full list
+\[
+\begin{array}{c|cccc}
+\text{omitted name}&Q&R&P&S\\\hline
+\text{points}&PS,AR,BT&PS,AT,BQ&QR,AS,BT&QR,AT,BP .
+\end{array}
+\]
+The stated direction types follow, with $T$ the single $4$ direction.
+For later use, deleting pairs already on larger secants leaves the
+following six pairs. The second row gives all directions not excluded
+by a shared point with a larger parallel secant, denoting a $43$
+direction by its 4-secant name.
+\[
+\begin{array}{c|c}
+\text{pair}&\text{possible directions}\\\hline
+xy&4,33\\
+x\cdot BT&33,R,S\\
+y\cdot AT&33,P,Q\\
+PS\cdot QR&44,4,33\\
+AR\cdot BQ&4,P,S\\
+AS\cdot BP&4,Q,R
+\end{array}
+\]
+In particular $44$ has total size eight or ten on secants of size
+at least two. The four odd totals are each seven, nine or eleven.
+\end{proof}
+
+\subsection{How many lines must change?}
+\begin{theorem}[Distance]\label{Transfer:distance}
+Each of two distinct completions has at least 57 lines absent from the
+other. If precisely 57 lines change, the maximum number changed in a
+direction is nine. In particular $t\le140$ implies uniqueness whenever
+a completion exists.
+\end{theorem}
+\begin{proof}
+Let $b$ lines change on each side, and $m_i$ in direction $i$ of
+the first completion. The number $s_x$ of changed lines at $x$ is
+the same on the two sides. For a changed line $H$ in direction $i$
+its score in the second plane is
+\[
+ W_H=\sum_{x\in H}s_x=12+b-m_i
+     =I(H)+\#\{\text{changed 1-secants of }H\}.
+\]
+Indeed any secant of size at least two is changed. By the lemmas,
+$m_i\le b-46$, so $b\ge54$. Assume $b\le57$. On both sides each
+direction has at least one common line. These lines identify directions
+across the planes, since disjointness identifies parallelism. The
+numbers $m_i$ therefore agree as well. Fix a maximum direction $i$,
+with $m_i=h$. For each of its $h$ changed lines $H$, the positive
+intersection sizes against changed lines of the other plane sum to
+12 in $i$ and to $m_j$ in each $j\ne i$. In the $h$ by $m_j$ table
+of these intersections each column sum is $h$ for $j\ne i$.
+
+Excluding the permitted $b=57,h=9$, we need consider only
+\[
+\begin{array}{c|ccc}
+ W=12+b-h&58&59&60\\\hline
+ h&8,9,10,11&8,9,10&8 .
+\end{array}
+\]
+No row admits a 6-secant. We first dispose of two recurring possibilities.
+
+\smallskip\noindent
+\emph{Rows of maximum size four and $I=59$.}
+In the notation of Lemma~\ref{Transfer:four}, $f=5,v=11,u=3$.
+There are $55-\sum de$ parallel pairs of sizes four and three,
+since all nonparallel pairs meet on $H$. At $d=1,2,3$ the respective
+upper bounds on $e$ are $4,2,1$. If $(n_1,n_2,n_3)=(5,6,1)$ this
+requires at least $55-47=8$ parallel pairs and one pair of parallel
+4-secants. The latter pair contributes nothing when $W=59$,
+since $443$ would require total eleven with no further space except a
+singleton in direction $i$, and all other totals are at most ten.
+Thus at most six parallel pairs occur. When $W=60$ the other
+directions have total eight and $i$ has total twelve. Even allowing
+$4431$ in $i$, at most two pairs there and at most one in each of the
+three other directions containing a 4-secant are possible.
+
+If $(n_1,n_2,n_3)=(6,4,2)$ all five 4-secants are nonparallel.
+The two extra endpoints of 2-secants beyond the four required by
+parity imply $\sum de\le46-1=45$. Thus all five must be parallel
+to two 3-secants each, with equality in the degree bound. In particular
+both degree-three points use a 3-secant. Each such 3-secant has
+degree sum at least five and hence meets all five 4-secants on $H$.
+It cannot contain both points. Yet only one 3-secant remains outside
+the five directions, a contradiction.
+
+\smallskip\noindent
+\emph{Rows with 5-secants.}
+A 5-secant $K$ in a direction with changed total $M$ on $H$ costs
+at least $40+18+a+(M-5-a)=53+M$ in the score, including singletons.
+This rules it out for $W=60$ and forces $M=5$ or 6 for the other
+scores. In every row having a 5-secant at least one lies in a direction
+with $m_j=5$. Otherwise $W=59$, $I=58$, $a=0$, and each 5-secant
+would cost a changed singleton in its direction. There can be only one,
+and $N_i=12$, contradicting Lemma~\ref{Transfer:five}(iii).
+
+If a direction with $m_j=5$ occurs then every maximum row must
+have a 5-secant. Indeed the only alternative is the $I=58$ pattern
+of Lemma~\ref{Transfer:four}, with a single $4$ and a changed singleton
+in direction $j$. This forces $N_i=12$ in the $33$ direction, using
+$x\cdot BT,y\cdot AT,PS\cdot QR$ there. The pair $xy$ has nowhere
+to go. For a given maximum direction, one changed line $K$ of a
+size-five direction cannot serve as 5-secant to two rows, since in
+reverse it would have parallel 5-secants and $I(K)\ge65>12+b-5$.
+So at least two size-five directions are needed.
+
+For $W=58$, $h=8$ cannot allow two such directions by the sum $b$.
+In reverse, $K$ sees a 5-secant in $i$ and no changed singleton
+there, so $a=h-5$ and $40+g+h-5\le12+b-5$, giving $g\le18$.
+This excludes $h\ge10$. For $h=9$ there must be exactly two
+size-five directions and five maximum ones. Some $K$ must serve
+in at least two maximum directions since $5\cdot9>10$. Now $a=4$
+contradicts Lemma~\ref{Transfer:five}(ii).
+
+For $W=59$ the sum $b\le10+5h$ forces $h=10,b=57$, exactly two
+size-five directions and at least two maximum ones. Each maximum
+direction uses all ten available lines $K$. In reverse each such $K$
+has nonparallel 5-secants. Counting also its $5-a$ changed singletons
+in $i$ gives $40+g+a+5-a\le64$, so $g\le19$ and $a\le2$. At least
+thirty changed singletons are required across the ten rows, which
+allow at most ten. This finishes the exclusion.
+
+\smallskip\noindent
+\emph{Score 58.}
+Every row now has the pattern of Lemma~\ref{Transfer:four}, $I=58$.
+Here $N_i=12$ and the other totals sum to 46. If the four odd
+ones were all at least nine, their sum with the other two would be
+at least $36+8+4=48$. Thus some $m_j=7$. In that table every
+row has positive entries $43$. A column with $4u+3v=h$ has
+$u=2,0,1,2$ respectively for $h=8,9,10,11$. In no case is $7u=h$.
+
+\smallskip\noindent
+\emph{Score 59.}
+Every row has that same pattern and one changed singleton. There
+must again be some $m_j=7$. If $N_i=11$, the $43$ direction $i$
+uses two of at most four 2-secants available for the four $43$
+directions, leaving at least one of the other three bare. If
+$N_i=12$, direction $i$ is $4$ or $33$ and uses four or three
+2-secants respectively. In the latter case $xy$ goes to $4$.
+Hence two $43$ directions are bare, of which at most one receives
+the changed singleton.
+
+For $m_j=7$ the possible positive entries are $43,331,421$.
+The all-$43$ case contradicts the column sums as above. In a $331$
+row direction $i$ has type $4$ and uses all four available pairs.
+In a $421$ row it has type $33$ with the three pairs specified
+above, leaving $xy$ for $4$. The two unplaced pairs in the former
+case are $x\cdot BT,y\cdot AT$, in the latter $AR\cdot BQ,AS\cdot BP$.
+By the table in Lemma~\ref{Transfer:four} these occupy distinct $43$
+directions in either case. Thus the other six totals are
+$7,7,7,8,9,9$, ruling out $h=8$. Any row with such an exception
+has entries $44$ at total eight.
+
+In the three size-seven tables let $p,q$ count rows of types $331,421$
+respectively, so $p+q\le h$. Their 21 columns together contain
+$3h-p$ fours, $q$ twos and $p+q$ ones. For column sum nine the
+number of fours is at most twice the number of ones plus the number
+of twos. Two fours need a one, and one four needs a one or two.
+Thus $27-p\le2(p+q)+q$, forcing $p+q=9$. Every row at total eight
+would be $44$, incompatible with column sum nine.
+
+For column sum ten, two fours need a two or two ones, giving
+$30-p\le21+q+(p+q)/2$, or $p+q\ge6$. Now $N_i=11$ would leave
+only three odd totals in the other directions, contrary to five.
+Hence $N_i=12$, and the singleton occurs at an odd total by parity.
+At total eight the options are $44,422,332$ with row counts
+$a,c,10-a-c$, respectively. Here $a\ge p+q$. In each column
+the number of fours is at most one plus the number of twos, giving
+$2a+c\le8+2c+10-a-c$. Hence $a=6$ and every column attains
+equality, so is $442$ or $433$.
+
+In any $422$ or $332$ row, $z,w$ of Lemma~\ref{Transfer:four}
+lie on the 4-secant or on the two 3-secants, respectively. Each
+uses four secants of size at least two, so at least one of these
+points, say $x$, has $s_x=4$ since there is only one changed singleton.
+In the corresponding column, a four on another row would supply four
+distinct changed lines of the first plane joining $x$ to those points,
+in addition to its own changed row. Thus $x$ must lie in the unique
+four of a $433$ column. This prohibits every $332$ row, and then no
+$433$ column remains for any $422$ row. This contradicts $a=6$.
+
+\smallskip\noindent
+\emph{Score 60.}
+All seven directions have eight changes. In the $I=58$ pattern the
+four odd totals would give at most $11+3\cdot7+3\cdot8$ or
+$12+4\cdot7+2\cdot8$, both 56. So $I=60$ and there are no changed
+singletons. The possibilities $(f,u)=(3,0),(6,6)$ follow from the
+pair count. The former would need six parallel pairs $44$. In the
+latter $v=8$ and the six other directions have types $44,422,332,2222$.
+There are at least two pairs of parallel 4-secants. With no $44$
+all six would need to be $332$ by the budget of 2-secants. With
+one $44$ the other five would require one $422$ and four $332$,
+leaving $444$ in direction $i$.
+
+For $p$ such parallel pairs, $n_2+3n_3=15-p$ and
+$\sum jn_j=24$ give $n_0+n_3=3-p\le1$. A point on this row with
+$s_x\le4$ has $d+e+l\le4$ and $3d+2e+l=11$, hence $d=3$ and
+$s_x=4$. This applies to every changed line. Writing $t_r$ for
+the numbers of points with $s_x=r$, we have $4t_4\le56$,
+$t_1=t_2=t_3=0$ and
+\[
+ \sum_x s_x=12\cdot56,\qquad
+ \sum_x s_x(s_x-1)=56^2-7\cdot8^2.
+\]
+Consequently $4t_4=6t_6+14t_7$ and
+$48=5t_0+t_4-t_6-2t_7\le5t_0+3t_4/7\le5t_0+6$, giving
+$t_0\ge9$. In each of seven directions these points lie on four
+common lines. Cauchy's inequality on those four occupancies gives
+$7t_0(t_0-4)/8\le\binom{t_0}2$, so $t_0\le8$. This last
+contradiction proves the bound. Two completions use $84+b$ distinct
+candidates, giving the uniqueness assertion.
+\end{proof}
+
+\subsection{Propagation and a single round of trials}
+Start with \emph{all} candidates. Keep a set $E$ of fixed additional
+lines, initially empty, or containing prescribed candidates. A fixed
+line remains in the total candidate count. Repeat the following rules.
+\begin{enumerate}
+\item Delete unfixed candidates sharing a pair with a fixed line.
+Reject conflicts among fixed lines or fewer than 84 remaining candidates.
+For a pair not covered by $F$ or $E$, reject if no candidate covers it,
+and fix the candidate if unique.
+\item Put $r_x=7-\#\{L\in E:x\in L\}$. Reject negative values.
+Fix any unfixed candidate $H$ of score $\sum_{x\in H}r_x<58$.
+\item If $E$ splits by disjointness into seven classes each of size
+four through six, also fix a candidate of score 58 disjoint from
+one whole class and meeting every line of each other class once.
+\end{enumerate}
+Apply the score rules only after all conflicts with fixed lines have
+been removed. On reaching 84 fixed lines verify exact coverage of all
+pairs together with $F$. Exact coverage suffices since each point
+then has thirteen lines, and through a point outside a line just one
+line misses it. Thus disjointness with equality gives parallel classes.
+
+\begin{proposition}[Direct recovery]\label{Transfer:direct}
+If propagation leaves at most 140 candidates, including fixed lines,
+existence and the unique completion, if any, are decided without branching
+by these rules and the excess calculation below.
+\end{proposition}
+\begin{proof}
+Fix any completion extending $E$. A false candidate has all secants of
+size at least two among the unfixed true lines. Thus its score is at
+least $I\ge58$. In the third rule equality would leave no unfixed
+1-secant. The seven totals $N_i$ would be twelve once and between
+six and eight otherwise. A 5-secant of score 58 would instead require
+a total five. The pattern with four odd totals would give at most
+$12+4\cdot7+2\cdot8=56$. So all rules preserve every completion,
+and fixed or deleted candidates never revert.
+
+Suppose propagation stalls with $m>0$ unfixed true lines, $m_i$ of
+them in direction $i$, and $f$ false candidates. These numbers $m,f$
+are computable as $84-|E|$ and the remaining count minus 84.
+The $66m$ uncovered pairs must each use at least one false candidate,
+so $m\le f$. True unfixed lines have score $12+m-m_i$.
+Hence $m/7\le\max m_i\le m-46$, so $m\ge54$. At 54 the $m_i$
+are six through eight and a maximum of eight triggers the third rule.
+Thus $m\ge55$, independently of the candidate bound.
+
+Now $f\le56$. If $m=f$ then the false candidates cover every uncovered
+pair once and give a second completion at distance $m$, impossible by
+Theorem~\ref{Transfer:distance}. Only $m=55,f=56$ remains.
+For each point put $d_x$ equal to the number of unfixed candidates
+through it minus $2r_x$. Write $e_{xy}$ for the number of unfixed
+candidates through an uncovered pair minus two, and zero on covered
+pairs. Then
+\[
+ e_{xy}\ge0,\qquad \sum_{y\ne x}e_{xy}=11d_x,\qquad
+ \sum_{x\in L}d_x=f-m=1\quad(L\in F).
+\]
+Here $L\in F$ means any of the 72 input lines. Every candidate meets
+$L$ once. Hence the support $Z$ of $d$ is a transversal and $d$
+is its indicator. For $x\notin L$ we also have
+$\sum_{y\in L}e_{xy}=d_x$, since the $r_x$ unfixed true lines meet
+$L$ in distinct uncovered partners. Excess can only join points of $Z$.
+Taking a line of $F$ through any second point of $Z$ shows that exactly
+the pairs of $Z$ have excess one and all others have zero.
+
+All pairs of $Z$ are uncovered, so $Z$ itself remains an unfixed
+candidate. If false, removing it from the false candidates gives a
+second completion at distance 55. Thus fix $Z$ and resume propagation.
+The remaining $m\le54$ forces termination with the verified completion.
+Failure of any necessary condition, including a final stall, proves
+nonexistence. This proof needs the full starting list and the stated
+deletion rule.
+\end{proof}
+
+\begin{theorem}[Recovery up to 166 candidates]\label{Transfer:list}
+With at most 166 remaining candidates, the complete list contains at
+most two completions and can be recovered after candidate generation
+by independent trials fixing one unfixed candidate at a time. Each
+trial uses only propagation and direct recovery if applicable.
+\end{theorem}
+\begin{proof}
+Start each trial afresh from the stalled state. Check returned solutions
+by exact pair coverage, remove duplicates, and continue through every
+trial even if some are inconclusive. To prove completeness fix a
+completion still present, with $55\le m\le f\le82$ as above.
+
+For a false candidate $H$ write $N(H)$ for its number of secants of
+sizes $k_j\ge2$ in the true plane. Then $\sum k_j=I$ and
+$\sum k_j^2=132+I$. Thus $N(H)\ge I^2/(132+I)$, forcing at least
+19 for $I\ge59$. For $I=58$, equality at eighteen terms would
+require fourteen threes and four fours by balancing the integers
+to attain square sum 190. This contradicts Lemma~\ref{Transfer:four}.
+Hence $N(H)\ge19$ in every case. Fixing a true line that deletes
+at least $f-56$ false candidates suffices, by direct recovery.
+
+Form a multigraph of unfixed candidates. Each uncovered pair having
+exactly two owners gives an edge, necessarily between a true and a
+false candidate. If there are $e$ edges, then
+$66f\ge e+2(66m-e)$, so $e\ge66(2m-f)$. Fixing a true line
+propagates across its component, since its neighbors are deleted
+and their other neighbors become compulsory. Thus a component with
+at least $m-54$ true lines also suffices. If neither method works,
+the number $g_C$ of true lines in each component $C$ satisfies
+\[
+ 19f\le\sum_H N(H)\le m(f-57),\qquad g_C\le d:=m-55 .
+\]
+The sum runs over false candidates. This implies $63\le m\le f\le82$
+since $19f/(f-57)$ decreases to $1558/25$.
+
+Fix a component and point. Write $a,b$ for the counts of true and
+false vertices there through that point, $D$ for the number of edges
+labelled by pairs containing it, and $p$ for the sum of
+$(|H\cap L|-3)_+$ over those $ab$ false--true pairs, with $u_+=\max(u,0)$.
+Two distinct candidates meet in at most six points. Indeed from
+a point on one outside the other, the six input lines meet the other
+in six distinct points outside the first. Consequently
+\[
+ D\le\min(11a,11b,5ab,2ab+p),\qquad
+ 10D\le29b+63\binom a2+7p.
+\]
+For the second inequality use $10D-7p\le3D+14ab$. For $a=0,1$
+use $D\le5ab$. For $a=2$ use $58b$ as a bound when $b\le2$ and
+$66+28b$ otherwise. For $a=3,b\le4$ use $99+42b$, and for
+$a=3,b\ge5$ use $10D\le330$. Finally for $a\ge4$,
+$10D-29b\le81a\le63\binom a2$.
+
+Sum over all components and points. We have $\sum D=2e$,
+$\sum b=12f$. For $n=7v+w$, $0\le w<7$, set
+\[
+ Q(n)=\binom n2-7\binom v2-vw,\qquad
+ P(m)=\lfloor m/d\rfloor Q(d)+Q(m\bmod d).
+\]
+Balancing $n$ lines over seven directions maximizes intersecting pairs,
+giving $Q(n)$. Its successive differences $n-\lfloor n/7\rfloor$
+are nondecreasing. Moving one line from a smaller positive component
+to a larger one until the latter reaches $d$ therefore gives
+$\sum\binom a2\le\sum_C Q(g_C)\le P(m)$.
+
+We bound the contribution to $\sum p$ of each false $H$. Write
+$u,v,w,z,y$ for the counts of secants of sizes $6,5,4,3,2$.
+Put $r=u+v+w$, $S=6u+5v+4w$. Eight secants of size at least four
+are impossible by the 28-pair argument of Lemma~\ref{Transfer:four}.
+Counting their incidences on the twelve points and using
+$\binom n2\ge n-1,2n-3$ gives
+\[
+ S\le\min\left(6r,12+\binom r2,
+       \left\lfloor(36+\binom r2)/2\right\rfloor\right).
+\]
+The contribution is bounded by $B=18u+10v+4w\le7S-24r$.
+For $r=0,\ldots,7$ this last upper estimate is respectively
+$0,18,36,33,30,34,31,28$, giving $B\le36$. We also have
+$B\le2N(H)-10$. For $B\le28$ this follows from $N(H)\ge19$.
+For $B>28$ use $S=4r+2u+v$, $B=4r+14u+6v$ and $u\le2$
+(three 6-secants cover at least fifteen points). For each $r,u$ retain
+$v$ from $\lfloor(28-4r-14u)/6\rfloor+1$ up to the displayed bound
+on $S$ minus $4r+2u$, also requiring $0\le v\le r-u$. The resulting
+seven cases are
+\[
+\begin{array}{c|rrrrrrr}
+ (u,v,w)&(0,1,5)&(0,2,3)&(0,3,0)&(1,0,3)&(1,0,4)&(1,1,1)&(2,0,0)\\\hline
+ B&30&32&30&30&34&32&36\\
+ y\text{ at least}&7&10&7&12&14&13&15\\
+ N(H)\text{ at least}&20&21&20&23&24&24&24
+\end{array}
+\]
+Here $y\ge I_{\min}-66+9u+5v+2w$, with $I_{\min}=63$ if $u>0$
+and 58 otherwise. In the second column improve eight to ten since
+$y=66-15u-10v-6w-3z$. The last row uses
+$3N(H)=66-12u-7v-3w+2y$. This proves the two bounds without
+needing a classification of realizable patterns.
+
+Summing gives the necessary inequality
+\[
+ 1320(2m-f)\le348f+63P(m)+7\min(36f,2m(f-57)-10f).
+\]
+Taking $f=82$ weakens it. Subtract the right side from the left
+at this value, i.e.\ evaluate
+$1320(2m-82)-28536-63P(m)-7\min(2952,50m-820)$.
+\[
+\begin{array}{c|rrrrrrrrrr}
+m&63&64&65&66&67&68&69&70&71&72\\\hline
+ &4&530&1308&826&1856&1815&1270&2426&2763&2470\\[2pt]
+m&73&74&75&76&77&78&79&80&81&82\\\hline
+ &1358&1569&2347&2943&3504&3624&3303&2667&1590&72
+\end{array}
+\]
+For instance at $m=63$ one has $P=7Q(8)+Q(7)=210$.
+The gaps are positive throughout. Hence some trial recovers the
+chosen completion. Three completions would use at least
+$3\cdot84-3\cdot27=171$ candidates by Theorem~\ref{Transfer:distance}.
+\end{proof}
+
+The integer tables and a reference implementation of the candidate
+procedure are provided in \texttt{code/Transfer}. The small-order
+tests there exercise only the general incidence operations. They
+provide no example of a plane of order twelve.
+
+\subsection{Counting exceptional transversals in a whole plane}
+By Theorem~\ref{Affine:G}, each candidate that is not
+a line determines exactly seven directions by its point pairs.
+Conversely, a noncollinear set of twelve points determining seven
+directions is a candidate for precisely the six others. If $B$ counts
+these sets in a fixed plane, then $\sum_{|F|=6}(t_F-84)=B$. In
+particular $B<57\binom{13}6$ would give some $F$ with unique
+completion by Theorem~\ref{Transfer:distance}. The next estimate
+counts only a subclass of $B$.
+
+\begin{theorem}[Two 6-secants]\label{Transfer:two}
+At most $43\,992$ noncollinear twelve-point sets determining seven
+directions have at least two 6-secants in a fixed plane of order twelve.
+At most $10\,296$ have parallel 6-secants. Some choice of six input
+directions has at most 25 candidates with at least two 6-secants.
+\end{theorem}
+\begin{proof}
+For two fixed parallel lines index a Latin square by their points
+and enter the joining direction. It is Latin because at each point the
+twelve joins have distinct directions. Choosing six points on each
+line to form such a set gives a Latin subsquare of order six.
+Mark its rows, columns and symbols by zero and their complements by
+one. The functions satisfy $f(x)+g(y)+h(Q(x,y))=0$ over $\mathbb F_2$,
+since in either off-diagonal rectangle the complementary symbols occur,
+forcing the original symbols in the opposite corner.
+
+Thus the corresponding symbol signing factors as a row signing
+times a column signing. By Lemma~\ref{Affine:split} at most three
+nonconstant symbol signings occur modulo global sign. For any one
+signing, the factors are determined by fixing the sign of the first row.
+Including the global sign gives at most four pairs of factors per class.
+This gives $13\binom{12}2\cdot12=10\,296$.
+
+For two fixed nonparallel lines form a triangle with the line at
+infinity. Adjoin the seven determined points at infinity to the
+twelve affine points to give a set $D$ meeting every projective line.
+The intersection of the two 6-secants lies in the set by the count
+of six off the set above. Each side thus contains seven points of $D$,
+including its two vertices. On the eleven nonvertex points of each
+side $A,B,C$ write $G$ for the five in $D$ and $H$ for the other
+six, with subscripts for the side. Exactly one point $P$ of $D$ is
+off the three sides.
+
+The collinear triples on these three sets of eleven points give a
+Latin square of order eleven. In $H_A\times H_B$ each row contains
+at least one symbol from $H_C$, and each all-$H$ triple must lie
+on a line through $P$. This allows at most one per row. By symmetry
+the six triples cover each $H$ once. Each row and column in this
+rectangle therefore uses all five $G_C$ symbols. The Latin property
+forces $G_A\times G_B$ to be a subsquare on $G_C$. Conversely, fixing
+the three $G$ sets fixes the six all-$H$ lines and thus their common
+point $P$.
+
+Consider different choices $G,G'$ for the same triangle. If some
+intersection of corresponding parts is empty, at least two are empty,
+since common elements on two axes yield a common element on the third.
+Say the disjoint axes are $B,C$. An element of $G_A\setminus G'_A$
+would give five all-$H'$ triples in its row using $G_B$. Thus
+$G_A=G'_A$. On these five rows the unique column outside
+$G_B\cup G'_B$ would always take the same remaining symbol, impossible.
+So all intersections are nonempty. A common row maps the two column
+parts bijectively to the corresponding symbol parts. By symmetry the
+three intersection sizes therefore have a common value $t$, forming
+a proper subsquare of the order-five square. Hence $t\le5-t$ by
+examining a remaining row on the common columns. On the other hand
+$(G_A\setminus G'_A)\times(G'_B\setminus G_B)$ avoids both symbol
+parts, so $5-t\le1+t$. Thus $t=2$.
+
+Partition every axis into its common part, first only, second only
+and neither, indexed $0,1,2,3$ with sizes $2,3,3,3$. Parts 1 and 2
+give symbols in part 3 by the last argument, exhausting it in each
+row and column. Permuting axes gives all permutations of these three
+indices. A common column sends part 3 to part 3 since it preserves
+the two subsquares. Thus in the $3,3$ rectangle each row uses both
+symbols of part 0 and one symbol of part 3. The resulting three
+$3,3,3$ lines pass through both $P$ and $P'$, so $P=P'$.
+
+Parts 0 and 3 together now form a third order-five subsquare on the
+three axes. The only triples avoiding its three parts have indices
+$1,1,1$ or $2,2,2$. These lines go through $P$ by the second and
+first choices respectively. Thus this subsquare, the vertices and
+$P$ again give a 19-point set meeting every line. In the six omitted
+directions each parallel class must meet its twelve affine points
+once on every line. The other seven directions are determined by
+one 6-secant together with $P$. A fourth choice would intersect
+each of the first three in two points on axis $A$. Taking $u$ points
+in part 0 would require $5=u+3(2-u)$, impossible. Thus the count for
+a nonparallel pair is zero, one or three.
+
+The nonparallel contribution is at most
+$3\binom{13}2\cdot12^2=33\,696$. Adding and averaging over
+$\binom{13}6=1716$ choices gives the claims.
+\end{proof}
+
+\begin{proposition}[One prescribed 6-secant]\label{Transfer:one}
+Fix a line $L$, six points $X$ on it and six other directions $U$.
+There is at most one twelve-point set $S$ with $S\cap L=X$ determining
+precisely $U$ and the direction of $L$. It can be recovered from at
+most nine points off $L$. If $S\setminus L$ is not contained in a
+parallel to $L$, at most four of its points lie on any such parallel.
+In the split $4+1+1$ the two singletons are collinear with one of
+the four.
+\end{proposition}
+\begin{proof}
+Let $F$ comprise the remaining directions, $Y=L\setminus X$ and
+$R=S\setminus L$. For $z$ off $L$, let $h(z)$ count the joins
+to $X$ in directions $U$. Equivalently it counts joins to $Y$
+in $F$, since the twelve joins have distinct directions. Put
+$T=\{z:h(z)=6\}$. The 36 lines from $X$ in $U$ give
+\[
+ \sum h=396,\qquad\sum h(h-1)=6^2\cdot5^2=900,\qquad
+ \sum(h-2)(h-3)=108.
+\]
+The second sum uses ordered pairs of distinct starting points and
+distinct directions. All terms in the last sum are nonnegative,
+so $|T|\le9$. Certainly $R\subseteq T$. From any point of
+$T\setminus R$, the six lines in $F$ meet $Y$ and hence must
+obtain their unique points of $S$ from $R$, using all of it.
+The graph on $T$ joining points in directions $F$ consequently
+has exactly $R$ as its vertices of degree at most three.
+
+More precisely the lines indexed by $Y\times F$ form an order-six
+Latin square on $R$ by their intersections with it. Each extra point
+of $T$ gives a transversal, and two such transversals share at most
+one entry by uniqueness of a joining line. If $|T|=9$ all other $h$
+values are two or three. Every line indexed by $X\times U$ or
+$Y\times F$ has off-$L$ sum of $h$ equal to $11+25$ or 36 respectively,
+so each contains a point of $T$. In each family the occupancies sum
+to 54. They cover at least $54-36=18$ pairs per family, by
+$\binom n2\ge n-1$. This accounts for all 36 pairs with equality.
+Thus no three are collinear, none determine the direction of $L$,
+and the three transversals are disjoint.
+
+For a parallel $M\ne L$ missing some $z\in R$, every point of $M$
+has $h\ge1$ by the join to $z\in T$. As $\sum_M h=36$, five points
+of $R$ on $M$ would cost at least 37. With four, each of the remaining
+two points of $R$ sees six of the eight points of $M\setminus R$
+in directions $F$. The two groups overlap in at least four points,
+each then having $h\ge2$ since the two directions are distinct.
+The sum leaves room for exactly four overlaps. The union covers
+$M\setminus R$, so the join of the remaining two points, which
+cannot have direction in $F$, misses that set. This proves the
+assertion for $4+1+1$.
+\end{proof}
+\endgroup

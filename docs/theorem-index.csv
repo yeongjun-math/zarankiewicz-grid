@@ -1,0 +1,393 @@
+number,kind,heading_or_section,printed_page,label,source,dependencies,proof,required_modules,statement_lines,proof_lines,pdf_page,version
+1.1,Lemma,Counting at a vertex,5,base:local,paper/sections/Base.tex,,mathematical,,41-46,47-51,8,2.0.0
+1.2,Lemma,Forced cells,5,base:force,paper/sections/Base.tex,1.1,mathematical,,59-65,66-76,8,2.0.0
+1.3,Lemma,Planes and an extension by three marks,6,base:plane,paper/sections/Base.tex,,mathematical,,78-83,84-95,9,2.0.0
+2.1,Lemma,A failed vacancy test determines a plane,7,Exceptions:mate,paper/sections/Exceptions.tex,1.1,mathematical,,29-39,40-94,10,2.0.0
+2.2,Theorem,A failed vacancy test determines a plane,8,Exceptions:shape,paper/sections/Exceptions.tex,1.1 2.1,mathematical,,98-120,122-233,11,2.0.0
+2.3,Theorem,Bounded modification,10,Exceptions:restore,paper/sections/Exceptions.tex,1.1 1.3 2.2,mathematical,,237-259,261-327,13,2.0.0
+3.1,Lemma,Recovery from two ordinary points,12,Small:recovery,paper/sections/Small.tex,1.1,mathematical,,14-19,20-33,15,2.0.0
+3.2,Lemma,Common missing points,13,Small:intersection,paper/sections/Small.tex,1.1,mathematical,,80-83,84-119,16,2.0.0
+3.3,Lemma,Completion from ordinary points,13,Small:mate,paper/sections/Small.tex,3.2,mathematical,,134-138,139-182,16,2.0.0
+3.4,Lemma,Completion from ordinary points,14,Small:ordinary,paper/sections/Small.tex,3.2 3.3,mathematical,,184-187,188-245,17,2.0.0
+3.5,Lemma,Completion from ordinary points,15,Small:labels,paper/sections/Small.tex,3.4,mathematical,,249-252,253-295,18,2.0.0
+3.6,Lemma,Completion from ordinary points,16,Small:exact,paper/sections/Small.tex,3.2 3.4 3.5,mathematical,,297-299,300-342,19,2.0.0
+3.7,Lemma,Simultaneous insertion,16,Small:insert,paper/sections/Small.tex,1.1,mathematical,,349-354,355-390,19,2.0.0
+3.8,Theorem,Completion for small R+S,17,Small:step,paper/sections/Small.tex,3.4 3.5 3.6 3.7,mathematical,,392-398,399-405,20,2.0.0
+3.9,Proposition,A sufficient test using only deficits,17,Small:test,paper/sections/Small.tex,1.1 3.8,mathematical,,409-420,421-442,20,2.0.0
+3.10,Proposition,Larger deficits with fewer deficient lines and points,18,Small:wide,paper/sections/Small.tex,3.2 3.3 3.4 3.5 3.6 3.7,mathematical,,444-453,454-498,21,2.0.0
+4.1,Lemma,Connector inequalities,19,Large:counts,paper/sections/Large.tex,1.1,mathematical,,49-65,67-94,22,2.0.0
+4.2,Lemma,Ordinary points,20,Large:ordinary,paper/sections/Large.tex,4.1,mathematical,,107-109,111-195,23,2.0.0
+4.3,Lemma,Unit endpoints,22,Large:single,paper/sections/Large.tex,4.1,mathematical,,210-213,215-259,25,2.0.0
+4.4,Lemma,A deficient point on a unit line,22,Large:touch,paper/sections/Large.tex,4.1 4.3,mathematical,,261-264,266-308,25,2.0.0
+4.5,Lemma,Partners with many full lines,23,Large:common,paper/sections/Large.tex,4.1 4.3 4.4,mathematical,,312-322,324-346,26,2.0.0
+4.6,Lemma,The two partners of a unit line,23,Large:pair,paper/sections/Large.tex,4.1 4.3 4.4 4.5,mathematical,,348-355,357-421,26,2.0.0
+4.7,Lemma,Full partners,25,Large:full,paper/sections/Large.tex,4.1 4.5 4.6,mathematical,,444-447,449-467,28,2.0.0
+4.8,Lemma,Overlap,25,Large:overlap,paper/sections/Large.tex,,mathematical,,469-472,474-483,28,2.0.0
+4.9,Theorem,Insertion or unit exchange,25,Large:step,paper/sections/Large.tex,4.1 4.2 4.6 4.7 4.8,mathematical,,487-496,498-616,28,2.0.0
+5.1,Theorem,Degree criterion,28,core:criterion,paper/sections/Core.tex,1.2 2.2 2.3 3.8 4.9,mathematical,,4-17,18-51,31,2.0.0
+5.2,Corollary,Equality of the sum,28,core:equality,paper/sections/Core.tex,3.1 5.1,mathematical,,53-58,59-63,31,2.0.0
+5.3,Lemma,Length bound,29,core:long,paper/sections/Core.tex,,mathematical,,82-88,89-95,32,2.0.0
+5.4,Theorem,Theorem A,29,core:A,paper/sections/Core.tex,5.1 5.3,mathematical,,97-99,100-103,32,2.0.0
+5.5,Lemma,The square left by the long objects,29,core:square,paper/sections/Core.tex,5.3,mathematical,,107-112,113-139,32,2.0.0
+5.6,Lemma,Merging the classes,30,core:merge,paper/sections/Core.tex,5.5,mathematical,,141-147,148-187,33,2.0.0
+5.7,Theorem,Split construction,30,core:split,paper/sections/Core.tex,1.3 5.6,mathematical,,189-216,217-250,33,2.0.0
+5.8,Theorem,Boundary classification,31,core:boundary,paper/sections/Core.tex,2.3 5.1 5.7,mathematical,,252-261,262-269,34,2.0.0
+5.9,Theorem,Theorem B,31,core:B,paper/sections/Core.tex,1.3 5.4 5.8,mathematical,,271-280,281-287,34,2.0.0
+6.1,Corollary,Vacancy in an arbitrary orientation,32,Small:fixed,paper/sections/SmallAfter.tex,2.2 5.1,mathematical,,3-15,16-24,35,2.0.0
+6.2,Proposition,Clean lines and disjoint full lines,32,Small:cleanmates,paper/sections/SmallAfter.tex,1.1,mathematical,,31-45,46-68,35,2.0.0
+6.3,Proposition,Covering disjoint full lines,33,Small:quota,paper/sections/SmallAfter.tex,1.1,mathematical,,71-87,88-102,36,2.0.0
+6.4,Lemma,A sharp local extension test,33,Small:local,paper/sections/SmallAfter.tex,,mathematical,,113-125,126-146,36,2.0.0
+7.1,Theorem,Three extremal alternatives,34,ext:branches,paper/sections/Ext.tex,1.1 5.4 5.9,mathematical,,21-34,35-52,37,2.0.0
+7.2,Lemma,Determinant test,34,ext:det,paper/sections/Ext.tex,,mathematical,,68-76,77-89,37,2.0.0
+7.3,Corollary,Simultaneous exclusion,35,ext:br,paper/sections/Ext.tex,7.1 7.2,mathematical,,91-95,96-113,38,2.0.0
+7.4,Theorem,Exact values for families of orders,35,ext:families,paper/sections/Ext.tex,7.1 7.2,mathematical,,131-140,141-182,38,2.0.0
+7.5,Corollary,Extremal values at the next side length,36,ext:density,paper/sections/Ext.tex,7.4,mathematical,,184-192,193-205,39,2.0.0
+7.6,Corollary,Extremal values at the next side length,36,ext:58,paper/sections/Ext.tex,7.1 7.2 7.4,mathematical,,209-211,212-216,39,2.0.0
+7.7,Corollary,Order twelve,37,ext:12,paper/sections/Ext.tex,1.3 7.1 7.2,mathematical,,253-260,261-273,40,2.0.0
+7.8,Corollary,Orders fifteen and seventeen,37,ext:open,paper/sections/Ext.tex,7.1 7.2 7.4,mathematical,,275-285,286-291,40,2.0.0
+8.1,Theorem,Counting boundary boards and their first rectangles,38,Counts:labelled,paper/sections/Counts.tex,2.3 5.4 5.7 5.8,mathematical,,21-36,37-141,41,2.0.0
+8.2,Lemma,Counting boundary boards and their first rectangles,39,Counts:one,paper/sections/Counts.tex,1.2 2.3 5.7 5.8,mathematical,,145-152,153-178,42,2.0.0
+8.3,Corollary,First three steps,40,Counts:small,paper/sections/Counts.tex,7.1 8.2,mathematical,,180-186,187-204,43,2.0.0
+8.4,Theorem,Labelled counts for one and two rectangles,40,Counts:two,paper/sections/Counts.tex,1.2 5.4 8.1 8.2,mathematical,,206-215,216-304,43,2.0.0
+8.5,Theorem,One extra mark,42,Counts:S,paper/sections/Counts.tex,1.2 5.3 5.7 5.8 8.2,mathematical,,322-329,331-480,45,2.0.0
+9.1,Theorem,Maximum list size,46,Dist:factorial,paper/sections/Dist.tex,9.3 9.4 9.5 9.6,mathematical,,21-41,43-56 197-217 364-409,49,2.0.0
+9.2,Lemma,Distances and the number of labelled completions,47,Dist:counts,paper/sections/Dist.tex,,mathematical,,71-78,79-99,50,2.0.0
+9.3,Theorem,Short distances,47,Dist:short,paper/sections/Dist.tex,9.2,mathematical,,101-111,112-195,50,2.0.0
+9.4,Lemma,Recovery from the restriction,49,Dist:lift,paper/sections/Dist.tex,,mathematical,,228-233,234-258,52,2.0.0
+9.5,Proposition,Two list algorithms,49,Dist:alg,paper/sections/Dist.tex,9.4,mathematical,,260-275,276-325,52,2.0.0
+9.6,Lemma,Uniform recovery,50,Dist:uniform,paper/sections/Dist.tex,9.5,mathematical,,327-330,331-362,53,2.0.0
+9.7,Lemma,Path overlap,51,Dist:overlap,paper/sections/Dist.tex,,mathematical,,426-431,432-440,54,2.0.0
+9.8,Theorem,One replacement,52,Dist:switch,paper/sections/Dist.tex,9.3 9.7,mathematical,,445-465,466-498,55,2.0.0
+9.9,Corollary,Indistinguishable margins,52,Dist:twins,paper/sections/Dist.tex,9.8,mathematical,,505-510,511-530,55,2.0.0
+9.10,Theorem,Fixed reference gap,53,Dist:gap,paper/sections/Dist.tex,9.7 9.8,mathematical,,532-538,539-573,56,2.0.0
+9.11,Corollary,Exchange components,53,Dist:component,paper/sections/Dist.tex,9.3 9.8 9.10,mathematical,,575-585,586-597,56,2.0.0
+9.12,Lemma,Deletion bounds,54,Dist:matching,paper/sections/Dist.tex,9.6 9.7,mathematical,,606-614,615-653,57,2.0.0
+9.13,Theorem,Equivalence from a cover,55,Dist:cover,paper/sections/Dist.tex,9.5 9.12,mathematical,,655-669,670-706,58,2.0.0
+9.14,Corollary,Minimum distance with more missing intersections,55,Dist:generalmin,paper/sections/Dist.tex,9.12 9.13,mathematical,,708-713,714-734,58,2.0.0
+9.15,Lemma,A single transposition,56,Dist:two,paper/sections/Dist.tex,9.5 9.10 9.12,mathematical,,743-746,747-821,59,2.0.0
+9.16,Theorem,Optimised distance,57,Dist:optim,paper/sections/Dist.tex,9.5 9.6 9.12 9.15,mathematical,,823-838,839-982,60,2.0.0
+9.17,Theorem,Asymptotic separation,59,Dist:asymptotic,paper/sections/Dist.tex,9.12 9.13 9.16,mathematical,,984-992,993-1078,62,2.0.0
+10.1,Example,One mark below the criterion,61,core:439,paper/sections/Margin.tex,1.2 2.3,mathematical,,3-15,3-15,64,2.0.0
+11.1,Theorem,Two completion tests at two extra marks,62,Near:addable,paper/sections/Near.tex,1.2 2.3 5.8,mathematical,,13-21,22-44,65,2.0.0
+11.2,Lemma,Large sets in a reconstruction,62,Near:large,paper/sections/Near.tex,,mathematical,,62-67,68-95,65,2.0.0
+11.3,Theorem,Missing columns,63,Near:gram,paper/sections/Near.tex,11.2,mathematical,,97-108,109-268,66,2.0.0
+11.4,Corollary,An inertia test,65,Near:inertia,paper/sections/Near.tex,11.3,mathematical,,270-278,279-308,68,2.0.0
+11.5,Corollary,Withholding columns,66,Near:hold,paper/sections/Near.tex,11.2 11.3,mathematical,,310-320,321-327,69,2.0.0
+11.6,Corollary,Retaining marks above the next threshold,66,Near:dense,paper/sections/Near.tex,11.2 11.3,mathematical,,329-335,336-343,69,2.0.0
+11.7,Theorem,Intersection test,67,Near:test,paper/sections/Near.tex,11.3,mathematical,,360-369,370-389,70,2.0.0
+11.8,Proposition,Preservation of full objects,67,Near:edit,paper/sections/Near.tex,9.8,mathematical,,400-409,410-421,70,2.0.0
+11.9,Theorem,The obstruction after reconstruction,67,Near:obstruction,paper/sections/Near.tex,9.8 11.2 11.8,mathematical,,423-433,434-469,70,2.0.0
+11.10,Corollary,Consequences and labelled counts,68,Near:counts,paper/sections/Near.tex,11.1 11.8 11.9,mathematical,,471-494,495-509,71,2.0.0
+11.11,Proposition,Containment costs and a sharp limitation,69,Near:cost,paper/sections/Near.tex,11.2 11.3,mathematical,,518-526,527-558,72,2.0.0
+11.12,Proposition,A point test for small columns,69,Near:point,paper/sections/Near.tex,11.3,mathematical,,560-567,568-580,72,2.0.0
+12.1,Proposition,One-sided vacancy at two extra marks,71,Vacancy:auto,paper/sections/Vacancy.tex,,mathematical,,39-42,43-120,74,2.0.0
+12.2,Proposition,One-sided vacancy at two extra marks,72,Vacancy:asym,paper/sections/Vacancy.tex,1.1 12.1,mathematical,,122-127,128-253,75,2.0.0
+12.3,Example,One-sided vacancy at two extra marks,74,Vacancy:sharp,paper/sections/Vacancy.tex,,mathematical,,255-280,255-280,77,2.0.0
+12.4,Lemma,One-sided vacancy at two extra marks,75,Vacancy:ordinary,paper/sections/Vacancy.tex,1.1,mathematical,,303-305,306-371,78,2.0.0
+12.5,Lemma,One-sided vacancy at two extra marks,75,Vacancy:sets,paper/sections/Vacancy.tex,1.1 12.4,mathematical,,373-378,379-398,78,2.0.0
+12.6,Lemma,One-sided vacancy at two extra marks,76,Vacancy:mate,paper/sections/Vacancy.tex,12.4 12.5,mathematical,,414-416,417-446,79,2.0.0
+12.7,Lemma,One-sided vacancy at two extra marks,76,Vacancy:cross,paper/sections/Vacancy.tex,1.1 12.4,mathematical,,448-451,452-562,79,2.0.0
+12.8,Lemma,One-sided vacancy at two extra marks,78,Vacancy:single,paper/sections/Vacancy.tex,12.4 12.5 12.6 12.7,mathematical,,564-567,568-633,81,2.0.0
+12.9,Lemma,One-sided vacancy at two extra marks,79,Vacancy:labels,paper/sections/Vacancy.tex,12.8,mathematical,,637-640,641-698,82,2.0.0
+12.10,Lemma,One-sided vacancy at two extra marks,79,Vacancy:four,paper/sections/Vacancy.tex,12.5 12.8 12.9,mathematical,,700-702,703-767,82,2.0.0
+12.11,Theorem,One-sided vacancy at two extra marks,80,Vacancy:small,paper/sections/Vacancy.tex,3.7 12.8 12.9 12.10,mathematical,,769-775,776-802,83,2.0.0
+12.12,Corollary,One-sided vacancy at two extra marks,81,Vacancy:edge,paper/sections/Vacancy.tex,12.1 12.2 12.11,mathematical,,804-811,812-816,84,2.0.0
+12.13,Corollary,One-sided vacancy at two extra marks,81,Vacancy:noplane,paper/sections/Vacancy.tex,12.1 12.11,mathematical,,822-827,828-834,84,2.0.0
+12.14,Theorem,One-sided vacancy at two extra marks,81,Vacancy:binary,paper/sections/Vacancy.tex,3.1 3.7 5.1 12.2 12.4 12.5 12.9 12.11,mathematical,,838-848,849-995,84,2.0.0
+13.1,Lemma,Two incidence counts,84,Near:grid,paper/sections/NearPlus.tex,1.1,mathematical,,25-40,41-64,87,2.0.0
+13.2,Corollary,When the full columns are forced to extend,84,Near:joint,paper/sections/NearPlus.tex,13.1,mathematical,,66-72,73-78,87,2.0.0
+13.3,Lemma,Full points missed,85,Near:partners,paper/sections/NearPlus.tex,1.1,mathematical,,80-87,88-115,88,2.0.0
+13.4,Lemma,Lines with few ordinary points,85,Near:few,paper/sections/NearPlus.tex,13.1 13.3,mathematical,,117-125,126-240,88,2.0.0
+13.5,Proposition,Concentration,87,Near:concentrate,paper/sections/NearPlus.tex,13.1 13.3 13.4,mathematical,,242-246,247-386,90,2.0.0
+13.6,Lemma,Propagation,89,Near:center,paper/sections/NearPlus.tex,1.1,mathematical,,399-405,406-415,92,2.0.0
+13.7,Theorem,Two short columns,89,Near:two,paper/sections/NearPlus.tex,11.5 11.8 11.9 13.6,mathematical,,422-428,429-443,92,2.0.0
+13.8,Theorem,The next sum,90,Near:next,paper/sections/NearPlus.tex,11.1 11.5 11.8 11.9 12.1 13.4 13.5 13.6,mathematical,,445-461,462-572,93,2.0.0
+13.9,Proposition,When the full columns are forced to extend,91,Near:arithmetic,paper/sections/NearPlus.tex,11.5 12.1 13.6,mathematical,,576-599,600-635,94,2.0.0
+13.10,Theorem,When the full columns are forced to extend,92,Near:thirtysix,paper/sections/NearPlus.tex,11.5 12.1 13.6,mathematical,,639-641,642-763,95,2.0.0
+13.11,Corollary,When the full columns are forced to extend,94,Near:combined,paper/sections/NearPlus.tex,9.8 11.9 12.12 13.7 13.8 13.10,mathematical,,765-771,772-782,97,2.0.0
+14.1,Proposition,Adding a row and a column,96,Rect:upper,paper/sections/Rect.tex,,mathematical,,22-34,35-49,99,2.0.0
+14.2,Lemma,Two columns,96,Rect:local,paper/sections/Rect.tex,,mathematical,,59-72,73-103,99,2.0.0
+14.3,Lemma,Disjoint marks,97,Rect:disjoint,paper/sections/Rect.tex,14.2,mathematical,,105-115,116-124,100,2.0.0
+14.4,Lemma,Participation and moments,98,Rect:count,paper/sections/Rect.tex,,mathematical,,146-168,169-185,101,2.0.0
+14.5,Theorem,Supersaturation on the board of order seven,99,Rect:463,paper/sections/Rect.tex,7.6 14.1 14.3 14.4,mathematical,,212-215,216-283,102,2.0.0
+14.6,Proposition,Supersaturation on the board of order seven,100,Rect:balanced,paper/sections/Rect.tex,14.2 14.5,mathematical,,287-289,290-418,103,2.0.0
+14.7,Theorem,Supersaturation on the board of order seven,101,Rect:465,paper/sections/Rect.tex,14.1 14.2 14.4 14.5 14.6,mathematical,,422-424,425-521,104,2.0.0
+14.8,Lemma,Supersaturation on the board of order seven,103,Rect:ten,paper/sections/Rect.tex,14.4 14.7,mathematical,,525-528,529-685,106,2.0.0
+14.9,Theorem,Supersaturation on the board of order seven,105,Rect:466,paper/sections/Rect.tex,14.1 14.4 14.7 14.8,mathematical,,689-691,692-768,108,2.0.0
+14.10,Theorem,Supersaturation on the board of order seven,106,Rect:467,paper/sections/Rect.tex,14.1 14.4 14.9,mathematical,,770-772,773-817,109,2.0.0
+15.1,Theorem,Local bound for a bordered plane,108,Trees:load,paper/sections/Trees.tex,,mathematical,,17-20,21-142,111,2.0.0
+15.2,Theorem,The minimum with a prescribed ambient plane,109,Trees:min,paper/sections/Trees.tex,14.1 15.1,mathematical,,144-148,149-163,112,2.0.0
+15.3,Proposition,Extending the equality interval,110,Trees:greedy,paper/sections/Trees.tex,15.2,mathematical,,165-177,178-188,113,2.0.0
+15.4,Corollary,A row and column covering the rectangles,110,Trees:cover,paper/sections/Trees.tex,15.2,mathematical,,190-194,195-201,113,2.0.0
+15.5,Proposition,"Order two, computer-assisted",110,Trees:fano,paper/sections/Trees.tex,,computer-assisted,Trees,205-215,216-262,113,2.0.0
+15.6,Proposition,Three-rectangle exclusion,111,Trees:three,paper/sections/Trees.tex,8.2,mathematical,,267-270,271-276,114,2.0.0
+15.7,Lemma,Degree reduction for five rectangles,111,Trees:long,paper/sections/Trees.tex,5.3 14.3,mathematical,,281-285,286-380,114,2.0.0
+15.8,Theorem,"Five-rectangle exclusion, computer-assisted",113,Trees:five,paper/sections/Trees.tex,14.3 15.7,computer-assisted,Trees,382-385,386-516,116,2.0.0
+15.9,Corollary,The seventh extra mark,114,Trees:values,paper/sections/Trees.tex,7.4 8.3 14.1 15.8,computer-assisted,Trees,518-531,532-543,117,2.0.0
+16.1,Lemma,Deletion budget,116,High:delete,paper/sections/High.tex,,mathematical,,31-54,55-75,119,2.0.0
+16.2,Lemma,Supported pairs,117,High:support,paper/sections/High.tex,,mathematical,,119-129,130-140,120,2.0.0
+16.3,Lemma,Mixed vertex and edge costs,118,High:cost,paper/sections/High.tex,16.2,mathematical,,142-162,163-235,121,2.0.0
+16.4,Proposition,Local rectangle counts at the upper end of the interval,119,High:hand,paper/sections/High.tex,14.1 14.10 16.1 16.3,mathematical,,239-241,242-284,122,2.0.0
+16.5,Lemma,Finite test,120,High:sieve,paper/sections/High.tex,16.1 16.2 16.3 16.4,computer-assisted,High,288-310,312-450,123,2.0.0
+16.6,Theorem,Local rectangle counts at the upper end of the interval,122,High:exact,paper/sections/High.tex,14.1 14.5 14.7 14.9 14.10 16.4 16.5 17.13,computer-assisted,Eq FortyNine High,452-459,460-475,125,2.0.0
+16.7,Lemma,Repeated pairs,123,High:repeat,paper/sections/High.tex,16.2,mathematical,,482-498,499-512,126,2.0.0
+16.8,Proposition,Changing flags with the two axes fixed,123,High:replace,paper/sections/High.tex,,mathematical,,514-523,524-550,126,2.0.0
+17.1,Lemma,Opposite vertices,124,Eq:endpoint,paper/sections/Eq.tex,,mathematical,,19-31,32-43,127,2.0.0
+17.2,Lemma,Small deficit on the plane board,124,Eq:small,paper/sections/Eq.tex,,mathematical,,48-52,53-83,127,2.0.0
+17.3,Theorem,No marks between long vertices,125,Eq:disjoint,paper/sections/Eq.tex,17.2,mathematical,,93-109,110-290,128,2.0.0
+17.4,Corollary,All minimizers with h=0,128,Eq:models,paper/sections/Eq.tex,17.2 17.3,mathematical,,292-310,311-341,131,2.0.0
+17.5,Proposition,One further mark,128,Eq:next,paper/sections/Eq.tex,17.3,mathematical,,343-345,346-360,131,2.0.0
+17.6,Lemma,Placement test,129,Eq:assign,paper/sections/Eq.tex,16.1 16.2 16.5,computer-assisted,Eq High,372-377,378-435,132,2.0.0
+17.7,Lemma,Two forbidden long graphs,130,Eq:graphs,paper/sections/Eq.tex,16.2,mathematical,,437-446,447-517,133,2.0.0
+17.8,Theorem,Equality at 470 and 471 marks,131,Eq:class,paper/sections/Eq.tex,14.1 16.4 16.5 17.3 17.6 17.7,computer-assisted,Eq High,519-526,527-552,134,2.0.0
+17.9,Corollary,Equality in the four-cycle bounds,131,Eq:48,paper/sections/Eq.tex,17.5 17.8,computer-assisted,Eq High,554-557,558-566,134,2.0.0
+17.10,Proposition,A necessary condition at 48 rectangles,132,Eq:range,paper/sections/Eq.tex,16.1 16.5 16.7 17.7 17.9,computer-assisted,Eq High,568-571,572-694,135,2.0.0
+17.11,Theorem,Embedded equality,134,Eq:embedded,paper/sections/Eq.tex,15.2,mathematical,,702-722,723-921,137,2.0.0
+17.12,Corollary,Old nonincidences allowed,137,Eq:robust,paper/sections/Eq.tex,15.2 17.11,mathematical,,923-927,928-956,140,2.0.0
+17.13,Proposition,The remaining obstruction at 472 marks,137,Eq:exclude,paper/sections/Eq.tex,16.1 16.2 16.3 16.5 17.9 17.10,computer-assisted,Eq FortyNine High,960-962,963-1403,140,2.0.0
+17.14,Corollary,A lower bound on the number of classes,144,Eq:many,paper/sections/Eq.tex,16.6,computer-assisted,Eq FortyNine High,1407-1411,1412-1451,147,2.0.0
+18.1,Lemma,Degree bound,145,Super:long,paper/sections/Super.tex,,mathematical,,32-37,38-294,148,2.0.0
+18.2,Lemma,The effect of deletion,149,Super:delete,paper/sections/Super.tex,3.10 12.1 15.1 18.1,mathematical,,304-315,316-421,152,2.0.0
+18.3,Lemma,Available lines and their weights,151,Super:weights,paper/sections/Super.tex,18.1 18.2,mathematical,,457-473,474-685,154,2.0.0
+18.4,Lemma,Weight bounds on a sample,154,Super:sample,paper/sections/Super.tex,18.2 18.3,mathematical,,687-706,707-721,157,2.0.0
+18.5,Theorem,Bounds without enumeration,155,Super:hand,paper/sections/Super.tex,8.3 18.2 18.3 18.4,mathematical,,725-728,729-811,158,2.0.0
+18.6,Theorem,Finite extension,156,Super:finite,paper/sections/Super.tex,8.3 18.2 18.3 18.4 18.5,computer-assisted,Super,815-818,819-887,159,2.0.0
+18.7,Corollary,Exact values in plane orders,157,Super:families,paper/sections/Super.tex,7.2 8.3 14.1 18.5 18.6,computer-assisted,Super,889-899,900-914,160,2.0.0
+19.1,Lemma,Residual representation,160,Partial:gram,paper/sections/Partial.tex,,mathematical,,67-81,82-102,163,2.0.0
+19.2,Proposition,Contrast with the extra point,160,Partial:matrix,paper/sections/Partial.tex,,mathematical,,125-131,132-142,163,2.0.0
+19.3,Lemma,Candidate lines,161,Partial:clique,paper/sections/Partial.tex,19.1,mathematical,,153-159,160-174,164,2.0.0
+19.4,Proposition,A weighted pair condition,161,Partial:load,paper/sections/Partial.tex,,mathematical,,188-194,195-206,164,2.0.0
+19.5,Theorem,Fractional uniqueness,162,Partial:frac,paper/sections/Partial.tex,19.1 19.3,mathematical,,208-211,212-254,165,2.0.0
+19.6,Theorem,The first possible ambiguity,162,Partial:edge,paper/sections/Partial.tex,19.1 19.3 19.5,mathematical,,256-262,263-308,165,2.0.0
+19.7,Theorem,Bipartite representation,163,Partial:roots,paper/sections/Partial.tex,19.1,mathematical,,321-335,336-514,166,2.0.0
+19.8,Lemma,Deficiency three,166,Partial:star,paper/sections/Partial.tex,19.1 19.7,mathematical,,516-523,524-537,169,2.0.0
+19.9,Lemma,Size of the underlying graph,166,Partial:size,paper/sections/Partial.tex,19.1 19.7,mathematical,,555-563,564-598,169,2.0.0
+19.10,Lemma,Fixing one more direction,167,Partial:extra,paper/sections/Partial.tex,19.1 19.7 19.8 19.9,mathematical,,606-610,611-700,170,2.0.0
+19.11,Lemma,Eliminating denominators,168,Partial:int,paper/sections/Partial.tex,19.1 19.9 19.10,mathematical,,702-705,706-768,171,2.0.0
+19.12,Theorem,General line extension,169,Partial:general,paper/sections/Partial.tex,19.1 19.5 19.9 19.10 19.11,mathematical,,770-780,781-788,172,2.0.0
+19.13,Theorem,A hand bound in order twelve,170,Partial:136,paper/sections/Partial.tex,19.1 19.5 19.7 19.8 19.12,mathematical,,795-798,799-975,173,2.0.0
+19.14,Lemma,A test at a point of deficiency two,172,Partial:local,paper/sections/Partial.tex,19.1 19.3,mathematical,,979-989,990-1002,175,2.0.0
+19.15,Proposition,Obstructions on 133 lines,172,Partial:odd,paper/sections/Partial.tex,19.1 19.14,mathematical,,1004-1010,1011-1033,175,2.0.0
+19.16,Proposition,A necessary distribution at 96,173,Partial:sat,paper/sections/Partial.tex,19.1 19.6 19.15,mathematical,,1046-1053,1054-1131,176,2.0.0
+20.1,Lemma,Rational volumes,175,Plane:volume,paper/sections/Plane.tex,19.1 19.7,mathematical,,38-44,45-62,178,2.0.0
+20.2,Proposition,Numerical profiles,176,Plane:profiles,paper/sections/Plane.tex,19.1 19.7 20.1,computer-assisted,Plane,86-104,105-144,179,2.0.0
+20.3,Lemma,A common direction,177,Plane:direction,paper/sections/Plane.tex,19.1,mathematical,,180-194,195-209,180,2.0.0
+20.4,Proposition,Connected exclusion,178,Plane:connected,paper/sections/Plane.tex,19.1 19.8 20.1 20.2 20.3,computer-assisted,Plane,230-232,233-433,181,2.0.0
+20.5,Lemma,Projection tests,181,Plane:stars,paper/sections/Plane.tex,19.1 19.8 20.1,mathematical,,447-464,465-477,184,2.0.0
+20.6,Lemma,Small residual cases,181,Plane:special,paper/sections/Plane.tex,19.1 20.1 20.2 20.5,computer-assisted,Plane,479-482,483-530,184,2.0.0
+20.7,Lemma,Two-component screen,182,Plane:screen,paper/sections/Plane.tex,19.1 20.1 20.5 20.6,computer-assisted,Plane,534-553,554-675,185,2.0.0
+20.8,Lemma,Two quadratic tests,184,Plane:last,paper/sections/Plane.tex,19.1 20.7,computer-assisted,Plane,677-680,681-736,187,2.0.0
+20.9,Theorem,Order twelve,185,Plane:order,paper/sections/Plane.tex,19.1 19.5 19.7 20.2 20.4 20.6 20.7 20.8,computer-assisted,Plane,739-745,746-757,188,2.0.0
+20.10,Corollary,Local recovery,185,Plane:recover,paper/sections/Plane.tex,19.1 19.14 20.9,computer-assisted,Plane,759-764,765-775,188,2.0.0
+20.11,Corollary,Latin squares of order eleven,185,Plane:blocks,paper/sections/Plane.tex,20.9,computer-assisted,Plane,777-787,788-804,188,2.0.0
+20.12,Corollary,Affine transversals,186,Plane:affine,paper/sections/Plane.tex,20.9,computer-assisted,Plane,806-814,815-825,189,2.0.0
+21.1,Corollary,A local completion test,187,Edge:decision,paper/sections/Edge.tex,19.1 19.6 19.14 20.9,computer-assisted,Plane,3-12,13-23,190,2.0.0
+21.2,Corollary,A bound for a nonextendible triple,187,Edge:triple,paper/sections/Edge.tex,19.16 20.9,computer-assisted,Plane,29-37,38-48,190,2.0.0
+22.1,Lemma,Positive pairs and the codegree bound,188,Hyper:pairs,paper/sections/Hyper.tex,,mathematical,,31-38,39-46,191,2.0.0
+22.2,Proposition,Many centres,188,Hyper:brooks,paper/sections/Hyper.tex,22.1,mathematical,,64-68,69-87,191,2.0.0
+22.3,Lemma,Consistency of full parts,189,Hyper:weight,paper/sections/Hyper.tex,22.1,mathematical,,100-102,103-164,192,2.0.0
+22.4,Lemma,Filling the missing points,190,Hyper:linear,paper/sections/Hyper.tex,,mathematical,,166-169,170-191,193,2.0.0
+22.5,Theorem,Link criterion and recognition,190,Hyper:criterion,paper/sections/Hyper.tex,22.1 22.3 22.4,mathematical,,199-208,209-237,193,2.0.0
+22.6,Lemma,The eleven-point link options,191,Hyper:seven,paper/sections/Hyper.tex,22.1,mathematical,,239-255,256-268,194,2.0.0
+22.7,Example,An obstruction on eleven points,191,Hyper:eleven,paper/sections/Hyper.tex,,mathematical,,270-283,284-307,194,2.0.0
+22.8,Example,Cloning at b=q,192,Hyper:clone,paper/sections/Hyper.tex,,mathematical,,309-312,313-326,195,2.0.0
+22.9,Lemma,Removing clique components,192,Hyper:decomp,paper/sections/Hyper.tex,,mathematical,,336-343,344-407,195,2.0.0
+22.10,Lemma,Triangle-free remainder,193,Hyper:odd,paper/sections/Hyper.tex,,mathematical,,409-413,414-426,196,2.0.0
+22.11,Lemma,Reconstructing a plane from noncollinear triples,194,Hyper:agreement,paper/sections/Hyper.tex,22.1 22.3 22.9 22.10,mathematical,,456-458,459-573,197,2.0.0
+22.12,Lemma,A link of order 149,196,Hyper:149,paper/sections/Hyper.tex,22.9 22.10,mathematical,,586-590,591-687,199,2.0.0
+22.13,Proposition,Genuine single-link exceptions,197,Hyper:genuine,paper/sections/Hyper.tex,22.12,mathematical,,689-694,695-722,200,2.0.0
+22.14,Lemma,Agreement on 150 points,198,Hyper:150agree,paper/sections/Hyper.tex,22.1 22.10 22.12,mathematical,,725-727,728-832,201,2.0.0
+22.15,Lemma,Reconstructing a plane from noncollinear triples,199,Hyper:remove29,paper/sections/Hyper.tex,22.12 22.14,mathematical,,834-837,838-871,202,2.0.0
+22.16,Theorem,Automatic reconstruction,200,Hyper:auto,paper/sections/Hyper.tex,22.1 22.5 22.9 22.10 22.11 22.12 22.14 22.15,mathematical,,875-880,881-973,203,2.0.0
+22.17,Corollary,Permitted omissions and edge counts,201,Hyper:count,paper/sections/Hyper.tex,22.1,mathematical,,975-991,992-1003,204,2.0.0
+22.18,Corollary,Order twelve,201,Hyper:order,paper/sections/Hyper.tex,22.16 22.17,mathematical,,1005-1019,1020-1034,204,2.0.0
+22.19,Theorem,Connected pairs,202,Hyper:connected,paper/sections/Hyper.tex,,mathematical,,1050-1052,1053-1270,205,2.0.0
+22.20,Corollary,Transversals and specifying the seven classes,205,Hyper:trans,paper/sections/Hyper.tex,22.19,mathematical,,1272-1284,1285-1297,208,2.0.0
+22.21,Proposition,Residual points and local rank,205,Hyper:rank,paper/sections/Hyper.tex,,mathematical,,1299-1308,1309-1338,208,2.0.0
+22.22,Theorem,Forty additional blocks,206,Hyper:forty,paper/sections/Hyper.tex,,mathematical,,1353-1367,1368-1396,209,2.0.0
+22.23,Corollary,Two parameter variants,207,Hyper:variants,paper/sections/Hyper.tex,22.21 22.22,mathematical,,1397-1405,1406-1430,210,2.0.0
+23.1,Theorem,Determining an affine plane of order twelve,209,Affine:G,paper/sections/Affine.tex,,mathematical,,44-47,48-147,212,2.0.0
+23.2,Corollary,Determining an affine plane of order twelve,211,Affine:transversal,paper/sections/Affine.tex,23.1,mathematical,,149-155,156-164,214,2.0.0
+23.3,Lemma,Determining an affine plane of order twelve,211,Affine:two,paper/sections/Affine.tex,,mathematical,,166-169,170-212,214,2.0.0
+23.4,Lemma,Determining an affine plane of order twelve,212,Affine:code,paper/sections/Affine.tex,23.1,mathematical,,225-230,231-255,215,2.0.0
+23.5,Lemma,Determining an affine plane of order twelve,212,Affine:spaces,paper/sections/Affine.tex,23.4,mathematical,,257-267,268-303,215,2.0.0
+23.6,Lemma,Determining an affine plane of order twelve,213,Affine:split,paper/sections/Affine.tex,,mathematical,,311-314,315-328,216,2.0.0
+23.7,Lemma,Determining an affine plane of order twelve,213,Affine:rules,paper/sections/Affine.tex,23.4 23.5,mathematical,,335-349,350-391,216,2.0.0
+23.8,Lemma,Determining an affine plane of order twelve,214,Affine:codim,paper/sections/Affine.tex,23.1 23.3 23.7,mathematical,,393-398,399-417,217,2.0.0
+23.9,Theorem,Determining an affine plane of order twelve,214,Affine:R,paper/sections/Affine.tex,23.1 23.7,mathematical,,420-424,425-509,217,2.0.0
+23.10,Proposition,Determining an affine plane of order twelve,216,Affine:half,paper/sections/Affine.tex,23.1,mathematical,,512-515,516-568,219,2.0.0
+23.11,Proposition,Determining an affine plane of order twelve,216,Affine:nine,paper/sections/Affine.tex,23.9,mathematical,,570-573,574-626,219,2.0.0
+23.12,Lemma,Determining an affine plane of order twelve,217,Affine:exceptional,paper/sections/Affine.tex,23.1 23.5 23.7 23.8,mathematical,,638-640,641-786,220,2.0.0
+23.13,Lemma,Determining an affine plane of order twelve,219,Affine:four,paper/sections/Affine.tex,,computer-assisted,Affine,793-796,797-897,222,2.0.0
+23.14,Theorem,Determining an affine plane of order twelve,221,Affine:three,paper/sections/Affine.tex,23.1 23.5 23.7 23.8 23.12 23.13,computer-assisted,Affine,900-906,907-983,224,2.0.0
+24.1,Lemma,Omitting lines in six parallel classes,223,Omit:one,paper/sections/Omit.tex,,mathematical,,31-36,38-66,226,2.0.0
+24.2,Corollary,Omitting lines in six parallel classes,224,Omit:five,paper/sections/Omit.tex,23.6 24.1,mathematical,,68-72,74-81,227,2.0.0
+24.3,Lemma,Omitting lines in six parallel classes,224,Omit:local,paper/sections/Omit.tex,,mathematical,,83-87,89-142,227,2.0.0
+24.4,Lemma,Omitting lines in six parallel classes,224,Omit:sparse,paper/sections/Omit.tex,24.3,mathematical,,144-147,149-206,227,2.0.0
+24.5,Lemma,Omitting lines in six parallel classes,225,Omit:cuts,paper/sections/Omit.tex,24.1,mathematical,,210-225,227-315,228,2.0.0
+24.6,Theorem,Simultaneous omissions,227,Omit:deletion,paper/sections/Omit.tex,24.3 24.4 24.5,mathematical,,317-324,326-361,230,2.0.0
+24.7,Theorem,Selected sets of 63 lines,227,Omit:sixtythree,paper/sections/Omit.tex,23.14 24.6,computer-assisted,Affine Omit,363-369,371-380,230,2.0.0
+24.8,Corollary,Number of determining sets,228,Omit:count,paper/sections/Omit.tex,23.6 23.14 24.5,computer-assisted,Affine Omit,382-386,388-414,231,2.0.0
+24.9,Proposition,Enumerating completions after recovery,228,Omit:algorithm,paper/sections/Omit.tex,23.1,mathematical,,427-433,435-453,231,2.0.0
+24.10,Proposition,Omitting lines in six parallel classes,229,Omit:conditional,paper/sections/Omit.tex,24.5,mathematical,,466-471,473-550,232,2.0.0
+24.11,Proposition,A common-neighbour criterion,230,Omit:moment,paper/sections/Omit.tex,24.1 24.3 24.10,mathematical,,552-567,569-620,233,2.0.0
+24.12,Lemma,Unconditional directional mean,231,Omit:mean,paper/sections/Omit.tex,,mathematical,,622-629,631-644,234,2.0.0
+25.1,Lemma,Large secants,232,Transfer:five,paper/sections/Transfer.tex,,mathematical,,38-50,51-124,235,2.0.0
+25.2,Lemma,Small secants,233,Transfer:four,paper/sections/Transfer.tex,25.1,mathematical,,126-132,133-242,236,2.0.0
+25.3,Theorem,Distance,235,Transfer:distance,paper/sections/Transfer.tex,25.1 25.2,mathematical,,245-250,251-428,238,2.0.0
+25.4,Proposition,Direct recovery,238,Transfer:direct,paper/sections/Transfer.tex,25.1 25.2 25.3,mathematical,,451-455,456-501,241,2.0.0
+25.5,Theorem,Recovery up to 166 candidates,239,Transfer:list,paper/sections/Transfer.tex,25.1 25.2 25.3 25.4,mathematical,,503-508,509-619,242,2.0.0
+25.6,Theorem,Two 6-secants,241,Transfer:two,paper/sections/Transfer.tex,23.1 23.6,mathematical,,636-641,642-718,244,2.0.0
+25.7,Proposition,One prescribed 6-secant,242,Transfer:one,paper/sections/Transfer.tex,,mathematical,,720-728,729-769,245,2.0.0
+26.1,Lemma,Pairing of the difference spaces,243,Rank:pair,paper/sections/Rank.tex,23.1 23.3 23.4,mathematical,,57-60,61-271,246,2.0.0
+26.2,Theorem,Difference-space bound and uniqueness,249,Rank:unique,paper/sections/Rank.tex,23.1 23.3 23.4 26.1,computer-assisted,Rank,409-413,414-499,252,2.0.0
+26.3,Lemma,Ternary rank and the number of affine completions,250,Rank:cost,paper/sections/Rank.tex,,mathematical,,503-512,513-637,253,2.0.0
+26.4,Lemma,Ternary rank and the number of affine completions,252,Rank:projection,paper/sections/Rank.tex,,mathematical,,640-654,655-716,255,2.0.0
+26.5,Theorem,Rank 70,253,Rank:count,paper/sections/Rank.tex,23.3 23.4 23.9 26.2 26.3 26.4,computer-assisted,Rank,718-724,725-831,256,2.0.0
+26.6,Corollary,Selection in a fixed direction,255,Rank:select,paper/sections/Rank.tex,23.1 23.4 26.2 26.5,computer-assisted,Rank,833-847,848-856,258,2.0.0
+26.7,Proposition,Disconnected matchings,255,Rank:split,paper/sections/Rank.tex,,mathematical,,858-863,864-875,258,2.0.0
+26.8,Proposition,Ternary rank and the number of affine completions,255,Rank:polar,paper/sections/Rank.tex,,mathematical,,885-889,890-917,258,2.0.0
+27.1,Proposition,A self-dual relation space,257,Transfer:kernel,paper/sections/TransferBase.tex,23.4 23.5,mathematical,,14-34,35-46,260,2.0.0
+27.2,Corollary,Recovery by rank,257,Transfer:recover,paper/sections/TransferBase.tex,27.1,mathematical,,48-54,55-80,260,2.0.0
+27.3,Proposition,Direction cosets,258,Transfer:cosets,paper/sections/TransferBase.tex,27.1,mathematical,,82-89,90-128,261,2.0.0
+27.4,Theorem,Complementary ranks and the short words of the affine code,258,Transfer:weight,paper/sections/TransferBase.tex,,mathematical,,131-137,138-171,261,2.0.0
+27.5,Corollary,Complementary ranks and the short words of the affine code,259,Transfer:triangles,paper/sections/TransferBase.tex,27.4,mathematical,,173-178,179-193,262,2.0.0
+27.6,Proposition,Tests on seven full classes,259,Transfer:tests,paper/sections/TransferBase.tex,27.1 27.4 27.5,mathematical,,195-215,216-233,262,2.0.0
+27.7,Proposition,Complementary ranks and the short words of the affine code,260,Transfer:polar,paper/sections/TransferBase.tex,23.4 27.1 27.3 27.6,mathematical,,236-252,253-281,263,2.0.0
+27.8,Theorem,At most sixteen final tests at rank 72,260,Transfer:sixteen,paper/sections/TransferBase.tex,23.1 23.4 27.7,computer-assisted,Transfer,283-286,287-318,263,2.0.0
+27.9,Proposition,Seven classes without a completion hypothesis,261,Transfer:seven,paper/sections/TransferBase.tex,,mathematical,,320-324,325-337,264,2.0.0
+27.10,Proposition,A perpendicular incidence rank,261,Transfer:perp,paper/sections/TransferBase.tex,,computer-assisted,Transfer,339-345,346-372,264,2.0.0
+27.11,Proposition,Ternary check on a seven-class design,262,Transfer:net,paper/sections/TransferBase.tex,27.10 31.9,computer-assisted,Latin Transfer,387-404,405-424,265,2.0.0
+28.1,Lemma,Profiles,263,Four:profiles,paper/sections/Four.tex,27.1,mathematical,,18-29,31-77,266,2.0.0
+28.2,Corollary,A relation on three directions,263,Four:triple,paper/sections/Four.tex,28.1,mathematical,,79-93,94-122,266,2.0.0
+28.3,Lemma,Dimension before enumeration,264,Four:dimension,paper/sections/Four.tex,27.1 28.1,mathematical,,124-130,131-155,267,2.0.0
+28.4,Lemma,Signed lines,265,Four:signs,paper/sections/Four.tex,28.1 28.3,mathematical,,159-173,174-192,268,2.0.0
+28.5,Lemma,Two kernel relations,265,Four:two,paper/sections/Four.tex,28.1 28.3 28.4,computer-assisted,Four,210-212,213-284,268,2.0.0
+28.6,Lemma,One kernel relation and two independent images,266,Four:mixed,paper/sections/Four.tex,28.1 28.3 28.4,computer-assisted,Four,286-288,289-339,269,2.0.0
+28.7,Theorem,Four-direction rank,267,Four:relation,paper/sections/Four.tex,27.1 28.1 28.3 28.5 28.6,computer-assisted,Four,341-347,348-355,270,2.0.0
+29.1,Proposition,Projection estimate,268,Transfer:projection,paper/sections/TransferPlus.tex,23.9 25.3,mathematical,,4-16,17-59,271,2.0.0
+29.2,Corollary,Ternary rank seventy,268,Transfer:rankcount,paper/sections/TransferPlus.tex,23.4 23.9 25.3 26.2 27.1,computer-assisted,Rank,61-65,66-88,271,2.0.0
+29.3,Theorem,Consequences of complementary ranks,269,Transfer:low,paper/sections/TransferPlus.tex,27.1 28.1 28.7,computer-assisted,Four,91-103,104-192,272,2.0.0
+29.4,Corollary,6-secants at the lower rank bound,270,Transfer:rank6,paper/sections/TransferPlus.tex,25.6 29.3,computer-assisted,Four,194-200,201-254,273,2.0.0
+29.5,Proposition,Consequences of complementary ranks,271,Transfer:balanced,paper/sections/TransferPlus.tex,,mathematical,,264-277,278-306,274,2.0.0
+30.1,Lemma,Triangle reconstruction,273,Early:latin,paper/sections/Early.tex,,mathematical,,19-25,26-59,276,2.0.0
+30.2,Theorem,Two missing blocks,273,Early:packing,paper/sections/Early.tex,30.1,mathematical,,61-67,70-522,276,2.0.0
+30.3,Theorem,A prescribed rectangle,280,Early:box,paper/sections/Early.tex,23.1 30.1,mathematical,,525-530,531-569,283,2.0.0
+30.4,Lemma,Triangle rank,281,Early:rank,paper/sections/Early.tex,30.1,mathematical,,571-576,577-604,284,2.0.0
+30.5,Corollary,Internal incidence matrix,281,Early:internal,paper/sections/Early.tex,30.1 30.4,mathematical,,606-614,615-631,284,2.0.0
+30.6,Theorem,Forty-four independent blocks,281,Early:ternary,paper/sections/Early.tex,30.1 30.4,computer-assisted,Early,633-637,638-771,284,2.0.0
+31.1,Lemma,Exact cover and local partitions,284,Latin:pencils,paper/sections/Latin.tex,,mathematical,,31-41,42-57,287,2.0.0
+31.2,Lemma,Colour moments,285,Latin:colour,paper/sections/Latin.tex,,mathematical,,83-90,91-107,288,2.0.0
+31.3,Proposition,A direct count of type 220,285,Latin:count,paper/sections/Latin.tex,31.2,mathematical,,109-111,112-133,288,2.0.0
+31.4,Proposition,Fractional feasibility,286,Latin:fraction,paper/sections/Latin.tex,31.2,computer-assisted,Latin,147-150,151-165,289,2.0.0
+31.5,Theorem,Abelian obstruction,286,Latin:abelian,paper/sections/Latin.tex,31.1 31.2,computer-assisted,Latin,167-170,171-213,289,2.0.0
+31.6,Theorem,Group obstruction,287,Latin:group,paper/sections/Latin.tex,31.1 31.5,computer-assisted,Latin,217-220,221-274,290,2.0.0
+31.7,Corollary,Row permutation test,287,Latin:rows,paper/sections/Latin.tex,31.6,computer-assisted,Latin,276-284,285-294,290,2.0.0
+31.8,Proposition,Incidence ranks,288,Latin:incidence,paper/sections/Latin.tex,,mathematical,,296-300,301-308,291,2.0.0
+31.9,Lemma,Input and triple classes,288,Latin:design,paper/sections/Latin.tex,,computer-assisted,Latin,332-356,357-401,291,2.0.0
+31.10,Theorem,All 35 triples,289,Latin:mckay,paper/sections/Latin.tex,31.1 31.6 31.9,computer-assisted,Latin,403-406,407-456,292,2.0.0
+31.11,Corollary,Limits on partial families,290,Latin:limit,paper/sections/Latin.tex,21.2 31.6 31.10,computer-assisted,Latin Plane,458-463,464-467,293,2.0.0
+31.12,Proposition,More prescribed directions,290,Latin:more,paper/sections/Latin.tex,31.9,computer-assisted,Latin,469-474,475-492,293,2.0.0
+31.13,Proposition,Automatic ternary bounds,291,Latin:ternary,paper/sections/Latin.tex,,mathematical,,508-519,520-545,294,2.0.0
+31.14,Proposition,Extension of the weighted identity,291,Latin:adic,paper/sections/Latin.tex,31.13,mathematical,,547-552,553-591,294,2.0.0
+32.1,Lemma,Basic weights,293,Parity:basic,paper/sections/Parity.tex,23.1,mathematical,,13-17,18-33,296,2.0.0
+32.2,Theorem,Weight gaps for binary transversal covers,293,Parity:two,paper/sections/Parity.tex,32.1,mathematical,,37-39,40-124,296,2.0.0
+32.3,Theorem,Weight gaps for binary transversal covers,294,Parity:four,paper/sections/Parity.tex,32.1 32.2,computer-assisted,Parity,128-133,134-344,297,2.0.0
+32.4,Corollary,Weight gaps for binary transversal covers,297,Parity:consequences,paper/sections/Parity.tex,31.10 32.1 32.2 32.3,computer-assisted,Latin Parity,346-350,351-355,300,2.0.0
+33.1,Proposition,Restrictions on the two triangle squares,298,Cyclic:gram,paper/sections/Cyclic.tex,30.1,mathematical,,14-27,28-41,301,2.0.0
+33.2,Theorem,Cyclic exclusion,298,Cyclic:exclusion,paper/sections/Cyclic.tex,30.1,computer-assisted,Cyclic,54-57,58-143,301,2.0.0
+33.3,Corollary,Restrictions on the two triangle squares,300,Cyclic:loop,paper/sections/Cyclic.tex,33.2,computer-assisted,Cyclic,145-148,149-157,303,2.0.0
+33.4,Corollary,Restrictions on the two triangle squares,300,Cyclic:group,paper/sections/Cyclic.tex,33.2,computer-assisted,Cyclic,160-166,167-214,303,2.0.0
+33.5,Theorem,Restrictions on the two triangle squares,301,Cyclic:distance,paper/sections/Cyclic.tex,33.2,computer-assisted,Cyclic,217-225,226-314,304,2.0.0
+33.6,Theorem,Restrictions on the two triangle squares,302,Cyclic:rectangle,paper/sections/Cyclic.tex,,mathematical,,323-329,330-385,305,2.0.0
+33.7,Corollary,Restrictions on the two triangle squares,303,Cyclic:labelled,paper/sections/Cyclic.tex,30.1 33.6,mathematical,,392-402,403-414,306,2.0.0
+34.1,Proposition,Double cover and obstruction,305,Sign:quotient,paper/sections/Sign.tex,,mathematical,,27-33,34-51,308,2.0.0
+34.2,Lemma,Crossings,306,Sign:cross,paper/sections/Sign.tex,,mathematical,,68-82,83-96,309,2.0.0
+34.3,Lemma,No unbalanced case,306,Sign:unbalanced,paper/sections/Sign.tex,34.2,mathematical,,98-100,101-223,309,2.0.0
+34.4,Lemma,"Balanced case, integer certificate",308,Sign:balanced,paper/sections/Sign.tex,34.2,computer-assisted,Sign,225-227,228-413,311,2.0.0
+34.5,Theorem,Restriction to one side,311,Sign:66,paper/sections/Sign.tex,34.3 34.4,computer-assisted,Sign,415-419,420-427,314,2.0.0
+34.6,Lemma,Involutions,311,Sign:inv,paper/sections/Sign.tex,,mathematical,,433-437,438-508,314,2.0.0
+34.7,Corollary,Lifted group,312,Sign:liftgroup,paper/sections/Sign.tex,34.1 34.6,mathematical,,510-515,516-523,315,2.0.0
+34.8,Lemma,Elementary abelian subgroups,312,Sign:elementary,paper/sections/Sign.tex,34.6,mathematical,,525-529,530-589,315,2.0.0
+34.9,Theorem,Power of two bound,313,Sign:two,paper/sections/Sign.tex,34.6 34.8,mathematical,,591-594,595-647,316,2.0.0
+34.10,Proposition,Odd prime actions,314,Sign:odd,paper/sections/Sign.tex,34.6,mathematical,,650-654,655-708,317,2.0.0
+34.11,Proposition,Smith factors and parity,315,Sign:smith,paper/sections/Sign.tex,34.6,mathematical,,710-717,718-740,318,2.0.0
+34.12,Proposition,Inversion by involutions,315,Sign:dihedral,paper/sections/Sign.tex,34.6 34.10,mathematical,,743-746,747-779,318,2.0.0
+34.13,Lemma,Concentration of negatives,316,Sign:spectral,paper/sections/Sign.tex,,mathematical,,786-790,791-852,319,2.0.0
+34.14,Proposition,A higher local degree,317,Sign:444,paper/sections/Sign.tex,34.13,computer-assisted,Sign,855-859,860-915,320,2.0.0
+34.15,Lemma,The weight gap,318,Sign:gap,paper/sections/Sign.tex,34.13,mathematical,,918-922,923-1070,321,2.0.0
+34.16,Theorem,Distance on signable supports,320,Sign:distance,paper/sections/Sign.tex,34.6 34.15,mathematical,,1072-1076,1077-1189,323,2.0.0
+34.17,Corollary,Mixed erasures,322,Sign:mix,paper/sections/Sign.tex,34.16,mathematical,,1191-1194,1195-1199,325,2.0.0
+34.18,Proposition,Cycle coordinates,322,Sign:cycle,paper/sections/Sign.tex,34.5,computer-assisted,Sign,1208-1216,1217-1233,325,2.0.0
+34.19,Lemma,Exceptional reference blocks,322,Sign:tri,paper/sections/Sign.tex,,mathematical,,1235-1238,1239-1370,325,2.0.0
+34.20,Theorem,Dimension and local witnesses,324,Sign:dim,paper/sections/Sign.tex,34.18 34.19,computer-assisted,Sign,1372-1378,1379-1474,327,2.0.0
+34.21,Proposition,Small odd cycles,326,Sign:prism,paper/sections/Sign.tex,,mathematical,,1477-1482,1483-1511,329,2.0.0
+34.22,Proposition,Two local tests,326,Sign:smallodd,paper/sections/Sign.tex,,mathematical,,1513-1526,1527-1548,329,2.0.0
+34.23,Theorem,Correction below 45 errors,327,Sign:repair,paper/sections/Sign.tex,,mathematical,,1550-1556,1557-1658,330,2.0.0
+34.24,Corollary,Deleting faces,328,Sign:faces,paper/sections/Sign.tex,34.23,mathematical,,1660-1669,1670-1686,331,2.0.0
+35.1,Proposition,Degrees on balanced blocks,330,Balance:degree,paper/sections/Balance.tex,34.2,mathematical,,57-62,63-118,333,2.0.0
+35.2,Theorem,Both kinds of block are necessary,331,Balance:both,paper/sections/Balance.tex,34.2,computer-assisted,Balance,120-123,124-302,334,2.0.0
+36.1,Proposition,Mixed obstructions,335,Faces:mixed,paper/sections/Faces.tex,34.1,mathematical,,34-44,45-63,338,2.0.0
+36.2,Corollary,Residual equations,335,Faces:residual,paper/sections/Faces.tex,36.1,mathematical,,65-70,71-77,338,2.0.0
+36.3,Proposition,Binary obstructions from pairs of points,336,Faces:one,paper/sections/Faces.tex,36.1,mathematical,,80-89,90-111,339,2.0.0
+36.4,Theorem,Nonincident code supports,336,Faces:weights,paper/sections/Faces.tex,,mathematical,,113-125,126-163,339,2.0.0
+36.5,Theorem,Binary obstructions from pairs of points,337,Faces:short,paper/sections/Faces.tex,34.1,mathematical,,171-183,184-248,340,2.0.0
+36.6,Proposition,Binary obstructions from pairs of points,338,Faces:partners,paper/sections/Faces.tex,34.19 34.22,mathematical,,270-273,274-308,341,2.0.0
+37.1,Theorem,The induced group,340,GenSign:odd,paper/sections/GenSign.tex,,mathematical,,16-23,24-137,343,2.0.0
+37.2,Theorem,Parity across two differences,342,GenSign:parity,paper/sections/GenSign.tex,,mathematical,,150-161,162-228,345,2.0.0
+37.3,Proposition,Small codewords and shadows,343,GenSign:shadow,paper/sections/GenSign.tex,,mathematical,,240-256,257-377,346,2.0.0
+38.1,Proposition,Order seven,345,Odd:seven,paper/sections/Odd.tex,,mathematical,,32-36,37-129,348,2.0.0
+38.2,Proposition,Order eleven,346,Odd:eleven,paper/sections/Odd.tex,,mathematical,,131-138,139-194,349,2.0.0
+38.3,Corollary,A three-column test,347,Odd:shadow,paper/sections/Odd.tex,38.2,mathematical,,196-214,215-226,350,2.0.0
+38.4,Lemma,The cyclic action of order 77,348,Odd:cyclic,paper/sections/Odd.tex,,mathematical,,230-233,234-298,351,2.0.0
+38.5,Lemma,Odd subgroups before enumeration,349,Odd:reduce,paper/sections/Odd.tex,34.10 38.2 38.4,mathematical,,300-303,304-379,352,2.0.0
+38.6,Proposition,Order 21,350,Odd:twentyone,paper/sections/Odd.tex,34.10,computer-assisted,Odd,383-385,386-549,353,2.0.0
+38.7,Theorem,Odd subgroups and automorphisms of the cover,352,Odd:odd,paper/sections/Odd.tex,34.7 38.5 38.6,computer-assisted,Odd,551-557,558-565,355,2.0.0
+39.1,Lemma,Residual identities,353,Restore:gram,paper/sections/Restore.tex,,mathematical,,31-45,46-59,356,2.0.0
+39.2,Lemma,Small supports,353,Restore:kernel,paper/sections/Restore.tex,39.1,mathematical,,71-77,78-88,356,2.0.0
+39.3,Theorem,Unsigned uniqueness,354,Restore:unique,paper/sections/Restore.tex,39.2,mathematical,,90-93,94-153,357,2.0.0
+39.4,Lemma,Orienting the low rows,355,Restore:orient,paper/sections/Restore.tex,39.1 39.2,mathematical,,177-183,184-245,358,2.0.0
+39.5,Lemma,One component,357,Restore:connected,paper/sections/Restore.tex,39.4,mathematical,,288-291,292-365,360,2.0.0
+39.6,Lemma,Several components,358,Restore:split,paper/sections/Restore.tex,39.4,mathematical,,367-370,371-483,361,2.0.0
+39.7,Theorem,Prescribed extension,359,Restore:fixed,paper/sections/Restore.tex,39.1 39.4 39.5 39.6,mathematical,,485-489,490-501,362,2.0.0
+39.8,Corollary,Deletion on one side,360,Restore:cohom,paper/sections/Restore.tex,39.7,mathematical,,503-509,510-519,363,2.0.0
+39.9,Corollary,Distance on a prescribed support,360,Restore:distance,paper/sections/Restore.tex,34.16 39.7,mathematical,,521-525,526-532,363,2.0.0
+39.10,Lemma,Binary coordinates,361,Restore:binary,paper/sections/Restore.tex,39.1 39.7,mathematical,,612-616,617-627,364,2.0.0
+39.11,Lemma,Nonbipartite components,361,Restore:nonbip,paper/sections/Restore.tex,39.1 39.2 39.10,mathematical,,629-633,634-685,364,2.0.0
+39.12,Lemma,Reduction to one bipartite component,362,Restore:reduce,paper/sections/Restore.tex,39.11,mathematical,,687-690,691-788,365,2.0.0
+39.13,Lemma,At most fourteen missing columns,364,Restore:fourteen,paper/sections/Restore.tex,39.1 39.2,mathematical,,843-846,847-887,367,2.0.0
+39.14,Lemma,"Fifteen missing columns, large rank",365,Restore:large,paper/sections/Restore.tex,39.1 39.2,mathematical,,889-891,892-972,368,2.0.0
+39.15,Lemma,A connected set of double edges,366,Restore:doublegraph,paper/sections/Restore.tex,39.1 39.13,mathematical,,974-977,978-1036,369,2.0.0
+39.16,Lemma,Small double-edge components,367,Restore:residual,paper/sections/Restore.tex,39.1 39.13,mathematical,,1038-1041,1042-1110,370,2.0.0
+39.17,Theorem,Automatic extension,368,Restore:auto,paper/sections/Restore.tex,34.1 39.1 39.3 39.7 39.10 39.11 39.12 39.13 39.14 39.15 39.16,mathematical,,1112-1117,1118-1132,371,2.0.0
+39.18,Theorem,Conditional extension in the reducible case,368,Restore:reducible,paper/sections/Restore.tex,39.1 39.2 39.10 39.11 39.12 39.17,mathematical,,1136-1144,1145-1345,371,2.0.0
+39.19,Theorem,Column recognition,371,Restore:recognize,paper/sections/Restore.tex,,mathematical,,1355-1362,1363-1417,374,2.0.0
+39.20,Corollary,A finite test from 122 columns,372,Restore:test,paper/sections/Restore.tex,39.19,mathematical,,1419-1423,1424-1440,375,2.0.0
+40.1,Example,Matching margins and Smith data,374,EarlyExtra:smith,paper/sections/EarlyExtra.tex,,mathematical,,12-15,16-34,377,2.0.0
+40.2,Proposition,Three-row minors,374,EarlyExtra:gram,paper/sections/EarlyExtra.tex,,mathematical,,36-46,47-58,377,2.0.0
+40.3,Proposition,Counting six-cycles on the whole board,374,EarlyExtra:cycles,paper/sections/EarlyExtra.tex,,mathematical,,60-71,72-82,377,2.0.0
+40.4,Proposition,A finite upper bound,375,EarlyExtra:bound,paper/sections/EarlyExtra.tex,,mathematical,,92-101,102-122,378,2.0.0
+40.5,Proposition,Two numerical comparisons,376,EarlyExtra:values,paper/sections/EarlyExtra.tex,40.4,computer-assisted,EarlyExtra,138-140,141-158,379,2.0.0
+40.6,Theorem,Representation under (L),376,EarlyExtra:exp,paper/sections/EarlyExtra.tex,,mathematical,,171-176,177-225,379,2.0.0
+41.1,Theorem,Central pair labels,378,Alg:value,paper/sections/Alg.tex,,mathematical,,44-56,57-91,381,2.0.0
+41.2,Corollary,Prime losses and assignment,379,Alg:loss,paper/sections/Alg.tex,41.1,mathematical,,93-109,110-130,382,2.0.0
+41.3,Proposition,Encoding the completion test,379,Alg:test,paper/sections/Alg.tex,41.2,mathematical,,132-149,150-163,382,2.0.0
+41.4,Example,What the central index forgets,380,Alg:small,paper/sections/Alg.tex,41.1 41.3,computer-assisted,Alg,165-189,190-198,383,2.0.0
+41.5,Example,"Degree, Smith and walk data together",380,Alg:smith,paper/sections/Alg.tex,,computer-assisted,Alg,200-218,219-238,383,2.0.0
+41.6,Lemma,Six weights,381,Alg:cuts,paper/sections/Alg.tex,,mathematical,,257-265,266-276,384,2.0.0
+41.7,Theorem,Nested cuts,382,Alg:path,paper/sections/Alg.tex,,mathematical,,306-317,318-349,385,2.0.0
+41.8,Theorem,Two independent indices,382,Alg:either,paper/sections/Alg.tex,,mathematical,,351-357,358-370,385,2.0.0
+41.9,Theorem,Failure with the alternating cut,383,Alg:seven,paper/sections/Alg.tex,,mathematical,,372-377,378-415,386,2.0.0
+41.10,Proposition,Two separate estimates,383,Alg:diag,paper/sections/Alg.tex,,mathematical,,426-430,431-474,386,2.0.0
+41.11,Lemma,A bounded contraction,384,Alg:entropy,paper/sections/Alg.tex,,mathematical,,476-487,488-528,387,2.0.0
+41.12,Theorem,Seven cuts for a shared index,385,Alg:mixed,paper/sections/Alg.tex,41.10 41.11,mathematical,,530-533,534-575,388,2.0.0
+41.13,Corollary,Cost consequences,385,Alg:cost,paper/sections/Alg.tex,41.6 41.8 41.12,mathematical,,577-584,585-593,388,2.0.0
+41.14,Proposition,Exact path dimensions,386,Alg:walk,paper/sections/Alg.tex,,mathematical,,608-613,614-622,389,2.0.0
+41.15,Lemma,One representative per pair,386,Alg:filter,paper/sections/Alg.tex,,mathematical,,653-656,657-679,389,2.0.0
+41.16,Theorem,Eliminating individual walks,387,Alg:strict,paper/sections/Alg.tex,41.15,mathematical,,681-694,695-741,390,2.0.0
+41.17,Theorem,Cancellation after summation,388,Alg:loose,paper/sections/Alg.tex,41.15,mathematical,,743-746,747-767,391,2.0.0
+41.18,Proposition,Unconditional local realization,388,Alg:gadget,paper/sections/Alg.tex,41.16 41.17,mathematical,,769-773,774-792,391,2.0.0
+41.19,Example,A common diagonal restriction,388,Alg:controls,paper/sections/Alg.tex,41.4,computer-assisted,Alg,794-812,813-825,391,2.0.0
+41.20,Example,A nine-cell certificate,389,Alg:pattern,paper/sections/Alg.tex,,computer-assisted,Alg,829-844,845-856,392,2.0.0
+41.21,Theorem,Seven or nine cells,389,Alg:nine,paper/sections/Alg.tex,41.1,mathematical,,858-872,873-919,392,2.0.0
+41.22,Corollary,One unrestricted local map per vertex,390,Alg:single,paper/sections/Alg.tex,41.21,mathematical,,921-925,926-936,393,2.0.0

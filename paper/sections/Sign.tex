@@ -1,0 +1,1687 @@
+\section{Signed biplanes of order-17 antipodal planes}\label{sec:Sign}
+\begingroup
+\newcommand{\sgF}{\mathbb F_2}
+\newcommand{\sgone}{\mathbf 1}
+\newcommand{\sgwt}{\operatorname{wt}}
+\newcommand{\sgtr}{\operatorname{tr}}
+\newcommand{\sgim}{\operatorname{im}}
+Here we study one possible source of a regular board. All labels of points
+and blocks are fixed when comparing signs. We will distinguish three questions.
+Can a design carry signs at all? How much of a global solution distinguishes
+its class? How far apart are different classes? No existence or nonexistence
+decision at order 17 follows from these results.
+
+\subsection{From a board to a square complex}
+A biplane here has 154 points and 154 blocks, 18 incidences at each
+vertex and two common neighbours for each pair on either side. Its
+point-by-block matrix $B$ satisfies $BB^t=B^tB=16I+2J$, with $J$ all ones.
+Attach a face to every square of the incidence graph to form $K$. Each point
+pair $x,y$ specifies one face $[x,y]$, as does each block pair. We use binary
+coefficients. A signing gives a bit on each incidence, with $1$ denoting a
+minus sign. Write $\partial$ for the face boundary, $\delta^1=\partial^t$
+for summation of bits around each square, and $\delta^0$ for the map
+taking vertex bits to their sums on edges. Switching adds an element of
+$\sgim\delta^0$. Put $H^1=\ker\delta^1/\sgim\delta^0$, $h=\dim H^1$,
+$H^2=\operatorname{coker}\delta^1$ and $H_2=\ker\partial$.
+
+\begin{proposition}[Double cover and obstruction]\label{Sign:quotient}
+A regular board at $q=17$ exists precisely when some such $B$ is
+\emph{signable}, i.e.\ its nonzero entries can be signed to give
+$WW^t=18I$. For fixed $B$ this is equivalent to $[\sgone]=0$ in $H^2$,
+or to the absence of a binary 2-cycle with an odd number of faces.
+The solution classes, if nonempty, form an affine space over $H^1$.
+\end{proposition}
+\begin{proof}
+This is the order-17 case of the weighing matrix correspondence
+\cite[Theorem 2.2 and Lemma 2.7]{abw}, with its linear algebra interpretation.
+In a regular board $A$ of size 308 every row misses just one other row and
+dually for columns, by counting $18\cdot17=306$ neighbours. The corresponding
+permutation matrices $D,E$ satisfy $DA=AE$ by comparing
+$(AA^t)A=A(A^tA)$ with $AA^t=17I+J-D$ and its dual. The paired vertices
+therefore give a quotient with each flag lifted by one of two perfect
+matchings. Two distinct row pairs have exactly two common column pairs,
+since the four cross-pairs of rows meet once each and each common
+column pair accounts for two meetings. The matchings must give opposite
+relative alignments at the two meetings. Recording the matching by a sign
+makes the product $-1$ on the square, precisely the orthogonality equation.
+The same construction in reverse gives the required board. The equations
+are $\delta^1 z=\sgone$. Taking the orthogonal complement of the image
+proves the obstruction statement. Differences are homogeneous signings
+(square products $+1$), modulo switching as claimed.
+\end{proof}
+
+\subsection{Recognizing a class from any 66 blocks}
+We give the counting argument in detail since two minimizations can easily
+be confused. In this subsection $D$ counts nonconstant columns, not the
+number of individual minus signs. The numerical certificates are in
+\path{certificates/Sign/weights.json}. The checks below refer to
+\path{code/Sign/run.py}.
+
+Take a nontrivial homogeneous class and minimize the number of nonconstant
+vertices on one side over all representatives \emph{and both choices of
+side}. Transpose to realize this minimum $D$ on the block side. Switch
+columns to have $b_L\le9$ negative signs per column. Let $Y$ be the
+nonconstant columns, and $H$ the number of points with at least one
+negative. Thus $H\ge D>0$. Call these points active. Set
+$d_x=|\{L\in Y:x\in L\}|$. Throughout the proof assume $D\le88$.
+
+\begin{lemma}[Crossings]\label{Sign:cross}
+Write $w=D-82$, $z_L=9-b_L$. Two blocks cross if their two common
+points have opposite signs on either block, hence on both. For $L\in Y$
+let $F_L$ be the other members of $Y$ not crossing $L$, and obtain $R_L$
+from $F_L$ by adding $L$ if $b_L$ is even. Then $2\le b_L\le9$ and
+\begin{align*}
+ \sum_x d_x&=18D,&\sum_x d_x^2&=D(16+2D),&
+ \sum_{x\in L}d_x&=2D+16[L\in Y],\\
+ |F_L|&=w+z_L^2,& d_{F_L}(x)&=d_x-10+\epsilon_{xL}z_L\quad(x\in L).
+\end{align*}
+Here $d_S$ counts membership in blocks of $S$ and $\epsilon_{xL}$ is the
+sign. For every $x$, $d_{R_L}(x)\equiv d_x\bmod 2$. Distinct lists $R_L$
+and $R_M$ have symmetric difference of size at least 10, congruent to
+$2(b_L+b_M)$ modulo 4.
+\end{lemma}
+\begin{proof}
+The moment formulas follow by multiplying by $B$ and $B^t$. Each opposite
+pair on $L$ identifies a distinct crossing partner, giving $b_L(18-b_L)$
+in total. At $x$ exactly $9-\epsilon_{xL} z_L$ of the other blocks
+through $x$ cross $L$. In particular a negative requires $d_x\ge19-b_L$.
+A unique negative would have $d_x=18$, so switching its row decreases $D$.
+The indicator of $K_L=Y\setminus R_L$ is the binary sum of the design
+rows of the negatives on $L$. These rows span a self-orthogonal space.
+Every nonzero word has weight at least 10, since the 18 points of a chosen
+block must be covered again and each other block covers just two. In case
+of equality every covered point occurs exactly twice. Adding a row to a
+word increases weight by $2$ modulo 4 by even intersection. These facts
+prove the parity and difference assertions.
+\end{proof}
+
+\begin{lemma}[No unbalanced case]\label{Sign:unbalanced}
+Under these assumptions there must be a balanced block, i.e.\ $b_L=9$.
+\end{lemma}
+\begin{proof}
+Suppose every $z_L\ge1$ on $Y$. All active points have $d\ge11$. First
+suppose $d_p=11$ at an active point. Of the eleven blocks through $p$ in
+$Y$, call the $11-k$ negative there $D_i$, and the others $E_j$. Each
+$D_i$ has $z=1$ and crosses the other ten, so $w\ge-1$. Write $z_j=z_{E_j}$.
+Each $E_j$ needs $1+z_j$ noncrossing neighbours among the other $E$'s.
+At the second intersection with $D_i$ it has a negative and $D_i$ a
+positive, using at least $1+z_j$ of the $2(w+1)$ units of $d_{F_{D_i}}$.
+Each member of $Y$ missing $p$ occurs in an odd number of the eleven
+lists by symmetry and Lemma~\ref{Sign:cross}. Counting these occurrences gives
+\[
+ 1\le z_j\le k-2,\quad
+ \sum_j(1+z_j)\le2(w+1),\quad
+ 71+w\le (11-k)(w+1)+\sum_j(w-1+z_j(z_j-1)).
+\]
+Only $w=6$ remains, with the unordered lists
+$(),(2,2,2,2),(3,3,1,1,1),(3,2,2,1,1)$.
+For example $k\le7$, and at $k\ge6$ at most two units above all ones
+are available against $\sum z_j(z_j-1)\ge 60-10w+2k$. For $k\le5$
+substitute $1,\ldots,k-2$ with repetition (including the empty choice
+for $k=0$). The verifier repeats this small check.
+
+At $k=0,4$ equality holds in the last bound. Hence a point of $d=9$
+must lie on some $E_j$. Otherwise its nine blocks could not meet all
+eleven lists, as each $D_i$ itself occurs only once. At $k=4$ each $D_i$
+uses at least 12 of its 14 units at intersections with the $E$'s. At
+least four of its other six positives thus have $d=9$, but they lie at
+intersections with other $D$'s through $p$ and cannot belong to a third
+block through $p$.
+
+At $k=5$ all 14 units are used. Each $D_i$ has all eight negatives at
+$d=11$, five positives at $d=9$, and the remaining five positives active
+at $d=10+z_j$. Pick one of the last five with $z_j=1$, say $x$. At $x$
+the type must be $k=5$ because $D_i$ is positive there. Its six negative
+blocks all cross $D_i$ using distinct negatives of $D_i$. At a negative
+$y$ of $D_i$ missed by those six, type 5 would force each of the five
+active positives, including $x$, to be negative in its companion block
+through $y$. This is impossible. Type zero contradicts the presence of
+$d=9$.
+
+Thus every active point of $d=11$ has type zero, and no point has $d=9$.
+If $E\in Y$ has $z_E\ge2$, it misses $p$ and crosses exactly ten $D_i$.
+Some negative $x$ of $E$ belongs to two of those $D_i$ and is positive
+on both. Put $b=d_x-10$. Then $2\le z_E\le b\le4$, as each $D_i$ through
+$x$ spends $1+b$ there and at least nine units on its other positives.
+At most $4-b$ negatives on $D_i$ have $d\ge12$. The others are negative
+on every incident block in $Y$. Thus at most $(1+b)+(4-b)=5$ blocks
+are negative at $x$, counting noncrossings and crossings respectively.
+But on $E$ every active positive has $d\ge12$, so at least
+\[
+ 9+z_E-\left\lfloor(2z_E^2+12)/(2+z_E)\right\rfloor\ge6
+\]
+positives are inactive. Pairing them with $x$ forces six more negative
+blocks besides $E$, a contradiction.
+
+Now all $z_L=1$ on $Y$. Write $\eta=10-d$. Its only positive value is
+10, and its sum on each of the seven blocks outside $Y$ through $p$ is 4.
+In the combined sum $p$ contributes $-7$. The 77 other intersections
+with the $D_i$ are negative on $D_i$, contributing at most $-77$.
+The 21 pairwise intersections away from $p$ therefore have $\eta$-sum
+at least 56, requiring six values 10. This gives
+$\sum\eta^2\ge600+78>616$, contrary to the moments.
+
+It remains that all active points have $d\ge12$. Hence
+\[
+ 20D\le20H\le\sum_x(d_x-7)(d_x-8)=2D^2-254D+8624.
+\]
+Thus $(D-49)(D-88)\ge0$. At $D\le49$, the crossing bound gives $b_L\le3$,
+hence $d\ge16$ on active points, inconsistent with the second moment.
+At $D=88$ equality forces 88 active points of degree 12, all others
+of degree 8 by the first moment. Now $b_L\ge7$ and $b_L=8$ would force
+all of $L$ active, violating $\sum_{x\in L}d_x=192$. Therefore $b_L=7$
+on $Y$. Each such block has 12 active points and every other block has
+eight. At an active point $x$, pair a block outside $Y$ through $x$
+with each block negative at $x$. Their second points are distinct and
+active, so there are at most seven negatives at $x$, hence exactly seven
+by totals.
+
+On the active points versus $Y$, write $N,P$ for the negative and
+positive incidence matrices, regular of degrees 7 and 5. At an active
+point each negative block crosses the other eleven and each positive
+block crosses precisely the seven negatives. At an inactive point all
+incident members of $Y$ cross one another. Thus two columns meeting in
+$P$ have two common positives in $P$, and the squares so obtained give
+the dual assertion. Mixed signs between blocks at one active point
+reverse at the second. Likewise two active points having opposite signs
+in a column have the signs reversed in the other, since two columns
+positive at the same active point cannot cross. Consequently
+\[
+ N^tP=P^tN,\qquad NP^t=PN^t
+\]
+are binary matrices.
+
+A component of $P$ has $n$ vertices per side with $11\le n\le16$.
+There are ten vertices at distance two from a root. A vertex at distance
+$j$ has at least $j$ neighbours in the preceding layer. Indeed take
+one predecessor and complete squares through its $j-1$ predecessors
+given by induction. The resulting neighbours are distinct, since two
+coincidences would give a pair with three common neighbours. Counting
+edges between layers bounds their sizes by $\binom5j$.
+Now $PP^tN=NP^tP$, and the 25-eigenspaces of $PP^t,P^tP$ are the
+component constants (propagate a maximum along length-two paths).
+Thus each component block of $N$ has constant row and column sums,
+both at most 3 since the five-element $P$-neighbourhoods at its entries
+in one row or column are disjoint. A nonzero block connects equal
+sizes since $16/11<3/2$. Also $P+N$ is connected. Any two active points
+sharing a block outside $Y$ already share a member of $Y$ by the
+seven pairings above, and otherwise share two. Hence $n$ divides 88,
+so $n=11$.
+
+Each diagonal $P_i$ now has Gram matrix $3I+2J$. Thus $N_{ii}=0$
+(an extra incidence would give three meetings with a positive row there).
+Each off-diagonal block has row sums at most one by intersecting
+$P_i$-neighbourhoods, so all seven are permutations. Relabel to make
+$N_{1i}=N_{i1}=I$ for $i>1$. Then $P_i=P_1^t=Q$ for $i>1$. For distinct
+$i,j>1$ put $A=N_{ij}Q^t=QN_{ji}^t$. The supports of $N_{ij}$ and $Q$
+are disjoint because in row components $1,i$ the two mixed products
+already use two meetings at each position of $Q^t$, excluding $N_{ij}^t$
+there. Hence $\sgtr A=0$, yet
+$A^2=3N_{ij}N_{ji}^t+2J$. Modulo 3 the sum-zero subspace has square-zero
+restriction and the complementary constants have eigenvalue 5, since
+both sums are 5 and $3\nmid11$. This contradicts the trace.
+\end{proof}
+
+\begin{lemma}[Balanced case, integer certificate]\label{Sign:balanced}
+With the same minimization and $D\le88$, there is no balanced block.
+\end{lemma}
+\begin{proof}
+Let $U$ be the nonempty set of balanced blocks and $u=|U|$. For
+$B_0\in U$ put $W=R_{B_0}$ and $V=Y\setminus W$. Here $0\le w=|W|\le6$
+and $|V|=82$. Balanced lists are identical or disjoint, the latter
+possible for distinct lists only at $w=6$, by Lemma~\ref{Sign:cross}.
+At each point of $B_0$, $d_V=10$ and $m_x=d_x-10=d_W(x)$.
+The $W$ blocks give $w$ distinct edges within the two nine-point sign
+sets of $B_0$, with degrees $m_x$. Call the two sets sides.
+
+\smallskip\noindent\emph{A degree-one test.}
+Suppose $m_x=1$ and the opposite side has maximum degree at most three.
+The eleven blocks of $Y$ there include just one $X\in W$. We may take
+$X$ positive at $x$. If unbalanced it is forced positive by its
+noncrossing with $B_0$. Set $b=b_X$. Of the other ten, let $t$ balanced
+blocks miss a crossing with $X$ and $s$ balanced blocks cross $X$.
+We have $t\ge1$, their $t$ lists all equal $W$, and $s=0$ if $w<6$.
+Every unbalanced negative at $x$ has $z=1$ and crosses all ten others.
+Count the unbalanced positives other than $X$ with $z=j$ as $c_j,e_j$
+according as they do not cross or do cross $X$. They meet $B_0$ again
+at distinct negatives on their own blocks, requiring opposite-side degree
+at least $j$. Thus $1\le j\le3$, and
+\[
+ n=\sum c_j=10-b-t,\qquad s+\sum e_j\le b .
+\]
+For such a positive block $L$, each of its $t$ second meetings with the
+first group is a negative on $L$ of $V$-degree 10 and needs at least $j$
+crossings with $W$ there. The number of $W$ crossings is even, since
+$K_L$ is even and orthogonal to $K_{B_0}$, and $L\notin W$. In the
+noncrossing category there are at most four such blocks, in the crossing
+category at most six and one incidence is used at $x$. Hence require
+$jt\le8$ if $c_j>0$ and $jt\le11$ if $e_j>0$.
+
+On the $c,e,s$ groups the graph of noncrossings has degrees $j,j+1,1$
+respectively after removing $X$, the $t$ blocks and the unbalanced
+negatives. Require each degree smaller than the order, and even total
+$2a$. At least $p=\max(0,c_1-a)$ edges have both ends in $c_1$,
+since each such vertex has degree one. These pairs have identical
+lists. Indeed both lists contain $X$ and both ends, have size $w+2$,
+and the symmetric difference is divisible by four and at most ten.
+
+In the eleven lists each of the $71+w$ blocks missing $x$ occurs oddly.
+Count occurrences outside the eleven by subtracting crossings from
+$71+w$. The contributions of $X$, a balanced block among the other ten,
+an unbalanced negative and an unbalanced positive of index $j$ are
+respectively
+\[
+ 71+w-b(17-b),\quad w-1,\quad w+1,\quad w-1+j(j-1).
+\]
+Cancel $\lfloor t/2\rfloor+p$ equal pairs at cost $2(w-1)$ per pair.
+The remainder must be at least $71+w$. For $w=6$ and $t$ odd increase
+that lower bound by $n-2p+[b\text{ even}]$. Indeed one $W$ list remains.
+Each uncancelled $c$ list and, for even $b$, the list of $X$ contains
+$X$. Their intersections with $W$ are even by self-orthogonality and
+even $D$, so each uses at least one outside entry already covered by $W$.
+
+For completeness, the integer check assigns to each opposite point of
+degree $r$ either no type or one type $c_j,e_j$ with $1\le j\le r$.
+It keeps the resulting count vectors, tries $2\le b\le9$, determines
+$t=10-b-n\ge1$, then tries every allowed $s\ge0$ and applies the preceding
+tests. The degree lists on nine vertices are generated from zero,
+incrementing any two distinct entries for each edge and sorting. For the
+$r$ largest entries require their sum at most
+$r(r-1)+\sum_{\rm rest}\min(r,m_x)$ by internal and external incidence
+counts. This relaxation and sorting retain every simple graph.
+
+\smallskip\noindent\emph{Fewer than six edges.}
+For $1\le w\le5$ apply the test opposite a side with at most
+$\lfloor w/2\rfloor$ edges if both sides have degree one somewhere.
+If only one side does, its opposite has at most four edges, minimum
+positive degree two and maximum at most three. The only surviving
+case with a degree one is $w=5$, opposite degrees $2222$, and
+$c_2\ge2$. Thus on each balanced block there are at most five positive
+degrees, or the two lists are $11,2222$. Every opposite pair of degree-zero
+points forces a distinct balanced partner since a negative there
+requires $b=9$. This gives at least $9\cdot4$ partners when at most
+five degrees are positive. In the other case the $7\cdot5$ such partners
+are supplemented by at least two through $x$, since $t\ge3$ in every
+surviving count tuple. Hence $u\ge37$.
+
+For $w<6$ all balanced lists coincide, $U\subset V$, and each balanced
+block crosses all others in $V$. Also $V\ne U$, since otherwise every
+covered point has $V$-degree ten and $10\nmid18\cdot82$.
+For $C\in V\setminus U$, all $u$ crossings use negatives on $C$ with
+$V$-degree ten. Each such point needs $z_C$ crossings with $W$ and
+can serve at most nine balanced partners. There are at most four
+crossings with $W$ by parity, so if $z_C\ge2$ then $u\le36$.
+This excludes the $11,2222$ case by $c_2\ge2$, so no balanced block
+has a degree one and every $C\in V\setminus U$ has $z_C=1$.
+The word $R_C\triangle W$ is nonzero of weight
+$2+2|\Gamma_C\cap W|$, where $\Gamma_C$ denotes the crossings of $C$.
+Hence it has weight 10 and $C$ has four crossings with $W$. Each
+negative of $C$ used by $U$ has $m\ge2$, but only one of its incident
+$W$ blocks can cross $C$ because it already lies in the weight-ten
+word on $C$. Therefore all such negatives lie on the sole possible
+noncrossing $W$ block, giving at most $2\cdot9$ partners, a contradiction.
+
+\smallskip\noindent\emph{Six edges.}
+For $w=6$ the opposite lists through three edges give the following
+numbers of surviving tuples, ignoring zeros and writing $0$ for empty.
+\[
+\begin{array}{c|rrrrrrrrr}
+ &0&11&1111&211&111111&21111&2211&222&3111\\\hline
+ &0&0&0&0&1&8&9&1&5
+\end{array}
+\]
+If both sides contain a degree one then each has three edges. For every
+surviving tuple opposite such a list with $l$ ones and $h'$ larger
+entries the verifier checks $2\sum(c_j+e_j)-2h'>l$. Thus each degree-one
+point needs more than half the opposite degree-one points as partners
+where the companion has a positive at the first and a negative at the
+second. Counting from both sides exceeds the number of pairs.
+
+Up to exchange, the remaining 13 pairs are
+\[
+\begin{array}{c|l}
+0&222222,\ 33222,\ 3333,\ 42222\\
+11&22222,\ 3322\\
+1111,\ 211&2222\\
+222&111111,\ 21111,\ 2211,\ 222,\ 3111 .
+\end{array}
+\]
+Each gives at least 18 opposite pairs of zeros, so $19\le u\le88$.
+For $x\in B_0$ put $u_x=d_U(x)$. Use $1\le u_x\le10+m_x$.
+At a zero require $u_x$ at least one plus the number of opposite zeros
+and exclude 9. A sole unbalanced block there would have a positive
+and cross nine balanced blocks, requiring at least nine negatives.
+
+Opposite $222$ the unique degree-one tuple has $b=3,t=4,c_2=3$,
+the other counts zero. If the other side has $l$ ones then at these
+points $u_x=4$ and all companions with the three triangle points have
+$b_L=7$. Besides $B_0$ each one uses three more balanced blocks with
+list $W$, distinct across these points because they cross $B_0$.
+Thus for $l>0$ at least $1+3l\ge7$ balanced blocks have list $W$.
+None in $W$ can be balanced since it would miss all these crossings.
+At the triangle points require $u_x\le10-l$.
+
+Extend $m=d-10$ to all points. Its sum and sum of squares are $44,616$.
+The number of odd entries is at least 48 since $d_W\equiv d\bmod2$ and
+$\sum(2d_W-d_W^2)=216-168=48$. This rises to 56 if some profile has
+two threes or a four, by the slack of $[j\text{ odd}]\ge2j-j^2$.
+The certificate cases below specify at least $k'$ points of $d\ge r$,
+at least $o$ odd entries, and the upper bound $u_*$ on $u$.
+\[
+\begin{array}{l|rrrr}
+\text{condition}&r&k'&o&u_*\\\hline
+5\text{ occurs among } b_L,\ L\in Y&14&5&48&88\\
+4\text{ occurs}&15&4&48&32\\
+3\text{ occurs}&16&3&48&42\\
+2\text{ occurs but }3,4,5\text{ do not}&17&3&48&56\\
+b_L\ge6,\ \max_{B_0,x\in B_0}m_x\le2&19&0&48&88\\
+b_L\ge6,\ \max_{B_0,x\in B_0}m_x>2&19&0&56&88
+\end{array}
+\]
+The first bounds use $d\ge19-b_L$ at negatives. If $b_L\le4$, its
+negatives cannot occur in balanced blocks ($d\le14$ there), so
+$u\le|R_L|$. In the fourth case every balanced list contains this
+2-negative block and hence all balanced lists are equal. Each block of
+$W$ misses at least 19 crossings and therefore has $b_L=2$.
+Its negatives have $d=17$, since $d=18$ allows switching that row to
+obtain a singleton negative in a column without increasing $D$, already
+excluded. Two such blocks cannot share the negative pair by the formula
+for $d_{F_L}$. This forces three high points. Finally when all $b_L\ge6$,
+opposite $222,2222,22222$ the degree-one test gives $b\le5$ and excludes
+those positions. The remaining profiles with an entry exceeding two
+have two threes or a four.
+
+For each row the certificate supplies integer vectors $(a,b,c,e,g)$.
+Check $e,g\le0$ and
+$f(m)=a+bm+cm^2+e[m\text{ odd}]+g[10+m\ge r]\ge0$ for $-10\le m\le8$.
+Then
+\[
+ \sum_{B_0\in U}\sum_{x\in B_0}\frac{f(m_x)}{u_x}
+ \le\sum_x f(m_x)\le154a+44b+616c+oe+k'g .
+\]
+Minimize the inner sum over all allowed profiles and their 18 slots
+subject to $\sum u_x=16+2u$. Start with cost zero at sum zero and all
+other sums unreachable. For each slot and allowed value $t=u_x$ add
+$360360 f(m_x)/t$ to the cost and $t$ to the sum, keeping the minimum at
+each new sum. All costs are integral since $1\le t\le14$. This recursion
+covers each allowed assignment by its last slot. Dropping other
+compatibility conditions can only lower the minimum. For every
+$19\le u\le u_*$ at least one supplied vector makes the minimum times
+$u$ strictly larger than 360360 times the upper bound, or the target sum
+is unreachable. The 20 vectors cover respectively $70,14,24,38,70,70$
+parameter choices, with no uncovered case. This contradicts the inequality.
+\end{proof}
+
+\begin{theorem}[Restriction to one side]\label{Sign:66}
+Retaining all points and any 66 or more blocks induces an injection
+on $H^1$, and likewise after dualizing. In particular these restrictions
+distinguish global orthogonal signing classes.
+\end{theorem}
+\begin{proof}
+If a nonzero class restricts to zero, extend the witnessing switches
+arbitrarily to all vertices. At most 88 columns remain nonconstant,
+contradicting Lemmas~\ref{Sign:unbalanced} and \ref{Sign:balanced}.
+Take differences for the assertion about solutions. This also shows
+that deleting further faces while retaining the edges does not impair
+the injection, because the space of switches does not change.
+\end{proof}
+
+\subsection{Symmetries of a signable support}
+Throughout this subsection let $G$ be the full group of type-preserving
+automorphisms of the unsigned biplane. A member of $G$ need not preserve an individual solution.
+
+\begin{lemma}[Involutions]\label{Sign:inv}
+If $B$ is signable, every involution in $G$ fixes ten points and ten
+blocks. Their incidences are empty or five disjoint copies of $K_{2,2}$.
+No involution fixes a switching class of orthogonal signings.
+\end{lemma}
+\begin{proof}
+Let the involution be $t$. The permutation representations are similar
+via $B$, so the two fixed counts are equal, say $f$. If positive, a
+fixed block contains an even number $r$ of fixed points. Its invariant
+pairs correspond to the other fixed blocks, so
+$f=1+\binom r2+(18-r)/2$. For $r\ge4$ all fixed blocks have this same
+$r$, and $f(18-r)\le2(154-f)$ as any moved point on a fixed block
+brings its mate. This excludes $8\le r\le16$, and $r=18$ gives the
+identity. Thus $f=0,10,14,22$.
+
+We include the binary rank argument, since it must work for $t$ that
+does not lift. The binary row space of $B$ is self-orthogonal of dimension
+77. Indeed a signing has determinant of absolute value $18^{77}$, and
+binary rank $r'$ forces divisibility by $2^{154-r'}$ by elementary
+row elimination. Order fixed vertices first, then the two halves of
+$m=(154-f)/2$ transposed pairs. Write
+\[
+ B=\begin{pmatrix}F&G_0&G_0\\ H&C&D\\H&D&C\end{pmatrix},
+ \quad M=C+D,\quad N=C-D,\quad A=M\bmod2 .
+\]
+Then $NN^t=16I$ on antisymmetric coordinates. On a binary row-space
+word $(w,z,z')$, the image of $z+z'$ is $R=\sgim A^t$. In its kernel
+the possible $w$ are self-orthogonal, so contribute at most $f/2$ to
+the dimension. For integer vectors $u,v$ with
+$F^tu+H^tv=2d$ and $A^tv=0\bmod2$ form
+$\alpha=G_0^tu+M^tv/2$. Form $\beta=N^tv/2$ with only the latter
+condition. Their binary images span spaces $U,V$ containing $R$ (take
+$u=0,v$ even). Applying $B^t$ to $(u,b,v-b)$ shows that words
+$(0,z,z)$ have $z=\alpha-\beta+A^tb\bmod2$. Consequently
+$77\le f/2+\dim U+\dim V$. By taking inner products of
+$B^t(u,v/2,v/2)=(2d,\alpha,\alpha)$ one obtains, with $s=\sum u+\sum v$,
+\[
+ \alpha^t\alpha'=8u^tu'+4v^tv'+ss'-2d^td',
+ \qquad \beta^t\beta'=4v^tv'.
+\]
+Thus $2\dim U\le m+1$ by the rank at most one of its restricted binary
+form, and $V$ is self-orthogonal with all weights divisible by four.
+Hence $\dim V=\lfloor m/2\rfloor$. For even $m$ this forces $8\mid m$.
+Indeed summing $\mathrm i^{\sgwt(x)}$ over a coset $a+V$ gives
+$\mathrm i^{\sgwt(a)}\sum_{c\in V}(-1)^{a^tc}$, so
+$(1+\mathrm i)^m=2^{m/2}$ by self-duality. At $m=77$ the orthogonal
+space consists of $V$ and its translate by the all-one vector, giving
+$(1+\mathrm i)^{77}=2^{38}(1+\mathrm i)$ with the wrong sign.
+This excludes $m=77,70,66$.
+
+For $f=10$ the fixed incidences have degrees zero or two, and every
+nontrivial component is a square by pairing the two fixed points on a
+block. For a moved pair $x,tx$ put a graph on the ten fixed points.
+Join $p,q$ if they are the intersection of a moved block $L$ through
+$x$ and $tL$. Colour $p$ by
+\[
+ \sigma(L,p)\sigma(L,x)\sigma(tL,p)\sigma(tL,tx)
+\]
+using either block through $p,x$. Switching that choice negates each of
+the two pairs of factors, so this is well defined. The square on $p,q$
+gives opposite colours. Each moved block through $p,x$ meets its image
+in two fixed points (one is $p$), so the simple graph has degree at $p$
+equal to two minus the number of fixed blocks through $p,x$.
+If a fixed block with two fixed points and one with none coexist, take
+their intersection as $x,tx$. The two degree-one vertices on the first
+block have the same colour by its formula, all others have degree two.
+The colour degree sums would be $2a-2$ and $2(10-a)$, impossible.
+In particular when the common blocks of $x,tx$ are exchanged or all
+fixed incidences are empty this graph is $C_{10}$ or $C_4\sqcup C_6$.
+
+If $\sigma(tL,tp)=s_Ls_p\sigma(L,p)$, applying twice gives $s_zs_{tz}$
+constant by connectivity and equal to one by fixed points. Thus the two
+common blocks of a moved pair cannot be exchanged, since its square
+product would be $+1$. But the 72 moved pairs would then require distinct
+pairs among ten fixed blocks.
+\end{proof}
+
+\begin{corollary}[Lifted group]\label{Sign:liftgroup}
+For a signing class with stabilizer $H\le G$, the type-preserving group
+of the double cover has order $2|H|$ with $|H|$ odd. It cannot act
+transitively on points. Every 2-subgroup of $G$ acts freely on solution
+classes and has order dividing $2^h$.
+\end{corollary}
+\begin{proof}
+Antipodal pairs are intrinsic. A permutation of the quotient lifts exactly
+when suitable switches realize it on the signing, and the only kernel
+elements are the constant switches on the connected incidence graph.
+Lemma~\ref{Sign:inv} excludes every even-order stabilizer by taking the
+involution in an even cyclic subgroup (or pairing group elements with
+their inverses). Transitivity would require divisibility by 308.
+\end{proof}
+
+\begin{lemma}[Elementary abelian subgroups]\label{Sign:elementary}
+For signable $B$, a Klein four subgroup fixes exactly two points and two
+blocks in common. A subgroup $C_2^3$ also fixes exactly two of each,
+forming a square.
+\end{lemma}
+\begin{proof}
+For a Klein four group let $a,b$ be the common fixed counts, both even.
+Any pair of common points is paired in the fixed squares of at least
+one involution, since the action on its two common blocks has a
+nontrivial kernel. Hence $\binom a2\le3a/2$, so $a,b\le4$ by duality.
+There are $L=30-2b$ blocks with nontrivial stabilizer. Let $n_p$ count
+them at $p$. We claim
+\[
+ \sum_p n_p(n_p-2)=2L^2-20L\equiv0\pmod{32}.
+\]
+The equality counts pairs. On a length-four point orbit each involution
+fixes zero or two blocks through a given point, by its action on the
+blocks shared with the image point. Thus $n_p$ is even and the orbit
+contribution divisible by 32. For a two-point orbit the two common
+blocks have nontrivial stabilizer, and the only further blocks counted
+are fixed by the point stabilizer. Hence $n_p=2$ or 4. In the latter
+case the matching in its fixed squares pairs the orbit with another
+two-point orbit of the same stabilizer and degree, contributing 32
+together. This uses commutation with that matching. When $a=2$, every
+involution with fixed incidences pairs these points, so they have degree
+two. When $a=4$, the three matchings partition all six pairs, giving
+degree six at each point (a repeated block would contain three fixed
+points). This proves the congruence, which for $b=0,2,4$ leaves only
+$b=2$, and dually $a=2$.
+
+For $A=C_2^3$, either two common points exhaust the fixed pairs of
+all seven planes $H_i\le A$ of order four, or there are no common
+points and the pairs $X_i$ form seven distinct length-two orbits with
+stabilizers $H_i$. The first case permits no length-two orbit.
+The dual holds too. If only one side has common fixed vertices, all
+seven pairs on the other side have the same pair of common neighbours,
+impossible. If both do, the fixed points' common blocks cannot be a
+length-two orbit, proving the square assertion.
+
+Suppose neither does. Write $Y_i$ for the common blocks of $X_i$, seven
+distinct length-two orbits. For $t\notin H_j$, if $t$ fixes both members
+of $Y_j$ it has no fixed incidences. Otherwise its fixed matching,
+commuting with $A$, would pair those blocks together since all length-two
+stabilizers are distinct. It would then fix $X_j$ pointwise. Thus the
+graph of Lemma~\ref{Sign:inv} for $X_j$ is 2-regular. On it
+$A/\langle t\rangle$ acts with each involution fixing exactly two
+vertices by the Klein four conclusion. A faithful Klein group on a cycle
+contains the half-turn (intersect the rotation subgroup), so this cannot
+be $C_{10}$. On $C_4\sqcup C_6$ the four vertices cannot be one orbit,
+as then every involution would fix two on the six-cycle. Thus they are
+$X_i,X_k$ for two indices with distinct stabilizers. Independent flips
+force all four edges between them. In particular a block meets
+$X_i,X_k,X_j$.
+
+Conversely for such a triple with $j$ designated let $t$ be the
+nonidentity member of $H_i\cap H_k$. It cannot fix $X_j$ pointwise,
+since a witnessing block would then share three fixed points with its
+image, impossible even for a fixed block. Nor can that block contain
+all of $X_j$, since then either $t$ exchanges $Y_j$ and the intersection
+already consists of $X_j$, or $t$ fixes $Y_j$ with no fixed incidences.
+It therefore supplies a graph edge between $X_i,X_k$ and the independent
+flips recover the unique four-cycle. The $7\cdot4$ choices of $(t,j)$
+are thus in bijection with triples meeting one block with one of their
+members designated. This contradicts divisibility by three.
+\end{proof}
+
+\begin{theorem}[Power of two bound]\label{Sign:two}
+If $B$ is signable, every 2-subgroup of its type-preserving automorphism
+group has order at most 16.
+\end{theorem}
+\begin{proof}
+Take a central involution $z$ of a nontrivial 2-subgroup $P$
+(the class equation gives nontrivial centre). Put $Q=P/\langle z\rangle$,
+acting on the ten fixed points. An involution of $Q$ lifts either to an
+involution independent of $z$, fixing exactly two there, or to a square
+root of $z$. Any pair of fixed points of such a root, or pair exchanged
+by it, must be matched in the fixed squares of $z$, by squaring the
+action on their two common blocks. Thus it fixes at most two there too.
+This makes $Q$ free on ordered triples, giving $|Q|\mid10\cdot9\cdot8$.
+Suppose $|Q|=16$.
+
+If $z$ has no fixed incidences, there are no square roots. No Klein
+subgroup of $Q$ can occur since its preimage would be elementary
+abelian of order eight, contradicting Lemma~\ref{Sign:elementary}.
+A central involution of $Q$ is then its only involution. Off its two
+fixed points $Q$ acts freely on eight points, impossible.
+
+Otherwise project $Q$ onto a group $H$ permuting the five fixed squares.
+The kernel embeds as a binary space of flips of five point pairs.
+Every nonzero vector has weight at least four, so the kernel has order
+at most two by taking differences. Since $|H|\le8$, equality holds in
+both bounds. Label the squares so $H$ preserves the partition
+$A=\{1,2\}, B'=\{3,4\}$ and fixes 5. Indeed its orbits have power-of-two
+sizes so there is a fixed point and it fixes a partition of the other
+four into pairs by acting on the three partitions. Write $n$ for the
+nonidentity kernel element. A lift $q\in Q$ of $(12)$ squares to the
+identity since its square is in the kernel supported on $A$. Its lift
+to $P$ cannot square to $z$, as it moves components. The same applies
+to $qn$. Hence each of $q,qn$ flips exactly two of the other three
+pairs, so $n$ does not flip all five. Invariance forces $n$ to flip
+the first four. Both $q,qn$ therefore flip pair 5 and one in $B'$.
+The symmetric statement holds over $(34)$.
+
+For a lift $r\in Q$ of $(1324)$, $qr^2$ lies over $(34)$. On $A$ the
+product of $q$ and $qr^2$ exchanges two pairs while flipping one relative
+to the involutory exchange. Thus $r^4$ flips both pairs and equals $n$.
+Lift $r,q$ to $R,S$ in $P$. Then
+\[
+ S^2=1,\qquad SRS=R^{-1+4d}z^e,\quad d,e\in\{0,1\}.
+\]
+If $R$ has order eight then $R^4,z,S$ generate $C_2^3$, yet $S$ flips
+the two common fixed points of $R^4,z$ in pair 5. Hence $R$ has order
+16 and $R^8=z$. The exponent $a$ in $SRS=R^a$ squares to one modulo
+16 and is $-1$ modulo four, giving 7 or 15. For 7, $SR$ squares to $z$
+while moving components. For 15 the group is dihedral. The involution
+$SR$ fixes only component 5 setwise and so fixes its two points.
+Thus $R$ exchanges them. Every nonidentity power of $R$ has a power
+equal to $z$, so fixes points only among the ten. Odd powers fix none,
+and the six even powers other than identity and $z$ fix precisely pair 5
+by the component action and $r^4=n$. Summing fixed-point counts over the
+group gives $154+17\cdot10+6\cdot2=336$, impossible since each orbit
+contributes 32 by orbit-stabilizer.
+\end{proof}
+
+
+\begin{proposition}[Odd prime actions]\label{Sign:odd}
+For signable $B$ the only possible odd prime orders in $G$ are
+$3,5,7,11$. Elements of order 3 or 5 fix four points and four blocks.
+Elements of order 7 or 11 act freely on both sides.
+\end{proposition}
+\begin{proof}
+For prime order $p$ the two fixed counts again coincide, say $f$.
+If zero, $p\mid154$. Otherwise a fixed block with $s$ fixed points
+gives $s\equiv18\bmod p$ and $f=1+\binom s2$ by invariant pairs.
+At $f>1$ this $s$ is uniform and $f(18-s)\le154-f$ since a moved
+point lies on at most one fixed block. Substitution gives
+$(18-s)(s^2-2s-15)\le0$, so $s\le5$, excluding the identity.
+At $s=5$ the fixed incidence matrix signed by restriction has Gram
+matrix $5I_{11}$ since both common points of any two fixed blocks
+are fixed. This contradicts determinant squareness. At $s=2$
+there is no odd prime. For $s=0,1$ one has $(p,f)=(3,1),(17,1)$.
+Extend the binary self-dual row space from Lemma~\ref{Sign:inv}
+to the algebraic closure. The cyclic action diagonalizes since $p$
+is odd. For a nontrivial $p$th root $\lambda$, the ambient
+$\lambda$-eigenspace has dimension $(154-f)/p$ and pairs
+nondegenerately with its inverse eigenspace and no others.
+Self-duality forces the code dimensions on the two spaces to sum to
+$(154-f)/p$. They are equal by coordinatewise Frobenius since
+$2\equiv-1\bmod3$ and $2^4\equiv-1\bmod17$. But $(154-f)/p$ is
+51 or 9, impossible. The possibilities $s=3,4$ leave $p=3,5$ with
+$f=4$ and $p=7$ with $f=7$.
+
+Exclude the last case. Average a signing by summing its binary translates
+over the order-seven group, preserving the odd target. Each fixed
+block uses two seven-point orbits, all fourteen disjoint. By switching
+point orbits make their flags with fixed blocks positive. There remain
+seven point orbits off fixed blocks and dually seven block orbits
+avoiding fixed points. Take one representative of each of these latter
+orbits. On a pair of point orbits in a fixed block, the counts are
+$1+x,1-x$ and the signed sums $y,-y$ by orthogonality. Exactly one
+of $x,y$ equals $\pm1$, the other vanishes. Assemble these values as
+$7\times7$ matrices $X,Y$, and use $D,V$ for counts and signed sums
+on the seven remaining point orbits. Summing intersections and signed
+products with the seven translates of each representative gives
+\[
+ 2XX^t+DD^t=16I,\qquad 2YY^t+VV^t=18I .
+\]
+Indeed the first seven pairs contribute $14J+2XX^t$ to the unsigned
+sum $14J+16I$. Both sums of $D$ equal four by dual counting, since
+the moving orbit sizes agree. If a row of $X$ has weight $e$, the
+corresponding squared norms in $D,V$ are $16-2e,4+2e$. By $|V|\le D$
+and the partitions of four the only possibilities are a single 4
+in $D$ with absolute signed sum 2, or $3,1$ with absolute signed sums
+$3,1$. The dual gives the same column types.
+Inner products between different $D$ rows are even, so the second type
+comes in pairs on the same two columns with counts interchanged.
+There is an odd number of the first type and at most one, since two
+would have orthogonal $Y$ rows of seven signs. In a pair of the second
+type the $X$ rows have inner product $-3$ and squared norms three, so
+are opposite. The $Y$ rows have the same four-position support, hence
+twice their inner product is divisible by four. The $V$ inner product,
+zero or $\pm6$, must vanish. Other pairs have disjoint $V$ supports.
+Thus $\det(Y)^2=7\cdot4^6$, impossible.
+\end{proof}
+
+\begin{proposition}[Smith factors and parity]\label{Sign:smith}
+If the binary rank of $B$ is 77, in particular on a signable support,
+its Smith factors are $1^{77},8,16^{75},144$, with superscripts
+denoting multiplicity. For any orthogonal signing one may prescribe
+the column and row negative parities simultaneously as any binary
+solutions $Bs=\sgone$ and $B^tt=\sgone$ respectively. Each solution
+has weight one modulo four.
+\end{proposition}
+\begin{proof}
+The two binary codes are self-dual and contain the all-one word by
+evenness. Half-weight modulo two is linear on each by self-orthogonality
+and takes value one on each generator. Thus $B^tx=\sgone$ has only
+odd-weight solutions, since $\sgwt(\sgone)/2=77$. Consequently
+$\ker(B^t+J)$ is the union of $\ker B^t$ and this coset, of dimension
+78 in total. Over the rationals $16B^{-1}=B^t-J/9$, so the 2-adic
+exponents are at most four and precisely $154-78=76$ equal four by
+reducing this identity modulo two in Smith bases. There are 77 zero
+exponents, and the sum is 307 from $|\det B|=18\cdot4^{153}$, leaving
+one exponent three. Modulo three $BB^t$ has rank 153, so the factor
+nine belongs only to the last invariant.
+
+If $W=B-2Z$ then $BZ^t+ZB^t=I+J$ modulo two by dividing the Gram
+identity difference by two. Thus $Z^t\sgone$ solves $Bs=\sgone$,
+and dually. Row flips add arbitrary row-code words to the first solution
+and do not alter the second, and conversely for column flips. For the
+row code $C$ the coset sum of $\mathrm i^{\sgwt(x)}$ on $s+C$ equals
+$\mathrm i^{\sgwt(s)}\sum_{c\in C}(-1)^{s^tc+\sgwt(c)/2}$.
+Only the solution coset contributes, as tested on the generators.
+Thus $(1+\mathrm i)^{154}=2^{77}\mathrm i^{\sgwt(s)}$ gives the
+congruence, and dually as well.
+\end{proof}
+
+
+\begin{proposition}[Inversion by involutions]\label{Sign:dihedral}
+On a signable support no involution conjugates an element of odd prime
+order to its inverse.
+\end{proposition}
+\begin{proof}
+Suppose $tgt=g^{-1}$ with $t$ an involution, $|g|=p$ an odd prime.
+Use the spaces of vectors constant on $g$-orbits with inner products
+weighted by orbit sizes $d_j\in\{1,p\}$. On these spaces let $B_0,W_0$
+denote the incidence and signing maps, taking an invariant signing by
+the averaging in Proposition~\ref{Sign:odd}. The adjoints are the
+restrictions of the transposes, integral and congruent to transposes
+of the restricted matrices modulo two. Thus
+\[
+ B_0B_0^*v=16v+2\langle v,\sgone\rangle\sgone,\qquad W_0W_0^*=18I_n,
+\]
+where $n$ is the common orbit count. Since the weight lists agree,
+$|\det W_0|=18^{n/2}$. The same divisibility and orthogonality argument
+as for $B$ gives binary rank $n/2$ for $B_0$.
+
+On each invariant orbit $t$ fixes exactly one vertex, acting on a long
+orbit by $x\mapsto c-x$ in cyclic coordinates. Hence it fixes ten orbits
+on either side and swaps $m=(n-10)/2$ pairs. Apply the block calculation
+of Lemma~\ref{Sign:inv} to $B_0$, replacing every transpose in the
+integer calculation by the weighted adjoint. Indeed the paired weights
+agree, $NN^*=16I$ by restriction to antisymmetric vectors, and the
+binary calculation is unchanged. In the notation there we obtain
+$n/2\le5+\dim U+\dim V$, with the same inner product identities using
+weighted sums for $s,s'$. Thus $2\dim U\le m+1$, $2\dim V\le m$,
+and $\sum d_j c_j\equiv0\bmod4$ for each binary $c\in V$ on paired
+coordinates, using one weight per pair. In all cases $m$ is even, so
+$V$ is self-dual. The same coset sum with weighted exponents gives
+$\prod_j(1+\mathrm i^{d_j})=2^{m/2}$, forcing
+$\sum_j(-1)^{(d_j-1)/2}\equiv0\bmod8$. For $p=3,5,7,11$ respectively
+the orbit counts are $54,34,22,14$ by Proposition~\ref{Sign:odd}.
+The signed sums are $2r-22,12,-6,-2$ with $0\le r\le2$ the number of
+swapped singleton pairs for $p=3$. None is divisible by eight.
+\end{proof}
+
+\subsection{Incidence distance}
+The row-pair sign statistic in \cite[Eq.~(10)]{signTripodo} motivates
+a different minimization on the actual flags of the design. Here the
+comparison is always on the same labelled support.
+
+\begin{lemma}[Concentration of negatives]\label{Sign:spectral}
+In a nonzero homogeneous class, minimize the weight $T$ of a representative
+by switching. Then $T$ is even, $T\ge286$, and if $T\le380$ every row and
+column has at most two negatives.
+\end{lemma}
+\begin{proof}
+Write $a,b$ for the negative row and column sums. All entries are at most
+nine. Crossings counted at both ends give $\sum_j b_j(18-b_j)$ even,
+so $T$ is even. Pairing opposite signs in row $i$ requires one negative
+at each of $a_i(18-a_i)$ distinct other rows among its incident columns.
+Thus $Bb\ge a(19-a)$ entrywise and dually $B^ta\ge b(19-b)$.
+For vectors $u,v$ with sums $U,V$ put $M=154$. Centring both vectors,
+using singular value four off constants and $2xy\le x^2+y^2$, gives
+\[
+ u^t Bv\le18UV/M+2(\|u\|^2+\|v\|^2-(U^2+V^2)/M).
+\]
+
+Let $p=(a-1)_+$, $s=(b-1)_+$ with sums $P,S$, $x=(P+S)/2$.
+If $x=0$, every vertex with one negative forces one at all its
+neighbours by the inequalities above. Connectivity gives a perfect
+matching of negatives. Put it on the diagonal. The square rule makes
+$B$ symmetric, since $B_{ij}=1$ off the diagonal forces the other
+common column of rows $i,j$ to be $i$. The trace 154 minus 18 would
+then equal four times a difference of multiplicities summing to 153,
+impossible since $136/4$ is even.
+
+Now $Bs\ge p(17-p)$ and dually. Multiplying by $p,s$, adding and
+centring gives
+$\sum (13-u)u^2\le28x^2/M$ over all entries $u$ of $p,s$.
+Each summand dominates $12u$, so $x\ge132$. Next bound
+$p^t Bb+s^t B^ta$ from below by $\sum u(u+1)(18-u)$ and from above
+by centring each term. Using $\|a\|^2=\|p\|^2+P+T$ and its dual gives
+\[
+ \sum\big(u(u+1)(18-u)-4u^2-2u\big)
+ \le (36xT-4x^2-4T^2)/M+4T .
+\]
+Each summand equals $28u+u(u-1)(12-u)\ge28u+8(u-1)_+$.
+Since $\sum(u-1)_+\ge2(2x-T)_+$, this implies
+\[
+ 0\ge(28M-18T)x+2x^2+2T(T-M)+8M(2x-T)_+.
+\]
+For $T\le284$ the right side decreases with $T$ and at $T=284$
+is minimized at $x=142$ (one-sided derivatives $-232,2232$).
+Its minimum 568 proves the first bound.
+
+Assume now $T\le380$. Redefine $p,s$ with threshold two, and let
+$e=(2-a)_+$, $f=(2-b)_+$. Put $y=(\sum p+\sum s)/2$,
+$d=(\sum e+\sum f)/2$, $\tau=y-d=T-308$. Over the new entries $u$
+of $p,s$ set $L=\sum((11-u)u^2-2u)$. On positive $p_i$ we have
+$(B(s-f))_i\ge p_i(15-p_i)-2$. Multiplication and the dual give
+\[
+ L+4(\|p\|^2+\|s\|^2)\le2p^tBs-p^tBf-e^tBs.
+\]
+Centring first $p,s$ gives $16y\le L\le28y^2/M$ since $u\le7$.
+If $y>0$ then $88\le y\le7T/9<296$. Centring instead $p-e/2,s-f/2$
+dominates the same right side after doubling the product, and gives
+$L\le4d+(y+\tau)^2/22$, using $\|e\|^2+\|f\|^2\le4d$.
+Each summand in $L$ is at least $8u+16(u-1)_+$ by testing the
+integers zero through seven. At most $308-d$ entries are positive.
+Thus
+\[
+ 0\le(y+\tau)^2-264y-88\tau-352(3y-\tau-308)_+ .
+\]
+This increases in $-22\le\tau\le72$. At 72 it rises up to $y=380/3$
+and falls thereafter on the allowed interval. Its maximum is
+$-2768/9$. Thus $y=0$.
+\end{proof}
+
+
+\begin{proposition}[A higher local degree]\label{Sign:444}
+For a homogeneous signing with at most nine negative flags at every
+vertex, if some vertex has at least four then the weight satisfies
+$T\ge444$. Here $T$ refers to the specified representative.
+\end{proposition}
+\begin{proof}
+The proof of Lemma~\ref{Sign:spectral} used only a positive weight
+and the degree cap. Thus $T\ge382$. For thresholds $d=2,3$ put
+$p_d=(a-d)_+$, $s_d=(b-d)_+$ and $X_d=(\sum p_d+\sum s_d)/2$.
+Both are positive, so $X_2\ge88$ as before. At threshold three put
+$t=p_3,u=s_3,w=(3-a)_+,z=(3-b)_+$, $A=\sum t,D=\sum u$,
+transposing to get $A\ge D$. On $t_i>0$,
+\[
+ (Bu)_i\ge t_i(13-t_i)-6+(Bz)_i\ge6t_i+(Bz)_i .
+\]
+Thus $A\le3D$. Multiplying by $t_i$ and adding the dual then centring
+gives $4X_3\le28X_3^2/154$, hence $X_3\ge22$.
+
+For $X=X_2$ apply the centred estimate separately to
+$p_2^tBb+s_2^t B^ta$. Using
+$\|a\|^2\le\|p_2\|^2+2\sum p_2+2T$ and its dual gives over entries $v$
+of $p_2,s_2$
+\[
+ 80X+32X_3\le\sum_v[v(v+2)(17-v)-4v^2-4v]
+ \le (36XT-4X^2-4T^2)/154+8T ,
+\]
+since $v(v-1)(10-v)\ge16(v-1)_+$ on $0,\ldots,7$.
+Here $2X_3\ge3X-T$ entrywise after summation. Testing the half-integers
+$88\le X\le T$ for even $382\le T\le408$ with
+$X_3=\max(22,(3X-T)/2)$ leaves none.
+
+Each entry of $Bb$ is even by the crossing count (the excess is
+even by square parity). For $i=0,\ldots,9$ one checks
+\[
+ \max(1,i(19-i)-49)^2-16i^2\ge1-48i+56(i-3)_+ .
+\]
+Apply this to $\|Bb-49\sgone\|^2$ using the Gram identity and average
+with the dual. It gives $28(A+D)\le2T^2-1716T+2400\cdot154$.
+
+For $c=0,\ldots,4$ put $C=c(c+1)$ and $\phi(r)=(r-c)(r-c-1)$.
+At $t_i>0$, $r=(Bu)_i$ satisfies
+\[
+ \phi(r)\ge16t_i^2+(\phi(6)-16)t_i+4t_i(Bz)_i .
+\]
+Indeed the increment at $r\ge6t_i$ is at least $4t_i$ and the slack
+at $6t_i$ over the first two terms is $(t_i-1)(20t_i-C)$.
+At $t_i=0$, $\phi(r)+4w_i r\ge Cw_i/3$, by linearity between
+$w_i=0,3$ and $\phi(r)+12r\ge C$ on nonnegative integers.
+Sum and add the dual with independently chosen $c$. The cross terms
+cancel by transposition. Since $\sum w=A+462-T$ and
+$\sum_i\phi((Bu)_i)=16\|u\|^2+2D^2-18(2c+1)D+154C$, this gives
+\begin{align*}
+ 0&\le\min_c G_c(A,D)+\min_c G_c(D,A),\\
+ G_c(A,D)&=2D^2-18(2c+1)D+154C\\
+ &\quad-(\phi(6)-16)A-C(A+462-T)/3 .
+\end{align*}
+For each even $410\le T\le442$, try $22\le A\le T$ and
+$\max(1,\lceil A/3\rceil,44-A)\le D\le A$ subject to the moment
+bound. Of 4332 triples none passes, using $3G$ and integer arithmetic
+in \path{code/Sign/run.py}. This proves the bound.
+\end{proof}
+
+
+\begin{lemma}[The weight gap]\label{Sign:gap}
+Let $T$ be the minimum weight in a nonzero homogeneous class.
+Then $T=308$ or $T\ge382$. In the first case every row and column of
+each minimizing representative has exactly two negatives.
+\end{lemma}
+\begin{proof}
+Suppose $T\le380$ and let $P$ indicate negatives. Put $D=308-T$,
+so $D$ is even and $0\le D\le22$. Group rows and columns by negative
+count into $A_i,C_i$ for $i=0,1,2$, with $p=|A_0|$, $q'=|C_0|$.
+Write $f(i)$ for the other row shared by the two negative columns of
+$i\in A_2$, and $g(j)$ dually. Let $F_{hi}=[f(i)=h]$ (zero column
+if undefined), similarly $G$ for $g$. Write $R_i,S_j$ for their row
+sums. Comparing negatives in two rows over their common columns gives
+\begin{align*}
+ BP^t-PB^t&=2(F-F^t),& B^tP-P^tB&=2(G-G^t),\\
+ (F-F^t)B+B(G-G^t)&=\sgone b^t-a\sgone^t .
+\end{align*}
+Indeed unequal counts must be zero versus two. The last identity follows
+by multiplying the first two by $B$ on opposite sides and adding.
+In the crossing count for $Bb$ the remaining contribution is exactly
+$2R_i$ from rows having both negatives on the common columns. Thus
+$t=B(2\sgone-b)/2$ equals $18-R_i,9-R_i,1-R_i$ on the respective
+groups. Use the analogous dual notation. In particular
+$v=B\sgone_{C_1}/2$ is integral. If $n=|C_1|=D-2q'$ then
+\[
+ \sum v_i=9n,\qquad \sum v_i(v_i-1)=n(n-10)/2 .
+\]
+Consequently $n=0$ or $n\ge10$, and similarly for $|A_1|$.
+
+A column containing a negative meets at most one zero row. A negative
+row on that column must mark both its common columns with any such zero
+row, which identifies its $f$-value uniquely. Thus two zero rows share
+only zero columns, and dually. If $p$ or $q'$ is at least two then both
+are. Their intersection matrix $Z$ has row and column sums $k_i,l_j$,
+and Gram matrices $2J+\operatorname{diag}(k_i-2)$ and its dual.
+Associativity gives $(k_i-l_j)(2-Z_{ij})=0$, so all sums equal $k$
+and $p=q'=1+\binom k2$.
+
+\smallskip\noindent\emph{Eliminating singleton negatives.}
+Let $I=\{i\in A_2:R_i=0\}$ and $L=\{j\in C_2:S_j=0\}$.
+For $i\in I,j\in L$ the last matrix identity gives
+\[
+ B_{f(i),j}=B_{i,g(j)}. \tag{*}
+\]
+Let $r_h=|I\cap f^{-1}(h)|$ and $s_l=|L\cap g^{-1}(l)|$.
+Every $C_2$ column through $h\in A_1$ belongs to $L$, by the positive
+dual value of $t$. Their count $N_h$ is $2R_h$ plus the number of zero
+columns through $h$ by the formula for $t$. Denote the dual count by
+$N'_l$. If $r_h\ge3$, then $N_h\ge6$. For every such $j$, (*) forces
+$g(j)$ to contain all these $r_h$ rows and hence to equal one fixed
+$l$. Conversely (*) gives $s_l=N_h$ and, by the same argument from
+the other side, $r_h=N'_l$. This $l$ determines $h$. It cannot be in
+$C_2$ since $S_l\le1$, or $C_1$ since $r_h\ge2s_l\ge4r_h$.
+Thus at most $q'$ such rows in $A_1$ exceed two preimages from $I$,
+and each has at most nine. On $A_2$ the bound is one, zero on $I$.
+On $A_0$ it is $18-k$ by $t$ (use $k=0$ if $p,q'\le1$).
+Summing and using Cauchy--Schwarz gives
+\[
+ 9D-\frac{m+\sqrt{m^2+4mW}}2\le |I|
+ \le\frac{154+D+(15-k)p+7q'}2 ,
+\]
+where $m=D-p$ and $W=D(D-10)/2+8q'$. Indeed $t$ has sum $9D$ and
+$\sum t_i(t_i-1)=W$ by its Gram matrix, with the $A_2$ terms zero.
+
+For transparency, after requiring a singleton on at least one side,
+the integer comparisons for $D\ge12$ are shown as lower/upper bounds.
+For the first column use $p=0,q'=1$ on the left and $p=q'=1$ on the
+right except in the first row where both vanish.
+\[
+\begin{array}{c|ccc}
+ D&p,q'\le1&p=q'=2&p=q'=4\\\hline
+12&89/83\ (p=q'=0)&-&-\\
+14&96/95&97/104&-\\
+16&106/96&107/105&-\\
+18&114/97&116/106&117/124\\
+20&123/98&125/107&126/125\\
+22&131/99&133/108&134/126
+\end{array}
+\]
+Larger $p=q'$ would give fewer than ten singletons on each side.
+In the two overlapping entries and at $D=12$ with $\max(p,q')=1$,
+transpose to have $q'>0$, $n=10$. Then $v$ is binary and its sum
+on a zero column is ten by pair intersections. Each of those ten rows
+has $t_i\ge2$, so lies in $A_0\cup A_1$. But at $|A_1|=10$ the dual
+binary bound permits only two singleton rows on that column and
+$p\le4$. At $|A_1|=12$ we have $p=0$ and the dual factorial moment
+12 permits at most eight such rows.
+
+At $D=10$ necessarily $p=q'=0$. All $r_h,s_l$ are at most two.
+For $h\in A_1$ we have $t_h=v_h\le1$, hence $N_h\ge16$.
+If $r_h=2$, (*) maps these columns under $g$ into the two columns
+common to those two preimages, allowing at most four columns. Thus
+$r_h\le1$ everywhere, so $|I|\le77$ while the lower bound is 80.
+This exhausts all possibilities with singletons.
+
+\smallskip\noindent\emph{Matching zero rows and columns.}
+Assume $p=q'=D/2>0$, so $k=0,1,2,3,4,5$ (now take the actual $k$
+also at $p=1$). Put $m=18-k\ge13$. The set $I$ consists of the
+two-negative rows on zero columns, $m$ rows $I(l)$ per zero column $l$.
+Dually $L$ splits into the sets $L(h)$ at zero rows. The remaining
+two-negative rows $U$ have $R_i=1$, and zero rows have $R_i=m$.
+Use $V$ for the dual remainder.
+
+If some $i\in I(l)$ maps to a zero row $h$, both its marked columns
+are in $L(h)$ and each meets $l$ at a second marked row by square
+parity. These two other rows are distinct since the columns already
+share $i,h$. They map to $h$ as well, since each has a mark on a
+column through $h$. By (*) all $L(h)$ map to $l$, then all $I(l)$ map
+to $h$. Also $B_{h,l}=0$ by the two marked intersections. The
+correspondence is injective. If $l$ is unmatched, $f$ maps $I(l)$
+injectively into $U$. Its marked columns form a set $V_l$ of size $m$
+since each meets $I(l)$ at two marks. The first matrix identity gives
+\[
+ z=B\sgone_{V_l}=\tfrac12 PB^t\sgone_{I(l)}+\sgone_{f(I(l))}
+ \le 2\sgone+\sgone_{f(I(l))}.
+\]
+Here $P$ vanishes at $l$ and $F^t\sgone_{I(l)}=0$. Thus
+$16m+2m^2=\|z\|^2\le2\sum z_i+3m=39m$, impossible.
+
+Order the matched columns as $l_h$. Write $I_h=I(l_h)$ and $L_h=L(h)$.
+The submatrix on $I_h,L_h$ consists on its support entirely of marks,
+since each of its columns already meets $l_h$ in its two marked rows.
+The $I\times I$ part of $BP^t$ is symmetric. Its sum over
+$I_h\times I_{h'}$, $h\ne h'$, equals
+$2m(2-B_{h',l_h})$ by intersecting each column of $L_{h'}$ with $l_h$.
+Hence $Z$ is symmetric with zero diagonal and $Z^2=(k-2)I+2J$.
+For $k=1,2$ the row sum would equal $p$. For $k=4,5$ the trace
+$k+c\sqrt{k-2}$ with integer $c$ cannot vanish.
+
+Now $k=0$ or 3 and $f,g$ permute $U,V$. For $u\in U$ its two common
+columns with $h$ form a pair $W_h(u)\subset L_h$. At $(u,j)$ with
+$j\in L_h$, the last matrix identity gives
+$B_{f^{-1}(u),j}=B_{f(u),j}$ since $g(j)=l_h$.
+Thus $W_h(f^2(u))=W_h(u)$. An odd cycle would give
+$W_h(f(u))=W_h(u)$ although $u,f(u)$ already share two marked positions
+of $u$ in $V$. This excludes $k=0$ since $|U|=135$.
+At $k=3$ there are four $h$ and therefore $f^2(u)=u$ by the eight
+shared columns. Put $u'=f(u)$ and let $j,j'\in V$ be their common
+marked columns.
+
+View $I_h$ as edges on $L_h$ by their two marks. This graph is simple
+and 2-regular since columns already share $h$. The two columns $j,j'$
+meet $l_h$ at four distinct rows of $I_h$, since neither contains a
+zero row and they already share $u,u'$. Each such row marks a column
+in each of the disjoint pairs $W_h(u),W_h(u')$. Indeed it is unmarked
+at the column shared with $u$, say $j$, and does not contain $j'$,
+so square parity forces its other common column with $u$ to be marked
+on this row. Repeat for $u'$. These four edges therefore form a
+four-cycle component. Every column of $L_h$ meets $U$, since besides $h$
+and two rows of $I_h$ it meets one row from each other $I_{h'}$ by
+$Z=J-I$, leaving twelve positions in $U$. All vertices would thus lie
+in four-cycles, impossible on 15 vertices. This proves the gap.
+\end{proof}
+
+\begin{theorem}[Distance on signable supports]\label{Sign:distance}
+If the design is signable, every nontrivial homogeneous class has minimum
+weight at least 382. Thus any representatives of inequivalent orthogonal
+signings disagree on at least 382 flags.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{Sign:gap} it suffices to exclude two negatives everywhere.
+Use the notation of its proof. Both $f,g$ are permutations without fixed
+points since all $R_i,S_j$ equal one. Each component of $P$ is a cycle
+with $n\ge2$ rows and as many columns. Index cyclically with row $i$
+marked at columns $i,i-1$. A two-cycle of $f$ means that the two marked
+column sets are the same and hence gives a component of size two, and
+conversely. The dual applies to $g$.
+
+For components $C,D$ put $X_{ij}=B_{C_i,D_j}$ and
+$Y_{ij}=B_{D_j,C_i}$, extending periodically to integer indices.
+Modulo two, symmetry of $BP^t,B^tP$ gives
+\[
+ X_{ij}+X_{i,j-1}=Y_{ij}+Y_{i-1,j},\qquad
+ X_{ij}+X_{i+1,j}=Y_{ij}+Y_{i,j+1}.
+\]
+Hence $\alpha_s=X_{ij}+Y_{i-1,j}$ depends only on $s=i+j$, and
+$\beta_d=X_{ij}+Y_{ij}$ only on $d=i-j$, by shifting respectively by
+$(-1,1)$ and $(1,1)$. Substitution gives
+\[
+ X_{ij}+X_{i+1,j+1}=\alpha_{s+1}+\alpha_{s+2},\qquad
+ X_{ij}+X_{i+1,j-1}=\beta_d+\beta_{d+1}.
+\]
+For $C=D$ the two marked positions in each row give $\alpha_{2i}=
+\alpha_{2i-1}=0$, so $X$ is circulant. An internal $f$ arrow would
+give two consecutive ones in $X$ and the reverse arrow by $\alpha=0$,
+thus $n=2$.
+
+For distinct components neither four-term equality can have all terms
+one, by the two common neighbours rule. At $\alpha_s=\beta_d=1$,
+$X_{ij}=X_{i,j-1}$ and $Y_{ij}=Y_{i-1,j}=1-X_{ij}$. This is exactly
+an $f$ arrow in one direction between $C_i,D_j$. If each sequence had
+two consecutive ones, among the four choices of $(s,d)$ the two of
+matching parity would give horizontally or vertically adjacent positions.
+Their shared $X$ or $Y$ entry makes the arrows point the same way
+between components, contradicting bijectivity. Thus one sequence has
+no consecutive ones. If it is $\alpha$ and some $\beta_d=0$, all $X$
+on this diagonal vanish. Otherwise $X_{ij}=Y_{ij}=1$ would force both
+$\alpha_s,\alpha_{s+1}$ to be one by the two four-term equalities.
+The first shift formula then forces $\alpha_{s+1}=\alpha_{s+2}$ for
+every $s$ of that parity, so $\alpha=0$. If it is $\beta$ and
+$\alpha_s=0$, a one on this antidiagonal would give $Y_{i-1,j}=1$,
+forcing $\beta_d=\beta_{d-1}=1$ by the first equality and the second
+at $(i-1,j)$. Thus the second shift gives $\beta=0$. In all cases
+one sequence is constant.
+
+Every block thus depends only on the sum or difference of indices,
+with period dividing the two sizes, so is biregular. If an $f$ arrow
+occurs, the constant sequence is one. Either
+$X_{ij}=x_{i-j},Y_{ij}=1-x_{i-j+1}$ or
+$X_{ij}=x_{i+j},Y_{ij}=1-x_{i+j}$.
+Consecutive 11 and 00 give arrows in opposite directions.
+Shifting both indices preserving the sum or difference propagates
+one arrow over both whole components. Thus sizes agree, say $n$, and
+each of 11 and 00 occurs at most once in a period of length $n$.
+Their combined count is positive and has parity $n$.
+For odd $n$ there are distinct incoming and outgoing partners, with
+block degrees $(n+1)/2,(n-1)/2$ in some order. For even $n$ the
+components are paired, of block degree $n/2$. The same consecutive
+pairs read vertically give the identical pairing under $g$ in the
+even case. Without an arrow one sequence is zero, so opposite blocks
+have equal totals.
+
+Fix a component $C$ of size $n>2$. If $a_D,b_D$ are the row and column
+sums towards component $D$, counting meetings with other rows of $C$
+gives
+\[
+ \sum_D a_D(b_D-1)=2(n-1).
+\]
+The diagonal contributes at least two. The partners add $(n-1)^2/2$
+for odd $n$ or $n(n-2)/4$ for even $n$. Thus the sizes are
+$2,3,4,6,8$. Their least common multiple $M$ is even since 154 is not
+divisible by three. Shifting all indices by $M/2$ is an involution by
+the sum or difference description. Its fixed components, those with
+size dividing $M/2$, have ten rows in all and already have two marks
+per vertex. By Lemma~\ref{Sign:inv} they are five components of size
+two. Therefore the moving components all have size four or all size
+eight, since the powers of two dividing their sizes are equal and at
+least four. Size eight exhausts the meeting count already with the
+diagonal and partner, leaving no incidence with fixed columns (a
+nonzero block towards size two has column sum at least four).
+This violates their degree.
+
+The 36 size-four components form 18 pairs $C,C'$. Their diagonal
+and partner blocks have degree two, since diagonal degree three would
+exhaust the meeting count before the partner. There remain two units.
+A nonzero block to size two has row sum one and column sum two
+(row sum two would give four common rows). Therefore each component
+meets two fixed components or has one further degree-two block to
+a size-four component. In either case it has twelve degree-one blocks
+to size-four components by the row sum. The first alternative occurs
+20 times by counting $10\cdot16$ moving incidences on fixed columns,
+eight per component.
+
+No external column component meets both $C,C'$ because the two internal
+blocks already give all $2\cdot4$ meetings of any row of $C$ with $C'$.
+Dually the same holds for rows. Moreover a degree-one block from $C$
+to $E$ forces one from $C'$ to $E'$. Read
+$(F-F^t)B+B(G-G^t)=0$ on $C'\times E$. The first term has exactly
+two nonzeros per column, being a difference of row permutations of a
+permutation matrix with $f(u)\ne f^{-1}(u)$. The second term subtracts
+columns of the $C'\times E'$ block. Degree zero cannot work and degree
+two cannot either, since a nonpartner degree-two word must alternate
+(no consecutive 11), so column differences have zero or four nonzeros.
+
+Take $C$ of the second alternative and its extra degree-two neighbour
+$E$. Count meetings of a row of $C$ with the eight rows of $E,E'$.
+Column components $C,E$ contribute at least four and eight respectively
+by symmetry of degrees. Each of $C,E$ has twelve degree-one neighbours
+in distinct pairs among the other sixteen pairs. At least eight pairs
+overlap, each giving another meeting by the paired degree-one property.
+This exceeds 16, completing the proof.
+\end{proof}
+
+\begin{corollary}[Mixed erasures]\label{Sign:mix}
+On a signable support deleting at most 42 vertices in total, both sides
+combined, preserves injectivity on $H^1$.
+\end{corollary}
+\begin{proof}
+After switching to zero on the remaining incidences, extend switches
+one deleted vertex at a time, leaving at most nine newly exposed flags
+negative each time. Use $9\cdot42<382$ in Theorem~\ref{Sign:distance}.
+\end{proof}
+
+\subsection{Cycle coordinates and the dimension bound}
+Fix a block $L$. Index the other blocks by their pairs $ij$ on $L$.
+Each outside point $x$ specifies a simple 2-regular graph $F_x^L$ on
+$L$, with edges those $ij$ containing $x$, since $i,x$ meet twice.
+Two such graphs have exactly two common edges, disjoint since otherwise
+the corresponding blocks would meet in three points.
+
+\begin{proposition}[Cycle coordinates]\label{Sign:cycle}
+If $F_x^L$ has $c_x$ cycles then the orthogonal signing problem reduces
+to a binary affine system with $\sum_{x\notin L}(c_x-1)\le680$ variables
+and 9180 equations. In addition
+\[
+ 89(1-2^{-h})\le\sum_{x\notin L}(1-2^{1-c_x}).
+\]
+In particular 48 connected graphs at a single $L$ imply $h=0$.
+\end{proposition}
+\begin{proof}
+For a general right side $\omega$ in $\delta^1 z=\omega$, switch $L$ to
+zero and fix one endpoint of each $ij$ at zero. Its other bit is forced
+by $[i,j]$. This leaves only outside point switches, up to the overall
+redundant switch. At $x$ each $[x,i]$ prescribes the sum of consecutive
+bits on a cycle. This is soluble exactly when the prescribed sums add
+to zero on each cycle, automatic for $\omega=\sgone$ since each edge's
+endpoints sum to one, cancelling the same number of ones. Thus one
+initial bit per cycle, less one per point by switching, remains.
+Each outside pair imposes one equation, giving $\binom{136}2$.
+For $\omega=0$ the bits are constant per cycle. A nonzero class must
+be nonconstant at at least 89 outside points by Theorem~\ref{Sign:66}
+since the 18 reference rows are zero. A uniform class is nonconstant
+at $x$ with probability at most $1-2^{1-c_x}$ by the dimension of the
+projection. This proves the inequality and the connected case follows
+directly from the 89-point requirement.
+\end{proof}
+
+\begin{lemma}[Exceptional reference blocks]\label{Sign:tri}
+At most one $L$ has $c_x=6$ for every outside point.
+There are at least 612 nonincidences $(L,x)$ with $c_x<6$.
+\end{lemma}
+\begin{proof}
+Assume two such blocks $L,E$ with common points $u,v$.
+Put $U=L\setminus E$, $V=E\setminus L$. The six cycles must be triangles.
+For $x\in V$, the triangle on $uv$ in $F_x^L$ has third vertex $a\in U$.
+As $ua,va$ meet only at $a,x$, this defines a bijection $x=r(a)$.
+For a pair $e$ in $U$ let $\phi(e)$ be the intersection of its other
+block with $E$. This is a bijection of the pairs of $U$ and $V$ by
+the two meetings rule. The preimage of the star of $x$ consists of five
+disjoint triangles and isolated $r^{-1}(x)$, and dually for the image
+of a star.
+
+\smallskip\noindent\emph{Two affine planes.}
+Suppose the images of $12,13,23$ are $xy,xz,xt$ in one star.
+Completing triangles in the images of the stars at $1,2,3$ forces
+$1i,2j,3k$ mapping to $yz,yt,zt$. The inverse stars at $y,z$ force
+$i=j=k$. These six edges correspond in two four-sets and the same
+four-sets are recovered starting from any of their edges, by the unique
+triangle of each relevant star. Hence each pair lies on a unique such
+four-set, called a line, on either side. On 16 points there are five
+lines through each point and 20 lines. From a point off a line four
+of its five lines meet that line, giving the parallel axiom. Write
+$Q^*$ for the line corresponding to $Q$. The six-edge rule supplies
+a bijection $\lambda_Q:Q^*\to Q$ such that
+\[
+ \phi(e)=\{x\in Q^*:\lambda_Q(x)\notin e\}
+ \qquad(e\subset Q,\ |e|=2).
+\]
+
+For each $x\in V$, the five lines $Q$ with $x\in Q^*$ cover at least
+15 points because removing $\lambda_Q(x)$ leaves disjoint triples.
+If their maximum concurrency is $m=3,4$ the repeated coverage is at
+least $(m-1)+(5-m)(m-1)>5$, since each additional line meets at least
+$m-1$ of the concurrent ones at distinct points. At maximum concurrency
+at most two, at least five line pairs must be parallel. This requires
+a full class of four (otherwise at most $\binom32+\binom22$).
+Thus the five lines are a pencil or a parallel class plus a transversal.
+Lists for different $x$ share just one line. Pencil centres are distinct,
+as are the parallel classes used. No pencil centre lies on a transversal
+or two lines would be shared. There are at most five nonpencils, so
+at least eleven centres. Two different transversals would exclude at
+least seven points. Hence if nonpencils occur they share one transversal
+$T$, their number is exactly four since $T$ excludes four centres and
+its direction cannot be used. In that case the twelve centres are
+exactly the points off $T$.
+
+Write $x_p$ for the point corresponding to a pencil at $p$.
+At most once among its five lines can $\lambda_Q(x_p)\ne p$ since
+the triples are disjoint. In that event
+$\lambda_Q(x_p)=r^{-1}(x_p)$, the missing point. With no exception
+$r^{-1}(x_p)=p$.
+
+\smallskip\noindent\emph{A count for an outside point.}
+For $w\notin L\cup E$ take the edges in $U$ whose corresponding blocks
+contain $w$. They are four triangles and two single edges after removing
+$u,v$ from different triangles. Their images have the same pattern.
+On a line $R$ there are $m_R\le2$ selected edges, disjoint if two,
+since meeting edges on one line also have meeting images and the two
+corresponding blocks cannot additionally share $w$.
+
+Suppose $x,y\in Q^*$ distinct satisfy
+$\lambda_Q(x)=r^{-1}(x)=a$ and $\lambda_Q(y)=r^{-1}(y)=b$.
+Take $w$ the other intersection of $ua,ub$ besides $u$. It lies
+outside $L\cup E$, since the two blocks meet $E$ at $ux,uy$.
+The two triangles through $u$ force $e=ab$ and $xy$ to be selected
+on their respective sides, hence also $f=Q\setminus e$ since
+$\phi(f)=xy$. For $R\ne Q$ count by $d_R$ the endpoints on $Q$ and
+$Q^*$ used by its selected edges and their images, with multiplicity.
+Then
+\[
+ \sum_{R\ne Q}m_R=12,\qquad d=\sum_{R\ne Q}d_R\le4 .
+\]
+Indeed $e$ and $xy$ have exhausted their endpoints while the remaining
+four points have only one slot each. If $d=4$, $f$ must be in a
+triangle entirely in $U$ with third point outside $Q$.
+Whenever $R,R^*$ meet $Q,Q^*$ in $p,x'$ with $\lambda_R(x')=p$,
+the complement rule gives $m_R=d_R$. If at least one intersection
+exists then $m_R-d_R\le1$, since two edges use the full line.
+
+If all four points of $Q$ are centres, then $Q^*=\{x_p:p\in Q\}$.
+The two centres corresponding to $x,y$ have no exception on another
+line, since any exception must contain $r^{-1}(x)$ or $r^{-1}(y)$
+respectively in addition to its centre. Thus among the 16 other lines
+meeting $Q$ there are at most two failures of $m_R=d_R$.
+The three parallel lines each contribute at most two selected edges.
+Reaching twelve therefore requires $d=4$ and full parallel lines.
+The third vertex of the triangle on $f$ would be used on its parallel
+line as well as on both edges to $f$, impossible. Hence on a line of
+four centres at most one $x\in Q^*$ satisfies $\lambda_Q(x)=r^{-1}(x)$.
+The permutation $p\mapsto\lambda_Q(x_p)$ must be the identity since
+any nonidentity moves at least two points, both giving this equality.
+If all points are centres there are thus no exceptions anywhere,
+forcing $r^{-1}(x_p)=p$ throughout, a contradiction.
+
+\smallskip\noindent\emph{Twelve centres.}
+Apply the preceding conclusion on the three parallels of $T$ other
+than $T$. At least nine centres have an exception on a line meeting $T$.
+For a direction $D$ other than that of $T$ write $y_D$ for the
+corresponding nonpencil and $t_D=\lambda_T(y_D)$. The triangle on
+$T\setminus\{t_D\}$ forces $\lambda_Q(y_D)=a$ for each line $Q$
+of direction $D$ meeting $T$ at $a\ne t_D$. Thus at most four lines
+have just one exceptional centre, since a single moved centre forces
+$y_D$ also to change its assigned point by bijectivity.
+Choose $Q$ with $k\ge2$ exceptional centres. Two exceptions give
+$x,y$ as in the outside count. On the twelve other lines through the
+three centres of $Q$, the sum of $m_R-d_R$ is at most $3-k$.
+On $T$ it is at most $[t_D\ne a]$. The three other lines through
+$a$ meet $Q$ on the first side only, and the three parallels of $Q$
+meet on the second side only at $y_D$. Hence
+\[
+ 12\le d+(3-k)+[t_D\ne a]+3+3\le12 .
+\]
+Thus $k=2$, $d=4$, $t_D\ne a$. The two exceptional centres $b,c$
+exchange places since $\lambda_Q(y_D)=a$. Call the third centre $p$.
+Here $e=bc,f=ap$. All other lines through $b,c$ have $m_R=d_R=0$
+since $b,c,x_b,x_c$ are exhausted and both exceptions used. The other
+four lines through $p$ have total $m_R$ at most three, since $p,x_p$
+supply two slots and at most one exception is left there. But the
+triangle on $ap$ needs a further edge through $p$. Each of the other
+three triangles lies off $Q$, so each uses one line through $a$, one
+through $p$, and one parallel to $Q$. Indeed these are the only
+available families and distinct lines in the same family do not meet
+off $Q$. This requires four edges instead of at most three.
+
+Finally, at fixed $uv\subset L$ the 16 outside graphs using $uv$
+list the other neighbours of $u$ and of $v$ in two permutations of
+$L\setminus\{u,v\}$, by intersecting each $ua$ or $va$ with $uv$.
+Thus $uv$ cannot occur outside a triangle just once. A graph with
+a longer cycle has at least six edges outside triangles, since their
+number is divisible by three. Another graph shares at most two of
+these, so at least four graphs have a longer cycle whenever one does.
+This proves the count $153\cdot4$.
+\end{proof}
+
+\begin{theorem}[Dimension and local witnesses]\label{Sign:dim}
+For any such biplane $h\le17$ and $H_2$ is generated by cycles each
+using at most $69-2h$ points. Dually there is a generating set using
+at most that many blocks per cycle. If the support is not signable
+there exists an odd cycle of faces using at most $69-2h$ points
+and at most 765 faces.
+\end{theorem}
+\begin{proof}
+Take $L,y$ with $c_y=c\le5$ by Lemma~\ref{Sign:tri}. For arbitrary
+right sides $\omega$, any failure of the first cycle consistency tests
+in Proposition~\ref{Sign:cycle} is witnessed on $L$ plus one point.
+If they pass we may omit any one point $p$ of $L$ on restricting the
+system to $L$ and a set of outside points. Normalize as before with
+the other endpoint of $pj$ zero. The missing endpoint restores from
+$[p,j]$ and each $[x,p]$ follows from the other equations on its cycle.
+
+Process a first set $T$ of 16 outside points, beginning with $y$, then
+all the others. At $x$ draw a graph on its cycles. Each earlier $z\in T$
+with common edges on different cycles joins them. Use the equations for
+a spanning forest of this graph before imposing any others. Each such
+equation gives a sum of the two current variables from earlier values,
+so $x$ introduces $g_x$ free variables, one fewer than the component
+count. All its bits now depend only on its own variables and those of
+$T$. Put $G=\sum g_x$.
+
+We justify the finite average in \path{code/Sign/run.py}. For a length
+list $s$ of cycles or merged components and a partition $\pi$ of its
+indices define
+\[
+ w_\pi=\tfrac12\left(18^2-\sum_{C\in\pi}
+                    \left(\sum_{i\in C}s_i\right)^2\right).
+\]
+This counts points joining distinct parts. Indeed each pair of edges
+in different parts is disjoint and gives exactly one further outside
+point, with distinct pairs giving distinct points. In a uniform sample
+of $j$ among $N$ potential earlier points the expected number of
+components less one is
+\[
+ p_N(s,j)=\sum_{|\pi|\ge2}(-1)^{|\pi|}(|\pi|-2)!
+ \frac{\binom{N-w_\pi}{j}}{\binom Nj}.
+\]
+A partition is preserved when no crossing point is sampled. If the
+resulting graph has $b$ components, preserved partitions correspond
+to partitions of these components. The sum of the coefficients is
+$b-1$, by differentiating the identity counting maps into $z$ colours
+by their nonempty fibres,
+$z^b=\sum_\pi z(z-1)\cdots(z-|\pi|+1)$, at $z=1$ and removing one part.
+
+Choose the remaining order uniformly. At $x\ne y$, after the comparison
+with $y$ the list has at most five parts since disjoint edges in six
+triangles must join distinct cycles. The used comparison is internal
+after merging. Thus for $1\le j\le16$ earlier members of $T$, the
+expectation is $p_{134}(s,j-1)$. For each $j$ its maximum over
+partitions of 18 into at most five parts at least three is attained at
+$(3,3,3,3,6)$, equal to $p_{135}((3^6),j)$ where $3^6$ denotes six threes.
+The verifier generates all 33 nondecreasing lists including six parts,
+assigns their labelled indices one by one to an existing group or a
+new last group, and compares these rational numbers exactly. Writing
+$p_j=p_{135}((3^6),j)$ it gives
+\[
+ \sum_{j=0}^{15}p_j+120p_{16}
+ =\frac{8113452593832873673}{427171860298074650}<19.
+\]
+Since $p_0=5$, the mean of $G$ is at most this value minus $6-c$
+by the uniform positions of each remaining point. Fix a choice with
+$G\le12+c\le17$, independent of the right sides.
+
+The remaining coefficient rank is $G-h$ by the homogeneous system.
+Thus $h\le G$ and inconsistency needs at most $G-h+1$ equations, taking
+a row basis and one contradictory row. Their endpoints outside $T$
+number at most $36-2h$, and all required forest equations stay present
+on keeping those endpoints and $T$. With the 17 retained reference
+points this proves detection on $69-2h$ points. Equivalently the cycles
+supported on sets of this size span $H_2$, since a functional vanishing
+on each such cycle is globally a coboundary.
+
+For $\omega=\sgone$ the initial tests always pass. Keep a witnessing
+set of outside points $Y$, $|Y|\le52-2h$, and restore $L$.
+In the cycle coordinates choose a contradictory sum of at most
+$1+\sum_{x\in Y}(c_x-1)$ outside pair equations. For each $x$ let
+$D_x(ij)$ be the parity of appearances of flag $(x,ij)$. On each
+cycle this sums to zero by cancellation of coefficients, including
+the normalized cycle by total parity. Solve
+$t_{xi}+t_{xj}=D_x(ij)$ on its edges and add $[x,i]$ when $t_{xi}=1$.
+All outside flags cancel. The two endpoint parities on $ij$ are now
+equal, so add $[i,j]$ if both are odd. Flags on $L$ cancel by point
+parity. The resulting cycle is odd by evaluation at any assignment
+satisfying the reference equations, since only the original contradictory
+sum has nonzero aggregate error.
+
+Choose one common $p\in L$ uniformly. On each length-$s$ cycle choose
+the lighter of the two complementary solutions, of weight $a\le s/2$,
+unless it uses $p$, when we take the other. This avoids all faces using
+$p$, and the mean weight is $a+a(s-2a)/18$. Over the same 33 lists the
+maxima of
+\[
+ 18(c_x-1)+\sum_{i=1}^{c_x}\max_{0\le a\le\lfloor s_i/2\rfloor}
+ a(18+s_i-2a)
+\]
+for $c_x=1,\ldots,6$ are $162,180,198,216,218,204$.
+Thus some choice uses at most
+$\binom{17}2+1+52\cdot218/18<767$ faces, hence at most 765.
+\end{proof}
+
+\subsection{Short obstructions and correction of square errors}
+\begin{proposition}[Small odd cycles]\label{Sign:prism}
+Every odd 2-cycle uses at least nine faces. At nine, up to duality
+its point graph is a triangular prism. Equivalently for some blocks
+$L,E$ the natural bijection between pairs of $L\setminus E$ and
+pairs of $E\setminus L$ takes a triangle to a triangle.
+\end{proposition}
+\begin{proof}
+Map a pair by its other block's intersection with $E$ as in
+Lemma~\ref{Sign:tri}, independently of any triangle hypothesis.
+If $ab,bc,ca$ map to $xy,yz,zx$, take these six pairs and
+$ax,by,cz$. On $L,E$ the selected pairs form triangles, on the three
+other blocks they form four-cycles. Each pair has thus appeared on its
+two blocks and all incidences occur evenly.
+
+Conversely, represent a cycle of $t$ faces by its $t$ point pairs and
+also by its block pairs. At a used point the chosen block pairs through
+it form a nonempty even-degree simple graph and hence number at least
+three. Dually the same holds. The number of used vertices on each side
+is thus at most $\lfloor2t/3\rfloor$, excluding $t=1,3,5,7$ by counting
+available pairs. For $t=9$ each side has five or six vertices.
+On five points the graph would be $K_5$ minus one edge, whose nonempty
+induced even-degree subgraphs with edges are triangles. Each used block
+would then contribute three edges towards 18, requiring six blocks.
+
+Dualize to have six points. Their graph is cubic with complement two
+triangles or a six-cycle. In the former case it is $K_{3,3}$ and each
+used block induces $K_{2,2}$, impossible as $4\nmid18$. In the latter
+case it is a prism. The only possible traces with edges are the two
+triangles and three lateral four-cycles. Indeed five or more vertices
+give a degree three, adding a vertex to a triangle also gives degree
+three, and a two-plus-two split needs both vertical edges. No trace
+can repeat since distinct blocks share just two points. Both occurrences
+of each vertical edge force all lateral faces and the remaining edges
+then require both triangles. This recovers the construction.
+\end{proof}
+
+\begin{proposition}[Two local tests]\label{Sign:smallodd}
+Each of the following patterns obstructs orthogonality.
+\begin{enumerate}
+\item On a six-cycle $p_0,\ldots,p_5$ of distinct points of $L$, the
+successive blocks $H_i=p_i p_{i+1}$ have second intersections
+$c_i=(H_{i-1}\cap H_i)\setminus\{p_i\}$, identified with their
+unique points, in order $x,y,z,x,y,z$ for distinct outside points.
+\item For $L\cap E=\{u,v\}$, take $a\in L\setminus E$ and the point
+$x_a\ne u$ of $ua\cap E$. If $vu,ua$ are not in a triangle of
+$F_{x_a}^L$, let $c_a$ be the next vertex after $a$ and
+$z_a$ the second point of $ac_a\cap E$ besides $x_a$. The partial
+map $a\mapsto(c_a,z_a)$ has a collision.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the first pattern use the six consecutive pairs, the six pairs
+$p_i c_i$, and the three pairs among $x,y,z$. Each outside pair occurs
+in two opposite $H_i$, and on each $H_i$ the selected pairs form a
+four-cycle. On $L$ they form the original six-cycle. These 15 faces
+are therefore an odd cycle.
+
+For the second, $a\mapsto x_a$ is injective since two equal images
+would give three blocks through $u,x_a$. For colliding $a,b$ put
+$x=x_a,y=x_b,c=c_a=c_b,z=z_a=z_b$. The seven points $u,a,b,c,x,y,z$
+are distinct since the nontriangle condition keeps $c$ in $L\setminus E$
+and $z$ is in $E\setminus L$ distinct from both $x,y$. Use the following
+edge lists on six blocks (letters denote pairs).
+\[
+\begin{array}{c|l@{\qquad}c|l}
+L&ua,ub,ac,bc&E&ux,uy,xz,yz\\
+ua&ua,ux,ax&ub&ub,uy,by\\
+ac&ac,ax,cz,xz&bc&bc,by,cz,yz
+\end{array}
+\]
+Each of 11 pairs occurs twice and each list is an even graph.
+\end{proof}
+
+\begin{theorem}[Correction below 45 errors]\label{Sign:repair}
+Set the same target sign product on all faces, either $+1$ or $-1$.
+If at most 44 are wrong then their number is $0,17,32$ or $34$ and
+a unique set of at most two incidence flips corrects all errors. It is
+found by repeated strictly improving single flips. Whenever the target
+is attainable the two-flip guarantee cannot extend to 45.
+\end{theorem}
+\begin{proof}
+Let the error graphs on points and blocks have adjacency matrices $A,D$
+and degree vectors $a,b$, with $t$ edges each, $1\le t\le44$. Transpose
+so the respective numbers $m,n$ of positive-degree vertices satisfy
+$2\le n\le m\le88$. Call those vertices active, and put $d_y$ equal
+to the number of active blocks through $y$, with dual $d'_j$.
+
+At a nonflag $(x,c)$,
+\[
+ (AB+BD)_{xc}=0\bmod2.
+\]
+Indeed multiply the path signs over all paths $x,j,y,c$ of length
+three. Grouping by $y$ gives the face products for $x,y$ as $y$ runs
+over $c$, and grouping by $j$ gives the block-pair counterpart. Each
+side contains the same number of targets.
+Thus $A_{xy}=1$ implies $d_y\ge20-2a_x$, since of the 18 blocks through
+$y$ at most $2(a_x-1)$ contain another error neighbour of $x$, and the
+others are active by parity or because they also contain $x$.
+
+At any flag $(x,L)$ let $h$ errors pass through it. Pair the other
+points $y_i$ of $L$ with the other blocks $c_i$ through $x$ by
+incidence. On the nonflags $(y_i,c_j)$, $i\ne j$, the $h$ errors give
+an odd contribution at $2h(17-h)$ positions. Every other error
+contributes at most twice in total. Indeed an error using $x$ but
+not $L$ contributes only at the two ordered positions of its pair of
+blocks, and dually for $L$. One using neither has at most one $y_i$
+and one $c_j$. If just one occurs the opposite common-neighbour count
+is two. If both occur their indices coincide, already consuming one
+of each pair of possible common neighbours. Thus
+$t\ge h(18-h)$. If no flip improves then $h\le8$ since each flag
+belongs to 17 faces, whence $h\le2$ everywhere.
+
+Fix an active point $x$, abbreviate $a=a_x$, and let the vector $h$
+record the 18 error counts there, with support size $s$, maximum $H$
+and squared norm $Q$. These are the degrees of the induced $D$ graph
+on the 18 blocks. Thus $\sum h_j=2a$, $Q=6a-2s\le4a$.
+Put $X=\sum_{j\ni x} b_j\le t+a$. On blocks outside $x$, the entries
+of row $x$ of $AB$ sum to $16a$ and their binomial coefficients of order
+two sum to $2\binom a2-\sum\binom{h_j}2$. Counting odd entries by
+$[v\text{ odd}]\ge v-2\binom v2$, and bounding by the outside sum
+$X-2a$ of $BD$, gives $2a(9-a)+Q\le X$.
+
+Let $P$ be the sum of the largest $m-1$ pair sums among the 18 entries
+of $h$. Applying the dual active-neighbour bound to both ends of each
+internal error edge gives
+\[
+ 40a\le\sum h_j(d'_j+2b_j)
+ \le2a+P+2\{Q+H\min(t-a,2t-n+s-2a)\}.
+\]
+Indeed $x$ contributes $2a$ and the other active points use distinct
+block pairs. On the support of $h$, the sum of $b_j-h_j$ is at most
+$X-2a$ and also at most $2t-(n-s)-2a$. Using $P\le4(m-1)$ and either
+formula for bounding $Q$ yields for the largest point degree $M$
+\[
+ 17M\le2(m-1+\min(44,88-n)).
+\]
+If $m\le23$ then $M\le7$. At $a=7$ the bound on $X$ forces $Q\le22$,
+hence at most four entries of two. Thus $P\le3(m-1)+6$ and the
+right side of the preceding $40a$ bound is at most
+$14+66+6+2(22+74)=278<280$. Hence $M\le6$. Every active point is on
+at least eight active blocks by the neighbour bound. Padding their
+$d'_j$ by zeros to length $m$, convexity gives
+$28m\le\sum\binom{d'_j}2\le2\binom m2$, impossible.
+
+For $m\ge24$ choose upper bounds $U_i$ on the number of points with
+$d_y\ge20-2i$ by requiring $(U_i+1)(20-2i-U_i)>n$. Indeed the union
+of the active block sets of any $U_i+1$ such points has at least that
+size by pair intersections. Directed error edges from points of degree
+at most $i$ thus number at most $MU_i$. For a list of length $k$, put
+$L'=\sum_{i=1}^k U_i/(i(i+1))$. Summing by parts gives
+$m\le88/(k+1)+ML'$ since a degree $a\le k$ contributes
+$a/(k+1)+a\sum_{i=a}^k1/(i(i+1))=1$ and larger degrees contribute
+at least one. For $n\le51$ put $N=\max(24,n)$ and use
+$M\le2(m+43)/17$. For $n\ge52$ put $N=n$, use
+$M\le10+(m-n)/6$ (if $M>10$, $13(M-10)\le2(m-n)$ by integrality),
+and $L'\le4$. The resulting upper bounds on $N$ are respectively
+$(17\cdot88/(k+1)+86L')/(17-2L')$ and $88/(k+1)+10L'$.
+The union conditions need only the upper endpoint in each row.
+\[
+\begin{array}{c|c|r@{\quad}c|c|r}
+ N&(U_i)&\text{bound}&N&(U_i)&\text{bound}\\\hline
+24\!-\!29&1,1,2,2,4&5116/223&52\!-\!59&3,4&51\\
+30\!-\!33&1,2,2,3&1327/49&60\!-\!69&4,6&178/3\\
+34\!-\!39&2,2,3,4&13577/403&70\!-\!77&5&69\\
+40\!-\!47&2,3,4&319/8&78\!-\!83&6&74\\
+48\!-\!51&3,3,5&3491/73&84\!-\!87&7&79\\
+&&&88&8&84
+\end{array}
+\]
+Every bound contradicts the lower endpoint. Hence an improving flip
+exists. The same $t\ge h(18-h)$ forces any such flip to have $h=16$
+or 17. At most 29 errors remain, whence any further improving flip
+has $h=17$, leaving at most 12, which must be zero.
+
+Write $S_e$ for the 17 faces at flag $e$. Two distinct flags share
+at most one face, so $r$ distinct flips change at least
+$17r-2\binom r2=r(18-r)$ products by the odd-count inequality.
+This proves uniqueness by comparing two corrections. One or two flips
+change exactly 17, 32 or 34 products. Three flips at the same point
+of a solution change exactly 45, since the three shared faces are
+distinct and none contains all three.
+\end{proof}
+
+\begin{corollary}[Deleting faces]\label{Sign:faces}
+Deleting a set $E$ of at most 44 faces while retaining all flags
+preserves solvability of the orthogonal signing equations. The increase
+in $h$ is two when $E$ contains two different full stars $S_e,S_f$.
+Otherwise it is one if it contains a full star or $S_e\triangle S_f$
+for distinct flags, zero in all remaining cases. On a nonsignable
+support arbitrary prescribed membership in an odd 2-cycle on $E$ is
+possible exactly when the prescribed bits sum to zero on each such
+star and symmetric difference contained in $E$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{Sign:repair} to a solution away from $E$.
+The extra homogeneous classes map isomorphically modulo the old ones
+onto $\sgim\delta^1\cap\sgF^E$ by taking their errors. Each such vector
+has a unique representative on at most two flags and these representatives
+form a space, since comparing a sum with its representative uses at most
+six flags. Two independent pairs of flags with sum another pair would
+give three face sets each of size at least 32, whose union has size at
+least 48 because each used face occurs twice. Thus dimension at least
+two requires a singleton, hence two singletons by addition. There
+cannot be a third independent vector as one could make weight at least
+three. This proves the formula. The projection of $H_2$ onto $E$ has
+the displayed error space as annihilator by extending functionals by
+zero. This gives the prescribed-bit criterion for cycles. An odd
+cycle avoiding $E$ exists by nonsolvability after deletion, so parity
+can be adjusted without changing the prescribed bits.
+\end{proof}
+\endgroup

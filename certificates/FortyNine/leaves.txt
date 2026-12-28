@@ -1,0 +1,15 @@
+external input=2107 graphs=2107 weakD=394 nominal=28837341722 placed=1736876 budget=186334 leaves=179
+ original-order diagnostic weakD=394 placed=3917 budget=189 leaves=13
+  line=1 case=21 multiplicity=1
+  line=2 case=24 multiplicity=1
+  line=3 case=24 multiplicity=1
+  line=4 case=24 multiplicity=1
+  line=5 case=24 multiplicity=1
+  line=6 case=24 multiplicity=1
+  line=7 case=24 multiplicity=1
+  line=8 case=24 multiplicity=1
+  line=9 case=24 multiplicity=1
+  line=10 case=26 multiplicity=1
+  line=11 case=10A multiplicity=6
+  line=132 case=10B multiplicity=100
+  line=138 case=11 multiplicity=63

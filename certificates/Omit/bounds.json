@@ -1,0 +1,11 @@
+{
+  "minimum_crossing_boundaries": [18, 37],
+  "three_pair_coefficients": [30, 192, 32],
+  "failure_bounds": ["1303/1372", "6007/7200", "104477/1293732"],
+  "fixed_class_success_counts": ["108192", "34358400"],
+  "per_D": 32126812828704,
+  "all_D": 417648566773152,
+  "strict_rigid_thresholds": ["52619754/747205", "43269479/747205"],
+  "moment_thresholds": ["18127/39160", "17627/39160"],
+  "cycle_types_and_subsets": [21, 792]
+}

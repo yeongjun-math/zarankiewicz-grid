@@ -1,0 +1,772 @@
+\section{Triangle coordinates and packings in Latin squares}\label{sec:Early}
+\begingroup
+
+An ordered triangle in a projective plane leads to two Latin squares.
+We use a single square to formulate a packing test which forces the other
+one, then give two smaller inputs that determine a completion whenever one
+exists. Throughout this section the plane order is 12 and the Latin
+square order is 11. No existence assumption on a plane is needed for
+the packing test.
+
+Let $L$ be a Latin square. Regard its cells as triples
+$(x,y,L(x,y))$ and call the sets obtained by fixing one coordinate
+\emph{classes}, of types $X,Y,Z$ respectively. In $G(L)$ two cells are
+adjacent if they differ in every coordinate. Each cell has degree
+$120-3\cdot10=90$. A \emph{block} is a $10$-clique. It misses one
+label of each type. A packing consists of edge-disjoint blocks.
+Thus a pair of blocks can share at most one cell.
+
+\begin{lemma}[Triangle reconstruction]\label{Early:latin}
+The graph $G(L)$ has a packing of size $121$ if and only if $L$ is the
+square on the points off the sides of an ordered triangle in a projective
+plane of order 12. Every packing of size $120$ extends uniquely to size
+$121$. In a full packing the missing labels form the triples of another
+Latin square $L^*$.
+\end{lemma}
+\begin{proof}
+For a triangle $ABC$ the three sides contain $36$ points. At each vertex
+label the eleven lines other than sides. Two lines chosen at different
+vertices meet off the sides, yielding the Latin square on the $121$
+remaining points. Each line avoiding the vertices meets this grid in
+a block and every edge belongs to exactly one of them.
+Conversely $121$ blocks exhaust all $5445$ edges. With $120$ blocks
+the remaining $45$ edges have degrees divisible by nine. The degree
+sum is 90, so there are exactly ten nonisolated vertices, all of degree
+nine, proving the one-block assertion.
+
+In a full packing every cell lies on ten blocks. Each class meets
+110 blocks. For two classes of different types, ten blocks contain
+their intersection. Another 90 meet them in different cells, since
+of the $10^2$ cross pairs away from their intersection ten agree in
+the third coordinate. Hence exactly $121-220+100=1$ block misses both.
+This proves the assertion about $L^*$. Write $D_{ab}$ for the block
+missing $X$-label $a$ and $Y$-label $b$.
+
+For the reverse construction add the vertices and eleven markers to
+each of the three sides, using the notation $X_a,Y_b,Z_c$ for markers
+on $BC,CA,AB$, respectively. Identify each class with its marker when
+the meaning is clear. Extend each class to a line by appending its
+vertex and marker. Extend a block by its three missing markers.
+Every pair of grid points is now joined once. A cell outside a class
+has nine neighbors in that class, so just one of its ten blocks
+misses the class. This joins the cell to its marker exactly once.
+Inside a class the coordinate line gives the join. Two markers are
+joined by a side or by the unique block just counted. The joins
+involving vertices are given by the sides and coordinate lines.
+All 157 lines have size 13, hence every point has degree 13 by
+counting its 156 partners. The other 156 lines meet each fixed line
+once, as its 13 points account for $13\cdot12$ distinct other lines.
+\end{proof}
+
+\begin{theorem}[Two missing blocks]\label{Early:packing}
+For every $L$, a packing of size $119$ in $G(L)$ extends uniquely to
+a packing of size $121$. No restriction on pairs of missing labels
+is required. Consequently the packing number is at most 118 or equals
+121. An order-12 plane exists if and only if some $L$ admits such a
+119-packing.
+\end{theorem}
+
+\subsection{Deficits and intersection errors}
+\begin{proof}[Proof of Theorem~\ref{Early:packing}]
+Extend the given blocks as in Lemma~\ref{Early:latin}, obtaining 155
+sets of size 13, called lines for this proof. The 36 sides and coordinate
+lines meet every other line exactly once. The issue is that two blocks
+could in principle meet incorrectly after extension. We first locate
+a point of degree eleven, then exploit its pencil to rule out every
+intersection error.
+
+Let $R$ consist of the 90 unused edges, and let $\delta_u$ be ten
+minus the number of blocks through cell $u$. Then
+$\deg_R(u)=9\delta_u$ and $\sum\delta_u=20$. Hence positive deficits
+are either twenty ones or one two and eighteen ones. Indeed a deficit
+two requires eighteen other positive deficits, and three requires
+twenty-seven. Write $S$ for the cells of deficit one, and call a cell
+of deficit zero ordinary. A class $F$ has weight $w_F=\sum_{u\in F}
+\delta_u$. Exactly $119-(110-w_F)=9+w_F$ blocks carry its marker,
+which thus has degree $11+w_F$.
+
+Write $\lambda$ for point-pair multiplicity. A cell $u\in F$ has
+$\lambda(u,F)=1$. Otherwise, counting the covered edges from $u$ to
+$F$ gives
+\begin{equation}\label{Early:cell}
+\lambda(u,F)=1-\delta_u+|N_R(u)\cap F|.
+\end{equation}
+For distinct classes $F,H$, let $e_R(F,H)$ count residual edges
+between them away from their intersection. For the same type and
+for different types, respectively, we have
+\begin{align}
+ e_R(F,H)&= w_F+w_H-2, \label{Early:same}\\
+ \lambda(F,H)&= w_F+w_H-1-\delta_v-e_R(F,H),\quad v=F\cap H.
+ \label{Early:diff}
+\end{align}
+Indeed the same-type cross pairs have 99 possible edges, and
+$119-(9+w_F)-(9+w_H)$ are covered. For different types repeat the
+inclusion-exclusion above with $10-\delta_v$ blocks at $v$ and
+$90-e_R(F,H)$ covered cross pairs.
+
+Put $k_D=|D\cap S|$ for each block $D$, $p(k)=(k-1)(k-2)/2$ and
+$M=\sum_F\binom{|F\cap S|}{2}$. Then
+\begin{equation}\label{Early:budget}
+ \sum_D p(k_D)=
+ \begin{cases}38-M&(|S|=18),\\39-M&(|S|=20).\end{cases}
+\end{equation}
+The sums of $k_D$ are 162 and 180, respectively. The sums of
+$\binom{k_D}{2}$ are $153-72-M$ and $190-90-M$, since in the first
+case eighteen unused edges meet the double deficit. Use
+$p(k)=\binom k2-k+1$.
+
+Let $Q$ be symmetric with zero diagonal and
+$q_{DE}=|D\cap E|-1$ off the diagonal for the extended lines.
+Call nonzero columns and their lines \emph{active}. In each column
+call lines with positive or negative entries its positive or negative
+neighbors. Only blocks can be active. An ordinary cell $u$ is joined
+once to every other point by~\eqref{Early:cell} and the packing
+property. Its thirteen lines partition the remaining points. Consequently
+\begin{equation}\label{Early:cancel}
+ \sum_{D\ni u} Q_D=0,\qquad
+ \sum_E q_{DE}=\sum_{u\in D}(\deg(u)-1)-154,
+\end{equation}
+where $Q_D$ denotes a column. The first equality also holds at
+coordinates of lines through $u$, which contribute only zeros.
+In a given column, every line of one sign thus needs a distinct
+opposite-sign line for each ordinary cell on it. Distinctness follows
+from the packing condition. Moreover the sum of positive entries for
+$D$ is at most $\sum_{\{x,y\}\subset D}(\lambda(x,y)-1)$ since a
+neighbor meeting $D$ in $j\ge2$ points uses $\binom j2\ge j-1$
+repetitions.
+
+\subsection{Forcing a point of degree eleven}
+Suppose there is no point of degree eleven. Then $|S|=20$ and every class has
+weight at least one. The 101 ordinary cells give, by counting those
+outside $F$,
+\[
+ \sum_{D\text{ carrying }F} k_D
+ = 10(9+w_F)-(101-11+w_F)=9w_F.
+\]
+Convexity gives $M\ge27$ by balancing the weights $20$ over $11$
+classes of each type. Thus $p(7)=15$ forces $k_D\le6$. Each active
+column has at least four neighbors of each sign. If one sign had at
+most six, lines of the other sign would all have $k_D\ge4$, hence number
+at most four since $p(4)=3$. The first sign would then have $k_D\ge6$
+and at most one line, a contradiction. Both signs have at least seven.
+
+A weight $w\ge4$ would force $M\ge30$ (the least concentrated such
+type has weights $4,2^6,1^4$). But $p(k)\ge k-2$ would contribute
+at least $7w-18\ge10$ from that marker alone, exceeding $39-M$.
+Let $a_i$ count threes of type $i$ and put $a=\sum a_i$. The
+counts of ones and twos in that type are $2+a_i,9-2a_i$,
+so the sum in~\eqref{Early:budget} is $12-a$.
+Call a marker of weight one light. Each light marker requires at
+least one block with $k=0$, since its ten blocks have total $k=9$.
+Each three requires at least three units of $p(k)$ from $k\ge3$.
+Within a type the contributing sets are disjoint. Hence
+$2+4a_i\le12-a$. Up to permutation only $000,100,200,110,111$
+remain as triples of counts.
+
+Write $W$ for the sum of the three marker weights on a block.
+For $k=k_D$ let $q^+$ be the positive sum and $q^-$ the number of
+negative entries of its column. By~\eqref{Early:cell},
+\eqref{Early:diff} and~\eqref{Early:cancel},
+\[
+ q^+-q^-=W-4-k,\qquad
+ q^+\le (k+2)(W-3),\qquad q^-\le(k+1)(W-2).
+\]
+Indeed cell-marker repetitions cost at most $k(W-3)$ and marker pairs
+at most $2W-6$. An active block with $k=0$ needs
+$7\le q^-\le W-2\le7$, hence pattern $111$. Its positive neighbors
+all have $k\ge3$ to cancel against just seven negative neighbors.
+At least seven units of $p$ plus three zero blocks for three light
+markers of one type would exceed nine. Thus every zero block is
+inactive and has weights $(1,1,2)$ by its column sum.
+
+Let $z$ count zero blocks and $b_F$ count those carrying a light
+marker $F$. Then
+\[
+ 2z=\sum_{F\text{ light}} b_F,\qquad
+ b_F=1+\sum_{D\text{ carrying }F,\ k_D\ge2}(k_D-1).
+\]
+A marker of weight three lies on no zero block, so its twelve blocks
+cost at least three plus the number among them having $k=1$, using
+$p(k)\ge k-2+[k=1]$. In particular $z\le9-a$ if $a>0$.
+
+In fact $b_F\ge2$ for every light $F$.
+Otherwise nine blocks through it have $k=1$. If a marker of another
+type occurs twice among the ten blocks, both occurrences are on
+active blocks with $k=1$. Each requires at least nine negative
+neighbors to cancel the other one's nine ordinary cells. Thus both
+have $W=7$ by the bound on $q^-$, requiring weight three in both
+other types. Without any repetition, each other type $j$ supplies
+at least $1+a_j$ light markers. An additional light marker on a
+$k=1$ block gives $W\le5$ and $q^+\le6$, so the block is inactive
+and $W=5$. It therefore also uses a three. Including the zero block
+gives at most $1+\sum_{j\ne i}a_j$ additional light occurrences,
+one short. This proves the claim unless both other types have threes.
+In pattern $111$ the nine light markers give $z\ge5$.
+The remaining cost at most four allows at most one $k=1$ block
+through each three, precluding the repetition. In pattern $110$
+the six light markers in the two types with threes already have
+$b_F\ge2$, so $z\ge7$. The remaining cost at most three allows
+no $k=1$ block through a three. This completes the claim.
+
+Now $z\ge6+a$ excludes $200,110,111$. In $000$ and $100$ the
+cost available for $k\ge3$ is at most six. Each sign in an active
+column now has at least eight neighbors, since seven would force
+at least seven blocks of the opposite sign with $k\ge3$.
+Choose a light marker $F$ with no threes in the other two types,
+taking its type to contain the three if present. Its zero blocks
+require distinct additional light markers by~\eqref{Early:diff}.
+Thus $b_F\le4$ and $k\le4$ on all its blocks. A second light
+marker gives $W\le4$ and $q^+\le6$, so the block is inactive
+and $k=0$. For $k=1$ also $q^+\le6$.
+
+A block through $F$ with $k=2$ would have $W=5$, column sum $-1$
+and $q^+\le8$. Thus all eight possible repetitions must occur in
+distinct neighbors. In particular the two pairs of $F$ with the
+other markers repeat on two different active blocks through $F$.
+Both have $k\ge2$. The formula for $b_F$ forces just these three
+blocks at $k\ge2$, all with $k=2$. Each must match another of the
+three for its marker of either chosen other type. Multiplicity at
+most two precludes pairing three blocks. Hence $b_F\ge2$ requires
+some $k\ge3$, and $b_F\ge3$. In $100$ the three light markers of
+the chosen type force $z\ge9>8$. In $000$ all six light markers
+force $z\ge9$ and they require six separate blocks with $k\ge3$,
+exceeding total cost 12. This proves the existence of a point $c$
+of degree eleven.
+
+\subsection{The pencil at the deficient point}
+
+\paragraph{Case I, a cell $c$ of deficit two.}
+The residual neighbors of $c$ are all of $S$. The three classes
+containing $c$, called central, avoid $S$. For every noncentral
+class $\lambda(c,F)=w_F-1$ by~\eqref{Early:cell}, so $w_F\ge1$.
+Distributing eighteen cells over ten classes gives $M\ge24$.
+The eight blocks through $c$ have $k=0$, leaving cost at most six.
+Each light marker is on ten blocks avoiding $c$, containing once each
+the $102-10=92$ ordinary cells outside its class. Thus their $k$ sum
+is eight, requiring at least two zero blocks. A weight at least three
+off the center would force at least three light markers of its type
+and $M\ge25$, requiring six units where only five are available.
+Hence each type has eight classes with two cells of $S$, two light
+classes and one central class.
+
+\paragraph{Case II, a marker $c$ of weight zero and no double deficit.}
+Take $c$ of type $X$. By~\eqref{Early:same} all ten other classes
+of that type have weight two. By~\eqref{Early:diff} the other types
+have positive weights, so $M\ge28$. All nine blocks carrying $c$
+avoid $S$ by~\eqref{Early:cell}. The remaining cost is at most two.
+As in the previous subsection, a weight at least three needs at least
+three units on positive $k$. Thus each of types $Y,Z$ has nine
+classes of weight two and two light classes.
+
+\paragraph{Common restrictions.}
+Call a marker heavy if its class contains two cells of $S$.
+Each block has at least five ordinary cells since $p(6)=10$ and
+the cost for $k>0$ is at most six. Thus every active column has at
+least five neighbors of each sign. If one sign numbered at most seven,
+the other would consist of at most six blocks with $k\ge3$.
+Then the first would have $k\ge4$, allowing at most two such blocks.
+Hence both numbers are at least eight.
+
+Every line through $c$ is inactive. In I, pairs involving $c$ have
+multiplicity at most one by the packing and~\eqref{Early:cell}.
+In either case the blocks through $c$ can repeat pairs only among
+their three markers, with multiplicity at most three by~\eqref{Early:diff},
+so they have at most six positive neighbors.
+The eleven lines through $c$ cover 133 points. The 24 uncovered points
+are precisely $S$ and the light markers, by~\eqref{Early:cell}--\eqref{Early:diff}.
+In II a light marker of another type has multiplicity at most
+$0+1-1=0$ with $c$. Every line avoiding $c$ meets the pencil in
+eleven distinct points and hence contains exactly two uncovered points.
+
+In I no central marker repeats a pair. For $x\in S$ its only residual
+neighbor in a central class is $c$. In~\eqref{Early:diff} two central
+classes intersect at $c$, and for a central and a noncentral class
+the residual edges from $c$ account for the latter's weight.
+Each noncentral heavy marker occurs on one of the eight blocks
+through $c$, since that marker is joined to $c$ once outside the
+coordinate lines. In II the nine blocks through $c$ likewise carry
+the heavy markers of types $Y,Z$ in pairs $Y_j,Z_j$ for $1\le j\le9$.
+For a heavy marker $F$ and a pencil line $C$ avoiding it,
+\[
+ \sum_{x\in C\setminus\{c\}}\lambda(F,x)=12,
+\]
+since the other twelve lines through $F$ meet $C$ once.
+For $C$ a block in I, nine ordinary cells and one same-type marker
+already contribute ten. Thus two heavy markers have multiplicity
+at most two, including the case when joined on a pencil line.
+In II ten ordinary cells on a pencil block contribute ten. This
+gives $\lambda(Y_i,Z_j)=1$ for $i\ne j$ after counting $Y_j$,
+and also for $i=j$ by inactivity. For a heavy $X$-marker $F$,
+$\lambda(F,Y_j)+\lambda(F,Z_j)=2$.
+
+A block carrying a light marker has $k\le1$ and at most two repeated
+cell-marker pairs and three repeated marker pairs, all of multiplicity
+two by the bounds above and~\eqref{Early:cell}--\eqref{Early:diff}.
+It is inactive. In I a block with a central marker and $k=2$ likewise
+has at most four and one, respectively. Thus an active line has
+two cells of $S$, three heavy markers and eight ordinary cells.
+At most six cell-marker pairs and three marker pairs can repeat
+(two marker pairs in II), all with multiplicity at most two.
+An intersection of size at least three would use at least three
+repeats in one neighbor and leave at most seven positive neighbors.
+Hence all nonzero entries of $Q$ are $\pm1$. The column sums for
+active lines are zero by~\eqref{Early:cancel}, since just two of their
+points have degree twelve and the rest thirteen. Each active line $D$
+has $d_D=8$ or 9 neighbors of each sign, always eight in II.
+
+\paragraph{Local graphs.}
+Suppose there are $n>0$ active lines. Let $m_x$ count those on a
+point $x$, and use $t_u=m_u$ for an ordinary cell. By cancellation
+$t_u\ge2$ on each active line $D$. Lines through these cells meet
+$D$ once, so
+\[
+ n\ge 1+2d_D+\sum_{u\in D\text{ ordinary}}(t_u-1)\ge25.
+\]
+Call $B$ an opposite of $D$ if $Q_B=-Q_D$. Each $t_u=2$ gives an
+opposite and they are distinct. Thus $D$ has at least
+$17+2d_D-n$ opposites by counting the other summands at least twice.
+In the graph joining positive neighbors, suppose $D,E,F$ form a
+triangle. Every opposite of $D$ is a negative neighbor of $E$
+disjoint from $F$. Eight further negative neighbors of $E$ are
+needed to cancel at the ordinary cells of $F$. Hence $D$ has
+at most one opposite, and if it has one then $d_E=d_F=9$.
+
+Among active lines through one heavy marker, degrees in the positive
+graph count repeated pairs involving it. In I at most one of the nine
+possible pairs on a line fails to repeat. These local degrees are
+three or four, and every line has degree four at some marker, since
+one failure involves at most two markers. In II all eight possible
+pairs repeat, giving local degrees $4,3,3$ at the markers of types
+$X,Y,Z$, and three at each cell of $S$ on the line.
+A repeated pair of a cell $x\in S$ and a heavy marker $F$ requires
+both cells of $F\cap S$ to be residual neighbors of $x$.
+By~\eqref{Early:same}, the class containing $x$ of the same type
+as $F$ must also be heavy. Two such classes have just two residual
+edges between them, producing at most one repeated cell-marker pair,
+when these edges share an endpoint.
+
+\subsection{Eliminating active lines}
+
+\paragraph{Case I.}
+There are at most $3\binom82=84$ repeated cell-marker pairs, each
+occurring twice, and each active line contains at least five. Thus
+$5n\le168$ and $n\le33$.
+There are precisely six zero blocks avoiding $c$ by~\eqref{Early:budget},
+since $M=24$ and all blocks have $k\le2$. Each carries two light
+markers. Let $b_F$ count those carrying a given heavy marker $F$,
+so $\sum b_F\le6$. Of the eleven blocks on $F$, one goes through $c$.
+The others cover $(102-9)-9=84$ ordinary cells and have total $k=16$.
+Thus $6+b_F$ have $k=2$, giving $m_F\le6+b_F\le8$.
+
+If every active line has an opposite, the positive graph has no
+triangle. A triangle would have a vertex of degree parameter nine,
+with at least $17+18-33=2$ opposites. In a triangle-free local graph
+at $F$, a vertex of degree four and a neighbor have disjoint
+neighborhoods of total size at least seven. For $m_F=7$, vertices
+of degree four cannot be adjacent, so at most three occur. For
+$m_F=8$ there are at most eight. In every case at most $4b_F$
+vertices have degree four. Summing gives at most 24, whereas every
+active line contributes at least once and $n\ge25$.
+
+Thus some $D$ has no opposite. Necessarily $n=33$, $d_D=8$ and
+$t_u=3$ at each of its ordinary cells. Every other active line with
+$q_{DB}=0$ meets $D$ at such a cell. None of these $B$ can have an
+opposite $B'$. Indeed $q_{DB'}=0$. Meeting $D$ in the same ordinary
+cell would give $Q_D=0$ by cancellation. At distinct cells the third
+columns would be $-Q_D-Q_B$ and $-Q_D+Q_B$. Their squared norms
+sum to $2(\|Q_D\|^2+\|Q_B\|^2)\ge64$, yet each is at most 18.
+This property holds for every line without an opposite.
+
+The two sets of eight signed neighbors of $D$ meet in an eight by
+eight array of ordinary cells. Each line needs all eight opposite-sign
+lines at its eight ordinary cells, so two of the same sign cannot
+share an ordinary cell, as a line of the other sign there would need
+nine partners. If any neighbor has an opposite, the property just
+proved propagates possession of an opposite across all these cells,
+hence to all sixteen neighbors. This leaves seventeen lines without
+opposites. At each of their ordinary cells exactly three of these
+seventeen occur, contradicting $3\nmid17\cdot8$.
+
+Thus all 33 lines lack opposites. In the graph joining pairs with
+$q_{DE}\ne0$, the neighborhood of every vertex induces two disjoint
+$K_8$'s. Opposite signs meet at ordinary cells, and same signs do
+not, so the latter have nonzero intersection error. Every edge
+therefore lies in exactly one $K_9$ (its common neighbors are just
+the other seven vertices there), and each vertex is in two.
+This contradicts $9\nmid33\cdot2$.
+
+\paragraph{Case II.}
+For each heavy marker and each cell of $S$, $m_x$ is even. In fact,
+through an $X$-marker the active lines pair off by their $Y$-marker,
+and at the other four special points of any active line they pair
+off by $X$-marker. Every positive such $m_x$ is at least four by
+local degrees. The eleven blocks carrying a heavy $X$-marker $F$
+have total $k=110-92=18$. Hence $7+b_F$ have $k=2$ where $b_F$
+counts the zero blocks through $F$. Since $M=28$, there are just
+two zero blocks outside the pencil by~\eqref{Early:budget}.
+Thus $\sum b_F=2$ over heavy $X$-markers. By local degree four
+and parity, nonzero $m_F$ is six or eight, with eight occurring
+at most twice. On six vertices each vertex of a four-regular graph
+belongs to a triangle (its four neighbors cannot be independent),
+so none of the six lines can have an opposite.
+
+Orient a graph on the nine indices by drawing $i\to j$ if a cell of
+$Y_i\cap S$ forms a repeated pair with marker $Y_j$.
+The residual count above permits at most one arrow per unordered pair.
+If $Y_i\cap S=\{x,x'\}$, then
+\[
+ \lambda(x,Y_j)+\lambda(x,Z_j)=2,\qquad
+ \lambda(x,Y_j)+\lambda(x',Y_j)=2.
+\]
+For the first equality count the twelve lines on $x$ against the
+$j$th pencil block. Its ten ordinary cells each contribute once
+and $c$ contributes zero. For the second use~\eqref{Early:same}
+and~\eqref{Early:cell} when $j\ne i$. For $j=i$ both terms are one.
+Thus the indices of repeated $Y$-markers for $x$ are exactly
+the indices of repeated $Z$-markers for $x'$, and conversely.
+Each repeated pair accounts for two active lines, and each active
+line on a cell uses a repeat of each type. Therefore $m_x=m_{x'}$,
+and the outdegree of $i$ is $(m_x+m_{x'})/2=m_x$.
+The indegree of $j$ is $m_{Y_j}$, as each active line on $Y_j$ has
+two repeated cell pairs with $Y_j$. Interchanging $Y,Z$ gives a
+second oriented graph with the same conclusions. In particular
+$n=\sum_j m_{Y_j}\le36$ and $n$ is even.
+
+On an active line without an opposite write $F,Y,Z,x,y$ for its
+three markers and two cells of $S$. At least sixteen other active
+lines meet it at ordinary cells. Those meeting it just at one
+of the other five points number respectively
+\[
+ m_F-5,\quad m_Y-4,\quad m_Z-4,\quad m_x-4,\quad m_y-4.
+\]
+This subtracts the line itself and the local positive neighbors.
+These counts sum to at most $n-33$ after also excluding sixteen
+signed neighbors. Since $n\ge25$ and groups with $m_F=8$ cover at
+most sixteen lines, some $m_F=6$. Such lines have no opposite,
+so $n\ge34$.
+
+If $n=34$, every line without an opposite has $m_F=6$, the other
+four multiplicities equal to four and all eight ordinary counts
+$t_u=3$. All its positive neighbors have no opposite, as they
+share a marker and belong to a triangle in the group of six or in
+a local $K_4$ at $Y$ or $Z$. Its sole neighbor with zero error
+meeting it outside the ordinary cells also shares $F$ and has no
+opposite. Thus a pair of opposite columns at zero error with this
+line would meet it at ordinary cells, contrary to the squared norm
+argument of Case I. A negative neighbor with an opposite would
+have a positive neighbor as its opposite. This leaves no opposites
+anywhere. Every positive $m_F$ would then be six by the first
+sentence, contradicting $6\nmid34$.
+
+If $n=36$, both oriented graphs are tournaments. All indegrees
+and outdegrees are even and none is two. None is eight either.
+Eight lines on the corresponding marker or cell would each have
+at least four zero-error intersections outside ordinary cells.
+As $n-33=3$, all eight would have opposites, hence would be
+in the at most two groups with $m_F=8$. Each such group contains
+at most two through the specified point by multiplicity. Thus
+all indegrees and outdegrees are four. Exactly eighteen cells
+occur on active lines, each four times by the degree formulas and
+$2n=72$. These are the cells of $S$ in the nine heavy $Y$-classes,
+and likewise for $Z$. If $r,s$ count the groups with $m_F=8,6$
+respectively, then $8r+6s=36$ and $r\le2$, giving $r=0,s=6$.
+
+The four active lines on $Y_i$ form a positive $K_4$. They split
+into two pairs by $X$-markers $F,F'$. Each cross pair shares a
+cell of $S$, since $Y,Z$ marker pairs never repeat and ordinary
+cells cannot have positive intersections. The four shared cells
+are distinct by multiplicity at most two with $Y_i$, and account
+for all eight cell occurrences from $S$. Each of these cells
+uses precisely $F,F'$ on its four active lines, since each such
+cell-marker pair repeats twice. The same argument works at $Z_j$.
+Thus on a line, the two cells and the $Y,Z$ markers all specify
+the same unordered pair of $X$-markers. At fixed $F$, the local
+four-regular graph on six lines is connected, and adjacent lines
+share one further point specifying the pair. The pair is therefore
+constant throughout this group.
+
+Consequently the six $X$-markers split into three pairs. For each
+pair its twelve lines account for a set $A$ of six cells of $S$
+(each appearing four times), and sets $P_A,Q_A$ of three indices
+of $Y,Z$ markers respectively. The three cell sets partition the
+eighteen cells and each family of index sets partitions the nine
+indices. Moreover $P_A\cap Q_A=\varnothing$, since a fixed $F$ of
+the pair cannot repeat with both $Y_i,Z_i$ by their multiplicity sum.
+
+For $x\in A$ the repeated $Y$ indices form a two-subset of $P_A$.
+Each of its three indices occurs for four cells, so each two-subset
+occurs twice. Pair $x$ with the other cell of $S$ in its $Y$-class.
+The multiplicity identities exchange their repeated $Y,Z$ index
+sets. Each two-subset of $P_A$ thus lies in some $Q_B$, and since
+the $Q_B$ partition the indices, $P_A=Q_B$ for a single $B$.
+All six partners belong to $B$. The pairing is an involution, so
+$P_B=Q_A$. This would give a fixed-point-free involution on three
+sets, which is impossible.
+
+\paragraph{Recovering the two lines.}
+All columns of $Q$ vanish. On the 24 points outside the pencil take
+the pairs on lines avoiding $c$ as edges. This is a simple 12-regular
+graph since each uncovered point has degree twelve in the configuration.
+For any vertex $x$ its twelve nonneighbors including itself form an
+independent set. Indeed if $y\ne x$ is one of them, each line through
+$y$ meets the twelve lines on $x$ in distinct points other than $y$,
+exhausting its other points. Its second uncovered point must therefore
+be adjacent to $x$. Regularity now makes the graph $K_{12,12}$.
+The two parts, each augmented by $c$, are the only possible missing
+lines. They meet every old line and one another exactly once and
+bring all degrees to thirteen. Counting pairs gives a plane.
+They avoid the vertices and each meets the three sides in distinct
+markers, giving the required blocks. Any extension to a packing of
+size 121 would produce such a plane by Lemma~\ref{Early:latin}, so
+uniqueness follows.
+\end{proof}
+
+\subsection{Two determining sets}
+\begin{theorem}[A prescribed rectangle]\label{Early:box}
+For fixed $L$, prescribe the 45 blocks $D_{ab}$ with $a$ in any
+fixed set of five labels and $b$ in any fixed set of nine.
+There is at most one full packing extending the data, and existence
+can be tested by finite reconstruction.
+\end{theorem}
+\begin{proof}
+Work in a putative completion, deleting $BC$ to obtain an affine
+plane. The directions $B,C$ are known completely, and all lines on
+$A$ are known. In each selected $X$-direction ten lines are known,
+one on $A$ and nine from the given blocks. The missing pair of
+lines $E_1,E_2$ uses the same two remaining markers $Y_1,Y_2$ on
+$CA$, one per line.
+
+Consider a 12-set in the remaining 24 points of this direction
+meeting each known line at most once. It meets $CA$ once by the
+complete direction $C$. Its eleven other points are distributed
+over $E_1,E_2$. A join between these two sides off $CA$ must use
+one of the six unselected directions. A missing line of another
+selected direction contains $Y_1$ or $Y_2$, and would meet one
+of $E_1,E_2$ twice. Thus if both parts occur their sizes are six
+and five, since the joins from any point on the other side have
+distinct directions.
+
+Each of the five points uses all six unselected directions to reach the
+opposite side, so its join to $A$ cannot use one of them. The set
+avoids $A$ and the line on $A$ of the chosen direction. It therefore
+meets the other twelve lines on $A$ once each. All six points on
+the larger side use unselected directions to $A$, and also use
+the other five unselected directions to reach the smaller side.
+Join the set's sole $Y$-marker to the opposite side. None of the
+at least five joins can use an unselected direction. At the other
+endpoint this would reuse a join to $A$, forcing $CA$, or a join
+to the side of the marker, forcing that side's line. Only four
+other selected directions are available, a contradiction.
+
+Thus all eleven points are on the same line. The wrong $Y$-marker
+is excluded by its known $B$-line meeting that line off $CA$.
+Enumerating the tested subsets therefore recovers the missing pairs.
+The seven full directions determine the plane by the direction
+result in Theorem~\ref{Affine:G}. Enumerate their common transversals,
+then check all plane axioms and the original data, rejecting if any
+required pair or the final extension fails. Lemma~\ref{Early:latin}
+recovers the blocks.
+\end{proof}
+
+\begin{lemma}[Triangle rank]\label{Early:rank}
+In the ternary span $C$ of projective lines of an order-12 plane,
+the 36 lines of a triangle and its three pencils have rank 34.
+The full span has dimension 79, and the indicators of 13-sets in
+$C$ are precisely the lines.
+\end{lemma}
+\begin{proof}
+Restrict the 36 indicators to the grid. The three types of class
+functions of sum zero on the eleven labels give mutually orthogonal
+spaces of dimension ten, by the Latin property. Each is nondegenerate,
+since the dot product on labels is multiplied by 11 and the constant
+vector on eleven labels has nonzero norm. Including the grid constant
+gives rank 31. The three independent side vectors add three. Conversely
+each vertex pencil sums to the all-ones vector $\mathbf j$ modulo
+three, providing two independent relations.
+
+The integer incidence matrix $M$ satisfies $MM^{\mathsf T}=12I+J$,
+so its determinant has 3-adic valuation $78$, since the squared
+determinant is $13^2\cdot12^{156}$. Subtracting integer combinations
+of a basis of the rows modulo three makes each remaining row divisible
+by three. Hence $\dim C\ge157-78=79$. All pairwise line products,
+including self-products, are one modulo three. Thus
+$C_0=C\cap\mathbf j^\perp$ is totally isotropic, and
+$\mathbf j^\perp$ is nondegenerate of dimension 156 since
+$\mathbf j\cdot\mathbf j=1$. This gives $\dim C_0\le78$ and equality
+in the bound for $C$.
+
+Every 13-set indicator in $C$ has product one with every line,
+by linearity and its product with $\mathbf j$. Thus it meets every
+line. If some line contains two to twelve points of the set, through
+a point of that line outside the set the twelve other lines require
+twelve additional points, a contradiction. The join of any two
+points therefore contains the whole set.
+\end{proof}
+
+\begin{corollary}[Internal incidence matrix]\label{Early:internal}
+In a full packing let $U$ be the $121$ by $121$ cell-by-block
+incidence matrix, using the original cells alone. Then
+\[
+ |\det U|=10\cdot12^{45},\qquad
+ \operatorname{rank}_3(UU^{\mathsf T})=31,\qquad
+ \operatorname{rank}_3 U=76 .
+\]
+\end{corollary}
+\begin{proof}
+The cell-by-class matrix $B$ has 33 columns. The packing gives
+$UU^{\mathsf T}=12I+J-BB^{\mathsf T}$, since two distinct cells
+sharing a class lie on no common block and all other pairs lie on
+one block. On constants, the three mean-zero class spaces and their
+joint orthogonal complement to all class functions, the eigenvalues
+of $BB^{\mathsf T}$ are $33,11,0$ respectively. Indeed, a summand
+from one type sums a function over the class through each cell.
+It vanishes on mean-zero functions of another type. The decomposition
+from Lemma~\ref{Early:rank} works over both the reals and the ternary
+field. Thus the Gram eigenvalues are $100,1,12$ with multiplicities
+$1,30,90$, giving the determinant and Gram rank. If $r$ is the
+ternary rank of $U$, the loss $121-r$ is at most the valuation
+$45$ as in that lemma. Conversely restricting $U$ to the image of
+$U^{\mathsf T}$ loses at most $\dim\ker U=121-r$ dimensions, so
+$31\ge2r-121$ and $r=76$.
+\end{proof}
+
+\begin{theorem}[Forty-four independent blocks]\label{Early:ternary}
+For a fixed $L$, prescribe 44 blocks which, extended by their markers,
+have ternary rank 78 together with the 36 known lines. At most one
+full packing extends them. Every full packing admits such a choice.
+\end{theorem}
+\begin{proof}
+The choice exists by basis extension in Lemma~\ref{Early:rank}.
+Suppose two distinct planes, old and new, extend the same input.
+Their line spans differ by line recognition, so their intersection
+equals the given span $U$ of dimension 78. In $\mathbf j^\perp$ take
+the orthogonal complement of $U_0=U\cap\mathbf j^\perp$ and quotient
+by $U_0$. The form on this quotient is nondegenerate by double
+orthogonal complementation and its dimension is $156-2\cdot77=2$.
+The two spaces $C_0$ give distinct isotropic lines. Choose generators
+with mutual product one, possible since each isotropic line is its
+own orthogonal complement. For a line $D$ belonging to just one plane
+(call it exclusive), $D-\mathbf j$ has nonzero image by line recognition.
+Write $\epsilon_D=\pm1$ for its coefficient on the corresponding
+generator. Exclusive lines $D,T$ of opposite planes satisfy
+\[
+ k=|D\cap T|\equiv1+\epsilon_D\epsilon_T\pmod3.
+\]
+In particular $k\ne1$. There are $m$ exclusive lines on each side,
+where $0<m\le77$ since at least 80 are shared.
+
+At point $x$ the number $d_x$ of exclusive lines is the same in both
+planes and at most eleven by the triangle lines. One missing line
+in a pencil would be forced by the other twelve, so $d_x\ne1$.
+The signs in each exclusive pencil sum to zero modulo three because
+the whole pencil sums to $\mathbf j$. At a point with $d=d_x>0$
+the $d$ by $d$ table of cross intersections minus one is positive
+with every row and column sum 12. Indeed, both pencils partition
+the same points after removing their shared lines and $x$. Entries
+are at least one for equal signs and two for unequal signs. For
+$d\ge7$ a constant sign on one side forces that sign throughout
+or some sum is at least $2d$. Then $3\mid d$, giving $d=9$.
+If both signs occur on both sides, a sign occurring $z$ times on
+one side forces $2d-z\le12$ by a line of that sign opposite it.
+Adding gives $3d\le24$. Thus $d\le9$. At $d=9$ the intersection
+sizes in each row or column are one 5 and eight 2's, by the residue
+condition. At $d=8$ both signs occur four times on each side and the
+sizes are four 3's and four 2's.
+
+For any exclusive new line $T$, its points are joined in the old
+plane by exclusive lines. If one cuts out a part of size $k>0$ on
+$T$, any point of $T$ outside this part needs $k$ distinct exclusive
+joins to the part. Thus $k\le9$, and the possible positive sizes
+are $2,3,5,6,8,9$.
+
+\paragraph{Mixed signs.}
+If one plane uses both signs, take it as new and choose $T$ agreeing
+in sign with at least half the old exclusive lines. Write $n_k$ for
+the number of old exclusive lines meeting $T$ in $k$ points.
+Counting ordered pairs and then incidences on $T$ gives
+$\sum k(k-1)n_k=156$ and $\sum k n_k=m+12$ since the shared lines
+each meet $T$ once. The number $b$ of old exclusive lines of opposite
+sign therefore satisfies
+\[
+ b=m-n_2-n_5-n_8
+  =66-6n_5-9n_6-21n_8-27n_9\le38.
+\]
+With no part of size eight or nine there are at most three parts of
+size at least five, as four would cover at least $20-6=14$ points.
+Three have total size at most $13+3=16$, giving $6n_5+9n_6\le21$,
+which also holds for fewer. This would give $b\ge45$.
+
+For a part of size nine all four outside points have $d=9$.
+The unique five-part at each contains all four and one common point
+of the nine-part, since the nine joins all meet that part.
+The eight remaining points of the nine-part have $d=5$ and the
+common point has $d=2$, as the indicated parts and the two-point
+cross joins exhaust all pairs. Thus $m+12=4\cdot9+8\cdot5+2=78$
+and $b=33$.
+
+For an eight-part the five outside points have $d=8$ or 9.
+If all have $d=8$, every three-part on an outside point contains one
+point of the eight-part and another outside point. Hence $n_8=1$,
+$n_3=10,n_2=20$ and $b=45$. Otherwise the five-part through a point
+with $d=9$ contains at least four outside points, each necessarily
+having $d=9$. If it contains all five, all forty cross pairs give
+two-parts, forcing $m+12=8+5+80=93$. If it contains four, the fifth
+outside point needs four two-parts to these four, in addition to
+eight joins to the eight-part, impossible.
+
+The only surviving case therefore has $m=66$ and the old signs split
+equally. The argument now applies to every new exclusive line.
+Each contains eight points with $d=5$, contradicting $5\nmid66\cdot8$.
+
+\paragraph{Constant signs.}
+Equal signs in the two planes give $2m\le m+12$, whereas
+$m+12=\sum_{x\in T}d_x\ge26$. For opposite signs, $3\mid d_x$
+and $2d_x\le12$, so positive $d_x$ is three or six.
+The outside-point bound now gives positive $k$ equal to three or six.
+A six-part forces $d=3$ at each of its points, as $5+5\cdot2>12$.
+The three sizes there must be $6,6,3$. This requires at least seven
+distinct six-parts on $T$, contradicting $7\cdot6\cdot5>156$.
+Hence all positive sizes are three and all positive $d_x$ are six.
+
+Fix an exclusive old line $\ell$ and $x\in\ell$. The exclusive new
+lines cut triples covering each pair on $\ell$ once. For such a triple
+avoiding $x$, its new line meets the six exclusive new lines on $x$
+in six distinct points. These are precisely the points joined to
+$x$ by exclusive old lines, since a shared join is shared in both
+planes. Thus exactly two old exclusive lines on $x$ cut triples on
+that new line, one being $\ell$. Color the triple by the other line
+$h$. For $y\in\ell\setminus\{x\}$ apply the same argument with $y$
+and $h$ interchanging old and new. Exactly two exclusive new lines
+on $y$ cut triples on $h$, one through $x$. Hence for each of five
+colors, every $y$ occurs exactly once, giving five partitions into
+triples on twelve points with no repeated pair.
+
+This is the known twelve-point exception for nearly Kirkman triple
+systems (see the discussion in \cite[p.~125]{earlyShen}). We include
+a finite verification. Use the first two partitions as four rows
+and four columns. Each intersection has size at most one and each
+row and column has three points, so reorder to leave just the diagonal
+empty. Any further partition consists of four triples with distinct
+rows and columns inside each. Label each triple by its unique missing
+row. Each label occurs once because each row has three points. For
+each row assign its three points bijectively to the three labels other
+than that row. Among $(3!)^4$ assignments, retain those with distinct
+columns per triple. This produces each possible partition exactly
+once. Joining partitions whose unordered pairs are disjoint gives
+56 vertices, 41 edges and zero triangles, as checked in
+\texttt{code/Early/run.py} against
+\texttt{certificates/Early/partitions.json}. The independent check
+enumerates every four-subset of admissible triples covering the twelve
+cells and compares the entire list. Three further partitions would
+give a triangle, a contradiction.
+
+For an existence test check the rank, containment of $\mathbf j$
+and isotropy of $U_0$. In the indicated two-dimensional quotient
+there are at most two isotropic directions, since the quadratic
+form is nondegenerate over $\mathbb F_3$. For each lift of a direction
+to a candidate line span, enumerate all blocks whose extended indicators
+it contains. By line recognition an actual completion yields exactly
+121. Test their edge partition and input containment. This decides
+existence with labels fixed.
+\end{proof}
+\endgroup

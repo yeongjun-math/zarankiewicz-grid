@@ -1,0 +1,984 @@
+\section{Determining an affine plane of order twelve}\label{sec:Affine}
+\begingroup
+We work on 144 labelled points. An affine plane of order twelve has 13
+directions (parallel classes), each a partition into twelve 12-point lines.
+Two lines of different directions meet once and two points determine a
+unique line. A completion of specified lines is such a plane containing
+them, counted as a set of lines. A set determines a plane if that plane is
+its only completion. Throughout the section, a statement about selecting
+lines from a plane assumes that the plane exists.
+
+Theorem~\ref{Affine:three} starts with an arbitrary direction and an
+arbitrary split of the other twelve directions into two equal parts.
+On at least one side we can determine the plane by taking all six classes
+and three suitably chosen extra lines. Its proof combines incidence counts,
+linear codes in characteristics two and three, and two finite
+classifications. The bound for nine prescribed extra lines needs only
+the geometric inputs, which we prove by hand.
+
+\subsection{Directions determined by a set of twelve points}
+For comparison, the prime-field direction problem has the
+R\'edei--Megyesi lower bound $(p+3)/2$ for $p$ noncollinear points
+in $\mathbb F_p^2$ with $p$ an odd prime, as derived from
+\cite[Theorem~1, p.~2]{levDirections}. Order twelve lies outside that
+setting. We use only incidence and parallelism in the next argument.
+
+
+A direction is determined by a set if a pair of its points lies on a line
+of that direction. For a 12-set $S$, select $m$ directions containing all
+the determined ones. Call $|L\cap S|$ the size of $L$. Each omitted
+direction meets $S$ once on each line. Hence the sum of sizes through
+a point in the selected directions is $m+11$ on $S$ and $m-1$ off $S$,
+by counting joins to $S$. Record the positive sizes in direction $i$
+as a partition of 12, writing $r_i$ for its length, $s_i$ for its number
+of parts at least two and $\sum_b\binom b2$ for its weight (including
+multiplicities). The total weight is 66. Strings of digits below denote
+partitions, in any order.
+
+Suppose $S$ is noncollinear. A part of size $b$ has $b\le m-1$, by
+joining a point of $S$ off its line to the $b$ points on it. In each other
+selected direction the part meets, on $S$, exactly $b$ parts, necessarily
+including every part of size $a$ with $a+b>m-1$. Summed over the other
+directions these parts have total size $b(m+11-b)$.
+
+\begin{theorem}\label{Affine:G}
+Twelve noncollinear points determine at least seven directions.
+Consequently seven full parallel classes have at most one completion.
+\end{theorem}
+\begin{proof}
+Assume six directions suffice, padding the list to $m=6$ if needed.
+Then $b\le5$. A 5 forces every other length to be five. A 4 in
+direction $i$ forces $s_j\le4\le r_j$ elsewhere, and meets parts of
+total size $16-r_j$ there, since the missed parts are singletons.
+Thus $\sum_{j\ne i}r_j=80-4\cdot13=28$.
+
+\emph{Maximum size at most three.}
+At every point of $S$ the six sizes sum to 17, so five are threes.
+There must be twenty 3-parts. A direction $3333$ precludes a 3
+elsewhere as it would have to meet all four. Without $3333$ there
+are at most eighteen.
+
+\emph{Maximum size four.}
+Write $k$ for the number of directions with a 4, $f$ for the total
+number of 4-parts and $t$ for that of 3-parts. All $k$ directions
+have length $R=\sum r_i-28$, so $k\le5$ since $5R\ne28$.
+At most three 4-parts pass through any point of $S$. If $f=9$,
+every point lies on three, accounting for $12\binom32=\binom92$
+intersecting pairs despite the presence of a parallel pair. Thus
+$f\le8$. Subtracting $\sum_i(12-r_i)$ from the weight gives
+\[
+ t+3f=22+R.
+\]
+Two observations control singletons. A direction with $s_i=4$ has
+no singleton, since every other 4 meets those four parts, leaving
+at most $1+5\cdot3$ at a singleton. In a direction with three parts
+of size at least three, no other 3 can pass through a singleton.
+Each singleton therefore needs at least three 4's through it
+($1+2\cdot4+3\cdot2<17$), and any outside 4 can serve at most one
+such singleton since it must meet the three large parts.
+
+If $3333$ occurs, then $t=4$ and $R=3f-18$ is 3 or 6. Length three
+forces $444$, precluding an outside 4 and contradicting $f=7$.
+For length six we need $f=8$. Each direction with a 4 is $441111$
+since $422211$ violates the first observation. The last direction,
+besides these four and $3333$, has length $34-24-4=6$ and uses only
+ones and twos, violating $s_i\le4$.
+Every direction without a 4 now has length at least seven.
+Indeed $s_i=4$ would force $3333$, and with $s_i\le3$ length at
+most six requires $333111$, whose three singletons need nine 4's.
+
+It follows that $(k-1)(7-R)\ge7$ by summing lengths outside a
+direction with a 4. In particular $k\ge2$ and $R\ge4$.
+For $R=4$ we have $k=4$ or 5, and each of these directions has
+type $4431,4422$ or $4332$. A 3 outside such a direction meets
+parts of total size at least ten there, since every part at least
+three is forced. Four such other directions are impossible for a 3
+as $4\cdot10+3>3\cdot14$. Thus $k=5$ would give $t=0$ and
+$3f=26$. For $k=4$ the two directions without a 4 use only ones
+and twos, with at most three twos each, giving $28\ge12+18$.
+The only other case is $R=k=5$. The five types are $44211$ or
+$43311$ by the singleton restrictions. Their weights are 13 and 12.
+The remaining direction has length eight, type $32211111$ or
+$33111111$ and weight at least five. Hence at most one $44211$
+occurs and $f\le6$. The two singletons of a $43311$ need six
+outside 4's, an impossibility.
+
+\emph{At least two directions with a 5.}
+Write $u$ for their number. Every length is five, excluding 4's.
+The possible partitions and weights are
+$53211,52221,33321,33222$ with weights $14,13,10,9$.
+For $u=2$ there are at least two $33321$ by weight. Their singletons
+must both be at the intersection of the two 5's. No outside 3
+passes through either singleton, so the sum there is at most
+$5+5+1+1+2+2=16$. For $u\ge3$ no $53211$ is possible, as its two
+singletons would be at the intersection of two other 5's. For
+$u\ge4$ the singletons of two $52221$ would coincide by meeting two
+other 5's, yet each lies on the other's 5. Thus $u=3$ and the
+remaining directions are all $33222$ by weight. Three concurrent
+3's on $S$ would require sum eight from the three $52221$.
+A singleton forces the other two sizes to be five, and twos and
+fives alone cannot give eight. But the six 3's must meet on $S$ in
+$\binom32\cdot4=12$ cross-direction pairs, requiring 24 incidences
+out of eighteen.
+
+\emph{Only one direction $d$ with a 5.}
+The other five have length five. None is $33321$, since a 3 or 4
+in any of the other four directions would miss its singleton, giving
+a sum at most $1+5+4\cdot2=14$. If the five directions have no 4,
+all are $33222$, leaving weight 21 for $d$, hence $552$ (after
+one 5, a partition of seven without a 5 has weight at most nine).
+The two points on the 2 lie on 3's in all five other directions.
+A 3 through one meets four 3's through the other in four distinct
+points of $S$, impossible.
+
+Otherwise an outside 4 forces $r_d=8$ and $d$ has type $51111111$.
+At least two other directions have 4's, since a single one has
+weight at most 13 and $10+13+4\cdot9<66$. Now $s_i\le4$ in each
+of the five other directions, leaving $44211,43311,43221$ of weights
+$13,12,11$ (the type $33222$ has $s_i=5$). Their sum 56 forces
+one $43311$ and four $43221$. The six singleton incidences lie on
+the 5. A coincidence must involve a singleton of $43221$, missed
+by every outside 4, so its sum is at most $5+1+1+3\cdot3=16$.
+This finishes the contradiction.
+
+In any completion the twelve-point common transversals of seven
+classes determine at most six directions, hence are precisely the
+lines in the other six classes. They recover all missing lines.
+\end{proof}
+
+\begin{corollary}\label{Affine:transversal}
+Seven partitions into twelve 12-sets on 144 points, meeting once
+across partitions, extend to an affine plane exactly when their
+common transversals number 72 and no two of these share two points.
+This applies in particular to rows, columns and the symbol classes
+of five mutually orthogonal Latin squares of order twelve.
+\end{corollary}
+\begin{proof}
+Necessity follows from Theorem~\ref{Affine:G}. Conversely adjoin all
+72 transversals. Every pair of points occurs at most once, hence
+exactly once since $156\binom{12}2=\binom{144}2$. Each point has
+$143/11=13$ lines. Through a point outside any line, twelve of those
+lines meet it, leaving a unique parallel. This gives an affine plane.
+For the Latin squares the partition intersection property follows
+from the row and column conditions and orthogonality.
+\end{proof}
+
+\begin{lemma}\label{Affine:two}
+If a 12-set determines exactly seven directions, at least two of
+them have a line of size $2,4$ or $5$.
+\end{lemma}
+\begin{proof}
+Take $m=7$. Suppose six determined directions use only $1,3,6$ as
+positive parts. In direction $j$ of these six let $n_j$ count all
+lines whose size differs from one, and $h_j$ the lines of size six.
+The nonsingleton parts sum to $n_j$, a positive multiple of three.
+The seventh list $C$ includes zeros. With $N=\sum n_j$, $h=\sum h_j$
+and $w$ the weight of $C$, we have $N+9h+w=66$ and
+$r_j=12-2n_j/3-h_j$. A 6 forces length six elsewhere, which among
+these six directions requires $n_j=9,h_j=0$ by $6h_j\le n_j$.
+Thus a 6 in $C$ would give $N=54,w\ge15$, impossible.
+If $h>0$, the five other directions give $N\ge51$, and $C$ has
+length six so $w\ge6$. This forces $h=1,N=51,C=222222$ up to zeros.
+
+At a uniform point let $Z$ count how many of the six directions
+have size different from one there. Its mean $\mu=N/12$ remains
+the same on each line of $C$. Pairwise independence of choices of
+lines in different directions gives
+$\operatorname{Var} Z=\sum(n_j/12)(1-n_j/12)\le\mu(1-\mu/6)$.
+On a line of size $c$ in $C$, the point sum 18 or 6 gives
+$Z\equiv c\pmod3$. For $h=0$, a part congruent to one would
+require $\mu\le4$, so $w\ge18$ and $3\mid w$. Two 5's give
+weight 20 or 21, the latter only for $552$ without such a part.
+One 5 gives weight 19 for $543$ or at most 17. Thus only $444$
+is possible with such a part. Otherwise the parts come from
+$2,3,5$, whose partitions of twelve are listed below.
+
+Let $l,u$ bracket $\mu$ as closely as possible in
+$\{0,\ldots,6\}\cap(c+3\mathbb Z)$, allowing equality.
+They exist by the conditional mean. Averaging $(Z-l)(Z-u)\ge0$
+on each line and summing requires
+$D=\sum_{c\in C}(\mu-l)(u-\mu)\le U=12\mu(1-\mu/6)$.
+Here are the direct substitutions, suppressing zeros only in print.
+\[
+\begin{array}{c|rrrrrrr}
+C&552&444&5322&3333&33222&222222&222222\\
+h&0&0&0&0&0&0&1\\
+4\mu&15&16&17&18&19&20&17\\
+8D&174&144&198&216&174&96&186\\
+8U&135&128&119&108&95&80&119
+\end{array}
+\]
+Every column violates the inequality.
+\end{proof}
+
+\subsection{Codes and comparison rules}
+Fix an affine plane $A$, a direction $D$ with lines $L_1,\dots,L_{12}$
+called rows, and a partition $F,T$ of the remaining directions into
+two six-sets. A line also denotes its point indicator. Let $W_S^{(p)}$
+be the span of the lines of the directions in $S$ over $\mathbb F_p$.
+Write $X_F,Y_F$ for matrices with columns $x_i,y_i$ given by the
+rows $L_i$ modulo $W_F^{(p)}$, in bases of the quotient images, for
+$p=3,2$ respectively. Define $X_T,Y_T$ similarly.
+For any plane the integer identity $\sum_L LL^\top=12I+J$ follows
+from pair counts, with $J$ the all-ones matrix.
+
+\begin{lemma}\label{Affine:code}
+Over $\mathbb F_3$ the full line span $C_A$ has dimension 78.
+The span $V_A$ of parallel line differences equals
+$C_A^\perp\subset C_A$ and has dimension 66. The only 12-point
+indicators in $C_A$ are lines.
+\end{lemma}
+\begin{proof}
+Add one point per direction, extending its lines through that point,
+and a line on the new points. The square incidence matrix $B$ of
+the resulting projective plane has $BB^\top=12I+J$ and
+$|\det B|=13\cdot12^{78}$. Its ternary rank $r$ satisfies
+$157-r\le78$ by lifting row reduction (each zero row modulo three
+supplies a factor of three using operations invertible modulo three),
+and $2r-157\le\operatorname{rank}(BB^\top)=1$. Hence $r=79$.
+In the projective line span, inner products with all lines are equal
+since each pair, including equal lines, has inner product one modulo
+three. A vector supported at infinity is therefore constant there.
+Restriction to affine points loses one dimension.
+
+Parallel differences are orthogonal to every line. Their span contains
+$\mathbf1$, obtained by subtracting twelve copies of a fixed line
+from its class sum. Representatives of the 13 directions chosen
+through one point sum to $\mathbf1$ modulo three. Their Gram matrix
+$J-I$ has rank twelve, so their images modulo $V_A$ have only the
+all-ones relation. This gives the dimensions and orthogonality claimed.
+For an indicator in $C_A$ all sizes in any one direction agree modulo
+three. Total twelve precludes residue two, and residue one means
+all sizes one. Each determined direction thus uses at least two of
+the other eleven points through a fixed point of the set. At most
+five directions are determined, so Theorem~\ref{Affine:G} applies.
+\end{proof}
+
+\begin{lemma}\label{Affine:spaces}
+Put $r(S)=\dim W_S^{(3)}$, $d_F=\operatorname{rank} X_F$ and
+$U_F=\ker Y_F$, with analogous notation for $T$. Then
+\[
+ d_F=6+r(T)-r(F),\quad d_F+d_T=12,\quad
+ \operatorname{row} X_F=\ker X_T,\quad U_F^\perp\subseteq U_T .
+\]
+In particular the binary ranks sum to at most twelve. Each of the
+four matrices has column sum zero and admits a linear functional
+taking value one on every column.
+\end{lemma}
+\begin{proof}
+For either prime, inner products with lines send the 13 direction
+coefficient sums of any line relation into $\ker(J-I)$, the
+constants. Thus in a proper subset of directions all coefficient
+sums vanish. This gives the functional, and a class sum gives the
+zero column sum in the quotient.
+
+Over $\mathbb F_3$ take the coefficient space of sum zero modulo the
+constants in each class. The induced dot product is nondegenerate on
+each resulting 10-space. Their direct sum maps by line combination
+onto $V_A/\langle\mathbf1\rangle$ with kernel $K$ of dimension
+$130-65=65$. Lift two kernel elements to integer coefficients $a,b$
+summing to zero in each class, adjusting multiples of three.
+The resulting point vectors have inner product $12a\cdot b$.
+Both point vectors have sum zero and are constant modulo three.
+Subtracting the respective constants changes their product by a
+multiple of 144, and the new product is divisible by nine.
+Thus $a\cdot b=0$ modulo three, and $K=K^\perp$ by dimension.
+
+Let $l(S)$ be the dimension of the subspace of $K$ supported on
+$S$. The projection of $K$ onto the coordinates of $S$ has
+dimension $65-l(S^c)$, with orthogonal complement of dimension
+$l(S)$. For nonempty proper $S$ we have
+$r(S)=1+11|S|-l(S)$ by adding the constant, the image of the
+coefficient spaces, and the independent direction representatives.
+Subtraction gives $r(S)-r(S^c)=6(2|S|-13)$, proving the rank formulas.
+Relations in $\ker X_F,\ker X_T$ lift to kernel elements supported
+on $F\cup\{D\}$ and $T\cup\{D\}$ respectively, with overlap only
+at $D$. Hence the two kernels are orthogonal and complementary in
+dimension.
+
+A vector of $U_F^\perp$ consists of the row sums of a binary point
+vector $v$ annihilating all $F$ lines. Thus $\sum v_i=0$ and
+$\sum_{L\in A}(L\cdot v)L=(12I+J)v=0$. The contribution of $D$
+lies in $W_T^{(2)}$, proving the inclusion.
+\end{proof}
+
+Between two rows join points lying on a common $F$ line. The graph is
+simple, bipartite and 6-regular. If disconnected, it consists of two
+copies of $K_{6,6}$ and we call the pair \emph{exceptional}. This is
+symmetric in $F,T$ since $T$ gives the bipartite complement. Write
+$E$ for the graph of exceptional pairs on the twelve row indices.
+
+\begin{lemma}\label{Affine:split}
+For fixed $D$ a row pair is exceptional in at most three of the
+$\binom{12}6/2=462$ unordered splits. Consequently $\sum |E|\le198$.
+\end{lemma}
+\begin{proof}
+Record the direction of each join in a Latin square indexed by the two
+rows of points. Assign opposite signs to $F,T$. Exceptionality is
+equivalent to the sign matrix having the form $u_i v_j$, by its two
+complete bipartite components. All signings of the symbols which factor
+this way form a group under multiplication. A nonconstant signing has
+both factors nonconstant, so there are two opposite rows with identical
+sign counts. It is balanced. Modulo constant signs, choose $h$ independent
+generators $s_j$. Every nonempty product is balanced, so each pattern
+$\epsilon$ occurs on
+$2^{-h}\sum_a\prod_j(1+\epsilon_j s_j(a))=12/2^h$
+symbols $a$. Thus $h\le2$ and there are at most three nonconstant
+classes. Sum over 66 pairs.
+\end{proof}
+
+Compare $A$ with a plane $B$ containing $F$. A row is \emph{common}
+when it is also a line of $B$. For a nonempty set of common rows,
+choose one, $P$, and let $D'$ be its class in $B$.
+Disjointness puts every common row in $D'$.
+
+\begin{lemma}\label{Affine:rules}
+The following rules force common rows.
+\begin{enumerate}
+\item Modulo the span of the ternary columns of a nonempty set of
+common rows, a zero column forces its row. Opposite columns force both
+rows if the pair is not exceptional.
+\item If only one index in the support of a binary relation in $U_F$
+remains undecided, that row is common. One common row forces its whole
+component of $E$.
+\item Equality of the two columns in both fields forces the pair
+even without a common row. The same holds for two distinct rows in
+one component of $E$ having equal ternary columns, including equality
+modulo already common columns.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A ternary relation among $x_i$ gives a combination of the $L_i$ in
+the span of parallel differences in $F$, since direction coefficient
+sums vanish. Its coefficients sum to zero. Thus $x_i\mapsto a_i$,
+where $a_i(w)=(L_i-P)\cdot w$ on $C_B$, is linear.
+Here $a_i=0$ exactly for a common row by Lemma~\ref{Affine:code}.
+If $a_i+a_j=0$, on each $B$ line outside $D'$ the sum of the two
+intersection sizes is two modulo three. It is exactly two since it
+totals 24 in each such direction. The real vector
+$u=L_i+L_j-\mathbf1/6$ is therefore orthogonal to these lines, and
+$12u=(12I+J)u=\sum_{K\in D'}(u\cdot K)K$. Thus the union consists
+of two $D'$ lines. They bipartition the pair graph, whose bipartition
+is unique up to interchange when connected.
+
+A binary relation likewise gives a combination orthogonal to every
+$B$ line, with even support. One undecided row must then meet every
+$B$ line outside $D'$ oddly, hence once by class totals. Its points
+are all on one line of $D'$. For an exceptional pair give its two
+components opposite signs, signing every $F$ line by its component.
+In each direction six signs are positive and six negative. The squared
+norm of the signed sum of line indicators is $72\cdot12$, by
+orthogonality between the signed class sums. On the two rows alone
+it is $24\cdot6^2$, leaving zero elsewhere. Every transversal of $F$
+is orthogonal to this signed sum, so its intersections with the two
+rows have the same parity. The $F$ lines themselves meet both once.
+This parity equality propagates along paths of $E$ and the preceding
+odd-intersection argument applies when one endpoint is common.
+
+In the last rule, on each $B$ line $K$ the difference
+$\Delta_K=|K\cap L_i|-|K\cap L_j|$ is divisible by six, using
+parity and the ternary relation (or equality of $a_i,a_j$). One
+common row forces the other by parity. Otherwise each row is a
+noncollinear 12-set in $B$ transversal to $F$, so its sizes are
+at most six. Positive differences require a 6 on $L_i$, possible
+on at most two lines since three would use at least $18-3$ points.
+But over the reals
+\[
+ 144=L_i^\top(12I+J)(L_i-L_j)
+     =\sum_{K\in B}|K\cap L_i|\Delta_K\le2\cdot36 .
+\]
+This contradiction proves the rule.
+\end{proof}
+
+\begin{lemma}\label{Affine:codim}
+With a common row, suppose the span of the common ternary columns has
+codimension at most one in the column space. If $A\ne B$, exactly two
+rows differ, forming an isolated edge $ij$ of $E$, and
+$\mathbf e_i-\mathbf e_j\in\operatorname{row} X_F$.
+\end{lemma}
+\begin{proof}
+The functionals $a_i$ above have span of dimension at most one. Some
+are nonzero by Theorem~\ref{Affine:G}. If all nonzero functionals
+are equal, the sizes of the noncommon rows on any $B$ line outside
+$F,D'$ have equal residues. Their sum is the number of noncommon rows.
+Thus they are all one or are multiples of three. Any such row determines
+exactly seven directions in $B$ by Theorem~\ref{Affine:G}, yet only
+$D'$ can have a size $2,4,5$, contradicting Lemma~\ref{Affine:two}.
+
+Both signs therefore occur. Each noncommon row has a partner of opposite
+sign, so all its sizes outside $D'$ are at most two as in the first
+comparison rule. Two rows of the same nonzero sign would have equal
+sizes there, by reduction modulo three. Their difference, orthogonal
+over the reals to all these lines, is constant on each $D'$ line by
+the same $12I+J$ identity. Its positive support would be a $D'$ line,
+impossible. Thus one pair differs. The rules make it an isolated
+exceptional edge. Composing $x_i\mapsto a_i$ with a functional
+normalizing the nonzero value gives the asserted row vector.
+\end{proof}
+
+\subsection{A fixed input with nine additional lines}
+\begin{theorem}\label{Affine:R}
+Six full classes and nine disjoint common transversals have at most
+two completions. If one exists, one suitably chosen further line
+from it suffices for uniqueness.
+\end{theorem}
+\begin{proof}
+In each completion the nine lines belong to one direction. By
+Theorem~\ref{Affine:G} its remaining partition of the other 36 points
+into three rows determines the completion. Compare two such partitions
+with no common row, calling them rows and columns of a table $M$ of
+intersection sizes. Margins are twelve, and each entry is at most
+six since a point of a row outside a column has six distinct
+$F$-neighbors on that column off the row.
+
+A zero would give a column $U$ using six points each in rows $X,Y$
+and none in $Z$. Then $V=(X\cup Y)\setminus U$ is also a transversal.
+Both remaining columns use six points each from $V,Z$, forcing the
+graph between $V,Z$ to split into two copies of $K_{6,6}$. For any
+$x\in V\cap X$ and $y\in V\cap Y$, their join in the row plane is
+outside $F$ and the row direction. It meets $Z$ at a common nonneighbor.
+This puts $x,y$ in the same component, impossible for all choices.
+
+We claim $R(M)=\sum M_{ij}^2\le160$. Each $F$ line traces a permutation
+of three cells. Given sizes $a,b,c$ on a permutation, its frequency
+is at most
+\[
+ L(a,b,c)=\min\left(ab,bc,ca,
+ \left\lfloor\frac{ab+bc+ca-6(a+b+c-12)}3\right\rfloor\right).
+\]
+Indeed two of these cells force the third on any $F$ line. In each of
+the six remaining directions of the row plane, the $a+b+c$ points
+make at least $a+b+c-12$ pairs on the twelve lines since
+$\binom h2\ge h-1$, all pairs between cells. The $F$ lines of the
+permutation use three pairs each. Through cell $(i,j)$ the two
+permutation frequencies sum to $6M_{ij}$.
+
+For completeness, the positive triples of sum twelve and maximum
+at most six are $156,246,255,336,345,444$ with square sums
+$62,56,54,54,50,48$. If there is a 1, sorting its row and column
+leaves the middle entry $a=2,\dots,6$ with all others forced.
+Otherwise $R>160$ precludes $444$, and $345$ would require two
+all-even triples $246$, forcing the third even too. This applies to
+rows and columns. Among $246,255,336$, counts of each type agree
+between the two axes by counting fives and threes. One row of
+type $255$ requires at least two such columns. Exactly two such rows
+would use both fives in the same two columns, leaving two twos in
+the third, impossible. The same argument for $336$ leaves two sixes.
+Thus all three rows and columns have one type. Up to independent
+permutations, each type gives one table (for $246$, a Latin square
+of order three whose second row is a cyclic shift). The following
+list gives the two upper bounds for a cell in every case, indexing
+from one.
+\[
+\begin{array}{ccc|c|c|r}
+\multicolumn{3}{c|}{\text{rows}}& (i,j)&\text{sum of bounds}&6M_{ij}\\\hline
+156&525&651&(1,2)&5+20&30\\
+156&534&642&(1,2)&10+18&30\\
+156&543&633&(1,3)&15+20&36\\
+156&552&624&(1,2)&17+10&30\\
+156&561&615&(1,2)&19+5&30\\
+246&462&624&(1,3)&8+24&36\\
+255&525&552&(1,2)&10+19&30\\
+336&363&633&(1,3)&9+24&36
+\end{array}
+\]
+This proves the claim.
+
+For three partitions with pairwise no common rows, each point has
+twelve distinct other points on its six $F$ lines among the 36, all
+outside its three blocks. Summing inclusion-exclusion over points
+gives, with triple cell sizes $w$,
+\[
+ 432\le \sum_{\text{three pairs}}R(M)-\sum w^2
+ \le 480-(3\cdot36-2\cdot27)=426,
+\]
+using $w^2\ge3w-2$.
+
+Finally suppose two distinct partitions share $Z$ and the first also
+has $X,Y$. The pair $X,Y$ is exceptional, with only two unordered
+bipartitions, so a third partition cannot contain $Z$. If it contains
+$X$ or $Y$ it shares no row with the second partition, whose two
+changed rows each meet both $X,Y$. This gives a forbidden zero against
+$Z$. Otherwise each of its rows meets all of $X,Y,Z$. For $z\in Z$
+the six $F$ lines through $z$ give three pairs in each component on
+$X,Y$ by the signed sum in Lemma~\ref{Affine:rules}. A third-partition
+row containing $z$ must use opposite components on $X,Y$, avoiding
+these neighbors, so uses at most three points of $X$. Three rows
+cannot cover $X$. This proves the bound, and any line distinguishing
+two completions gives the last assertion.
+\end{proof}
+
+\subsection{Two further restrictions on common directions}
+\begin{proposition}\label{Affine:half}
+Two planes sharing six full classes and at least six lines in each of
+four further directions coincide.
+\end{proposition}
+\begin{proof}
+Suppose otherwise. The four specified directions correspond by
+disjointness and intersection across both planes. Call the other
+three directions residual. Every outside direction has a noncommon
+line by Theorem~\ref{Affine:G}. Take any noncommon residual line of
+the first plane as $S$ in the second. The seven outside directions
+are exactly those determined. Each specified direction has at least
+six singletons. A 6 would force length six elsewhere, impossible in
+another specified direction. Thus specified lengths are at least eight.
+A 5 would meet total size $17-r_j$ in each other direction, giving
+sum of other lengths $6\cdot17-5\cdot13=37$, below
+$3\cdot8+3\cdot5$. Without a residual 4 the total weight is at most
+$4\cdot7+3\cdot12=64$. A residual 4 gives equality in
+$4\cdot14\le4\cdot8+2\cdot12=56$. Hence specified lists are
+$33\,1^6$ or $42\,1^6$ and the other two residual lengths are four.
+
+With $t$ specified lists of the latter kind the residual weight is
+$42-t$. If only one residual list contains 4 it has weight $18-t$
+since the others are $3333$, so has length at most four (at length
+at least five the maximum is 13 for $44211$). Length three gives
+$444$ and $t=0$. Otherwise, including when two directions have 4,
+all residual lengths are four by the equality condition. A specified
+4 would then see total size at least $3\cdot7+3\cdot12>56$, since
+both threes or the four in another specified list are forced.
+Thus $t=0$. The residual possibilities $4431,4422,4332,3333$ have
+weights $15,14,13,12$. A $4431$ requires another weight at least 14
+to total 42, whose two 4's would each have to meet all four parts, including the singleton.
+We are left with $444,3333,3333$ or three copies of $4422$.
+There is no common residual line, as it would meet some noncommon
+line of another residual direction once. These lists thus apply
+to all 36 residual lines of the first plane.
+
+For their pairwise differences $v$, the ternary relation
+$\sum_{K\in B}(K\cdot v)K=(12I+J)v=0$ in the second plane $B$
+uses only the three residual classes. In specified classes the six
+singletons are precisely the shared lines. In any such three-class
+relation the coefficients are constant within each class or balanced
+(four of each residue) in all three. A constant class forces the
+other two constant by all pairwise intersections. Otherwise restrict
+to two lines with distinct coefficients in one class. The multisets
+in the other two classes are negatives of one another up to two
+different shifts, forcing uniformity by translation.
+
+The two list patterns cannot mix, as $3333$ against $4422$ gives
+frequencies $8,2,2$. In the first pattern alone, every difference
+has support at most six per class and hence vanishes there.
+All residual lines then meet the same three lines four times each,
+contrary to the class total twelve. In the second pattern, overlapping
+supports in one class force identical lists there, since a difference
+of support at most seven must vanish, and $0,2,4$ have distinct
+residues. Taking one residual class in each plane, a support repeated
+$m$ times therefore requires $4m=2m=12$ by the column totals.
+\end{proof}
+
+\begin{proposition}\label{Affine:nine}
+If two planes share six full directions and exactly nine lines of a
+seventh, at most one other direction has six or more shared lines.
+\end{proposition}
+\begin{proof}
+Use the table of Theorem~\ref{Affine:R} on the 36 points $W$,
+with rows from the first plane and columns from the second. Suppose
+two of the six remaining directions in the second plane each have at
+least six common lines. A cell of size six would imply that each point
+of its column off its row uses all twelve joins to that row on the
+column and its six $F$ lines. In either specified remaining direction
+only the six lines on the cell can then meet the row. All six must
+be common, thus meeting the row only once, impossible.
+
+The 72 remaining lines meet $W$ with row patterns $111,210,300$
+up to order. Write $c,b,t$ for their respective counts, $c\ge12$.
+For row $i$ put $p_i=\sum_j\binom{M_{ij}}2$ and let $b_i,t_i$
+count the lines using two or three points on that row. Then
+$b_i+3t_i=66-p_i$ by counting pairs in distinct columns, and
+$c+b+t=72$ gives $2b=18+\sum p_i-3c$. Possible rows
+$552,543,444$ have $p_i=21,19,18$. The product of the smaller
+two parts bounds $t_i$ by $10,12,16$ respectively, so
+$b_i\ge15,11,0$. If one row differs from $444$, at least two do
+by column sums. A $552$ gives $2b\ge52>18+63-36$, and otherwise
+a $543$ gives $2b\ge44>18+57-36$. Hence all rows are $444$ and
+$2b=72-3c\le36$.
+
+In a ternary line relation supported on at most six directions with
+coefficient sum zero in each, let $p\ge m$ count positive and negative
+coefficients after choosing signs, with counts $p_i',m_i'$ by direction.
+On a positive line of direction $i$ every point needs a negative
+line or two more positives. Thus
+\[
+ 24\le 2(m-m_i')+p-p_i',\qquad
+ p_i'+2m_i'\ge3
+\]
+by divisibility. Nonempty support has $p+m\ge18$. At equality
+$p=m=9$ and every occupied class has size at most three by applying
+the inequalities for each sign. All six have size three, with
+constant sign in each.
+
+For a difference $v$ of two rows the ternary relation
+$\sum_{K\in B}(K\cdot v)K=0$ in the column plane has precisely the
+$b$ lines of pattern $210$ as support. Thus $b=18$ or 0. Take a
+common line $H$ in one specified remaining direction. On each of its
+nine points off $W$, the six remaining directions account for six
+joins to each row, the $F$ lines using the other six. If no $210$
+occurs there, the number of $111$ lines is a positive multiple of
+three. For $b=18$, $c=12$ gives at most two $111$ lines there.
+Thus each of nine points needs at least two support lines to satisfy
+the relation, but three of the eighteen are parallel to $H$.
+For $b=0$, $c=24$, there are at least two other $111$ lines at
+each of these nine points. Each point on $H$ in $W$ joins eight
+points of its row in other columns on four $300$ lines and so has
+one other $111$ line. This requires $18+3$ other $111$ lines meeting
+$H$, yet at least six of 24 belong to its class.
+\end{proof}
+
+\subsection{Selecting three rows when an exceptional pair exists}
+Call a row secured if it is common to all completions of the specified
+data. To use side $F$, prescribe its six classes and select at most
+three additional rows. The object is to secure all rows. We may then
+pad the selection to three and apply Theorem~\ref{Affine:G}. Write
+$P_F$ for the isolated edges of $E$ with equal $X_F$ columns, and
+likewise $P_T$. These sets are disjoint since a common edge would
+put its ternary difference vector in two mutually orthogonal spaces,
+although its squared length is two.
+
+\begin{lemma}\label{Affine:exceptional}
+If $E$ is nonempty, some side with three selected rows determines $A$.
+\end{lemma}
+\begin{proof}
+Assume both sides fail. We give the argument symmetrically, writing
+$d=d_F$. Suppose $k\le3$ selections on side $F$ secure columns of
+positive rank $r$. Necessarily $r-k\le d-4$, since otherwise one
+could select enough columns to span. In case of equality,
+\[
+ \text{at least }4-k\text{ edges of }P_T
+ \text{ avoid the secured rows}. \tag{*}
+\]
+Indeed extend an independent secured set by $4-k$ columns to a basis.
+Select all but one of the extension. By failure there is another
+completion, and Lemma~\ref{Affine:codim} gives an isolated differing
+edge with equal $X_T$ columns by Lemma~\ref{Affine:spaces}.
+Its difference vector is proportional to the row vector reading the
+omitted basis coordinate since it vanishes on all other basis
+elements. Different omissions therefore require distinct edges.
+
+For $d\le4$ choose a basis. Some coordinate functional has support
+at least three on the columns since all twelve are nonzero and
+$12>2d$. Selecting the other basis columns contradicts the same
+codimension argument (select the sole column if $d=1$). Hence
+$5\le d_F,d_T\le7$. If $|P_F|\ge4$, at least eight rows are
+secured for free by Lemma~\ref{Affine:rules}, giving $r\ge d-4$.
+Then (*) forces at least four more disjoint edges, impossible.
+So both counts are at most three. In dimension five an exceptional
+edge with equal columns would give free rank one and require four
+edges on the other side. Any other exceptional edge gives rank two
+for one selection and requires three untouched edges of $P_T$.
+Choosing one of these instead contradicts the same requirement.
+Thus $d_F=d_T=6$.
+
+Free rank two is impossible by (*). If $|P_F|=3$, all its six columns
+must therefore agree. Any four corresponding $X_T$ columns are
+independent since their relations would be in $\operatorname{row}X_F$
+and constant on all six positions. Select on side $T$ one endpoint
+on each of two of these edges, securing rank four and leaving only
+one untouched edge of $P_F$, contrary to (*). Thus each count is at
+most two, and one selection cannot secure rank three.
+
+On any four indices at least one side has rank at least three.
+Otherwise the relation space on the four columns of one side,
+of dimension at least two, lies in the restricted row space of
+the other side of dimension at most two. Equality makes the restricted
+row spaces orthogonal, although both contain the length-four
+all-ones vector.
+
+If $E$ has two disjoint edges, choose such $pq,uv$, including
+one from each of $P_F,P_T$ of size two. This is possible since
+the required edges are isolated. Neither side can have rank four
+on them, by (*) with two selections and at most one untouched
+opposite edge. Suppose side $F$ has rank three. Equal columns or
+a dependent triple would give rank three with one selection.
+Indeed equality within an edge secures it for free, equality across
+edges joins their propagation, and with distinct columns any pair
+is independent, so the two endpoints in a dependent triple force
+the third. The unique relation thus uses all four entries with two
+of each sign by the all-ones functional. Different signs on $p,q$
+would leave equal columns on $u,v$ after securing $p,q$, again
+giving rank three with one selection. Hence
+\[
+ w=\mathbf e_p+\mathbf e_q-\mathbf e_u-\mathbf e_v
+     \in\ker X_F=\operatorname{row}X_T.
+\]
+Rank three on $T$ would force the same relation, contradicting
+$w\cdot w=4$ modulo three. Rank at most two on $T$ is exactly two
+by independence of the evaluation patterns $w$ and $\mathbf1$ on
+the four columns. These two functions then separate column values,
+so each edge has equal columns, giving free rank two on $T$.
+Thus no disjoint edges exist.
+
+There is a single nontrivial component $C$ of size two or three,
+since four of its vertices would secure rank at least three on one
+side with one selection. On either side $C$ has rank $r=1$ or 2
+and can be secured with $r-1$ selections by the component rules.
+Contract its span and discard its positions. The resulting matrix
+has rank $c=6-r$ on $n=12-|C|$ positions, column sum zero,
+and $c-2$ selections left. The two contracted row spaces are
+orthogonal, since they lift to original row vectors vanishing on $C$.
+Forcing up to codimension one suffices now, since a differing
+isolated edge outside $C$ is impossible.
+
+No two nonzero contracted columns can be opposite, since this would
+secure a free dimension and allow extension to codimension one.
+Among distinct nonzero types, a minimal dependence of size
+$3\le h\le c$ would allow selection of $h-2$ positions omitting two
+equal signs. Those two would then be forced, giving rank $h-1$
+and the same extension. Thus any $c$ types are independent.
+There are at most $c+1$ types. Two outside a basis would have all
+coordinates nonzero and equal ratios at some two coordinates, giving
+a dependence of size at most $c$ by elimination. Exactly $c$ types
+would require multiplicities divisible by three, yet $3c>n$.
+Hence there are $m=c+1\ge5$ types. The multiplicities give a nonzero
+relation since $3m>n$, so each is prime to three.
+
+Group equal nonzero types in $I_1,\ldots,I_m$ and zeros in $I_0$.
+The contracted row space consists of all vectors vanishing on $I_0$,
+constant within each group and of total sum zero, by inclusion and
+dimension $m-1$. Let $z=|I_0|$ and $k$ be the number of singleton
+nonzero groups. Denote the other side's groups by $J_j$ with primed
+parameters. We have $k\ge2m+z-n\ge z$ and likewise $k'\ge z'$.
+
+If $k\ge3$, leave any three singleton groups and choose one index
+from each other nonzero group. This costs $m-3=c-2$ and secures
+all but three positions. Every binary relation in $U_F$ must be
+constant there. Otherwise it or its complement would force one
+position, and the zero total column sum would force the other two.
+For any two singleton indices $i,j$, we get
+$\mathbf e_i+\mathbf e_j\in U_F^\perp\subseteq U_T$ and
+$\mathbf e_i-\mathbf e_j\in\operatorname{row}X_F$ by lifting the
+contracted row vector. Thus these indices give equal original
+columns in both fields on side $T$ and are secured for free.
+They must all belong to $J_0$, else they would contribute a free
+dimension after contraction. Hence $k'\ge z'\ge k\ge3$ and by
+symmetry $k\ge z\ge k'$. Equality everywhere forces $n=10$,
+$m=m'=5$ and all nonsingleton nonzero groups to be pairs.
+
+The singleton positions on each side are exactly the zero positions
+of the other. If pairs remain, take intersecting pairs from opposite
+sides. Each pair together with a singleton of its own side gives
+a row-space indicator. Their inner product is one or two, impossible.
+Otherwise each side has five zeros and five singletons. Write
+$C=\{p,q\}$. The five indices in $I_0$ have the same original
+$X_F$ column, are secured for free and have value
+$x_p,x_q$ or $-x_p-x_q$ by the all-ones functional and rank two.
+Either first value secures $C$ for free and three selections leave
+only two rows to force. Thus the third value occurs, yielding
+$\mathbf e_p+\mathbf e_q+\mathbf e_a\in\operatorname{row}X_T$
+for $a\in I_0$. Its counterpart on $F$ uses $b\in J_0$, giving
+inner product two, impossible.
+
+Finally suppose $k,k'\le2$. Every group has size at most four, and
+at most one on each side has size four. Indeed at least five groups
+are nonzero, with at most two singletons, and sizes divisible by
+three are excluded. For two small nonzero groups (size one or two),
+the difference of their indicators divided by their respective sizes
+is in the contracted row space. Its average on every nonzero $J_j$
+is the same by orthogonality to the corresponding normalized
+differences. Since the support has size at most four, that average
+is zero. The sum on $J_0$ is then also zero. Thus all small $I$
+groups have equal normalized intersection counts modulo three
+with every $J$ group. With one singleton present, comparison to
+it puts all small groups in the same $J$ group, requiring at least
+six positions in a group of size at most four. Without singletons
+there are five pairs occupying all ten positions. Each nonzero $J$
+group must meet all pairs in equal positive numbers, again impossible.
+\end{proof}
+
+\subsection{Four rows and three recolorings}
+Call a triple of rows replaceable if their union can be partitioned
+into three common transversals of $F$ other than the original
+partition. The replacement need not extend to a plane.
+
+\begin{lemma}\label{Affine:four}
+Among four rows containing no exceptional pair, at most two of
+their four triples are replaceable.
+\end{lemma}
+\begin{proof}
+A replacement cannot retain one row, by connectivity of the other
+pair. A new transversal uses at most six points per row since its
+point on another row has six forbidden neighbors. Using zero points
+on one row would leave two six-sets with no edge between them,
+forcing an exceptional pair. Thus a replacement is a coloring into
+three classes whose size table has entries $1,\ldots,6$ and all
+margins twelve. Each $F$ line meets all three colors once.
+
+We give the finite calculation, implemented in
+\texttt{code/Affine/enumerate.cpp} and \texttt{run.py}. Compare two
+colorings sharing rows $i,j$ with third rows $k,l$ respectively.
+Write their size tables by rows as $(a,b,c)$ and $(a',b',c')$.
+On $i$ write $A_{rs}$ for the number of points with first color
+$r$ and second color $s$, and use $B$ on $j$. Whenever $A_{rs}>0$,
+\[
+ B_{rs}\ge b_r+b'_s-6,\qquad
+ B_{ts}\le6-a_t\ (t\ne r),\qquad
+ B_{rt}\le6-a'_t\ (t\ne s).
+\]
+Indeed six neighbors must avoid both colors. For $t\ne r$, the six
+lines on such a point use first color $t$ either on $j$ avoiding
+second color $s$, or on $k$, so $6\le b_t-B_{ts}+c_t$. The other
+inequality follows by interchanging colorings. Apply all three
+with $i,j$ interchanged as well.
+
+For each $r,s$, set $u=A_{rs},v=B_{rs},C=c_r,D'=c'_s$ locally.
+Let $e$ count lines meeting first color $r$ on $i$ and second color
+$s$ on $j$, and $f$ the reverse assignment of rows. Then
+\begin{align*}
+ e&\ge\max(0,(6-D')a_r-6u,(6-C)b'_s-6v),\\
+ f&\ge\max(0,(6-C)a'_s-6u,(6-D')b_r-6v),\\
+ 6(u+v+C+D'-12)+e+f&\le CD'.
+\end{align*}
+Of the $6a_r$ lines through first color $r$ on $i$, precisely $6u$
+use second color $s$ on $i$ and at most $a_r D'$ on $l$ by point
+pair uniqueness. This gives the first bound, with the others from
+the other choices of starting row and color. Inclusion-exclusion
+on the lines meeting either specified color on $i,j$ leaves the
+last left side as the count meeting the colors on $k,l$, respectively.
+It is bounded by the product of their sizes. We use the lower bounds
+for $e,f$ in this test.
+
+Generate the size tables by filling a northwest two-by-two square
+with all nonnegative entries up to the remaining margins, forcing
+the other five entries. Keep the positive tables of maximum six
+with lexicographically sorted columns, since each coloring can
+rename its colors independently. For each ordered pair generate
+$A,B$ the same way with respective margins $(a,a'),(b,b')$,
+allowing zeros. Of 63 size tables and 16,813,258 pairs of
+cross-tabulations over them, 131 comparisons pass, giving 53 ordered
+pairs of tables with eleven possible first tables.
+
+Suppose three triples are replaceable. Number the common row zero,
+the others $1,2,3$, and label a coloring by its omitted row.
+Write each table in order of increasing row labels. Both pairs
+including row zero in a triple must admit comparison. Thus the
+table, and also the table obtained by interchanging its last two
+rows and sorting the colors again, must belong to the eleven.
+This leaves just
+\[
+ P=\begin{pmatrix}3&3&6\\3&6&3\\6&3&3\end{pmatrix},\qquad
+ Q=\begin{pmatrix}4&4&4\\4&4&4\\4&4&4\end{pmatrix},\qquad
+ R=\begin{pmatrix}3&3&6\\4&5&3\\5&4&3\end{pmatrix}.
+\]
+Try all ordered choices for the three colorings. For each pair,
+put its shared outer row second in both tables and sort their
+columns. Take each surviving $A,B$ for these shapes and undo
+both color permutations. For each choice of the three comparisons,
+the three $A$ tables must be two-coordinate margins of one
+$3\times3\times3$ table of colors on row zero. Generate the first
+two slices by enumerating all nonnegative rows of the given sums
+and checking column totals, then force the third by subtraction
+from the remaining margin and test its entries and margins.
+On each outer row its $B$ already specifies the two-color counts.
+
+A line pattern chooses one permutation of the three colors for
+each coloring. Of $6^3$ choices keep those using only occupied
+color tuples on all four rows. Each occupied tuple needs six
+distinct neighbors on \emph{each} other row, so sum the populations
+of the distinct tuples paired with it by these patterns and require
+at least six. The complete counts, retaining the tied color orders
+for the joint margins, are
+\[
+\begin{array}{c|rr|rr}
+\text{shapes}&\text{joint tables}&\text{survivors}&
+\text{patterns}&\text{max.\ size}\\\hline
+ PPP&1438&3&10&3\\
+ PPR,\ PRP,\ RPP\ \text{(each)}&32&0&-&-\\
+ QQQ&144&144&24&2
+\end{array}
+\]
+All other choices have zero joint tables.
+For $PPP$, eight lines with one pattern would use at most three
+points on each row, meeting in at least
+$4(2\binom32+\binom22)=28$ pairs. This exhausts the pairs despite
+a parallel pair among eight lines in six directions. Thus at most
+$10\cdot7=70$ lines are possible. For $QQQ$ three lines on one
+pattern must meet at least four times among three pairs, giving a
+limit of $24\cdot2=48$. Both contradict the 72 lines of $F$.
+\end{proof}
+
+\subsection{All splits}
+\begin{theorem}\label{Affine:three}
+Let $D$ be any direction of an affine plane of order twelve and
+$F,T$ any partition of the other twelve directions into two sets
+of six. For at least one of $F,T$, the six full classes on that
+side together with three suitably chosen lines of $D$ determine
+the plane.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{Affine:exceptional} assume $E$ empty. Suppose both
+sides fail for every triple of rows. By Lemma~\ref{Affine:codim}
+securing ternary rank within one of full rank would suffice, once
+one row is common. Hence by Lemma~\ref{Affine:spaces} the smaller
+rank $d$, taken on side $F$, is 5 or 6. After reordering positions
+to start with a basis and choosing row operations, we have
+\[
+ X_F=[I_d\mid M],\qquad X_T=[-M^\top\mid I_{12-d}] .
+\]
+Here $M$ has row sums two and column sums one modulo three.
+Sort both axes of $M$ lexicographically, since a least row-major
+representative under independent permutations has both properties.
+Permuting rows is allowed by permuting the corresponding identity
+columns as well. We only require coverage of each orbit.
+
+The matrix search uses the same two files as
+Lemma~\ref{Affine:four}. Append rows of $M$ in nondecreasing order
+from all $3^{12-d}$ strings filtered by the row sum. Enforce
+nondecreasing entries between columns tied so far. The column sums
+force the last row, with all order and sum tests retained.
+For every choice of $d-3$ rows, project the columns onto just these
+coordinates as soon as the rows are available. This amounts to
+selecting the three complementary basis positions. If two nonzero
+opposite columns appear, their rows are secured by
+Lemma~\ref{Affine:rules}. In dimension two this already disproves
+failure. In dimension three quotient by one such opposite direction
+and reject if there is a new nonzero opposite pair. This test compares
+the two cosets $v+\langle u\rangle$ and $-v+\langle u\rangle$ for
+each $v$ off the secured direction $\langle u\rangle$. For $d=6$
+repeat the test on the dual after moving its identity to the front.
+
+For each remaining table and each side try all $\binom{12}3=220$
+seeds. Starting with a seed, retain all ternary linear functionals
+vanishing on secured columns. If at most three remain then the
+codimension is at most one. Otherwise secure all columns whose
+evaluations on these functionals vanish and all pairs with opposite
+evaluations. This tests exactly membership of a column or sum in the
+secured span by duality. Repeat until stable. Each strict increase
+secures another position, so the process terminates. Reject on
+full recovery for any seed. If nine positions are secured, the three
+remaining rows must be replaceable, since another completion must
+exist by assumption and the full seventh direction would force
+uniqueness by Theorem~\ref{Affine:G}. Record distinct remaining
+triples separately for each side across all seeds. Reject if any
+four-set contains three by Lemma~\ref{Affine:four}. Counts are
+\[
+\begin{array}{c|r|r|r|r}
+ d & \text{projected test} & \text{after dual test}&
+ \text{after all seeds}&\text{after four-set test}\\\hline
+ 5 &75&\text{omitted}&10&0\\
+ 6 &25{,}060&843&154&10
+\end{array}
+\]
+
+For each of the ten tables and each side let $I$ consist of the
+positions with repeated ternary columns, or the first six positions
+if there are no repetitions. The verifier checks $|I|=6$. Test
+individually all 66 binary relations of weight two and the
+$\binom62^2=225$ of weight four with two positions in each of
+$I,I^c$. Under each hypothesis repeat all seed and four-set tests
+on that side, also using the binary relation and its complement
+whenever just one position of either support is missing.
+For weight two on equal ternary columns secure both immediately
+by Lemma~\ref{Affine:rules}. All $10\cdot2\cdot291=5820$
+hypotheses are rejected. Thus the 36 sums $y_i+y_j$ with
+$i\in I,j\notin I$ are distinct, since a collision gives one of
+the tested relations. On a side of binary rank at most six they
+lie in the kernel of the common value-one functional, with at
+most $2^5$ elements. This is impossible.
+
+The saved intermediate tables are in
+\texttt{certificates/Affine/frontier.txt}. The command
+\texttt{python3 code/Affine/run.py reproduce} regenerates them
+and performs both classifications. These are counts of necessary
+data and excluded relations. No plane is constructed.
+\end{proof}
+\endgroup

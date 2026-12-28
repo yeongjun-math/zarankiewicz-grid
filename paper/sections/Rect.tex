@@ -1,0 +1,825 @@
+\section{Supersaturation on the board of order seven}\label{sec:Rect}
+\begingroup
+\newcommand{\rchoose}[1]{\binom{#1}{2}}
+\newcommand{\rind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\rav}{\mathcal D}
+\newcommand{\rRn}{\mathcal R}
+\newcommand{\rNc}{\mathcal N}
+\newcommand{\rCs}{\mathcal C}
+
+Here rectangles are allowed. Take $q\ge7$, $k=q+1$, $n=q^2+q+2$ and
+$P=k(n-1)$. Write $f_q(e)$ for the minimum number of
+rectangles on the $n\times n$ board with exactly $e$ marks, $0\le e\le n^2$.
+We count one rectangle per unordered row pair and unordered column pair
+with all four intersections marked. This is the number of four-cycles in the incidence
+graph. Our approach is to bound the reuse of a mark by deleting it and
+applying the preceding lower bound. The resulting restrictions on degree
+and intersection size allow separate counts on the two axes.
+A board with constant degrees need no longer be admissible.
+
+\subsection{An upper bound and two local counts}
+
+\begin{proposition}[Adding a row and a column]\label{Rect:upper}
+Suppose a projective plane of order $q$ contains $a$ points and $b$ lines
+with no incidence between the two sets. Then
+\[
+ f_q(P+1+a+b)\le \rchoose{a}+\rchoose{b}.
+\]
+Such a choice exists for $0\le a,b\le q$. For $q=7$ it exists also for
+$(a,b)=(7,8)$. Consequently
+\[
+ f_7(e)\le \left\lfloor (e-458)^2/4\right\rfloor
+ \qquad (459\le e\le472).
+\]
+\end{proposition}
+\begin{proof}
+Keep every plane incidence. Mark the new row at the chosen points, the new
+column at the chosen lines, and the new corner. Each chosen point pair
+gives one rectangle via its joining line, and each chosen line pair gives
+one via its intersection. A rectangle through the corner would require a
+forbidden incidence. For $a,b\le q$ take a flag, select points on its line
+other than its point, and select lines through its point other than its line.
+
+For the larger choice take the projective plane over $\mathbb F_7$. Use the
+origin and the six points at infinity for slopes $0,\ldots,5$. The six
+vertical lines missing the origin and the lines $y=6x+1,6x+2$ avoid these
+seven points. Take the first $a$ points and $b$ lines in any fixed orders,
+with $a=\lfloor(e-457)/2\rfloor$ and $b=e-457-a$. Their two binomial
+coefficients sum to the claimed bound, including $21+28=49$ at $472$.
+\end{proof}
+
+The lower bounds below do not assume that a plane occurs inside the board.
+For a board with $t$ rectangles let $R_i$ and $B_x$ count those containing
+row $i$ and column $x$, respectively. We identify a row with its set of
+marked columns and write $\rNc(x)$ for the rows of column $x$. Deficits
+$u_i=k-|i|$, $v_x=k-|\rNc(x)|$ and their common sum $\delta=kn-e$
+may have either sign. Put $C(a)=a(a-1)/2$ and $a_+=\max(a,0)$.
+Write $\lambda$ for intersection sizes on either axis.
+
+\begin{lemma}[Two columns]\label{Rect:local}
+Let $j=|\rNc(x)\cap\rNc(y)|\ge2$ for distinct columns. Put
+$U=\rNc(x)\cap\rNc(y)$, $I_x=\rNc(x)\setminus U$ and define $I_y$
+symmetrically. Write $W$ for the sum of deficits of rows avoiding both
+columns, $M_0$ for the number of disjoint pairs in $I_x\times I_y$ and
+$A$ for the number of rectangles on such a cross pair of rows
+(one row from each set, with no disjointness requirement).
+Set $B_x^*=B_x-C(j)$ and $B_y^*=B_y-C(j)$. Then
+\begin{align*}
+ t-C(j)&\ge A+B_x^*+B_y^*\\
+ &\ge (j-1)(k-j)-j-(j-1)(v_x+v_y)-v_xv_y-\delta+W+M_0 .
+\end{align*}
+The inequalities also hold after transposition.
+\end{lemma}
+\begin{proof}
+The three classes in the middle expression use neither column, only $x$,
+or only $y$, respectively. Let $\rav_y$ be the other columns disjoint
+from $y$ and $F_y=\sum_{i\in\rNc(y)}u_i$. Summing intersections along
+$y$, and reserving the contribution from $x$, gives
+\begin{align*}
+ |\rav_y|&=1+(k-1)v_y+F_y+\sum_{z\ne y}(\lambda_{yz}-1)_+\\
+ &\le j+(k-1)v_y+F_y+B_y^* .
+\end{align*}
+Here $(c-1)_+\le C(c)$ for nonnegative integers $c$.
+For $i\in I_x$ let $m_i$ count the rows on $y$ missing $i$, and
+$c_i=\sum_{h\in\rNc(y)}(\lambda_{ih}-1)_+$. Counting marks between $i$
+and $\rNc(y)$ by rows and by columns gives
+\[
+ k-v_y-m_i+c_i
+ = k-u_i-|\rav_y\cap i|+\sum_{z\in i}(\lambda_{yz}-1)_+ .
+\]
+The last sum is at least $j-1$ from $z=x$. In $\sum c_i$ the part from
+$h\in I_y$ is at most $A$. Each remaining unit, from $h\in U$, is a
+rectangle on $i,h$ through $x$ and a second column meeting $y$.
+Every repeated use of a column in $\rav_y$ when summing
+$|\rav_y\cap i|$ is paid for by a rectangle through $x$ and a column
+disjoint from $y$ (there are $C(b)\ge b-1$ for $b$ uses). The two
+charges to $B_x^*$ are disjoint. Since $\sum m_i=M_0$, this proves
+\[
+ A+B_x^*+|\rav_y|\ge
+ (k-j-v_x)(j-1+v_y)-F_x+\sum_{i\in U}u_i+M_0 .
+\]
+Insert the upper bound on $|\rav_y|$ and
+$F_x+F_y=\delta-W+\sum_{i\in U}u_i$.
+\end{proof}
+
+\begin{lemma}[Disjoint marks]\label{Rect:disjoint}
+Suppose no two rectangles share a mark. Fix a rectangle on rows $i,h$
+and columns $x,y$. Set $r_0=R_i+R_h$, $b_0=B_x+B_y$,
+$H=u_i+u_h+u_i u_h$, $G=v_x+v_y+v_xv_y$. Use the preceding notation
+and primes for the transpose. Then
+\begin{align*}
+ A+A'+r_0+b_0 &\le t+3,\\
+ A+b_0+G&\ge k-2-\delta+W+M_0,\\
+ A'+r_0+H&\ge k-2-\delta+W'+M'_0 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+No two rows or columns intersect three times, so $j=2$ and the last two
+bounds follow from Lemma~\ref{Rect:local}. Another rectangle can share
+at most one row or column with the fixed rectangle. There are
+$r_0+b_0-4$ sharing one. A rectangle counted by $A$ shares neither,
+as does one counted by $A'$. If it contributed to both, a mark from
+a row of each rectangle to a column of the other would close a third
+rectangle using one mark from each. This contradicts the hypothesis.
+\end{proof}
+
+\subsection{Participation bounds for long rows and columns}
+
+From now on $q=7$, $k=8$ and $e=464+d$. Write $T$ for an upper bound
+on $t$ and $p$ for an upper bound on how many rectangles use any one
+mark. Two rows or columns meet at most $p+1$ times. Call a row or
+column long if its degree exceeds eight. We use $m,\ell$ for the
+numbers of long rows and columns, and locally use $M,N$ for their
+respective total excess degrees. Put $r=M-m$ and $s=N-\ell$.
+The positive deficits on rows and columns sum to $M-d,N-d$.
+Let $a_c$ count long rows through column $c$, $b_i$ long columns
+on row $i$, and put
+\[
+ I=\sum_c (v_c)_+a_c,\qquad J=\sum_i (u_i)_+ b_i .
+\]
+Write $h$ for the marks common to long rows and long columns,
+and $K$ for the total number of disjoint long--deficient row pairs
+and disjoint long--deficient column pairs. Let $L_m,L_\ell$ count
+participations of long rows and long columns in rectangles, counting
+each participating row or column separately.
+
+\begin{lemma}[Participation and moments]\label{Rect:count}
+With $g(c)=1-c+C(c)$, a row $i$ of length $8+b$ satisfies
+\[
+ R_i=7b-1-\sum_{c\in i}v_c+\sum_{j\ne i} g(\lambda_{ij}).
+\]
+In particular
+\begin{align*}
+ L_m&\ge 6M+r-I+h,\qquad L_\ell\ge 6N+s-J+h,\\
+ 6(M+N)+r+s-I-J+2h+K&\le L_m+L_\ell \le 2T+ph/2.
+\end{align*}
+For a union count over any selected rows, sum their individual lower
+bounds omitting the $g$ terms, then subtract at most one per selected
+row pair. Further, writing $S=9M-8r$, $V=58+2T-15d$ and
+$B=m^2+7m+M+2T$, we have
+\[
+ \sum v_c^2\le V,\quad \sum a_c=S,\quad
+ \sum a_c^2\le B,\quad \sum a_cv_c\ge6M+r-2T.
+\]
+If $58(6M+r-2T)+dS\ge0$, then
+\[
+ [58(6M+r-2T)+dS]^2\le(58V-d^2)(58B-S^2).
+\]
+\end{lemma}
+\begin{proof}
+Sum $\lambda_{ij}$ over $j\ne i$ to obtain
+$7(8+b)-\sum_{c\in i}v_c$, then replace each intersection size by
+$C(\lambda_{ij})$. The correction $g$ is nonnegative and charges one
+for a missed row. A common mark of two long objects contributes at
+least one excess unit on each side. A rectangle using $\alpha$ long
+rows and $\beta$ long columns contributes
+$\alpha+\beta\le 2+\alpha\beta/2$, and $\sum\alpha\beta\le ph$.
+For a selected pair with intersection $c$ the duplicate count $C(c)$
+costs at most one after both corrections, since $C(c)-2g(c)\le1$.
+
+Counting row pairs, first over all rows and then over long rows,
+gives $\sum C(8-v_c)\le C(58)+T$ and $\sum C(a_c)\le C(m)+T$.
+Use $\sum v_c=-d$ and $\sum a_c=8m+M$. The row identity summed
+over long rows gives $2T\ge L_m\ge6M+r-\sum a_cv_c$.
+Subtract the mean of each vector and apply Cauchy--Schwarz.
+\end{proof}
+
+We use the two bounds of Davies \cite[Theorems~1 and~2]{davies} as in \S\ref{ext:davies}. A rectangle-free
+$b\times57$ block has at most $7b+50$ marks for $0\le b\le49$
+(the empty case is separate), and at most $7b+49$ for $39\le b\le48$,
+since equality in the first bound would require $7=(50-b)^2$.
+Preserve a row of length $w\ge9$ and erase one mark outside that row
+from each rectangle. Other rows now meet it at most once, giving
+\begin{equation}\label{Rect:strip}
+ e-T\le w+57+7(58-w)+50=513-6w .
+\end{equation}
+For a row $i$ of length nine take a set $U$ of $z$ columns outside
+$i$, $1\le z\le10$. Let $G_U$ count rectangles meeting $U$.
+Delete $i$, its columns, and $U$. The columns of $i$ used at most
+$57+R_i$ marks outside $i$, and rectangles using $i$ cannot meet
+$U$. Erasing one mark per remaining rectangle leaves at least
+\[
+ e-9-(57+R_i)-8z+\sum_{c\in U}v_c-(T-R_i-G_U)
+\]
+marks. The strengthened bound on $49-z$ columns is $392-7z$. Thus
+\begin{equation}\label{Rect:outside}
+ \sum_{c\in U}(v_c-1)+G_U\le T-6-d .
+\end{equation}
+For a single such column $v_c+B_c\le T-5-d$.
+
+\subsection{Through 463 marks}
+
+\begin{theorem}\label{Rect:463}
+For $e=459,460,461,462,463$ the successive values of $f_7(e)$ are
+$0,1,2,4,6$.
+\end{theorem}
+\begin{proof}
+Deleting one mark per rectangle and using the extremal value
+in Corollary~\ref{ext:58} gives $t\ge e-459$. This and
+Proposition~\ref{Rect:upper} settle the first three values. At $462$
+marks a counterexample would have $t=3$ and no shared mark, since
+two deletions cannot suffice. After excluding that case, at $463$
+a counterexample would have $t=5$ with no shared mark, since any
+single deletion leaves at least four rectangles. Treat both pairs
+$(\delta,t)=(2,3),(1,5)$ together, with $T=t$ and $d=-\delta$.
+
+\emph{No long objects.} Apply Lemma~\ref{Rect:disjoint}. Here
+$6-\delta=(t+5)/2$ and deficits are nonnegative, so
+\[
+ H+G\ge2+W+W'+M_0+M'_0,\quad
+ r_0\le(t+1)/2+G,\quad b_0\le(t+1)/2+H .
+\]
+For $\delta=1$ every rectangle must use both the unique deficient
+row and the unique deficient column, repeating their common mark.
+
+For $\delta=2$ a rectangle missing all deficient columns would have
+$G=0$, $H\ge2$, $r_0\le2$. Thus its rows consume all row deficit and
+occur in neither remaining rectangle. Both other rectangles must then
+consume all column deficit and each has $b_0\le2$, impossible since
+they share a deficient column. The dual exclusion also holds.
+Hence each rectangle uses a deficient row and a deficient column.
+Three distinct marks at their crossings require two deficient rows
+and two deficient columns, all of deficit one. All four crossings
+cannot be marked, since they would form a rectangle consuming all
+four marks. Write the three marks as $(x_1,y_1),(x_1,y_2),(x_2,y_1)$.
+The rectangle using $(x_1,y_2)$ has another column $z\ne y_1$ and
+$H=G=1$. Thus $W=0$, forcing $x_2$ to contain $z$ since it misses
+$y_2$. Now $x_1,x_2$ share $y_1,z$, reusing $(x_1,z)$.
+
+\emph{A long object.} Transpose to put $m\ge\ell$ and $m\ge1$.
+By~\eqref{Rect:strip} all long objects have degree nine since
+$e-T\ge458$. Each column outside any long row has degree at least
+seven by~\eqref{Rect:outside}. Thus a column of deficit at least
+two belongs to every long row. We have
+\[
+ 6(m+\ell)-I-J+2h\le2t+h,\qquad
+ I\le m(\ell+\delta),\qquad J\le\ell(m+\delta).
+\]
+If $\ell=0$, a long row needs $6-\delta$ rectangles, exceeding
+$t=3$ in the first case and requiring ten distinct marks in the second.
+If $\ell=1$ then $(6-\delta)(m+1)-2m\le2t$ gives $m=1$. The two long
+objects require at least $2(5-\delta)-1>t$ distinct rectangles.
+
+Suppose $m,\ell\ge2$. By Lemma~\ref{Rect:count},
+$81m^2\le58(m^2+8m+10)$, so $m\le21$. Put
+$\epsilon_m=\rind{m=3,\ \ell+\delta\ge5}$ and define $\epsilon_\ell$
+by interchange. Then
+\[
+ I\le4m+2(\ell+\delta)-8+\epsilon_m .
+\]
+For $m=2$ use $I\le2(\ell+\delta)$. For $m\ge3$ with unit positive
+column deficits, use $a\le2+C(a)/3$ for nonnegative integers and
+$\sum C(a_c)\le C(m)+5\le12(m-2)$, the last inequality following
+by convexity at $m=3,21$. If a deficit is at least two, its column
+meets all long rows and every other column meets at most two of them.
+Hence $I\le2(\ell+\delta)+(m-2)\min(8-m,\ell+\delta)$, as required.
+
+Adding the dual bound implies $16-4\delta-\epsilon_m-\epsilon_\ell
++2h\le2t+h$. At $\delta=1$ both indicators cannot be one.
+At $\delta=2$ both must be one and $h=0$, so $m=\ell=3$ and
+$L_m=L_\ell=3$ from the participation bounds. Each rectangle then
+uses exactly two long objects, on the same axis since $h=0$.
+Both participation counts must be even, a contradiction.
+\end{proof}
+
+\subsection{Eight marks on every row and column}
+
+\begin{proposition}\label{Rect:balanced}
+A $58\times58$ board with every degree eight has at least ten rectangles.
+\end{proposition}
+\begin{proof}
+Suppose $t\le9$. Theorem~\ref{Rect:463} bounds mark reuse by $t-6\le3$.
+For $j=3,4$ Lemma~\ref{Rect:local} gives $t\ge10,14$ respectively,
+and $j\ge5$ alone gives ten. Hence all intersections are at most two.
+
+Form a graph $H$ on columns, joining pairs with intersection two and
+discarding isolated vertices. Form its row analogue $\rRn$. Both have
+$t$ edges, in bijection via rectangles. Transpose to ensure
+$w=|V(H)|\ge |V(\rRn)|$. For $c\in V(H)$ let $b_c$ be its graph
+degree, $M_c=\rNc(c)\cap V(\rRn)$, and $m_c=|M_c|$.
+The number of columns disjoint from $c$ is $1+b_c$, by counting
+the $56$ intersections with multiplicity. We claim
+\begin{align*}
+ m_c&\ge7-b_z &&(cz\in E(H)),\\
+ m_c+m_z&\le w+1+\rind{cz\in E(H)} &&(c\ne z),\\
+ \sum_{c\in V(H)} C(m_c)&\le C(w)+t .
+\end{align*}
+For $cz\in E(H)$, a row through $c$ outside $\rRn$ misses $z$ and meets each of its
+eight rows at most once. Two meet it at $c$, so one of its other seven
+columns misses $z$ entirely. These witnesses are distinct across those
+rows, proving the first bound. The other two follow by taking a union
+and by counting repeated row pairs. The dual bounds hold too.
+
+Call a neighbour of a leaf a centre. It has $m_c\ge6$. If $w-t\ge3$,
+choose a centre in each of $a=\min(5,w-t)$ tree components, possible
+by counting edges. Then $w\ge6a-C(a)$ by taking their union, contradicting
+$w\le9+a$ for $a=3,4$ and $w\le18$ for $a=5$. If $w-t=2$ the same
+argument gives $w\ge11$, hence $(w,t)=(11,9)$. Thus $w\le10$ or this
+last case holds.
+
+\emph{A single star.} If $H$ is a star with centre $z$, each row of
+$\rRn$ contains $z$ and has graph degree at most three. On such a row
+every further column of $H$ gives a rectangle through $z$, so the row
+contains at most four columns of $H$. The dual first bound requires
+at least four. Hence all these rows have graph degree three,
+$t=9$ and $|V(\rRn)|=6$. Choose a row $i$ through $z$ outside $\rRn$.
+It misses exactly one row. Each of the ten columns disjoint from $z$
+lies outside $H$ and meets each other column of $i$ at most once.
+One of its eight rows must therefore miss $i$, forcing the unique
+missed row to contain ten columns.
+
+\emph{Small graphs.} Suppose $w\le9$. With minimum degree two, a
+degree-two vertex has neighbours with $m_c\ge5$, so $w\ge8$.
+Each vertex has $m_c\ge3$, since two neighbours cannot meet it on the
+same row pair. At $w=8$ the sum of $C(m_c)$ is at least
+$2\cdot10+6\cdot3=38>37$. At $w=9$ all degrees are two and
+$90>45$ gives the same contradiction. Minimum degree at least three
+requires $w\le6$, and degree at least four everywhere would need ten
+edges. For $w=6$ all degrees must be three, giving
+$6C(4)>C(6)+9$. For $w\le5$ two neighbours of a degree-three vertex
+give $m_c+m_z\ge8>w+2$.
+
+With leaves there is only one centre $z$, since $12>w+2$.
+There are $b>0$ nonleaves other than $z$, by the star exclusion.
+Each has $m_c\le w-4$ and is adjacent to another of these $b$, so
+each has degree at least $11-w$. Thus
+\[
+ b\ge11-w,\qquad 9\ge t\ge w-1-b+b(11-w)/2 .
+\]
+For $w\le7$ the last expression is at least
+$w-1+(11-w)(9-w)/2\ge10$. For $w=8$ only $b=3,4$ remain.
+Three require a triangle with all three vertices joined to $z$, plus
+four leaves. Four require all six available edges internally, giving
+degree three and $m_c\ge4$ despite $m_c\le3$ by nonadjacency to $z$.
+
+For $w=9$ let $f$ of the $b$ be joined to $z$. The sum of their
+degree excesses over two, taken over all $b$, is $2t-16-f\le2-f$.
+A vertex among them missing $z$ has $m_c\le4$, so all its neighbours
+have degree at least three. If $f=0$, all $b$ have degree at least
+three, requiring $b\ge4$ despite the excess budget of two.
+If $f=1$, a vertex missing $z$ needs two such neighbours with a budget
+of one. If $f=2$, all degrees among the $b$ are two and none can
+miss $z$, hence $b=2$. Each of these columns has $m_c\ge5$, at least
+three outside $M_z$. There are at most three such rows, contradicting
+the intersection bound.
+
+\emph{Eleven vertices.} Centres $z,w'$ in two tree components have
+$m_z=m_{w'}=6$ and together cover all eleven rows of $\rRn$, since
+they share at most one row. Each other column has $m_c\le4$ by
+intersection with these two. There are no further centres, so the
+two trees are stars, and any remaining components must be cycles by
+the edge count. A cycle requires $m_c\ge5$. Thus there are two stars
+and, by transposition, the same holds for $\rRn$. A centre of degree
+at least five gives at least five edges of a forest on six rows.
+There are exactly five and they form a connected star. Its centre row
+and the fixed column share a mark used five times, impossible.
+
+\emph{Ten vertices.} Now $t=9$ and there is a tree component. Two
+centres must be adjacent and three would cover at least
+$18-3\cdot2>10$ rows. Thus the tree is a star or two adjacent centres
+with leaves attached to them. Every other component must be a cycle
+by the edge count. Two cycle columns each use at least four rows
+outside a centre's set of six or more, forcing four common rows.
+The single star was excluded. Thus there are two centres $z,w'$,
+each with six rows in $\rRn$, together covering ten. By transposition
+$\rRn$ has the same form, with centres $x,y$. The rectangles on each
+centre column yield a forest on six rows, hence at most five edges.
+The two degrees sum to ten and so both forests are connected trees
+with five edges. Neither is a star by the mark reuse bound. Hence
+both contain $xy$, so $xy$ corresponds to $zw'$. Every other rectangle
+uses one centre row and one centre column. A leaf column meets exactly
+two rows of $\rRn$. Indeed it meets its own centre twice and already
+meets the other centre via the centre row of that rectangle.
+The dual holds as well.
+
+Row $x$ has two columns $c,c'$ outside $H$ and misses six rows,
+all outside $\rRn$ since every row of $\rRn$ meets $z$ or $w'$.
+For a row $i$ outside $\rRn$ and column $j$ outside $H$ write
+$\bar i,\bar j$ for their unique disjoint partners. Then
+\[
+ j\in\bar i\quad\Longleftrightarrow\quad\bar j\in i .
+\]
+For $j\in i$ both sides fail. Otherwise the marks between $i$ and
+$\rNc(j)$ number eight minus the left indicator, and also eight minus
+the right indicator. Applying this to all six rows missing $x$ shows
+$\bar c=\bar c'=h_0$, since distinct columns cannot share six rows.
+This column misses $c,c'$ and belongs to $H$. It misses $x$, hence
+is a leaf through $y$ and has no other disjoint columns.
+
+The fourteen rows other than $x$ through $c$ or $c'$ are distinct and
+outside $\rRn$. Otherwise a second meeting with $x$ puts $c$ or $c'$
+in $H$. Each such row $i$ avoids $z,w'$, hence has just seven
+intersections with the rows of $h_0$, since only a centre column can
+meet $h_0$ twice. Its partner $\bar i$ lies on $h_0$. If outside
+$\rRn$, the equivalence applied to $\bar i$ with $c,c'$ forces $i$
+to contain both, impossible. Thus $\bar i$ is one of the two rows
+of $\rRn$ through $h_0$, a centre and a leaf. Together these avoid
+at most $6+2$ rows, fewer than fourteen.
+\end{proof}
+
+\subsection{Through 465 marks}
+
+\begin{theorem}\label{Rect:465}
+We have $f_7(464)=9$ and $f_7(465)=12$.
+\end{theorem}
+\begin{proof}
+For $d=0,1$ in that order suppose $t\le T=8+3d$. Deleting one mark
+and invoking first Theorem~\ref{Rect:463}, then the preceding case,
+gives $p=2$. All intersections are at most three. Some object is long,
+by Proposition~\ref{Rect:balanced} for $d=0$ and by the mean degree
+for $d=1$. By~\eqref{Rect:strip} all long objects have degree nine.
+Transpose to have $m\ge\ell$. Lemma~\ref{Rect:count} gives
+\begin{equation}\label{Rect:shortnine}
+ (6+d)(m+\ell)-2m\ell+h
+ \le 6(m+\ell)-I-J+h \le 16+6d .
+\end{equation}
+Here $I\le m(\ell-d)$ and $J\le\ell(m-d)$. If $m\ge14$,
+Cauchy--Schwarz applied to $v_c$ and $a_c-9m/58$ gives
+\[
+ (6m-2T)^2\le(74-9d)(8m+2T-23m^2/58),
+\]
+since centring only increases the product sum. At $m=14$ the two
+left values are $4624,3844$ and the right values are below
+$3721,3658$ respectively. Thereafter the left increases and the
+right decreases.
+
+\emph{Both counts at least five.} We prove
+$F=I-4(\ell-d)<2m-8+d$. Adding the dual contradicts
+\eqref{Rect:shortnine}. If a deficient column meets every long row,
+$m\le7$ and every other column meets at most three long rows. Thus
+$F\le(m-3)(8-m)-(\ell-d)\le1+d<2m-8+d$.
+
+Otherwise every deficient column satisfies $v_c+B_c\le3+2d$
+by~\eqref{Rect:outside}. Let $\rCs$ consist of those with $a_c\ge5$,
+write $b=|\rCs|$, $j=\sum_{\rCs}(a_c-5)$, $U=\sum_{\rCs}v_c$, and
+let $X$ count rectangles on two long rows and two columns of $\rCs$.
+Counting row pairs and summing the outside inequalities gives
+\[
+ 10b\le C(m)+X\le89,\qquad U+2X\le (3+2d)b .
+\]
+Each contributing pair $(a_c,v_c)$ satisfies $5\le a_c\le7$,
+$1\le v_c\le8-a_c$, giving $F\le\min(U+2j,3b+j)$.
+There are $5b+j$ marks on long rows in $\rCs$. Counting column pairs
+along these rows, with $C(x)\ge\max(x-1,2x-3)$, gives
+$C(b)+X\ge\max(5b+j-m,10b+2j-3m)$. Hence
+\[
+ F\le\min\{2m+b(b-8+2d),\,6m+b(b-18+2d)-2j\}.
+\]
+At $b=0$ use $F\le0$. For $b=1$ one
+needs $m\ge6$ and the bound is three at $m=6$, four thereafter.
+For $2\le b\le4$ the first quadratic adds at most $-12,-8$ for
+$d=0,1$ respectively. At $b=5$ add twice $F\le3b+j$ to the second
+bound to obtain $F\le2m-(35-10d)/3$. For $6\le b\le8$ the second
+bound gives at most $6m-72$ or $6m-60$ respectively. All give the
+strict inequality since $m\le13$.
+
+\emph{Four long columns.} If $m\ge5$, at most one row contains all
+four long columns, giving $J\le3(m-d)+4$. For $d=1$, $I\le3m$.
+For $d=0$, $I$ is a sum of four terms with multiplicities $v_c$
+for deficient columns. Two terms from distinct columns sum to at
+most $m+3$, and if there is just one column it has degree four,
+giving $I\le16$. Thus $I\le3m+3$. Both cases contradict
+\eqref{Rect:shortnine}. For $m=\ell=4$ the only possibility is
+$d=h=0$, $I=J=16$, and equality in the participation bounds.
+Every deficient row contains all four long columns, hence there is
+only one such row and its deficit is four. It misses every long row
+since $h=0$, contradicting equality by the $g(0)$ correction.
+
+\emph{At most three long columns.} For each $\ell=d,\ldots,3$ solve
+$(6+d-2\ell)m\le16+6d-(6+d)\ell$ with $m\ge\max(1,\ell)$.
+At $d=0,\ell=3$ the constant term alone is too large. The lists are
+\[
+\begin{array}{c|l}
+ d& (m,\ell)\\\hline
+ 0 &(1,0),(2,0),(1,1),(2,1),(2,2)\\
+ 1 &(1,1),(2,1),(3,1),(2,2).
+\end{array}
+\]
+A long row with $h_i$ long columns needs $6-\ell+d+h_i$ rectangles.
+For two selected long rows the union needs at least
+$2(6-\ell+d)-1+h_1+h_2$ by Lemma~\ref{Rect:count}.
+For $(1,1)$ and $(2,2)$ add the dual and subtract at most $2h$ shared
+rectangles. This gives $10+2d$ and $14+4d$, both too large. For
+$m\ge2,\ell\le1$ the two-row bound alone gives at least nine if
+$d=0$. For $d=1$ it gives at least eleven for every pair, forcing
+$h=0$ and using all rectangles. Yet the long column needs at least
+$7-m>0$ rectangles, all disjoint from these.
+
+Only $(1,0)$ remains, with one long row $i$, one row $x$ of deficit
+one and every column of degree eight. Here $R_i\ge6$. The columns of
+a rectangle using $i$ meet exactly twice, since $j=3$ in
+Lemma~\ref{Rect:local} would give ten ($W\ge0$). At $j=2$ it gives
+\[
+ 4+W\le A+B_c^*+B_{c'}^*\le t-R_i+2\le4 .
+\]
+Indeed the rectangles in $A$ miss $i$, and each fixed mark on $i$ can participate
+in at most one further rectangle. Thus $W=0$ and $x$ meets at least one column
+of every rectangle through $i$. But $i,x$ meet at most twice, since
+the transposed bound at $j=3$ with deficits $-1,1$ gives eleven.
+These common columns cover at most four rectangles through $i$,
+a contradiction. Proposition~\ref{Rect:upper} supplies both upper bounds.
+\end{proof}
+
+\subsection{The degree-ten obstruction at 466}
+
+\begin{lemma}\label{Rect:ten}
+If $e=466$ and $t\le15$, every degree is at most nine. On each
+axis the total excess over degree eight is at most fourteen.
+\end{lemma}
+\begin{proof}
+Here $d=2$, $T=15$, $p=3$ by Theorem~\ref{Rect:465}.
+Equation~\eqref{Rect:strip} gives maximum degree ten. First use
+the notation of Lemma~\ref{Rect:count} for all long rows.
+If $M\ge15$, then $(6M+r-30)^2\le58B-S^2$ by centring $a_c$
+and using $V=58$. But the left side minus the right side equals
+\[
+ 75+(M-15)(59M+61-16r)+106r+7r^2>0 .
+\]
+This proves the excess bound on both axes.
+
+Suppose row $i_0$ has length ten, transposing if necessary.
+Let $R=R_{i_0}$ and $t_0=t-R$. Write $D$ for the number of rows
+missing $i_0$ and $E$ for the sum of $g(\lambda_{i_0 i})$ over
+other rows meeting it. Outside this row and its columns are
+$466-10-(57+R-D-E)=399-R+D+E$ marks.
+Let $X$ of the $t_0$ rectangles lie partly or wholly outside this
+block, and let $t_0-X-Y$ be the minimum number of erasures to
+clear the block of rectangles. The $48\times57$ bound gives
+$385\ge399-t+D+E+X+Y$. Hence
+\[
+ D+E+X+Y\le1 .
+\]
+All intersections with $i_0$ have size at most three and $E$ counts
+the triples. Among the $t_0$ rectangles each mark occurs at most
+twice. Three uses of a mark outside the block would give $X\ge3$.
+For three uses of a mark inside, each use outside contributes to $X$
+and erasing the mark saves all but one of its uses inside, forcing $X+Y\ge2$.
+
+\emph{Counts away from the fixed row.}
+For the rest of this proof exclude $i_0$ when counting long rows,
+so $m,r,M,a_c,h,I,L_m,K$ use this convention. Here $r$ counts
+the other rows of degree ten and $s$ the columns of degree ten.
+Thus $M=m+r\le12$, $2\le N=\ell+s\le14$, and the positive deficits
+on rows and columns sum to $M,N-2$. Let $z$ count long columns on
+$i_0$, and $P_0$ sum the positive column deficits outside $i_0$.
+The row identity gives
+\[
+ R\ge15-N+z+P_0+D+E,\qquad
+ t_0\le N-z-P_0-D-E.
+\]
+Long columns contribute
+$(6-M)\ell+7s+2z\le L_\ell\le2t_0+3z\le2N+z$,
+using the reuse cap on $i_0$. Thus $(M-4)\ell\ge5s+z$ and $M\ge4$.
+
+The lower participation estimate gives
+\[
+ L_m+L_\ell\ge6(m+\ell)+7(r+s)-I-J+2h+2z+K .
+\]
+Among rectangles missing $i_0$ the sum is at most $2t_0+h$,
+by the improved reuse bound. The others contribute at most $m+2E$
+on rows (only triples cost more than one) and $3z$ on columns.
+Combining these inequalities gives
+\[
+ I+J\ge5m+4\ell+7r+5s+z+2P_0+2D+h+K .
+\]
+Define $A=I-3(N-2)-2P_0$, $B'=J-3M$ and $Q=2r+s+z+h+K$.
+Dropping $2D$ yields
+\begin{equation}\label{Rect:tenneed}
+ A+B'\ge2M+N+6+Q .
+\end{equation}
+
+\emph{Support restrictions.}
+Let $F$ indicate that some deficient column has all marks in long
+rows, including $i_0$ as long here. Let $f$ count deficient rows
+supported entirely on long columns. Empty supports qualify.
+If $F=1$ that column can meet at most $h+z$ long columns,
+so $Q\ge N$. Similarly $f\ge1$ gives $Q\ge M$.
+If $f\ge4$, then $Q\ge2M-6$. Indeed on any long row other than
+$i_0$ add its number of long columns to the number of these $f$
+rows it misses. A sum below two requires exactly one long column
+and that column must contain all $f$ rows. Two such columns would
+reuse a mark at least three times among the $t_0$ rectangles.
+The unique possible column holds at most six further rows, giving
+$h+K\ge2m-6$.
+
+\emph{Linear bounds.}
+Put $C_0=C(M)+N$, $H_0=C(N+1)$ and $D_1=2M+1$.
+Counting long pairs at deficient objects and charging repeats to
+$t_0\le N$ gives
+\[
+ \sum_{v_c>0} C(a_c)\le C_0,\qquad
+ \sum_{u_i>0} C(b_i)\le H_0,\qquad
+ \sum_{c\in i_0} a_c\le D_1 .
+\]
+The last bound uses at most one triple on $i_0$.
+On a deficient column put $a=a_c$, $v=v_c$,
+$o=\rind{c\notin i_0}$ and $w=v(a-3-2o)$.
+Then $a+v\le7+o$, sharpened by one if $F=0$.
+On a deficient row put $u=u_i$, $b=b_i$, so $u+b\le8$.
+We use
+\begin{align*}
+ 23w&\le11v+2C(a)+3a(1-o) &&(F=0),\\
+ 7w&\le4v+C(a)+2a(1-o),\\
+ 17w&\le24v+C(a)+2a(1-o),\\
+ 10u(b-3)&\le15u+C(b)+15\rind{u+b=8},\\
+ 27u(b-3)&\le66u+2C(b).
+\end{align*}
+For positive left sides the following tables give the minimum of
+right minus left in order. In each column case take the two endpoints
+$1,7+o-a$ for $v$, reducing the second by one for the first bound.
+An empty interval is dashed. In the row cases take $1,7-b,8-b$
+for $u$, omitting zero. This suffices by linearity between endpoints.
+\[
+\begin{array}{cc|rrr}
+ o&a&1&2&3\\\hline
+ 0&4&0&5&21\\
+ 0&5&0&0&0\\
+ 0&6&-&10&0\\
+ 1&6&18&9&22\\
+ 1&7&-&11&11
+\end{array}
+\qquad
+\begin{array}{c|rr}
+ b&4&5\\\hline
+ 4&11&51\\
+ 5&0&32\\
+ 6&0&0\\
+ 7&11&0
+\end{array}
+\]
+Summing gives the following upper bounds
+\begin{align*}
+ A&\le A_0=(11(N-2)+2C_0+3D_1)/23 &&(F=0),\\
+ A&\le A_1=(4(N-2)+C_0+2D_1)/7,\\
+ A&\le A_2=(24(N-2)+C_0+2D_1)/17,\\
+ B'&\le B_0+3f/2,\qquad B_0=(15M+H_0)/10,\\
+ B'&\le B_1=(66M+2H_0)/27 .
+\end{align*}
+If $F=0$, then $B'\le B_0+Q$, since for $f\ge1$ we have
+$B_1-B_0=17M/18-7H_0/270\le M\le Q$.
+Accordingly~\eqref{Rect:tenneed} requires the corresponding one of
+the following differences to be nonnegative
+\begin{align*}
+ E_1&=A_0+B_0-(2M+N+6) &&(F=0),\\
+ E_2&=A_2+B_0+9/2-(2M+2N+6) &&(F=1,\ f\le3),\\
+ E_3&=A_1+B_1-(4M+N) &&(F=1,\ f\ge4).
+\end{align*}
+Each is convex in each variable separately, being a sum of linear
+terms and nonnegative multiples of $C(M),C(N+1)$. For $E_2$ the four
+corner values at $(4,2),(4,14),(12,2),(12,14)$ are
+$-482/85,-31/17,-362/85,-7/17$.
+For $E_1,E_3$ the maxima at the four corners of the indicated boxes
+are
+\[
+\begin{array}{c|rr}
+ (M,N)&E_1&E_3\\\hline
+ [4,11]\times[2,14]&-6/23&-1/21\\
+ {}[4,12]\times[2,13]&-117/230&-40/189
+\end{array}
+\]
+by substitution (both maxima at the upper right in each box).
+At $(12,14)$ integrality gives
+$\lfloor A_0\rfloor+\lfloor B_0\rfloor=15+28<44$ in the first case,
+and $A_2+B_1=418/17+334/9<62$ in the third.
+This excludes every case.
+\end{proof}
+
+\subsection{The remaining bounds through 467}
+
+\begin{theorem}\label{Rect:466}
+We have $f_7(466)=16$.
+\end{theorem}
+\begin{proof}
+Suppose $t\le T=15$, so $p=3$. Restore the notation of
+Lemma~\ref{Rect:count}. By Lemma~\ref{Rect:ten}, $M=m$,
+$N=\ell$ and, after transposition, $2\le\ell\le m\le14$.
+Thus
+\begin{equation}\label{Rect:nine}
+ 8(m+\ell)-2m\ell+h/2
+ \le6(m+\ell)-I-J+h/2+K\le30 .
+\end{equation}
+This implies $(m-4)(\ell-4)\ge1$. If $\ell\le4$, the pairs
+$(m,\ell)$ are $(2,2),(3,2),(3,3)$ with $h\le4,4,0$ respectively,
+using also $h\le m\ell$. Count rectangles using at least one long
+row and those using at least one long column. By the union estimate
+and subtracting at most $3h$ overlap,
+\[
+ t\ge 8(m+\ell)-2m\ell-C(m)-C(\ell)-h ,
+\]
+giving respectively at least $18,20,24$.
+
+Now $m,\ell\ge5$. For $F=I-4(\ell-2)$ and $F'=J-4(m-2)$,
+\eqref{Rect:nine} requires
+\[
+ F+F'\ge2(m+\ell)-14+h/2+K .
+\]
+We show $F\le2m-6$, improving to $2m-8$ if no deficient column is
+supported entirely on long rows. This suffices, since a column so
+supported meets at most $h$ long columns and
+$h/2+K\ge h/2+(\ell-h)_+\ge5/2$. The dual argument covers a
+similarly supported row. If neither exists both improved estimates
+apply.
+
+Take $\rCs,b,j,U,X$ as in Theorem~\ref{Rect:465} for the deficient
+columns with $a_c\ge5$. Then
+\[
+ 10b\le C(m)+X\le106,\qquad F\le\min(4b,U+2j).
+\]
+If $a_c+v_c\le7$ throughout $\rCs$, each positive term is at most two.
+For $7\le m\le14$, $C(m)+15<10(m-3)$ by convexity at the endpoints,
+so $b\le m-4$. For $m=5$ two such columns would meet five times.
+For $m=6$ three would meet pairwise at least four times, giving
+$3C(4)>15$. This proves the improved bound.
+
+In general take in~\eqref{Rect:outside} the columns of $\rCs$ missed
+by each long row in turn. Empty sets contribute zero. Each rectangle
+counted by $X$ contributes to the outside count for at least
+$m-4$ rows since its columns share at most four rows. Summing gives
+\[
+ \sum_{c\in\rCs}(m-a_c)(v_c-1)+(m-4)X\le7m .
+\]
+Keep also $v_c+B_c\le8$ whenever $a_c<m$.
+For $m=5$ we get $F\le3$. At $m=6$ two contributing columns must both
+have $a_c=5$ (otherwise they meet five times), giving $F\le6$,
+and one contributes at most four. At $m=7$ we have $b\le3$. For
+$b\le2$ use $F\le4b$. With three, $a_c=7$ is
+impossible and $a_c=6$ would force $B_c\ge2C(4)=12$. Hence all have
+$a_c=5$, $B_c\ge2C(3)=6$, $v_c\le2$. At $m=8$ with $b\le3$,
+$F\ge11$ needs two of three columns to have $(a_c,v_c)=(6,2)$,
+forcing $B_c\ge C(4)+C(3)=9$. For $m\ge9$ three or fewer columns
+contribute at most $12\le2m-6$.
+
+For $8\le m\le14$, $4\le b\le10$ use
+$(a_c-5)(v_c-1)\le a_c-5$ and the column pair count to obtain
+\[
+ (m-5)(U-b)\le7m+j-(m-4)X,\qquad
+ X\ge10b+2j-3m-C(b).
+\]
+Insert these in $F\le U+2j$ and drop $-j/(m-5)$ to get
+\[
+ F\le3m+b(b-19)/2+\frac{10m-10b+C(b)}{m-5}.
+\]
+After subtracting $2m-6$ the bound is convex in $b$. At $b=5,10$
+it is respectively $m-19+10/(m-5)$ and $m-29-5/(m-5)$, both
+negative on this range. At $b=4$ use $F\le16$ for $m\ge12$.
+For $8\le m\le11$ the difference $m-14+16/(m-5)$ is convex and
+negative at both endpoints. This finishes the lower bound.
+The upper bound is Proposition~\ref{Rect:upper}.
+\end{proof}
+
+\begin{theorem}\label{Rect:467}
+We have $f_7(467)=20$.
+\end{theorem}
+\begin{proof}
+Suppose $d=3$ and $t\le T=19$, so $p=3$ by
+Theorem~\ref{Rect:466}. In the centred estimate of
+Lemma~\ref{Rect:count}, $V=51$. If $M\ge16$ the quantity before
+squaring is positive. The left side minus the right side, divided
+by $58$, expands to
+\[
+ 58282+(M-16)(3594M+5412-984r)+2315r+325r^2>0 .
+\]
+Thus, after transposition, $3\le N\le M\le15$. Set
+$Q=r+s+K+h/2$, $F=I-4(N-3)$ and $G=J-4(M-3)$. The participation
+bounds and $I\le M(N-3)$, $J\le N(M-3)$ give
+\[
+ F+G-Q\ge2(M+N)-14,\qquad 9(M+N)-2MN+Q\le38 .
+\]
+Putting $N=3,4$ and testing $(5,5)$ leaves $(3,3)$ or $N\ge5,M\ge6$.
+At $(3,3)$ the union estimate on both axes with overlap at most $3h$
+gives $t\ge36+r+s-h-C(m)-C(\ell)\ge36-9-6>19$.
+
+Let $f$ indicate a deficient column supported on long rows and
+$g$ the dual indicator. If $f=1$, that column misses at least
+$(\ell-h)_+$ long columns, so $Q\ge N/2$. Dually $g=1$ gives
+$Q\ge M/2$, hence $Q\ge(fN+gM)/4$. A deficient column satisfies
+$a+v\le7+f$ with $a=a_c,v=v_c$. Then
+\[
+ v(a-4)\le (1/2+3f/4)v+C(a)/10 .
+\]
+Only $a\ge5$ need consideration. For $f=0$ the pairs $(a,v)$ with
+largest $v$ at each $a$ are $(5,2),(6,1)$, giving equality. For
+$f=1$ they are $(5,3),(6,2),(7,1)$, giving right minus left
+$7/4,0,7/20$ respectively. Smaller $v$ follow by linearity from zero.
+
+Summed over deficient columns, the $C(a)$ terms total at most
+$C(M)$ plus rectangles on two long rows and two deficient columns.
+Such rectangles are disjoint as a class from those charged in the
+dual bound. Thus
+\begin{align*}
+ F+G-Q\le{}& (M+N-6)/2+(N/2-9/4)f+(M/2-9/4)g\\
+            &+(C(M)+C(N)+19)/10 .
+\end{align*}
+Both indicator coefficients are positive. Replacing both indicators
+by one forces $(10M-C(M))+(10N-C(N))\le84$. By concavity the first
+term is at least $45$ on $[6,15]$ and the second at least $40$ on
+$[5,15]$, a contradiction. Use Proposition~\ref{Rect:upper} again.
+\end{proof}
+
+The lower bounds through $467$ use counting arguments and the cited rectangle-free bounds. The file
+\texttt{certificates/Rect/marks.csv} supplies a nested sequence of
+upper witnesses through $472$. The auxiliary checks described in
+\texttt{docs/Rect.md} compare row and diagonal counts, test the local
+inequality on small boards and check the finite arithmetic in the
+degree-ten argument.
+\endgroup

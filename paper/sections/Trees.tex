@@ -1,0 +1,544 @@
+\section{Rectangles above a plane and five disjoint rectangles}
+\label{sec:Trees}
+\begingroup
+
+\subsection{Deleted incidences and the load of a mark}
+
+First let \(q\ge2\), keeping \(k=q+1\), \(N=q^2+q+1\), \(n=N+1\)
+and \(P=kN\). Fix a plane of order \(q\). Start from any subset of its
+incidences and append a row and a column with arbitrary marks. Write
+\(A\) for the old points on the new row, \(B\) for the old lines using
+the new column, and \(\eta\in\{0,1\}\) for the new corner. Let
+\(e=P+u\), let \(t\) be the number of rectangles and let \(\rho\) be
+the maximum number of rectangles containing one mark, with value zero
+when there are no rectangles. We call the latter count at any given
+mark its \emph{load}.
+
+\begin{theorem}[Local bound for a bordered plane]\label{Trees:load}
+Every such board satisfies \(u\le 2\rho+3\). In particular, pairwise
+disjointness of the rectangle mark sets implies \(e\le P+5\).
+\end{theorem}
+\begin{proof}
+Take \(r=\rho\) and suppose \(u\ge2r+4\). Form a bipartite graph
+\(D\) whose edges are the deleted flags and whose vertices are their
+endpoints together with all of \(A\cup B\). Then
+\[
+ u-\eta=|A|+|B|-|E(D)|.
+\]
+A component with \(v\) vertices has at least \(v-1\) edges. Its
+contribution to the right side is positive precisely when it is a tree
+all of whose vertices belong to \(A\cup B\), and then it contributes
+one. This includes a single isolated vertex. We can therefore choose
+\(2r+4-\eta\) such trees.
+
+Write \(V\) for their union of vertices and \(H\) for the graph of
+retained old flags induced on \(V\). Write \(d_z,h_z\) for the degrees
+in \(D,H\). Two selected points give a rectangle on the new row
+whenever both flags on their joining line remain. If the points belong
+to distinct trees and this rectangle is absent, exactly one of the two
+flags was deleted. Indeed, two deletions would connect the trees. The
+line belongs to the tree of the deleted flag, so the retained flag is
+an edge of \(H\). The dual statements apply to two selected lines.
+
+An edge \(zw\) of \(H\) is in at least \(h_z-1+h_w-1\) rectangles.
+These arise by choosing a second edge at either end and using the
+corresponding border. In particular, \(h_z\le r+1\) for every vertex,
+and summation over edges followed by Cauchy--Schwarz gives
+\begin{equation}\label{Trees:degrees}
+ h_z+h_w\le r+2\quad(zw\in E(H)),\qquad
+ \sum h_z^2\le \frac{r+2}{2}\sum h_z,\qquad
+ \sum h_z\le\frac{r+2}{2}|V|.
+\end{equation}
+
+\emph{Marked corner.}
+At least \(m=r+2\) of the \(2r+3\) trees contain points, after
+transposition if necessary. Choose one point from each of \(m\)
+such trees. Every edge of \(H\) contributes a rectangle at the corner,
+so the number \(h\) of those edges incident with the representatives
+is at most \(r\). Among the representative pairs, at most \(h\) lose
+their new-row rectangles. To recover any lost pair from its retained
+edge, take the point of that edge and the representative of its line's
+tree. The sum of loads at the representatives on the new row is
+therefore at least \(2(\binom m2-h)+h\). But
+\(m(m-1)-h\ge rm+2\).
+
+\emph{Empty corner with no isolated vertices selected.}
+Here \(c=2r+4\) and each chosen tree has \(a_i\ge1\) points and
+\(b_i\ge1\) lines. Write \(v=|V|\). The number \(K\) of same-side
+pairs from distinct trees satisfies
+\[
+ K=\sum_{i<j}(a_i a_j+b_i b_j)\ge(c-1)(v-c),
+\]
+by \(a_i a_j\ge a_i+a_j-1\) and its dual. At most \(rv/2\) pairs
+survive as rectangles through the border, by counting the two border
+marks of each. Each remaining pair determines a path of two edges,
+one deleted and one retained. Since \(d_z\ge1\) and \(\sum d_z=2(v-c)\),
+\eqref{Trees:degrees} gives
+\[
+ \begin{aligned}
+ K&\le rv/2+\sum d_z h_z\\
+  &\le rv/2+(r+1)(v-2c)+(r+2)v/2\\
+  &=(2r+2)(v-c).
+ \end{aligned}
+\]
+This contradicts \(c-1=2r+3\) and \(v\ge2c\).
+
+\emph{Empty corner with isolated vertices.}
+Let \(x,y\) count isolated points and lines respectively, with
+\(s=2r+4-x-y\) nontrivial trees. Among isolated points every pair
+survives, so \(x\le r+1\), and similarly \(y\le r+1\). For an isolated
+point \(p\), every nontrivial tree with no \(H\)-edge to \(p\)
+contributes a rectangle on the new row, since the joining line to any
+point there must retain both flags. Thus
+\[
+ h_p\ge s-(r+1-x)=r+3-y .
+\]
+As \(h_p\le r+1\), we have \(y\ge2\) if \(x>0\). By duality both
+counts are at least two. Orient so that \(x\le y\). Each isolated line
+\(b\) has \(h_b\ge r+3-x\), so a point in \(V\) lies on at most \(x-1\)
+isolated lines by \eqref{Trees:degrees}.
+
+Select two distinct leaves from every nontrivial tree. For a point
+leaf let \(L\) be the unique line of its deleted flag, and \(\ell_L\)
+the number of isolated points on \(L\). That leaf gives exactly
+\(x-\ell_L\) new-row rectangles with the isolated points, since those
+on \(L\) are the only exceptions. Give it weight \(1-\ell_L/x\), and
+use the dual weight \(1-\ell_w/y\) for a line leaf with deleted point
+\(w\). The \(x\) isolated points have at most \(r+1-x\) remaining uses
+each on the border, and likewise for the lines. The weight sum \(W\)
+is therefore at most \(2r+2-x-y=s-2\).
+
+For integers \(z\ge2,\ 0\le l\le z\), one has
+\[
+ 2(l/z-1/2)_+\le \binom l2\big/\binom z2 .
+\]
+When \(2l>z\), the difference multiplied by \(z(z-1)\) is
+\((z-l)(z-l-1)\). A given \(L\) occurs for at most two selected leaves
+because both must be in its own tree. Two isolated points occur
+together on just one line. Thus the sum over point leaves of the
+positive parts of \(1/2\) minus the weight is bounded by
+\(\sum_L\binom{\ell_L}2/\binom x2\le1\), with each distinct assigned
+line used once. The dual sum is at most one as well. There are \(2s\)
+leaves, so \(W\ge s-2\), and all these inequalities are equalities.
+
+In particular every pair of isolated lines meets at a point \(w\)
+assigned to selected line leaves. At each such point \(\ell_w\ge2\)
+forces \(2\ell_w>y\), since otherwise the positive binomial term
+would be lost. Equality requires two selected leaves there and
+\(\ell_w\in\{y-1,y\}\). Since \(\ell_w\le x-1\le y-1\), we have
+\(x=y\) and \(\ell_w=y-1\).
+Choose one such \(w\) and the isolated line \(b\) missing it. Both
+selected line leaves at \(w\) give rectangles with \(b\), and are in
+the same tree. If \(j\) nontrivial trees have no \(H\)-edge to \(b\),
+each supplies a line making a rectangle with \(b\). These \(j\)
+choices overlap at most one of the two leaves. Including the other
+isolated lines gives
+\[
+ r\ge (y-1)+(j+1),\qquad h_b\ge s-j\ge r+4-x.
+\]
+Intersect \(b\) with any other isolated line. Its intersection
+\(w'\) has \(h_{w'}\ge y-1\) by equality above, and \(bw'\in E(H)\).
+Now \(h_b+h_{w'}\ge r+3\) contradicts \eqref{Trees:degrees}.
+\end{proof}
+
+\begin{theorem}[The minimum with a prescribed ambient plane]\label{Trees:min}
+For every positive \(u\) in this model,
+\(t\ge \lfloor (u-2)^2/4\rfloor\). For \(1\le u\le2q+1\) this is the
+exact minimum for each fixed plane.
+\end{theorem}
+\begin{proof}
+For \(u\ge4\), erasing a mark of maximum load removes at least
+\(\lceil(u-3)/2\rceil=\lfloor(u-2)/2\rfloor\) rectangles by
+Theorem~\ref{Trees:load}. The model is closed under erasure. Summing
+these successive lower bounds from \(4\) to \(u\) gives the formula,
+whose right side vanishes for \(u=1,2,3\).
+For equality keep all old flags and put
+\(a=\lfloor(u-1)/2\rfloor,\ b=\lceil(u-1)/2\rceil\).
+As in Proposition~\ref{Rect:upper}, take a flag \(p\in L\).
+Choose \(a\) points of \(L\setminus\{p\}\) and \(b\) lines through
+\(p\) other than \(L\), possible since \(a,b\le q\). These are \(A,B\).
+Mark the corner. It lies in no rectangle, and each pair within
+either chosen set gives one rectangle by the plane axioms. This gives
+\(\binom a2+\binom b2=\lfloor(u-2)^2/4\rfloor\).
+\end{proof}
+
+\begin{proposition}[Extending the equality interval]\label{Trees:greedy}
+Put \(L_0=N\) and
+\(L_{i+1}=L_i-\lfloor kL_i/(N-i)\rfloor\) for \(0\le i<N\).
+The same equality holds whenever \(0\le a\le N\) and \(b\le L_a\),
+using \(a,b\) as above. The last \(u\) certified by this test for
+some representative orders is as follows.
+\[
+\begin{array}{c|rrrrrrrr}
+q&7&8&9&11&13&16&17&19\\
+u&23&28&32&42&52&69&74&86
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+If \(m\) lines avoid the first \(i\) points, a remaining point is
+on at most \(\lfloor km/(N-i)\rfloor\) of them by averaging.
+For \(N-i\ge k\) the function \(m-\lfloor km/(N-i)\rfloor\) is
+nondecreasing on the integers. At \(N-i=k\) it is zero, and all
+subsequent \(L\)'s remain zero. This proves inductively that at least
+\(L_a\) lines can be kept. Choose any \(b\) of them and mark the
+corner. The table follows by iterating the displayed recurrence until
+\(b>L_a\), which cannot reverse as \(u\) increases. This is a
+sufficient condition, with no assertion of optimality.
+\end{proof}
+
+\begin{corollary}[A row and column covering the rectangles]\label{Trees:cover}
+Let an arbitrary \(n\times n\) board with \(P+7\) marks have at most
+five rectangles. If a row and a column together meet them all, their
+union has at least \(q+7\) marks.
+\end{corollary}
+\begin{proof}
+Removing the union leaves an admissible \(N\times N\) board.
+If the union contained at most \(q+6\) marks, it would leave more than
+\(P-q=qN+q^2+1\). Davies \cite[Theorem 3, p.~5]{davies}, at \(m=N\),
+would embed these marks in a plane. Theorem~\ref{Trees:min} would
+then force at least six rectangles.
+\end{proof}
+
+\subsection{The exact table over the seven-point plane}
+
+\begin{proposition}[Order two, computer-assisted]\label{Trees:fano}
+For a fixed plane of order two the separate minima of total and
+maximum local counts in the bordered model are
+\[
+\begin{array}{c|rrrrrrrrrrrrrrr}
+u&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+\min t&0&0&0&1&2&5&8&12&16&20&25&30&36&42&63\\
+\min\rho&0&0&0&1&1&2&2&3&4&4&5&5&6&6&21 .
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+The seven nonzero vectors in \(\mathbb F_2^3\) with lines
+\(\{x,y,x+y\}\), \(x\ne y\), realize the plane. To see uniqueness,
+fix a line and its four exterior points. Each point of the line
+partitions the four into pairs via the two other lines through it.
+The three partitions are different, hence they are all the pairings
+of the four points. This determines the incidences up to labelling.
+
+To reduce the search, restore any deleted flag outside \(B\times A\).
+Remove the mark of its point on the new row or the mark of its line
+on the new column if present. At most one removal is needed. The
+restored flag can participate in no rectangle as both of its border
+marks are now absent. Thus \(u\) cannot decrease, and neither \(t\)
+nor \(\rho\) can increase. Iterate until every deletion lies in the
+current \(B\times A\), terminating since each step restores one old
+flag. The two minimum sequences found on this restricted domain are
+nondecreasing, so they give lower bounds on the original domain and
+provide witnesses there as well.
+
+For each of \(2^7\) choices of \(A\) and \(2^7\) choices of \(B\),
+\texttt{code/Trees/fano.cpp} varies the deleted flags of this block
+in reflected binary Gray order. From index \(j-1\) to \(j>0\) the
+bit toggled is the index of the lowest set bit of \(j\), since the
+Gray word is \(j\) exclusive-or \(\lfloor j/2\rfloor\). This bijection
+is inverted by successive exclusive-or from the high end.
+For each old line \(L\) and point \(p\), write \(a_L,c_p\) for
+the numbers of retained neighbours in \(A,B\) respectively. There are
+\[
+ \sum_L\binom{a_L}{2}+\sum_p\binom{c_p}{2}
+   +\eta\sum_{L\in B}a_L
+\]
+rectangles. The terms use only the new row, only the new column, and
+both, respectively. A retained flag \(Lp\) contributes at its own
+cell the load
+\[
+ {\bf1}_{p\in A}(a_L-1)+{\bf1}_{L\in B}(c_p-1)
+   +\eta{\bf1}_{p\in A}{\bf1}_{L\in B}.
+\]
+At a new-row mark \(p\in A\), sum \(a_L-1\) over retained lines on
+\(p\) and add \(\eta c_p\). Transpose for a new-column mark. The
+corner, when present, has load \(\sum_{L\in B}a_L\).
+This covers \(30\,109\,136\) cases including both corner choices,
+of which \(29\,416\,382\) have \(u>0\).
+The two minima and attaining boards for each \(u\) are recorded
+in \texttt{certificates/Trees/fano.txt}. A separate checker counts
+the rectangles of each witness by row intersections.
+\end{proof}
+
+\subsection{Five rectangles with disjoint mark sets at small orders}
+
+We now allow arbitrary boards and resume the convention \(q\ge7\).
+\begin{proposition}[Three-rectangle exclusion]\label{Trees:three}
+No board with \(P+6\) marks has exactly three rectangles with
+pairwise disjoint mark sets, even when regular boards exist.
+\end{proposition}
+\begin{proof}
+Delete one mark in each to obtain an admissible board of size \(P+3\).
+Inserting any one of those marks restores exactly its own rectangle.
+By Lemma~\ref{Counts:one} two of these rectangles share a mark, a
+contradiction.
+\end{proof}
+
+For five disjoint rectangles at \(P+7\) the analogous deletion leaves only
+\(P+2\) marks. We use the two-column count instead.
+
+\begin{lemma}[Degree reduction for five rectangles]\label{Trees:long}
+If \(7\le q\le17\) and a board with \(P+7\) marks has exactly five
+rectangles, pairwise disjoint in marks, then its degrees are at most
+\(k\) on both axes.
+\end{lemma}
+\begin{proof}
+Put \(d=k-7\), the signed deficit on each axis. Two rows have at
+most two common columns, and dually. If a row \(L\) is long, remove
+one mark off \(L\) from each rectangle. Lemma~\ref{core:long} applied
+to the remaining \(P+2\) marks gives \(|L|=k+1\).
+The \(q^2\) outside columns now contain at least
+\(P+2-(k+1)-N=kq^2\) marks. Removing one such column leaves at most
+\(kq^2-q\) there by Section~\ref{ext:davies}, at \(m=q^2-1\).
+Hence every original column of deficit at least two lies on every
+long row. The dual statements hold.
+
+Let \(m\ge l\) count long rows and columns after possible transposition
+and suppose \(m>0\). Write \(a_p\) for the number of long rows on
+column \(p\), \(I=\sum_p a_p(v_p)_+\), \(J\) for its dual and \(h\)
+for the number of long-row to long-column marks. The sum of column
+deficits over positive entries is \(d+l\). The total intersection
+size of a long row \(L\) with all others is
+\((k+1)(k-1)-\sum_{p\in L}v_p\), with at most \(N\) first meetings.
+Each repeated meeting gives a rectangle using \(L\). Thus if
+\(T_m,T_l\) sum participations in rectangles over the long objects
+on the two axes, then
+\begin{equation}\label{Trees:cost}
+ T_m\ge (k-2)m-I+h,\quad T_l\ge (k-2)l-J+h,\quad
+ T_m+T_l\le 10+h .
+\end{equation}
+For the last inequality use \(\alpha+\beta\le2+\alpha\beta\) for the
+numbers of long rows and columns in each rectangle and
+\(\sum\alpha\beta\le h\) by disjointness.
+The bounds \(I\le m(d+l)\), \(J\le l(d+m)\) imply
+\(5(m+l)-2ml\le10\). At \(l=1\) this forces \(m=1\), but each long
+object would use at least four rectangles with at most one in common.
+
+\emph{At least two on each side.}
+We first bound \(m\). Pair counting gives
+\(\sum_p\binom{k-v_p}{2}\le\binom n2+5\) and
+\(\sum_p\binom{a_p}{2}\le\binom m2+5\).
+For \(\bar a=(k+1)m/n\) this yields
+\begin{align*}
+ \sum_p v_p^2&\le n+(2k-1)d+10\le 3k^2-14k+14,\\
+ \sum_p(a_p-\bar a)^2&\le km+10-\frac{3k-1}{n}m^2 .
+\end{align*}
+If \(m\ge4(k-3)\), then \(I-h=\sum_p a_pv_p\) and \(T_m\le10\)
+give
+\[
+ \frac1m\sum_p v_p(a_p-\bar a)
+ \ge k-2-\frac{10}{m}-\frac{(k+1)(k-6)}n\ge k-3,
+\]
+using \(5n\le2(k-3)(4k+8)\) for \(k\ge8\). But
+\(k/m+10/m^2\le(k+1/2)/(4(k-3))<1/4+3/k\) and
+\((3k-1)/n>3/k\). Cauchy--Schwarz bounds the square of the left
+side strictly below \((3k^2-14k+14)/4<(k-3)^2\).
+
+Now \(2\le l\le m<4(k-3)\). We claim
+\[
+ I\le 2(d+l)+(m-2)(k-4)+{\bf1}_{\{m=3,\ l\ge4\}}.
+\]
+For \(m=2\) use \(a_p\le2\). For \(m\ge3\) and all \(v_p\le1\),
+sum \(a\le 2+\binom a2/3\) over the deficit-one columns.
+Here \(\binom m2+5\le3(k-4)(m-2)\), by convexity and the endpoint
+checks at \(3,4(k-3)\). At the latter endpoint the right minus left
+side is \(4k^2-40k+85\), positive for \(k\ge8\).
+If instead \(v_p\ge2\), every long row uses \(p\), so every other
+column lies on at most two long rows and
+\(I\le 2(d+l)+(m-2)\min(k-m,d+l)\). This proves the claim.
+At most one unit correction occurs between the two dual bounds,
+so \eqref{Trees:cost} gives \(11+2h\le10+h\), impossible.
+
+\emph{One side only.}
+For \(l=0\), every long row uses at least \(k-2-d=5\) rectangles.
+Two rows cannot share two rectangles, so \(m=1\). Equality holds
+in the first-meeting count on this long row \(L\), forcing all
+other rows to meet it and all outside columns to have degree \(k\).
+The five rows \(Y_1,\ldots,Y_5\) meeting it twice give disjoint
+pairs on \(L\). At any outside column \(z\) the \(k\) rows there
+use disjoint sets of columns on \(L\), since no rectangle avoids
+\(L\). If \(Y_i\) contains \(z\), these sets exhaust \(L\), and
+no other \(Y_j\) uses \(z\).
+Fix \(p\in Y_j\cap L\), \(j\ne i\). For each
+\(z\in Y_i\setminus L\) a row through \(p,z\) exists, distinct from
+\(L,Y_j\), and from \(Y_i\). These rows are distinct as \(z\) varies
+since a repetition gives a rectangle avoiding \(L\). Hence
+\(|Y_i|-2\le k-v_p-2\), or \(u_{Y_i}\ge v_p\).
+
+For \(\{x,y\}=Y_i\cap L\), Lemma~\ref{Rect:disjoint} has
+\(A=0,\ b_0=2\), with all other \(Y_j\) avoiding both columns.
+Consequently
+\[
+ v_x+v_y+v_xv_y\ge 3+\sum_{j\ne i}u_{Y_j}.
+\]
+All the \(Y_j\) have nonnegative deficits. Each pair thus contains
+a positive deficit, so every \(u_{Y_j}\ge1\) by comparison with a
+different pair. The left side is now at least seven, forcing
+\(v_x+v_y\ge4\), since a sum at most three gives at most five.
+The five disjoint pairs require \(d\ge20\), whereas \(d\le11\).
+\end{proof}
+
+\begin{theorem}[Five-rectangle exclusion, computer-assisted]\label{Trees:five}
+For \(7\le q\le17\), no \(n\times n\) board with \(P+7\) marks has
+exactly five rectangles with pairwise disjoint mark sets.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{Trees:long} all deficits are nonnegative.
+We describe the entire finite test implemented in
+\texttt{code/Trees/five.cpp}. Number the rectangles \(0,\ldots,4\).
+Keep only rows and columns in rectangles as vertices. Label each
+vertex by the set of rectangle numbers using it. Each number occurs
+twice on each side. On a given side two vertices have at most one
+common label, since a pair of rows or columns determines at most one
+rectangle. A row and column having a common label force a mark, and
+two common labels would reuse a mark. These forced marks must form
+exactly five rectangles.
+
+\emph{Shapes and directions.}
+On each side partition the ten labelled endpoint slots, in order,
+into vertices. Assign each slot to an existing vertex that does
+not yet use its number, or create a new vertex. Numbering vertices
+in order of first appearance enumerates every partition. Discard
+violations of the same-side condition and keep the sorted multisets
+of labels. Pair the resulting lists and test the forced marks.
+Take one representative under all \(5!\) simultaneous renamings and
+transposition, by marking the full orbit of each new representative.
+
+Whenever two rectangles \(i,j\) have disjoint vertex sets, put an
+arrow \(i\to j\) if marks are allowed from rows of \(i\) to columns
+of \(j\), forbidding the reverse direction. Indeed, one mark each way
+would give a rectangle reusing a mark of each. If neither direction
+is used, either choice suffices. Choose a direction for every such
+pair. For each shape keep the lexicographically first arrow list in
+each orbit under its stabilizer, reversing arrows on transposition.
+These symmetries preserve all the conditions used below.
+
+Fix \(i\), writing \(\operatorname{in}_i,\operatorname{out}_i\)
+for its indegree and outdegree. Use the notation of
+Lemma~\ref{Rect:disjoint} with subscripts \(i\), so \(r_i,b_i\)
+are the row and column participation sums. A rectangle counted in
+\(A\) must have an arrow to \(i\). Its rows are exterior to \(i\) and
+each uses exactly one of the two columns of \(i\), a different one
+for each row. Hence neither of those two columns can belong to
+the counted rectangle, and the two cross marks prescribe its arrow.
+Dually \(A'\le\operatorname{out}_i\). Define the available bounds
+\[
+ S_i^X=H_i-(5-r_i-\operatorname{out}_i),\qquad
+ S_i^Y=G_i-(5-b_i-\operatorname{in}_i).
+\]
+The two parenthesized quantities sum to two, since the other four
+rectangles either share one endpoint or determine an arrow.
+With \(d=k-7\), the lemma gives
+\begin{equation}\label{Trees:slacks}
+ S_i^Y\ge W_i+M_i,\qquad S_i^X\ge W'_i+M'_i ,
+\end{equation}
+where \(M_i\) denotes the disjoint-pair count \(M_0\), and primes
+interchange axes.
+
+For every \(i\to j\), both rows of \(j\) must avoid the two columns
+of \(i\). When \(i,j\) share a row, the other row of \(j\) must
+also avoid both columns. Any such mark would make a further rectangle
+using a forced mark on the shared row. Let \(D_i^X\) be the sum of
+deficits on the union of these rows, counting each just once.
+Thus \(D_i^X\le W_i\). Likewise \(D_i^Y\le W'_i\). A required
+avoidance contradicted by a forced mark rejects the orientation.
+
+\emph{Deficits for all orders at once.}
+Assign to each participating vertex \(z\) an integer deficit \(w_z\).
+On each side their sum is at most \(d\), since unused vertices may
+carry deficits as well. A vertex in \(\nu_z\) rectangles has at
+least \(2\nu_z\) marks. Thus \(w_z\le d+7-2\nu_z\).
+The search admits all nonnegative assignments with side sums at
+most eleven and \(w_z\le18-2\nu_z\), in nondecreasing order for equal
+labels, which are interchangeable.
+While assigning one axis, require \(S_i\ge0\). For a pair with one
+weight unset, using all remaining budget on that weight gives an upper
+bound because \(a+b+ab\) is nondecreasing in nonnegative arguments.
+For the completed assignments define
+\[
+ d_0=\max\left\{1,\sum_{z\in X}w_z,\sum_{z\in Y}w_z,
+                \max_z(w_z+2\nu_z-7)\right\},
+\]
+where \(X,Y\) here denote the participating vertices on each axis.
+An actual board has \(1\le d_0\le d\le11\).
+
+\emph{Pairing and the last tests.}
+Two lists can be paired only if
+\(S_i^Y\ge D_i^X,\ S_i^X\ge D_i^Y\) for all \(i\). For speed,
+for each nonempty subset \(J\) of labels take the score
+\(\sum_{i\in J}(S_i-D_i)\) on each axis. Their sum must be nonnegative,
+so one may discard an assignment whose score plus the largest opposite
+score is negative. Three passes in both directions suffice for the
+implementation, as stopping earlier would only retain extra cases.
+The exact individual comparisons use groups of up to 64 assignments
+on one side. For each \(i\) and \(0\le j\le11\), mark their positions
+with \(S_i\ge j\) and separately those with \(D_i\le j\). Intersect
+the required masks. The threshold on \(D_i\) can be capped at eleven
+because \(D_i\le11\).
+
+For a row \(z\) in \(\nu_z\ge2\) rectangles, another row can meet
+at most one of their column pairs. Otherwise a rectangle across
+two of the pairs would reuse a mark on \(z\). Every other row deficit
+is therefore counted at least \(\nu_z-1\) times among their \(W_i\)'s.
+Test
+\[
+ \sum_{i\text{ using }z}S_i^Y\ge(\nu_z-1)(d_0-w_z)
+\]
+and its column counterpart. This remains necessary because the actual
+\(d\) could only increase the right side.
+
+Finally take the columns \(x,y\) of rectangle \(i\), and a row \(h\)
+outside \(i\) forced through \(x\). It cannot meet \(y\). The
+\(k-v_y-2\) rows on \(y\) outside \(i\) can meet \(h\) using only its
+\(k-u_h-1\) columns other than \(x\). Each is usable once, with at
+most \(B_y-1\) extra uses altogether, since two uses require a rectangle
+at \(y\) with a column other than \(x\). Thus this \(h\) misses at
+least \((u_h-v_y-B_y)_+\) of these rows. Sum over the forced \(h\)'s
+to bound \(M_i\) below in \eqref{Trees:slacks}, using \(W_i\ge D_i^X\).
+Test the swapped \(x,y\) version separately. Adding the two lower
+bounds could count the same missed pair twice. Also test the transposes.
+
+The output in \texttt{certificates/Trees/five.txt} gives 794 one-side
+shapes and 85 paired shapes up to symmetry. Of 6145 direction choices,
+2182 representatives suffice. There are 469 pairs of assignments
+passing the individual \(S,D\) comparisons, one after the shared-vertex
+test, and zero after the disjoint-pair tests. These are counts of
+necessary data. Every actual board would supply such data.
+
+For a direct check of the last rejection, encode a set of labels by
+summing \(2^j\) over its members. In the sole remaining case the columns
+of rectangle zero have codes \(1,9\) and deficits \(0,1\), respectively.
+There are two incoming arrows, hence \(S_0^Y=1-(5-3-2)=1\).
+A row of code \(24\) and deficit five meets the column of code \(9\)
+by their shared label three. The other column has participation one.
+This single row yields \(M_0\ge5-0-1=4\), which is impossible.
+\end{proof}
+
+\begin{corollary}[The seventh extra mark]\label{Trees:values}
+For \(7\le q\le17\), absence of a regular board implies
+\(f_q(P+7)\ge6\), with equality if a plane of order \(q\) exists.
+In particular
+\[
+\begin{array}{c|rrrrrr}
+ q &7&8&9&11&13&16\\
+ P+7 &463&664&917&1603&2569&4648\\
+ f_q(P+7)&6&6&6&6&6&6
+\end{array}
+\]
+At order seventeen, \(f_{17}(5533)=0\) if a regular board exists
+and \(f_{17}(5533)=6\) otherwise.
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{Counts:small} deleting any one mark must leave
+at least four rectangles. If there were at most five initially,
+there would have to be exactly five, disjoint in marks. This contradicts
+Theorem~\ref{Trees:five}. Proposition~\ref{Rect:upper} gives six from a
+plane by choosing three points and three lines. Theorem~\ref{ext:families}
+applies to the tabulated orders other than eight. For eight we use the
+external exclusion \cite[Theorem 2.8]{abw}. Order seventeen admits
+a plane by the field construction. A regular board there would contain
+a rectangle-free subset of \(P+7\) marks. The result at seven also
+has the separate proof in Section~\ref{sec:Rect}.
+\end{proof}
+\endgroup

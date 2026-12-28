@@ -1,0 +1,147 @@
+\section{Further degree tests and disjoint lines}\label{sec:SmallAfter}
+
+\begin{corollary}[Vacancy in an arbitrary orientation]\label{Small:fixed}
+Suppose an admissible board has degrees at most $k$ on both sides and
+$1\le\delta\le k-3$. In either chosen orientation the row condition
+$\max_{i\in X}(u_i+J_i)\le S$ is necessary and sufficient for unique
+completion. Write $u_*=\max_i u_i$. Each of the following also suffices.
+\begin{enumerate}
+\item $2u_*<k-3$.
+\item For some upper bound $s\ge S$, one has
+$u_i+J_i\le s$ for all $i\in X$ and $u_*+s\le k-3$.
+\end{enumerate}
+In particular, when every row deficit is zero or one the board completes
+regardless of the sizes of $R$ and $S$.
+\end{corollary}
+\begin{proof}
+Summing the row condition gives $\delta\le RS$ in the chosen
+orientation. Apply Theorem~\ref{core:criterion}. Conversely a completion
+requires the indicated vacancies. A noncompletable board in this range
+has $\delta=k-3$ and $R=S\in\{1,2\}$, so $2u_*\ge k-3$. If $R=1$
+then $u_*=k-3$ and $s\ge1$. If $R=2$, both deficient lines contain a
+deficient point by Theorem~\ref{Exceptions:shape}, giving $s\ge u_*+1$.
+In either case $u_*+s>k-3$. The last assertion uses $k\ge8$.
+\end{proof}
+
+The next two results give counts independent of the small deficit
+assumption. We retain admissibility and the degree caps, and allow
+any $\delta$. As in Section~\ref{sec:Small}, $w_i$ counts the deficient
+lines disjoint from $i$, excluding $i$ itself.
+
+\begin{proposition}[Clean lines and disjoint full lines]\label{Small:cleanmates}
+Two disjoint clean lines are paired by noncollinearity. Each edge in
+this pairing is an isolated edge of the graph of noncollinearity
+on full points.
+
+Let $c$ count clean lines, $u$ those whose mates are not clean, and $b$
+those whose mates are deficient. Let $d_F$ count ordered pairs of
+distinct disjoint full lines. With $r_+=\max(r,0)$, one has
+\begin{align*}
+ c &=n-R-kS+\delta+\sum_{i\in X}J_i+\sum_{i\notin X}(J_i-1)_+,\\
+ d_F &=n-2R+\delta-\sum_{p\in Y}v_p^2-2\sum_{i\in X}E_i
+        +\sum_{i\in X}w_i,\\
+ u &\le d_F-c+2b.
+\end{align*}
+\end{proposition}
+\begin{proof}
+Two disjoint clean lines $L,M$ are each other's unique mates.
+For $x\in L$, all $k-1$ other lines through $x$ meet $M$, at distinct
+points. The sole remaining point of $M$ is missed by $x$. Any full
+point missed by $x$ belongs to $M$, by \eqref{Small:avoid}. The same
+argument starting from $M$ proves both assertions about the pairing.
+
+The full lines contain $kS-\delta-\sum_{i\in X}J_i$ incidences with
+deficient points. Subtracting the multiplicities beyond the first gives
+the number of full lines that are not clean, proving the first formula.
+By Lemma~\ref{base:local}, the total number of lines avoided by full
+lines, counted with multiplicity, is
+\[
+ n-R+k\delta-\sum_{p\in Y}v_p^2-\sum_{i\in X}E_i,
+\]
+since point $p$ contributes $v_p$ on each of $k-v_p$ lines before
+restricting to full lines. Of these avoidances,
+$R+(k-1)\delta+\sum_{i\in X}(E_i-w_i)$ involve a deficient line, by
+\eqref{Small:counts}. Subtraction gives $d_F$. Disjoint clean lines
+contribute $c-u$ ordered pairs. A clean line paired with a full line
+that is not clean contributes two orientations, giving a further
+$2(u-b)$ pairs. This proves the inequality.
+\end{proof}
+
+
+\begin{proposition}[Covering disjoint full lines]\label{Small:quota}
+Let $Q$ be a set of blanks in $X\times Y$ with row degrees $u_i$
+and column degrees $v_p$. For every $i\in X$, suppose
+$Q_i=\{p:(i,p)\in Q\}$ meets all but at most one full line disjoint
+from $i$. Then
+\[
+ w_i\ge E_i+\sum_{p\in Q_i}\bigl(v_p+\max\{a_p,\kappa(i,p)\}-1\bigr).
+\]
+If every cell in $Q$ has positive path count, then
+\[
+ \sum_{p\in Y}v_p^2+\sum_{i\in X}E_i\le R(R-1),
+ \qquad \delta^2\le SR(R-1).
+\]
+If the covering property also holds after transposition, the same
+positive path hypothesis gives
+$\delta^2\le\min\{SR(R-1),RS(S-1)\}$.
+\end{proposition}
+\begin{proof}
+There are at most $k-v_p-\max\{a_p,\kappa(i,p)\}$ full lines through
+$p$ disjoint from $i$. Both the $a_p$ deficient lines and the
+$\kappa(i,p)$ lines meeting $i$ must be discarded, with possible
+overlap. By the covering assumption,
+\[
+ 1+(k-1)u_i+E_i-w_i
+ \le 1+\sum_{p\in Q_i}\bigl(k-v_p-\max\{a_p,\kappa(i,p)\}\bigr).
+\]
+Rearrange using $|Q_i|=u_i$. When all path counts on $Q$ are positive,
+each summand of the lower bound on $w_i$ is at least $v_p$.
+Summing over $i\in X$ counts $v_p$ exactly $v_p$ times. Now
+$\sum_{i\in X} w_i\le R(R-1)$, and Cauchy--Schwarz gives
+$\delta^2\le S\sum_p v_p^2$. Transposition proves the last assertion.
+\end{proof}
+
+For an actual completion its new flags satisfy both covering properties.
+Indeed, a full line missing the original line and all its additions
+must be the unique line avoided in the completion. All added cells in
+this situation have zero path count. Thus the positive path hypothesis
+in the last bounds is essential to that argument. Within the degree
+criterion's range, a saturated board of positive deficit cannot even
+satisfy the degree requirements on $Q$, since they imply $\delta\le RS$.
+
+
+\begin{lemma}[A sharp local extension test]\label{Small:local}
+Consider any finite incidence structure in which two distinct lines
+meet at most once and all degrees are at most $k$. Let $U$ be a set
+of at most $k$ points and $b$ the number of full lines disjoint from
+$U$. If $h=|i\cap U|\ge1$ and $m=|O_i\setminus U|$, then
+\[
+ m(k-1-|U|+h)\le b.
+\]
+Suppose $U$ extends a deficient line $j$ to size $k$ by adjoining
+deficient points. Enlarging $j$ alone preserves the intersection
+bound if every other line meeting $U$ at least twice has more than
+$b$ ordinary points. The strict inequality cannot in general be relaxed.
+\end{lemma}
+\begin{proof}
+At each of the $m$ points, the $k-1$ lines other than $i$ are full.
+At most $|U|-h$ can meet $U$, since they need distinct points of
+$U\setminus i$. Lines counted at distinct points are different. This
+proves the inequality. In the extension problem every ordinary point
+of $i\ne j$ is outside $U$, since $j$ and the added points are deficient.
+A line meeting $U$ at least twice would therefore have at most $b$
+ordinary points.
+
+\enlargethispage{3.3\baselineskip}
+For sharpness start with a projective plane of order $s\ge3$, whenever
+one exists, and set $k=s+1$. Take two lines $j,r$ meeting at $z$ and
+$p\in r\setminus\{z\}$. Erase $(j,z)$ and $(r,p)$, and let $U$ be
+the shortened $j$ together with $p$. The full lines avoiding $U$
+are precisely the $s-1$ lines through $z$ other than $j,r$. Every line
+other than $j$ meeting $U$ twice passes through $p$ and a point of
+the shortened $j$. It has exactly $s-1$ ordinary points, those outside
+the two original lines. Such a line precludes the proposed extension.
+This example concerns the local assertion on a plane, whose side is
+$k(k-1)+1$.
+\end{proof}
+

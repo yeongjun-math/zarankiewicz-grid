@@ -1,0 +1,793 @@
+\section{When the full columns are forced to extend}\label{sec:NearPlus}
+
+We continue at $e=P+2$ with both degree bounds, admissibility and
+$R\ge S$. Now we prove that for certain deficit counts the full
+columns necessarily have a regular extension. By
+Theorem~\ref{Near:obstruction} this will classify the boards themselves.
+The only external input in the vacancy step comes through
+Proposition~\ref{Vacancy:auto}. The missing-column theorem is used
+after controlling disjoint pairs of full columns.
+
+\subsection{Concentration of the row deficits}
+
+We first handle the case
+\[
+             k\ge19,\qquad R+S=k+1,\qquad R\ge S\ge3 .
+\]
+Here $d=\delta=R+S-3$, $R\ge10$ and $T=\max u_i\le S-2$.
+The purpose of the following arguments is to show that saturation
+forces equality in this last bound.
+Use the notation $O_i,H_i,P_x,w_i,M_i$ of Section~\ref{sec:Vacancy}.
+In particular $O_i$ consists of full points of $i$ on no other
+deficient line, also when $i$ is full. Write $K_x$ for the number
+of clean lines through $x$.
+
+\begin{lemma}[Two incidence counts]\label{Near:grid}
+Let $p,z$ be two distinct points joined by $y$. Among lines through
+$p$ except $y$ let $X_p,Q_p$ be the deficient and full ones, and
+similarly at $z$. Write $m$ for the number of disjoint pairs across
+two line sets and $I$ for incidences between lines and points. Then
+\begin{align*}
+ &|P_p\cap P_z|+I(X_p,P_z)+I(X_z,P_p)+m(Q_p,Q_z)\\
+ &\hspace{9mm}=1+u_y+v_pv_z+v_z|X_p|+v_p|X_z|+m(X_p,X_z).
+\end{align*}
+For an empty cell $(i,p)$ put $c(i,p)=k$ minus the number of full
+lines through $p$ avoiding $i$. For any $z\in i$ joined to $p$,
+without assuming full points, one has
+\[
+                v_pv_z\ge 1+w_i-c(i,p).
+\]
+\end{lemma}
+\begin{proof}
+The first count uses a grid of two pencils, related to the partial
+permutation argument in Liu~\cite[Section~2]{nearLiu}.
+In the $(k-1-v_p)$ by $(k-1-v_z)$ grid of lines on $p$ and $z$ other than
+$y$, each filled cell corresponds to a different point outside
+$y\cup P_p\cup P_z$, and conversely. Thus the number of holes is
+$1+v_pv_z+F_p+F_z-u_y-|P_p\cap P_z|$. A line $h$ of the first pencil
+accounts for $u_h-v_z+|h\cap P_z|$ holes. Subtract the holes of deficient
+lines on both axes, restoring the double subtraction.
+
+For the second count use the pencil $\mathcal G$ at $z$ excluding
+the join with $p$. Let $A$ sum the deficits of lines on neither $p$
+nor $z$, and let $f$ count deficient lines through $p$ avoiding $i$.
+Partitioning $P_p$ into its intersection with $P_z$ and its
+$k-u_h-\kappa(h,p)$ points on each $h\in\mathcal G$, then using
+$\sum_{h\in\mathcal G}u_h=d-F_p-A$, gives
+\begin{align*}
+ A+|P_p\cap P_z|+
+ \sum_{h\in\mathcal G\setminus\{i\}}(k-v_p-\kappa(h,p))
+ = -1+v_p+\kappa(i,p)+v_pv_z .
+\end{align*}
+Use $A\ge w_i-f$, nonnegativity of the summands and
+$c(i,p)=v_p+\kappa(i,p)+f$.
+\end{proof}
+
+\begin{corollary}\label{Near:joint}
+If $p\in O_i$ and $z\in O_j$ on distinct deficient lines are joined,
+then with $Q_p,Q_z$ defined relative to their join,
+\[
+          |(i\cup P_p)\cap(j\cup P_z)|+m(Q_p,Q_z)=2 .
+\]
+\end{corollary}
+\begin{proof}
+The join is full, and $X_p=\{i\}$, $X_z=\{j\}$.
+Add $|i\cap j|=1-m(X_p,X_z)$ to both sides of the first
+identity in Lemma~\ref{Near:grid}. The four intersection terms
+are disjoint since $i\cap P_p=j\cap P_z=\varnothing$.
+\end{proof}
+
+\begin{lemma}[Full points missed]\label{Near:partners}
+If a full point $z$ misses at least two full points, then
+$K_z\le S-1+a_z$. If $x\in O_i$ for a deficient line $i$ of
+deficit $t$, and $x$ misses $m\ge2$ full points, then
+\[
+          J_i+t+1-m\le 2+S-R,\qquad m\le4.
+\]
+\end{lemma}
+\begin{proof}
+All clean lines at $z$, if present, have the same mate $N$, determined
+by the two missed full points. By \eqref{Vacancy:avoid},
+\[
+ K_z\le u_N+|P_z\cap N|\le1+F_z+u_N\le S-1+a_z ,
+\]
+reserving one unit for every other deficient line. A full point $w$
+of $N$ collinear with $z$ must miss a different full point of each
+of those clean lines since $N$ avoids them and $z$ is already joined
+to $w$. Thus $K_z\le1+F_w$ in this case.
+
+At $x\in O_i$ the number $n_x$ of deficient points missed is $t+1-m$.
+We have
+\[
+ R-2+J_i+n_x=k-1-S+J_i+n_x\le K_x\le 1+t+u_N\le k-R+1 .
+\]
+For each full $p\in P_x$, at least $k-t-\kappa(i,p)$ points of $i$
+are missed by $p$, so $c(i,p)\ge k-1-t-F_p$. All $m$ such points
+lie on $N$. A line other than $i,N$ contributes to at most one of
+their $F_p$, hence $\sum F_p\le m u_N+d-t-u_N$ over those points.
+For a deficient $p\in P_x$, $c(i,p)\ge1$. Every full line avoiding
+$i$ meets $P_x$ and therefore
+\[
+ t+1+(m-1)(d-t-u_N)
+ \le\sum_{p\in P_x}c(i,p)\le (t+1)k-M_i=k+t-1-E_i+w_i .
+\]
+This gives $(m-1)(R-2)\le k+R-3\le3R-4$, proving the bound.
+\end{proof}
+
+\begin{lemma}[Lines with few ordinary points]\label{Near:few}
+Assume $S\ge5$. If a full line $M$ has $H_M\le1$, then
+$S-J_M\le2$. For $S-J_M=2$ one has $T=2$, every deficient line
+meets $M$ at a distinct full point, and at most one clean line avoids
+$M$. For $S-J_M=1$ one has $T=S-2$ and $S-J_M=0$ is impossible.
+If $T\le S-3$, every deficient line has at least two ordinary points.
+For a deficient line of deficit $t\le R-6$ the latter assertion
+also holds whenever some other deficit exceeds one.
+\end{lemma}
+\begin{proof}
+Put $l=S-J_M$. At least $R-2+l$ full points on $M$ lie on deficient
+lines, so $l\le2$ and their multiplicities satisfy $1\le a_z\le3-l$.
+If one misses two full points,
+$k-a_z-l-1\le K_z\le S-1+a_z$ by Lemma~\ref{Near:partners},
+impossible since $R-l-1>2(3-l)$. Hence $F_z\le l$.
+This excludes $l=0$. At $l=1$ at least $R-1$ lines are unit
+deficit, and at $l=2$ all $R$ lines meet $M$ at distinct full points,
+each having deficit at most two. In the latter case $S-3\ge2$
+deficient lines have deficit two. Take two of their intersections
+with $M$. Each misses the two deficient points off $M$ and one full
+point. The latter points differ by the first identity of
+Lemma~\ref{Near:grid}, which bounds the common misses by two.
+Every clean line avoiding $M$ contains both full points, so is unique
+if it exists.
+
+Now suppose $H_i\le1$ on a deficient line of deficit $t$. Put
+\[
+ e_0=t+J_i-S+1,\quad c=S-t,\quad D_0=d-t=R+c-3,\quad Y_0=Y\setminus i.
+\]
+There are $R-e_0$ full points of $i$ and $|Y_0|=t+1-e_0$.
+For these points $\sum_z(a_z-1)\le R-1$, giving $e_0\ge0$.
+Each misses at least $a_z+e_0-1$ full points. If it misses at least
+two, $K_z\ge k-a_z-t+e_0-1$ and Lemma~\ref{Near:partners} give
+\begin{equation}\label{Near:mult}
+                2a_z\ge R-t-1+e_0.
+\end{equation}
+
+\smallskip\noindent\emph{Small deficit.}
+For $t\le R-6$ we have $e_0\le R-5$. The least $a_z\ge2$ is at most
+$1+(R-1)/(R-e_0-1)$. If \eqref{Near:mult} holds there, then
+\[
+ e_0-\frac{2(R-1)}{R-e_0-1}\le3-R+t\le-3,
+\]
+whereas the left side is concave with both endpoint values at least
+$-2$ on $[0,R-5]$. Thus that point misses at most one full point,
+giving $a_z=2,e_0=0$. The other $R-1$ deficient lines now meet $i$
+at distinct full points. Any of deficit at least two would give a
+point of multiplicity two missing at least two full points, again
+contradicting \eqref{Near:mult}. This proves the last assertion and
+forces $T=t=S-2$ when $S\ge5$.
+
+\smallskip\noindent\emph{Large deficit.}
+Assume henceforth $T\le S-3$ and $t>R-6$. Then $t\ge5$ and $3\le c\le5$.
+If $e_0\ge3$ every full point under consideration misses at least two
+full points. Applying \eqref{Near:mult} to the least multiplicity,
+at most $1+(R-1)/(R-e_0)$, yields $e_0(R-e_0)\le2(R-1)$.
+Thus $e_0=R-2$ since $e_0\le t+1\le R-2$. We get $R=S$,
+$t=R-3$, $Y\subset i$. The two full points of $i$ have
+$a_z\ge R/2$, so at most one deficient line avoids $i$.
+
+All outside points are full and pairwise collinear. Indeed through
+each there are at least $t$ lines avoiding $i$, including a clean
+one whose mate must be $i$. Take a deficit-one point $p$ on $i$,
+possible as $d<2S$, and a full line $L$ through it. At most one
+deficient line other than $i$ can contain $p$ by the multiplicity
+count above. The set $A=L\setminus i$ and the nonempty outside
+parts of lines avoiding $A$ partition the outside points, since each
+outside point off $L$ uses $k-1$ lines to join $A$, leaving one.
+All parts have size at most $k-1$, as a clean line avoiding $i$
+must meet $L$. The outside size $(k-1)^2+t+1$ requires at least $k$
+parts. Each part falls short of $k-1$ by at most the deficit of its
+line. The sum of shortfalls is at least
+$k(k-1)-((k-1)^2+t+1)=D_0$, using all deficient lines except $i$.
+Of these at least $R-2$ meet $i$ at a full point and so avoid $L$,
+which avoids exactly $1+v_p=2$ lines. This excludes $e_0\ge3$.
+
+\smallskip\noindent\emph{The cases $0\le e_0\le2$.}
+Consider a point $z_j$ of multiplicity two where $i$ meets the
+deficient line $j$, assuming that it misses at least two full points.
+Since $j$ accounts for $J_j$ of the deficient points outside $i$,
+\[
+                      K_{z_j}\ge D_0-1+e_0+J_j.
+\]
+On its common mate $N$ at most one full point off $i$ is collinear
+with $z_j$. Indeed such a point $w$ has $F_w\ge D_0-2$ by the proof
+of Lemma~\ref{Near:partners}. Two would imply $2(D_0-2)\le D_0+c-1$
+since at most one line is counted twice and its deficit is at most
+$c-1$. Thus
+\[
+ |N\cap Y_0|\ge k-u_N-2-(1+t+u_j)\ge R-4+\mathbf1_{u_N=0},
+\]
+using $t+u_j+u_N\le S-\mathbf1_{u_N=0}$. Two such mates would share
+at least $2(R-4)-(R-2)=R-6$ points, so the mate is common.
+It has at least two ordinary points, by the full-line case since
+$T\ge5$, or by the small-deficit case since $u_N\le c-1\le4$.
+
+For $e_0=1,2$ at least $R-2e_0-1$ full points have multiplicity two,
+by the sum bound on $a_z-1$. They all miss at least two full points
+and \eqref{Near:mult} yields $c\le5-e_0$. Any ordinary point of $N$
+must miss every such point, since it misses just $1+u_N\le c<K_{z_j}$
+points in all. This contradicts $R-2e_0-1>c$.
+
+For $e_0=0$ all $R-1$ other deficient lines meet $i$ at distinct full
+points. One of them, say $j$, has deficit at least two. Its $z_j$
+misses at least two full points. If $N$ were deficient then at $z_N$
+at least $u_N+J_N\ge2$ full points are missed. The same mate would
+have to avoid a clean line through $z_N\in N$, impossible. Thus
+$N$ is full. An ordinary $y$ of $N$ has $P_y=\{z_j\}$, since otherwise
+it would have to miss at least $K_{z_j}$ points. There are at least
+$k-1-S+J_N\ge k-4$ clean lines at $y$ other than $N$, all with mates
+through $z_j$. None of the $K_{z_j}$ clean lines there can serve,
+since its mate is $N$. Each other full line there serves at most once,
+as its two ordinary points would otherwise both miss $y$.
+
+For the two deficient lines $i,j$ through $z_j$, use an ordinary point
+of each. It is distinct from $z_j$ and joined to $y$, so each use as a
+mate requires a different full point missed by this ordinary point.
+For $i$ there is exactly one ordinary point, missing at most one full
+point. Indeed $J_i=c-1\ge2$ and Lemma~\ref{Near:partners} would force
+$n_x=0$ and $m=t+1\ge6$ if it missed two or more. For $j$ the bound
+is four. The total number of uses is at most
+$k-K_{z_j}-2+1+4<k-4$, since $K_{z_j}\ge D_0-1\ge9$. This is the
+last contradiction.
+\end{proof}
+
+\begin{proposition}[Concentration]\label{Near:concentrate}
+A saturated board under the hypotheses of this subsection has
+row deficits $(S-2,1^{R-1})$. For such a saturated board, if $S\ge5$ and every full line has
+at least two ordinary points, some deficient line has at most one.
+\end{proposition}
+\begin{proof}
+For $S=3,4$ the sum of deficits suffices. Assume $S\ge5$, so some
+deficit is at least two. By Lemma~\ref{Near:few} it suffices to derive
+a contradiction when all deficient lines have at least two ordinary
+points and any full line with fewer has the special property in that
+lemma for $S-J_M=2$. We allow those exceptional full lines below.
+
+\smallskip\noindent\emph{Constancy of the missed sets.}
+Fix a deficient $i$ with $t=u_i\ge2$. We have $c(i,p)\ge2$ for
+$p\notin i$. Otherwise saturation requires $p$ full with a single
+join to $i$ and no deficient line at $p$ avoiding $i$. Then
+$1+F_p\ge k-t-1$ forces $F_p\ge d-t$, so all other deficient lines
+are through $p$ and meet $i$, contradicting uniqueness of the join.
+
+If two distinct missed sets $P_x$ for $x\in O_i$ intersect in $t-j$
+points, $0\le j\le t$, each of the $M_i$ full lines avoiding $i$
+meets both. Thus
+\[
+ M_i\le(t-j)(k-2)+(j+1)^2.
+\]
+The common points account for at most $k-2$ lines each, and each
+remaining line uses a pair from the two differences. For $j\ge1$ the
+actual value exceeds this bound by
+$t+j(k-4-j)+E_i-w_i\ge t+S-5>0$, since
+$j\le S-2\le(k-3)/2$ and $w_i\le k-S$.
+For $j=0$ let $Q$ be the common $t$ points and set
+$L=\sum_{p\in Q}(c(i,p)-1)$. At most one full line avoids $i\cup Q$
+since it must use both residual points. Thus $M_i\le1+t(k-1)-L$
+and $w_i\ge E_i+L$. For $p\in Q$ and each join to $z\in i$,
+Lemma~\ref{Near:grid} yields
+\[
+ v_pv_z\ge 1+w_i-c(i,p)\ge E_i+t-1>0.
+\]
+Both endpoints are deficient. A joining line has two ordinary points,
+as a full line meeting $i$ at a deficient point cannot be exceptional.
+Both points are outside $i\cup Q$, and each has $k-1$ other full lines
+with at most $k-2$ points of $i\cup Q$ left to meet. This gives two
+different full lines avoiding $i\cup Q$, a contradiction. Hence $P_x$
+is constant on $O_i$ for $t\ge2$.
+
+\smallskip\noindent\emph{At most one full point is missed.}
+Maximize $m=|P_x\setminus Y|$ over all ordinary points on all lines.
+If $m\ge2$, the maximizing line $i$ is deficient. Write $t=u_i$.
+Lemma~\ref{Near:partners} gives $m\le4$, $R\le S+2$ and
+\[
+ H_i\ge S-t-J_i\ge R-m-1>m.
+\]
+The common mate $M$ of the clean lines at $x$ has
+$u_M\ge k-S-1+J_i-m\ge4$ since those lines avoiding $M$ number
+at least $k-1-S+J_i+t+1-m$, and at most $u_M+t+1$.
+An ordinary point of $M$ joined to $x$ would miss at least
+$K_x\ge R-2>m$ full points. Consequently $O_M\subseteq P_x$.
+If $t\ge2$, constancy on $O_i$ makes each point of $O_M$ miss
+all $H_i>m$ points. If $t=1$, we have $P_x=O_M$ and $M_i\ge S>4$.
+Every other missed set on $O_i$ meets $P_x$, since two disjoint
+pairs could be crossed by at most four lines. Constancy on $O_M$
+now again makes each of its points miss all of $O_i$.
+
+\smallskip\noindent\emph{Eliminating a common full point.}
+Call $p$ a label of $i$ if $H_i\ge2$ and every point of $O_i$ misses
+the full point $p$. Each line has at most one label. Such a $p$ lies on
+at least two deficient lines, since it misses at least two full points
+and hence cannot itself be ordinary. The line $i$ cannot be clean,
+as $u_i+|P_p\cap i|\ge2$ lines through $p$ avoid it. With
+$a=S-u_i-J_i$, each ordinary point misses $u_i$ deficient points
+in addition to $p$. Thus $0\le a\le S-1$, $H_i\ge\max(2,a-1)$,
+by subtracting the other deficient lines, and each $x\in O_i$ has
+at least $k-1-a$ clean lines other than $i$ with mates through $p$.
+
+Two clean lines with the same mate have to intersect at that mate's
+label. Indeed their mate has two ordinary points, by the exceptional
+case of Lemma~\ref{Near:few}, and each must miss a full point on
+both clean lines, hence the same point. Repetition at one $x$ is
+therefore impossible since an ordinary point cannot be a label.
+Also every clean line through $p$ must avoid $i$. If it meets $i$,
+each of two ordinary points on $i$ would have a line avoiding it,
+and these lines are different since neither is $i$. The clean lines
+through $p$ therefore have mate $i$ and cannot be used as mates
+of the clean lines just counted through $O_i$.
+
+Let $m_i$ count mates used at least twice among those lines, and $C_p$
+count the clean lines through $p$. Then
+\begin{align*}
+ H_i(k-1-a)&\le k-C_p+(H_i-1)m_i,\\
+ m_i&\ge k-1-a-\left\lfloor\frac{1+a-C_p}{H_i-1}\right\rfloor.
+\end{align*}
+This is positive. For $a\le3$ use $k-8$, for $a=4$ use $k-7$,
+and for $a\ge5$ use $k-1-a-2\ge R-3$. If $C_p\ge1$ it is at least
+$R-2$ except that we allow $R-3$ for $S=5$. In fact for $a\le4$
+use $k-7$, and for $a\ge5$ the floor is at most one.
+
+Suppose $C_p=0$. Then $a_p\ge k-S=R-1$, and every repeated mate
+above has a label other than $p$ since it contains $p$. Thus some
+other label exists, forcing $a_p=R-1$. Every other label $q'$ lies
+on exactly two deficient lines, one of them the unique deficient
+line $N$ off $p$. Hence $C_{q'}\ge R-3>0$, and $q'$ labels only
+one line, the unique mate of any clean line through it.
+For each such $q'$ consider the repeated mates through it arising
+from its labelled line. Omit $N$. Across all $q'$ these include at most
+as many lines labelled by points other than $p$ as there are such
+points, since each such line meets $N$ at most once. By averaging,
+some $q'$ lies on at least $R-5$ lines other than $N$ labelled by $p$.
+These are full, since the only other deficient line through $q'$
+contains $p$. On each such $i$ the double incidence of deficient lines
+at $q'$ gives $H_i\ge S-J_i$. Their ordinary sets are disjoint subsets
+of $P_p$, and their deficient point sets are disjoint. Hence
+$k-1\ge |P_p|\ge(R-6)S$, impossible for $R\ge10,S\ge5$.
+
+Now every label belongs to just one labelled line. With $b$ labels
+we have $b\le\binom R2$ since each lies on two deficient lines.
+Each also lies on at least $R-2$ labelled lines by the count of
+repeated mates, giving $b\binom{R-2}{2}\le\binom b2$ by counting
+pairs of such lines. For $b>0$ this forces
+$b\ge(R-2)(R-3)+1>\binom R2$. For $S=5$ use $R-3$ lines and
+$(R-3)(R-4)+1>\binom R2$ since $R\ge15$. Thus there are no labels,
+and all clean lines have distinct mates.
+
+\smallskip\noindent\emph{Final count.}
+Take $i$ of deficit $t\ge2$. Its common missed set $W$ is entirely
+deficient. Hence $a=S-t-J_i\ge1$ and $H_i\ge\max(2,a)$.
+Fix $y\in O_i$. Through each other ordinary point $x$ there are
+at least $k-a$ clean lines. Each mate $N$ of these lines has
+$y\notin N$. For deficient $N$ this follows from
+ordinariness and $N\ne i$. For full $N$, if $y\in N$ then $N$ is
+disjoint from $W$, whereas the number of lines through $x$ other
+than $i$ avoiding $N$ would be $u_N-1+|N\cap(i\cup W)|=0$.
+That formula holds for any ordinary point of $i$ off $N$, by
+partitioning the complement of $i\cup W$ with its other lines.
+It therefore also gives a full line through $y$ other than $i$
+avoiding $N$. This line cannot be clean by distinctness of mates.
+At most $a-1$ such lines through $y$ contain deficient points,
+all outside $i\cup W$, of total deficit at most $d-S+a-1$.
+Counting lines avoided by them gives
+\[
+ \max(1,a-1)(k-a)\le (a-1)+(d-S+a-1).
+\]
+For $a=1,2$ direct substitution violates this inequality.
+For $3\le a\le S-1$ the left side is at least $2(k-3)$ by concavity,
+and the right side at most $k+S-6$. This proves both assertions.
+\end{proof}
+
+\subsection{Disjoint columns and propagation}
+
+In this and the remaining subsections use columns as sets of rows.
+For a full column $M$ write $h_M,w_M$ for the numbers of full and
+short columns avoiding it, $j_M$ for its number of deficient rows,
+$E(M)=\sum_{x\in M}u_x$, and $C_M$ for its number of clean rows
+(full rows on no short column). Put $s=S$, $D=k-s$ and write
+$a(z)$ for the number of short columns at row $z$.
+Call a full column with $h_M\ge2$ a branching column. Write $b$ for
+their number. These definitions allow any $R\ge S$.
+
+\begin{lemma}[Propagation]\label{Near:center}
+We have $h_M+w_M=1+E(M)$ and $C_M\ge D-j_M$.
+If $M$ branches and $C_M>0$, its clean rows all miss the same row
+$z\notin M$, called the center. Every full column avoiding $M$ contains
+$z$. Precisely $m=k-u_z-a(z)-h_M$ full columns through $z$ meet $M$,
+and each such column $N$ satisfies $h_N\ge C_M$.
+\end{lemma}
+\begin{proof}
+The first assertion follows from the local counts and the fact that
+at most $s$ rows of $M$ lie on short columns. A clean row misses
+exactly one other row. Its $k-1$ columns other than $M$ cannot cover
+any full column disjoint from $M$. Therefore every such column contains
+the missed row, unique since two such columns exist. This proves
+the formula for $m$. Each clean row of $M$ must have a full column
+avoiding $N$, since it misses $z$. This column differs from $M$,
+so different clean rows give different columns.
+\end{proof}
+
+To use Corollary~\ref{Near:hold} with these $b$ columns withheld,
+we will check coverage and $s+b\le K$, where $K=\lfloor2k/3\rfloor$
+for $12\le k<25$ and $K=\lfloor3k/4\rfloor$ for $k\ge25$.
+At $k=37$ we may also use $K=29$.
+
+\begin{theorem}[Two short columns]\label{Near:two}
+If $k\ge12$, $R+S=k$ and $S=2$, the full columns extend.
+Thus there is either unique completion or a replacement, necessarily
+with $(\ell,c,r)=(1,0,k-2)$, row deficits $1^{k-2}$ and column
+deficits $(k-3,1)$. The latter type has $nk(k-1)$ choices per
+labelled regular board and does not admit preservation of all full rows.
+\end{theorem}
+\begin{proof}
+All $D=k-2$ deficient rows have deficit one, so $u_z+a(z)\le3$.
+If $M$ branches put $p=D-2-j_M$. For $p>0$ there are at least $p+2$
+clean rows on $M$. By Lemma~\ref{Near:center} at least
+$k-3-(1+j_M)=p$ full columns through its center meet $M$.
+Each contains at least $p+1$ deficient rows, of which at least $p$
+are off the center, distinct across the columns. Hence $p^2\le D$.
+Thus $j_M\ge D-2-\sqrt D>(D+3)/3$ for $D\ge10$.
+Three such columns would use more than $D$ deficient rows even
+allowing one common row per pair. Withholding at most two columns
+leaves at least $k-3-2>0$ per row and $s+b\le4$.
+Corollary~\ref{Near:hold}, Theorem~\ref{Near:obstruction} and
+Proposition~\ref{Near:edit} now apply. The $nk$ centers of a replacement
+each allow one of $k-1$ paths to receive the left deletion.
+\end{proof}
+
+\begin{theorem}[The next sum]\label{Near:next}
+For $k\ge19$ and $R+S=k+1$ the full columns extend.
+There is either unique completion or a saturated replacement with
+deficits $(S-2,1^{R-1})$ and $(R-2,1^{S-1})$. The following are all
+the replacements in this orientation, counted for each labelled
+regular board.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Range & $(\ell,c,r)$ & Number & Full rows preservable\\
+\midrule
+$S\ge3$ & $(S-1,0,R-1)$ & $nk\binom{k-1}{S-1}$ & Yes\\
+$S=3$ only & $(1,1,k-3)$ & $nk(k-1)(k-2)$ & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Since $R\le k-2$ we have $s\ge3$, and $D=R-1\ge9$, $s\le D+1$.
+By Theorem~\ref{Near:addable} we need only consider saturation.
+Proposition~\ref{Vacancy:auto} gives $u_z+a(z)\le s$ for every row.
+By Proposition~\ref{Near:concentrate} a row $y$ has deficit $s-2$
+and the $D$ other deficient rows each have deficit one. If $s=3$
+choose any deficient $y$. At least $D$ full columns contain $y$.
+For these write $e_M=E(M)-(s-2)$, so $\sum e_M\le D$.
+
+\smallskip\noindent\emph{A common center.}
+Consider full columns through $y$ with $e_M\le L$, where $L=2$ for
+$D\ge12$ and $L=1$ otherwise. If such an $M$ branches,
+$C_M\ge D-1-e_M$ and its center $z$ has deficit $t\le1$.
+Of the $m$ propagated columns of Lemma~\ref{Near:center} at most
+one contains $y$. The others require at least $D-2-e_M-t$ units
+of deficit each away from $z$, so
+\[
+             (m-1)(D-2-e_M-t)\le D-t .
+\]
+As $D>4+2L+t$, we have $m\le2$. Thus
+\[
+           a(z)+t=k-h_M-m\ge D-1-e_M,\qquad a(z)\ge D-2-L.
+\]
+Since $2(D-2-L)>s+1$ and two rows share at most one short column,
+all branching columns under consideration have a common center.
+
+For this $z$, or any $z\ne y$ if there is no such branching column,
+let $\epsilon$ indicate whether $y,z$ share a column.
+In any considered $M$ not through $z$, at least $h_M-1$ full and
+$w_M-s+a(z)$ short columns avoiding $M$ pass through $z$.
+By subtracting the joins to $M$ we find that $z$ misses at least
+\[
+ t+h_M-1+w_M-s+a(z)-(1-\epsilon)
+       =t+a(z)-3+e_M+\epsilon
+\]
+rows of $M$ other than $y$. The counted rows are disjoint across
+these columns. In total $z$ misses at most
+$(k-1)t+d+\epsilon$ rows other than $y$. At most $\epsilon$ of the
+considered columns were excluded for containing $z$.
+
+\smallskip\noindent\emph{Branches through $y$.}
+If $D\ge12$ and any considered column branches, use $t+a(z)\ge D-3$.
+At most $\lfloor D/3\rfloor$ columns through $y$ were excluded by $L$.
+The preceding count gives
+\[
+ (D-\lfloor D/3\rfloor-\epsilon)(D-6+\epsilon)
+          \le2k-3+\epsilon\le4D-1+\epsilon .
+\]
+Even replacing the floor by $D/3$ gives a difference of one in the
+opposite direction at $D=12$ for both $\epsilon$, increasing thereafter.
+Thus the number $b_y$ of branches through $y$ is at most $\lfloor D/3\rfloor$.
+
+For $9\le D\le11$ we have $s\ge19-D\ge8$. A full row $z$ with
+$a(z)\ge s-1$ would have to be the common center if one is required,
+since every other row has $a\le2$. The count with $t=0$ gives
+\[
+ (D-\lfloor D/2\rfloor-\epsilon)(s-4+\epsilon)\le k-2+\epsilon .
+\]
+The difference is increasing with $s$ and positive at $s=19-D$
+for $D=9,10,11$ and either $\epsilon$. Thus no such row exists.
+
+View rows briefly as lines again. Every full row has two ordinary
+points by Lemma~\ref{Near:few}, using $T=s-2>2$ and the bound just
+proved. Every unit row other than $y$ does too by the small-deficit
+case of that lemma. Proposition~\ref{Near:concentrate} forces at most
+one ordinary point on $y$, so at most one full column on $y$ has
+$e_M=0$. The sum bound on $e_M$ leaves at most one with $e_M\ge2$.
+If any considered column branches, $t+a(z)\ge D-2$ and
+\[
+ (D-1-\epsilon)(D-4+\epsilon)-1\le4D-1+\epsilon ,
+\]
+which fails already at $D=9$ and increasingly thereafter.
+Thus none branches. If $a(y)=2$, then $w_M\le s-2$ and $h_M\ge1+e_M$
+on $y$, impossible since some $e_M=1$. Hence $a(y)\le1$, so at
+least $D+1$ full columns pass through $y$ and now all have $e_M\le1$.
+Therefore $b_y=0$ in this range.
+
+\smallskip\noindent\emph{Branches off $y$.}
+If $M$ branches off $y$, write $j=j_M=E(M)$ and $p=D-1-j$.
+When $p\ge1$, Lemma~\ref{Near:center} gives at least $p$ full
+columns on the center $z$ meeting $M$, each branching with deficit
+sum at least $p$. If $z=y$ then $p\le b_y$. Otherwise $t=u_z\le1$
+and at most one of those columns passes through $y$, giving
+$(p-1)(p-t)\le D-t$.
+For $D\ge12$ this implies $(p-1)^2\le D-1$ and
+$p\le\lfloor D/3\rfloor$, by $p\le4$ for $D=12,13,14$ and
+$(D/3-1)^2>D-1$ thereafter. Thus
+$j\ge D-1-\lfloor D/3\rfloor$, so $2j>D+1$ and only one such
+column is possible. At $D=12,b_y=4$ all unit rows have been used
+in four groups of three on the branches through $y$. A column off
+$y$ uses at most four and cannot branch. For $9\le D\le11$ no
+propagated column passes through $y$, so $p(p-t)\le D-t$,
+$p\le3$, $j\ge D-4$. Three such columns would need
+$3(D-4)-3>D$ unit rows. We conclude
+\[
+ b\le\begin{cases}
+ 2&9\le D\le11,\\
+ 4&D=12,\\
+ 1+\lfloor D/3\rfloor&D\ge13 .
+ \end{cases}
+\]
+For $19\le k\le24$ this gives $D-b\ge k/3$, using $k\le2D+1$
+for $D\le11$ and $D-b\ge8$ otherwise. For $k\ge25$ one has
+$D-b\ge(2D+1)/4\ge k/4$. Thus $s+b\le K$ and each row is covered
+by at least $D-b>0$ retained columns. Apply Corollary~\ref{Near:hold}
+and Theorem~\ref{Near:obstruction}. The equations of
+Proposition~\ref{Near:edit} with $r\ge2$ give precisely the two
+rows of the table. For each new cell choose the indicated subset of
+paths for left deletions, or in the second row an ordered pair of
+paths for left and middle deletions.
+\end{proof}
+
+\subsection{A test without a bound on the sum}
+
+\begin{proposition}\label{Near:arithmetic}
+Take $k\ge12$, $R\ge S=s\ge3$, $R\ge5$, and define
+\begin{align*}
+ U&=k-1-R, & W&=\max\left(0,D-1-
+ \left\lfloor\frac{U+\sqrt{U^2+4(d-U)}}{2}\right\rfloor\right).
+\end{align*}
+Suppose $W\ge2$, and put
+\[
+ H=\left\lfloor\frac{R-1}{W-1}\right\rfloor,\quad
+ G=\max(W,D-1-H),\quad B=K-s+1.
+\]
+Require $B\ge1$. Take $M$ to be the largest integer $Rh+r'$,
+$h\ge0$, $0\le r'<R$, satisfying
+\[
+ M\le R\min(B,H),\qquad R\binom h2+r'h\le\binom B2.
+\]
+If any of
+\[
+ BW>M,\qquad BG>M+(U-1)\min(B,H),\qquad
+ B\binom W2>\binom R2
+\]
+holds, the full columns extend. In particular they extend for
+$R=k-2$, $s=4$ and $k\ge19$.
+\end{proposition}
+\begin{proof}
+Use $d=k-2$, $u_z+a(z)\le s$ by Proposition~\ref{Vacancy:auto},
+and $u_z\le U$. For a branching column $L$ put
+$j=j_L$, $x=E(L)-j$, $p=D-1-j$. We claim $j\ge W$.
+If $p\le U$ this follows from the definition. Otherwise $C_L\ge p+1$
+and at the center of deficit $t$ one has $x+\max(0,t-1)\le U-1$
+by counting excess deficits. At least $p-x$ full columns there meet
+$L$, each with deficit sum at least $p$, and they share only the
+center. Hence
+\[
+ p(p-U)+U\le (p-x)(p-t)+t\le d.
+\]
+For $t=0$ use $x\le U-1$ and $p>U$. For $t\ge1$ substitute
+$x=U-t$ in the middle expression, leaving slack $(t-1)(U-t)$.
+This proves the claim. If $W>R$ there are no branches. Otherwise
+each row is on at most $H$ branches, since they need $W-1$ other
+deficient rows each at a deficient row, and $W$ at a full row.
+Every branch has $E(L)\ge G$, since $E(L)<D-1-H$ gives at least
+two clean rows and more than $H$ branches at its center by propagation.
+
+If we could select $B$ branches, the multiplicities $m_z$ of deficient
+rows on them would satisfy $\sum\binom{m_z}{2}\le\binom B2$.
+For fixed sum the left side is minimized when the terms $m_z$ differ
+by at most one, by moving one from a larger to a smaller term.
+Thus $\sum m_z\le M$. Counting the excess deficits with multiplicity
+adds at most $(U-1)\min(B,H)$. Finally no pair of deficient rows
+lies on two selected columns, contradicting whichever strict inequality
+holds. Consequently $b<B$ and $D-b>0$ retained full columns per
+row suffice by Corollary~\ref{Near:hold}.
+
+In the example $U=1$ and $W=k-5-\lfloor(1+\sqrt{4k-11})/2\rfloor$.
+One has $2W>R+1$ by substitution at $k=19$ and
+$\sqrt{4k-11}<k-10$ at $k\ge20$. Two branches would share at
+least two deficient rows. Thus $b\le1$ and the same reconstruction
+applies.
+\end{proof}
+
+\subsection{Order 36}
+
+\begin{theorem}\label{Near:thirtysix}
+If $k=37$, $R\ge20$ and $3\le S\le20$, the full columns extend.
+\end{theorem}
+\begin{proof}
+Here $d=35$, $D\ge17$, $\max u_y\le16$ and
+$\sum_{u_y>0}(u_y-1)\le15$. Every row lies on at least 17 full
+columns by Proposition~\ref{Vacancy:auto}. We first prove that a row
+$y$ of deficit $v$ belongs to at most four branching columns if
+$v\le9$, and at most five otherwise.
+
+\smallskip\noindent\emph{Large deficits.}
+For $11\le v\le16$, consider branches $L$ through $y$ with
+$e_L=E(L)-v\le4$. Each has $C_L\ge16-e_L\ge12$.
+At its center $z$ of deficit $t\le17-v\le6$, each of the $m$ full
+columns meeting $L$ has deficit sum at least 11. At most one contains
+$y$, so $(m-1)(11-t)\le35-v-t$ and $m\le4$. Thus
+$a(z)=37-t-h_L-m\ge36-v-t-4-4\ge11$.
+
+Any two such branches have the same center, since $2\cdot11>S+1$.
+At least $17-2\cdot4=9$ full columns at $z$ avoid both.
+At least two of these, say $K_1,K_2$, have deficit sum away from $z$
+at most four since eight sets of five would exceed 35. They are
+branches, and $C_{K_i}\ge36-4-(20-11)=23$ since at least eleven
+short columns pass through $z$. Their centers must both be $y$,
+the intersection of the two original branches. Every full column
+through $y$ meeting either $K_i$ has deficit sum at least 22.
+There are at most $\lfloor(35-v)/(22-v)\rfloor\le3$ such columns.
+Thus at least 14 full columns through $y$ avoid both and are branches.
+Their clean rows all miss $z$, since they lie on columns disjoint
+from both $K_i$. These give at least $14\cdot16-(35-v)\ge200$
+different rows missed by $z$.
+
+For $v\ge13$ this exceeds $1+36t+35\le180$. For $v=12$ the
+preceding floor is two, giving $15\cdot16-23=217$ rows, again more
+than $1+36\cdot5+35=216$. For $v=11$ we show next, independently
+of the asserted multiplicity bounds, that a branch with $e_L\le3$
+is impossible. Then the 14 branches would require at least $56$
+units outside $y$. This will prove for all $v\ge11$ that at most
+one branch has $e_L\le4$, giving at most
+$1+\lfloor(35-v)/5\rfloor\le5$ branches.
+
+\smallskip\noindent\emph{Propagating twice.}
+First take $v=11$, $e_*=3$. Once that case is proved, take
+$0\le v\le10$, put $H=4$ for $v\le9$ and $H=5$ for $v=10$, and set
+$e_*=\lfloor(35-v)/(H+1)\rfloor$. We exclude a branching column
+$L$ through $y$ with $e_L\le e_*$. This is enough in the latter
+cases since any $H+1$ columns through $y$ are disjoint away from $y$.
+Write
+\[
+ n_0=16-\mathbf1_{v>0}-e_*\ge9,\qquad m_0=16-v-e_*\ge2 .
+\]
+By Lemma~\ref{Near:center} we have $C_L\ge n_0+1$ and the center $z$
+of deficit $t$ has $m$ full columns meeting $L$, with
+\[
+ 0\le t\le\min(16,17-v),\qquad m_0\le m\le35-t,\qquad
+                     m(n_0-t)\le35-t.
+\]
+Indeed all $m$ are branches with deficit sum at least $n_0$.
+For $v=11$ we have $t\le6$. Subsequently $t\ge11$ implies $m\le5$
+by the large-deficit result. Hence always $t\le12$, since $t\ge13$
+would imply $v\le4$ and $m_0\ge6$. Also $m\ge9$ implies $t\le10$.
+
+Choose among these $m$ columns one, $N$, with least deficit sum off $z$.
+That sum is at most $f=\lfloor(35-t)/m\rfloor$ and
+$a(z)\ge A=\max(0,36-v-e_*-m-t)$ by the formula for $m$.
+Thus $C_N\ge36-f-(20-A)=p+1$, where $p=15+A-f$.
+If this is positive, the center $w$ of $N$ lies off $L$.
+Indeed for each clean row of $L$ a full column through it avoids $N$,
+passes through $w$, and differs from $L$. If $w\in L$ then every
+one of these clean rows equals $w$, impossible.
+Since $w$ differs from $y,z$, we have $u_w\le\tau=18-t-v$
+by the excess deficit bound.
+
+The number of full columns on $w$ meeting $N$ is at least
+\[
+ b_0=\max(0,16-t-f,p-t-\tau).
+\]
+Use $h_N\le1+t+f$ and both $u_w+a(w)\le20$ and $a(w)\le21-A$.
+When $b_0>0$, $p\ge0$ so the center is indeed available. Each such
+column has deficit sum at least $p$, so $b_0(p-\tau)\le35-\tau$,
+as replacing $u_w$ by its upper bound weakens this inequality.
+We now show
+\[
+ Q=p-\tau=\max(v+t-3,33-e_*-m)-f,\qquad
+ b_0 Q>17+v+t=35-\tau .
+\]
+\begin{itemize}
+\item If $m=2$ then $v\ge9$, $e_*\le5$ and $t\le8$.
+So $Q\ge26-f\ge9$ and $Q-t\ge26-\lfloor(35+t)/2\rfloor\ge5$.
+The product is at least 45, exceeding $17+v+t\le34$.
+\item If $3\le m\le8$, then $m+f\le14$ and $m+f+t\le22$.
+These follow by convexity of $m+35/m$ and $m+23/m+12$ on this
+interval, using $t\le12$ and integrality. Thus $Q\ge12$,
+$Q-t\ge4$ since $e_*\le7$.
+\item For $m\ge9$ we have $f\le3$ and $t\le10$. If $f=3$ then
+$m\le11,t\le8$ and $Q\ge12,b_0\ge5$. If $f=2$ then
+$m\le(35-t)/2$, giving $Q\ge(13+t)/2$ and $b_0\ge14-t$.
+The product is at least 46 by concavity on $[0,10]$.
+If $f\le1$, then $n_0-t\le f$ forces $8\le t\le10$.
+Now $Q\ge t+v-4$ and $b_0\ge15-t$. The difference
+$(15-t)(t+v-4)-(17+t+v)$ is smallest at $v=0$ and concave
+in $t$, with both endpoint values three at $v=0$.
+\end{itemize}
+This proves the required contradiction first for $v=11$, completing
+the large-deficit argument, then for $v\le10$.
+
+\smallskip\noindent\emph{Counting branches.}
+If every row lies on at most $H$ branches then every branch has
+$E(L)\ge16-H$. Otherwise it has at least two clean rows and
+propagates to more than $H$ branches on its center. Suppose ten
+branches exist. If $T\le9$, take $H=4$ and let $m_z$ be the numbers
+of these branches containing each deficient row. Since
+$\sum\binom{m_z}{2}\le45$ and $\binom j2\ge2j-3$,
+the sum of their ten deficits is at most
+$(45+3R)/2+4(35-R)\le112.5$, below $10\cdot12$.
+If $T\ge10$, take $H=5$ and choose five branches avoiding a fixed
+row of deficit $T$. All other deficits are at most $17-T\le7$,
+so each other row occurs at most four times. The first occurrence
+of each row costs at most $35-T$ in total, and repeat occurrences
+cost at most $\binom52$ units plus three copies of the remaining
+excess $16-T$. Hence $5\cdot11\le35-T+10+3(16-T)\le53$,
+again impossible. At most nine branches remain, giving $s+b\le29$
+and at least eight retained columns per row. Corollary~\ref{Near:hold}
+finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{Near:combined}
+For $k\ge19$ assume either $R+S\le k+1$ or $k=37$ and $S\le20$.
+Then $RS\ge k-2$ if and only if the board completes uniquely or is
+a replacement. The alternatives are disjoint. Under this product
+condition, completion is automatic for $R+S<k$ and also for $R+S=k$
+with $S\ge3$.
+\end{corollary}
+\begin{proof}
+Completion requires $RS\ge k-2$. For a replacement both counts are
+at least two and their sum at least $k$, so $RS\ge2(k-2)$.
+For the converse apply Corollary~\ref{Vacancy:edge} to the small
+sums. If $R=S$ the product hypothesis gives $S\ge5$.
+At $R+S=k$ with $S=2$ and at $R+S=k+1$ apply
+Theorems~\ref{Near:two} and~\ref{Near:next} respectively.
+For $k=37$, $R+S>38$ and $S\le20$, one has $R\ge20$ and $S\ge4$,
+so Theorems~\ref{Near:thirtysix} and~\ref{Near:obstruction} apply.
+Every replacement is saturated.
+\end{proof}
+
+\paragraph{Arithmetic cross-check at order 36.}
+The proof of Theorem~\ref{Near:thirtysix} uses no enumeration.
+For a finite check, the table \path{certificates/Near/propagation.csv}
+covers all triples $(v,t,m)$ with $0\le v\le11$, $0\le t\le16$,
+$v+t\le17$ and $m_0\le m\le35-t$ that pass both
+$m(n_0-t)\le35-t$ and the implication $t\ge11\Rightarrow m\le5$.
+There are 3,577 triples before the last two tests and 710 after them.
+The least gap $b_0Q-(17+v+t)$ is three. These counts concern
+integer bounds only. The program \path{code/Near/run.py} verifies
+the exact key set, the subsidiary integer quantities and all the gaps.

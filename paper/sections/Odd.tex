@@ -1,0 +1,569 @@
+\section{Odd order actions on signable biplanes}\label{sec:Odd}
+\begingroup
+\newcommand{\oddone}{\mathbf 1}
+\newcommand{\oddwt}{\operatorname{wt}}
+Consider a symmetric $2$-$(154,18,2)$ design admitting an orthogonal
+signing, as in the weighing matrix correspondence of
+Proposition~\ref{Sign:quotient}. Write $G$ for its full type-preserving
+automorphism group.
+An odd order subgroup need not preserve a specified signing. It always
+preserves some signing, obtained by adding all its translates of the
+incidence bits over $\mathbb F_2$. Each square still has sum one.
+By Proposition~\ref{Sign:odd}, prime orders in such a subgroup are
+$3,5,7,11$. We first give orbit restrictions for the two free actions,
+then determine a list of possible orders for the subgroup itself.
+Only the exclusion of the nonabelian group of order 21 and conclusions
+using that exclusion require computation.
+
+For an odd order action free on points and blocks, let $M$ record the sizes of
+the intersections of representative blocks with point orbits, and let
+$V$ record the corresponding sums of invariant signs. We take blocks
+as rows throughout this section. If the group has order $p$, then
+\[
+ M\oddone=M^t\oddone=18\oddone,\quad
+ MM^t=M^tM=16I+2pJ,\quad VV^t=V^tV=18I .
+\]
+Indeed the dual matrices are the transposes, by counting flags between
+equal-sized orbits. Summing intersections against all translates of a
+block counts each ordered pair of points in a common orbit once, and the
+same summation applies to products of signs.
+
+\subsection{The two free prime orders}
+\begin{proposition}[Order seven]\label{Odd:seven}
+For a free action of order seven every entry of $M$ is at most four.
+At most thirteen entries equal four. Thus at least nine rows and nine
+columns have all entries at most three.
+\end{proposition}
+\begin{proof}
+Here $M$ has size 22 and $X=J-M$ has row and column sums four, with
+$XX^t=X^tX=16I$. The entries $m$ of a row or column satisfy
+$\sum\binom m2=6$. They are at most four and their multiplicities are
+\[
+\begin{array}{c|rrrrr}
+ m&0&1&2&3&4\\ \hline
+ \mathrm{I}&7&14&0&0&1\\
+ \mathrm{II}&9&9&3&1&0\\
+ \mathrm{III}&10&6&6&0&0
+\end{array}
+\]
+The one further partition of six into triangular numbers would give
+two triples and twelve singletons. The triples would have signed sums
+whose squares add to six, impossible for two odd squares.
+Arrange the fours on the initial diagonal. Write $I_*$ for these
+indices, $L$ for their complement and $u=|L|$.
+
+\smallskip\noindent
+\emph{The case $u=0$.}
+Let $U=X+4I$. This binary matrix has diagonal ones, row and column
+weights eight and $UU^t=U^tU=4(U+U^t)$. Two distinct rows coincide
+exactly when the two cross entries are both one, equivalently when
+the corresponding columns coincide. No class of equal rows has size
+three or more. Indeed three such rows of $V$ would give pairwise
+orthogonal sign vectors on the same fourteen singleton positions.
+Making one vector positive throughout, the other two would each have
+seven negatives and hence even mutual distance.
+
+Collapse each class to a vertex $i$ of weight $r_i\in\{1,2\}$. Draw
+$i\to j$ for a one between distinct classes in $U$. There are no
+opposite arcs. Both neighbourhoods of $i$ have weight $8-r_i$.
+Nonadjacent vertices have neither a common predecessor nor a common
+successor by the Gram identities. Thus the successors $A$ of $i$
+form a tournament. A vertex $j$ of $A$ sends arcs to weight $4-r_j$
+within $A$, since the rows for $i,j$ overlap in four places, including
+class $j$. Counting arcs in $A$ with the product of the endpoint
+weights gives
+\[
+ 2\sum_{j\in A}r_j(4-r_j)=(8-r_i)^2-\sum_{j\in A}r_j^2,
+ \qquad \sum_{j\in A}r_j^2=r_i\sum_{j\in A}r_j.
+\]
+All successors have weight $r_i$, since this is an extreme value of the
+allowed weights. Each weak component has weight at least
+$r_i+2(8-r_i)\ge14$, so there is just one. With uniform weight, the
+number of vertices $v$ and common in- and outdegree $d$ are $(22,7)$
+or $(11,3)$. The tournament on each successor set is regular, and
+transposing gives the same for predecessor sets.
+
+For any nonadjacent $i,j$ we have $4d>v-2$, so there is a two-step
+directed path in one direction. Suppose $i\to x\to j$. The vertices of
+$A$ pointing to $j$ are closed under taking successors in $A$.
+Indeed for such an $x$ and $x\to y$ in $A$, the two successors $y,j$
+of $x$ are adjacent, and $j\to y$ would give $i,j$ a common successor.
+A nonempty closed subset of a regular tournament is the whole set,
+by balancing the incoming and outgoing arcs of the subset.
+Thus $A$ is the entire predecessor set of $j$. Two different vertices
+cannot have this same predecessor set, since they could neither be
+adjacent nor share a predecessor if nonadjacent. Reversing arcs gives
+at most one further possibility for $j$. But $v-1-2d$ is seven or four.
+
+\smallskip\noindent
+\emph{The cases $1\le u\le8$.}
+Let $w$ sum the rows of $X$ indexed by $L$. Then $\|w\|^2=16u$ and
+$\sum w_j=4u$. All twos and threes of $M$ occur in $M_{LL}$, so each
+of its column sums is at least nine. Thus $w_j\le u-9$ on $L$.
+Cauchy's inequality on $I_*$ now yields
+\[
+ 16u\ge u(9-u)^2+\frac{u^2(13-u)^2}{22-u},
+ \qquad 14u^2-292u+1430\le0 .
+\]
+This excludes $1\le u\le7$. At $u=8$ even one $w_j\le-2$ on $L$
+would give $128\ge11+41^2/14$. Hence every column of $M_{LL}$ sums
+to nine, and every row does too by the same lower bound. Each consists
+of $3,2,2,2,0,0,0,0$ in some order. Put the threes on the diagonal.
+
+Let $T_i$ be the three positions of the twos in row $i$ of $M_{LL}$,
+and $H_i$ the five ones in row $i$ of $X_{LI_*}$. Orthogonality gives,
+for distinct indices,
+\[
+ |H_i\cap H_j|
+ =10-6\bigl(\oddone_{i\in T_j}+\oddone_{j\in T_i}\bigr)
+       -4|T_i\cap T_j|.
+\]
+Drawing $i\to j$ for $j\in T_i$, we have no opposite arcs and both
+degrees three, so each vertex has one nonneighbour among the others.
+The displayed intersection is two for these matched pairs and zero
+or four otherwise. A four must occur, since picking one vertex per
+matched pair would otherwise give four disjoint five-sets on fourteen
+positions. If $|H_i\cap H_j|=4$ and $k$ is matched to $i$, then
+$1\le |H_j\cap H_k|\le3$ by changing one element. This would match
+$k$ also to $j$. We conclude that $u\ge9$.
+\end{proof}
+
+\begin{proposition}[Order eleven]\label{Odd:eleven}
+For a free action of order eleven every entry of $M$ is at most four.
+Modulo two the number of unordered pairs of equal columns is
+$7,3,1$ or $0$, and these pairs are disjoint. In the last case the
+columns split into two Fano planes. The odd positions of each row
+form a line on each plane, or a line on one and the whole of the other.
+The statements also apply with rows and columns interchanged.
+\end{proposition}
+\begin{proof}
+Here $M$ has size fourteen and $\sum\binom m2=10$ on each row and
+column. An entry five leaves thirteen singletons, requiring its signed
+sum to square to five. Larger entries exceed the pair count.
+In particular every row has weight two modulo four after reduction
+modulo two, since the sum of its squared entries is 38.
+
+Let $C$ be the binary row space. It is self-orthogonal, and has
+dimension at least seven because $V\equiv M\bmod 2$ and
+$|\det V|=18^7$. Indeed a binary rank $r$ would allow elimination
+leaving $14-r$ even rows over the integers. Thus $C=C^\perp$.
+We give the short classification needed here by counting labelled
+self-dual codes. Let $P$ be the repetition code of length two, $E$
+the evaluations of affine functions on $\mathbb F_2^3$ and $L$ the
+evaluations of linear functions on the seven nonzero vectors.
+On six coordinate pairs take the space of even numbers of whole pairs
+and adjoin the vector of the six first coordinates, obtaining $F$.
+The table includes the number $a_2$ of weight-two words.
+\[
+\begin{array}{l|r|r|r}
+ C&|\operatorname{Aut}(C)|&a_2&14!/|\operatorname{Aut}(C)|\\ \hline
+ P^{\oplus7}&2^7\,7!&7&135135\\
+ P^{\oplus3}\oplus E&2^3\,3!\cdot1344&3&1351350\\
+ P\oplus F&2\cdot2^5\,6!&1&1891890\\
+ (L\oplus L)+\langle\oddone\rangle&2\cdot168^2&0&1544400
+\end{array}
+\]
+Each code has dimension seven and mutually orthogonal generators,
+since distinct independent linear functions are simultaneously one
+twice, and the added generators meet the corresponding generators
+evenly. The words of weight two identify all $P$ factors.
+A permutation preserving $E$ is affine by applying it to coordinate
+functions. In $F$, words of weight four are unions of two pairs and
+recover the pairs by identical membership. One can permute the pairs
+and swap within an even number of them. In the last code, the words
+of weight four recover the two halves by co-occurrence, since any
+two distinct nonzero vectors admit a linear function taking value one
+at both. Each half permits precisely the linear permutations by the
+coordinate function argument. The halves may be exchanged.
+This verifies the orders, using $|\operatorname{GL}(3,2)|=168$.
+
+All binary self-dual codes here contain $\oddone$ and correspond to
+maximal totally isotropic subspaces of the nondegenerate alternating
+space $\oddone^\perp/\langle\oddone\rangle$ of dimension twelve.
+In dimension $2s$ their number $n_s$ satisfies
+$n_s(2^s-1)=(2^{2s}-1)n_{s-1}$ by marking a nonzero vector and
+passing to its perpendicular space modulo that vector. With $n_0=1$,
+$n_6=\prod_{i=1}^6(2^i+1)=4{,}922{,}775$, the sum of the last column.
+A repeated pair is exactly a weight-two word by self-duality.
+Two such words cannot meet in one coordinate. Finally in the last
+code all words of weight two modulo four lie in the all-one coset
+of $L\oplus L$. A complemented nonzero linear function gives a
+Fano line. The full word of weight fourteen cannot be a row,
+since fourteen odd entries bounded by four and of sum eighteen
+would have two threes and squared norm thirty.
+\end{proof}
+
+\begin{corollary}[A three-column test]\label{Odd:shadow}
+Under the hypotheses of Proposition~\ref{Odd:eleven}, if fewer than
+seven column pairs repeat modulo two, a binary vector $s$ of weight
+three exists with $Ms$ odd in every coordinate. For every such $s$,
+$b=(Ms-\oddone)/2$ over the integers satisfies
+\[
+ \sum b_i=20,\qquad \sum b_i^2=38,\qquad M^tb=8s+24\oddone.
+\]
+In particular $b\bmod2$ belongs to the binary column space of $M$.
+The possible multiplicities of $0,1,2,3,4$ in $b$ are contained in
+\[
+\begin{gathered}
+ (3,2,9,0,0),\quad (2,5,6,1,0),\quad (1,8,3,2,0),\\
+ (0,11,0,3,0),\quad(0,10,3,0,1).
+\end{gathered}
+\]
+The fourth case gives a binary vector $s'$ of weight three with
+$M^ts'=3\oddone+4s$.
+\end{corollary}
+\begin{proof}
+On $C$ the map $c\mapsto\oddwt(c)/2\bmod2$ is linear by
+self-orthogonality, and equals one on every row. Represent it by
+dot product with $s$. In the second code take one coordinate from
+each $P$. In the third take one from $P$ and one whole pair from
+$F$. In the fourth take a line in one Fano plane. These choices work
+on the defining generators. The identities follow from $M^tM=16I+22J$
+and the row and column sums. The column space is self-dual as well.
+Since $b\ge0$ and $\sum\binom{b_i}2=9$, there is either one four and
+three twos or $j$ threes and $9-3j$ twos for $0\le j\le3$. The sum
+determines the singletons. In the fourth case use $s'=(b-\oddone)/2$.
+\end{proof}
+
+\subsection{Reduction to prime orders and one exception}
+
+\begin{lemma}[The cyclic action of order 77]\label{Odd:cyclic}
+A symmetric $2$-$(154,18,2)$ design, even without a signing, admits
+no cyclic action of order 77 free on both types.
+\end{lemma}
+\begin{proof}
+Set $K=\mathbb Z/7\times\mathbb Z/11$. There are two regular orbits
+on either side. Represent the blocks by two rows of subsets of $K$.
+With subsets identified with their sums in $\mathbb Z[K]$, write
+\[
+ A=\begin{pmatrix}X&Y\\ Z&T\end{pmatrix},\qquad
+ AA^*=16I+2\Bigl(\sum_{g\in K}g\Bigr)J,
+\]
+where the star transposes and inverts. Indeed the coefficient at $g$
+counts intersections with the translate by $g$. Each nonzero difference
+occurs at most twice in any one subset. The size matrix has row and
+column sums 18 and squared row norms 170, so we can arrange
+$|X|=|T|=11$ and $|Y|=|Z|=7$.
+
+Evaluate $Y$ in characteristic two at any pair $\alpha,\beta$ of
+orders seven and eleven. If it vanished, then
+\[
+ \sum_{j=0}^{10}\Bigl(\sum_{(i,j)\in Y}\alpha^i\Bigr)\beta^j=0 .
+\]
+But $\alpha\in\mathbb F_8$, and the powers of $\beta$ under the
+eighth-power map have orbit size ten since $2$ has order ten modulo
+eleven. The minimal polynomial of $\beta$ over $\mathbb F_8$ is
+$1+x+\cdots+x^{10}$. The eleven coefficients must be equal and one is
+zero. Each nonempty fibre of $Y$ then has at least three elements.
+Two fibres or fewer would give at least $3\cdot2+4\cdot3=18$ ordered
+pairs with zero second difference, exceeding $2\cdot6$.
+
+Now evaluate at a faithful complex character with values generated by
+$\zeta$ of order 77, retaining the same letters for the evaluations.
+In $R=\mathbb Z[\zeta]$ we have $AA^*=16I$. For $D=\det A$ this gives
+\[
+ D\overline Y=-16Z,\qquad D\overline X=16T .
+\]
+We recall the elementary cyclotomic argument used here. For a primitive
+$n$th root $\xi$ and a prime $\ell\nmid n$, the monic minimal polynomials
+$f,g$ of $\xi,\xi^\ell$ are integral factors of $x^n-1$.
+Since $f(x)$ divides $g(x^\ell)$, reduction modulo $\ell$ would give
+a common factor of $f,g$, impossible for distinct factors of the
+separable reduction of $x^n-1$. Iterating proves conjugacy of all
+primitive roots and degree $\varphi(n)$.
+Hence $R/2R$ is the quotient by the reduction of $\Phi_{77}$,
+whose roots have order 77 by separability and the factorization of
+$x^{77}-1$. The preceding nonvanishing makes $\overline Y$ a unit
+there and also modulo 16, by inverting $1+2u$ with the first four
+terms of its geometric series. Consequently $Q=D/16$ lies in $R$.
+
+Every conjugate of $Q$ has modulus one. The positive powers of $Q$
+have monic integral minimal polynomials of degree at most 60 and
+bounded coefficients, so only finitely many powers occur.
+If $Q$ has order $t$, the field contains a root of order
+$\operatorname{lcm}(77,t)$, forcing its totient to equal $\varphi(77)$.
+Thus $t\mid154$ and $Q=\pm\zeta^a$.
+Of $T=Q\overline X$ and $Z=-Q\overline Y$, one relation has a minus
+sign after extracting $\zeta^a$. Adding the two corresponding indicator
+arrays, one reflected and translated, gives a nonnegative array $W$
+of sum 22 or 14 vanishing at a faithful character, hence at all of them.
+By Fourier inversion only terms depending on one coordinate remain.
+Thus $W(i,j)=u_i+v_j$ with nonnegative integers, by taking
+$u_i=W(i,j_0)-W(i_0,j_0)$ and $v_j=W(i_0,j)$ at a minimum $(i_0,j_0)$.
+Now $11\sum u_i+7\sum v_j$ equals 22 or 14. In the first case a
+size-eleven set lies on at most two lines of size eleven, giving at
+least $5\cdot4+6\cdot5=50>2\cdot10$ ordered pairs along these lines.
+In the other case a size-seven set lies on at most two lines of size
+seven, already excluded by the difference count.
+\end{proof}
+
+\begin{lemma}[Odd subgroups before enumeration]\label{Odd:reduce}
+Every odd order subgroup of $G$ is trivial, cyclic of prime order
+$3,5,7,11$, or nonabelian of order $21$.
+\end{lemma}
+\begin{proof}
+Write $U$ for such a subgroup. By Proposition~\ref{Sign:odd},
+elements of order three and five each have four fixed points and four
+fixed blocks forming $J_4-I_4$ after labelling. Indeed the two blocks
+through any pair of fixed points are fixed, and dually the two points
+common to any two fixed blocks are fixed. Each fixed block contains
+three fixed points by the congruence modulo the prime and the pair
+counts, and likewise in the dual. The 7- and 11-subgroups act freely,
+so their orders divide 154.
+
+A group of order nine preserves the four points fixed by a central
+element of order three and fixes at least one, say $x$. In the
+elementary abelian case the orbit count on the eighteen blocks through
+$x$ would be $(18+8\cdot3)/9$. In the cyclic case the fifteen blocks
+moved by the subgroup of order three must come in nines. Both are
+impossible. A group of order 25 fixes all four points of its central
+subgroup of order five. Every element of order five has exactly these
+fixed points and hence the same fixed blocks, determined by point
+pairs. At any one of the four points the group acts freely on the
+remaining fifteen incident blocks, again impossible. As a $p$-group
+of order at least $p^2$ contains a subgroup of order $p^2$, we have
+$|U|\mid3\cdot5\cdot7\cdot11$.
+
+If $11\mid |U|$, the Sylow 11-subgroup is normal since its number
+divides 105 and is one modulo eleven. An element of order three
+or seven would centralize it, as $|\operatorname{Aut}(C_{11})|=10$.
+Its free action cannot preserve four points, and a cyclic subgroup
+of order 77 would be free on both types, contrary to
+Lemma~\ref{Odd:cyclic}. Suppose $h$ has order five. It too cannot
+centralize the 11-subgroup. On each preserved point orbit of the
+11-subgroup, $h$ acts as $x\mapsto ax+b$ with $a\ne1$, so exactly
+one point there is fixed. There are four such orbits and the other
+ten are in two cycles of five. A block fixed by $h$ meets the four
+preserved orbits in $0,1,1,1$ points up to order, because the sizes
+are congruent to these counts modulo five and bounded by four by
+Proposition~\ref{Odd:eleven}. Its remaining counts are five copies
+each of $b_1,b_2$. Then $b_1+b_2=3$ and $b_1^2+b_2^2=7$ by the
+orbit norms, impossible.
+
+If five and seven both divide $|U|$, the corresponding prime order
+elements cannot commute since a free seven-cycle action cannot
+preserve four points. Neither can normalize the subgroup of the other
+since the automorphism group orders are four and six. The number of
+Sylow 5-subgroups therefore divides 21, is divisible by seven and
+is one modulo five. It must be 21. Likewise the number of Sylow
+7-subgroups is 15. These give $21\cdot4+15\cdot6=174$ nonidentity
+elements in a group of order at most 105. A cyclic group of order 21
+is excluded by the same fixed-point obstruction.
+
+It remains to rule out order 15, necessarily cyclic by the Sylow
+counts. The order-five subgroup fixes the four fixed points of the
+order-three subgroup, so their fixed sets coincide on both types.
+The remaining orbits are regular, ten per side. Each fixed block
+contains one entire regular point orbit. These four orbits are
+distinct by the intersection size, and dually four regular block
+orbits meet fixed points. In each of the other six block orbits,
+take a representative. It meets each of the four distinguished point
+orbits in two points with opposite signs, by comparison with the
+fixed block whose signs on that orbit are constant.
+On the remaining six point orbits write $S,V$ for the sizes and sign
+sums. Summing over fifteen translates and subtracting the four
+distinguished contributions gives
+\[
+ S\oddone=10\oddone,\qquad SS^t=16I+14J,\qquad VV^t=18I ,
+\]
+and likewise on transposing. A row or column of $S$ has sum ten and
+squared norm thirty. Its positive entries cannot all be at most three,
+as then each would have to be three. Its maximum is at most five.
+Taking that maximum to be five or four leaves respectively the types
+$(5,1,1,1,1,1)$ and $(4,3,2,1,0,0)$. The former would require a signed
+sum squaring to thirteen. For the latter the absolute signed sums
+must be $(4,1,0,1,0,0)$ or $(2,3,2,1,0,0)$ by parity and squared norm.
+In a column take the two rows with entries four and three. Their
+signed product there has magnitude four or six, whereas all remaining
+unsigned products sum to $14-12=2$. This contradicts orthogonality.
+\end{proof}
+
+\subsection{An orbit enumeration for order 21}
+
+\begin{proposition}[Order 21]\label{Odd:twentyone}
+The group $G$ has no nonabelian subgroup of order 21.
+\end{proposition}
+\begin{proof}
+We give the reduction and the exhaustive finite check. The complete
+integer enumeration is implemented in \texttt{code/Odd/run.py}.
+A nonabelian group of this order has a normal subgroup $K$ of order
+seven and a complement of order three inducing multiplication by two
+on $K$, after choosing a generator $h$ of the complement. Thus the
+group acts on $\mathbb F_7$ by $x\mapsto2^b x+a$, with $h:x\mapsto2x$.
+Use invariant signs throughout. By Proposition~\ref{Sign:odd}, $K$
+acts freely on points and blocks. Each $K$-orbit preserved by $h$
+has one fixed element under $h$, since its action on this orbit is
+$x\mapsto2x+c$. Thus on each side the four fixed elements give four
+short orbits of size seven. The remaining six orbits have size 21.
+Choose the four fixed blocks as short representatives. Order the
+short orbits so the fixed incidence array is $J_4-I_4$, as in the
+fixed-pair count above.
+
+\smallskip\noindent
+\emph{Orbit matrices.}
+Record sizes and signed sums on point orbits as
+\[
+ M=\begin{pmatrix}A&3B\\ C&D\end{pmatrix},\qquad
+ R=\begin{pmatrix}E&3F\\ G_0&H\end{pmatrix},\qquad
+ P=\operatorname{diag}(3I_4,I_6).
+\]
+The factors three follow from the action of $h$ on long point orbits.
+The dual size matrix has rows in the two parts
+$(A^t,3C^t)$ and $(B^t,D^t)$, by counting incidences between orbits.
+Signed sums obey the same rule. Both size matrices have row sums 18.
+Summing against all 21 images counts point pairs with multiplicity
+the point stabilizer size. It gives
+\[
+ MPM^t=16P+42J,\qquad RPR^t=18P
+\]
+and the dual identities.
+
+For a short row $i$ we have $A_{ij}\equiv1-\delta_{ij}\pmod3$ and
+$\|A_i\|^2+3\|B_i\|^2=30$. An entry at least six is impossible.
+Two increases by three would contribute at least $9+16+1+1=27$
+to the first norm and leave at least three units in $B_i$.
+The row sum and norm give the following complete list.
+\[
+\begin{array}{l|c}
+ A_i-(J_4-I_4)_i & B_i\text{ in increasing order}\\ \hline
+ 0&(0,0,0,1,2,2)\\
+ 3e_i&(0,0,0,1,1,2)\\
+ 3e_j,\ j\ne i&(0,0,1,1,1,1)
+\end{array}
+\]
+Here and below $e_i$ denotes a coordinate vector.
+We use the following steps to enumerate the matrices.
+\begin{enumerate}
+\item Form all four-row arrays with these profiles satisfying
+$AA^t+3BB^t=16I+14J$, ordering the columns of $B$ lexicographically.
+For each simultaneous permutation of the short indices, reorder the
+columns of $B$ and keep a least pair $(A,B)$, comparing $B$ by
+columns. Match every such pair to all dual arrays with short part
+$A^t$. This orders the rows of $C$ without imposing another
+simultaneous permutation. It leaves 116 triples $(A,B,C)$.
+\item Given a row $x$ of $C$, try all nonnegative six-tuples $y$
+of sum $18-\sum x_i$ and squared norm $58-3\|x\|^2$ for the
+corresponding row of $D$. Require $Ax^t+By^t=14\oddone$ and
+$3x\cdot x'+y\cdot y'=42$ against each previous row pair.
+Order the rows of $D$ within equal rows of $C$ and its columns
+within equal columns of $B$. A row-major lexicographic minimum under
+these permutations has both properties. There are 40 matrices.
+\item Switch whole short orbits to make the signs on the fixed
+incidences
+\[
+ E_*=\begin{pmatrix}
+ 0&1&1&1\\1&0&1&-1\\1&-1&0&1\\1&1&-1&0
+ \end{pmatrix}.
+\]
+Indeed we can make the first row and column positive off the diagonal.
+Every other row and column then has opposite remaining signs since
+all common neighbours of two fixed elements are fixed. The two
+patterns are interchanged by switching the first row and the last
+three columns. In $E$ each entry for $A_{ij}=1$ keeps this sign.
+A diagonal three has sum $\pm3$ and an off-diagonal four has sum
+$-2(E_*)_{ij}$ since sum of magnitude four would exhaust the squared
+norm 18 despite four singleton entries in $B_i$.
+\item For the remaining submatrices allow every sum from $-m$ to
+$m$ in steps of two at an unsigned entry $m$ of $B,C,D$.
+Construct $F$ by $EE^t+3FF^t=18I$ and $G_0$ by the dual equation.
+Switch long orbits so the first nonzero entry, if any, in each
+column of $F$ and each row of $G_0$ is positive. Complete $H$ by
+$EG_0^t+FH^t=0$ and $3G_0G_0^t+HH^t=18I$.
+Of the 40 matrices, six admit signed orbit matrices, giving 280
+pairs in total.
+\end{enumerate}
+Keep the four short rows together with the first long row maximizing
+the sum of its entries in $C$. Equal projections impose identical
+remaining tests. There are 22 distinct projections.
+
+\smallskip\noindent
+\emph{Positions and signs.}
+Short point orbits have coordinates $x\in\mathbb F_7$ with origin
+the fixed point of $h$. Long point orbits have coordinates $(t,x)$
+in $\mathbb Z/3\times\mathbb F_7$, where $(b,a)$ acts by
+\[
+ (t,x)\longmapsto (t+b,2^b x+a).
+\]
+On each short point orbit enumerate for every fixed block all signed
+subsets with the prescribed cardinality and sum invariant under
+$x\mapsto2x$. On every long point orbit it suffices to pick signed
+subsets in fibre zero with sizes and sums from $B,F$. A seed $y$
+then gives $(t,2^t y)$ with the same sign for each $t$.
+All four seeds in a column may be transformed together by
+$y\mapsto2^b y+a$. Indeed coordinate changes
+$(t,x)\mapsto(t+c,x+2^t d)$ commute with the group and induce
+$y\mapsto2^{-c}(y+d)$. Keep a lexicographic minimum, first on a
+largest seed and then on the four seeds under its stabilizer.
+
+For each unordered pair of distinct fixed blocks, in a fixed order,
+record every pair of their points in a common orbit and common fibre,
+using the difference of second coordinates and the product of signs.
+For short orbits take the difference of the two coordinates directly.
+The difference specifies which translation gives an intersection,
+so any repetition of a record is forbidden. Indeed each translate
+has two common points with the first block, one of each sign product.
+This gives $6\cdot7\cdot2=84$ available records, indexed also by
+the block pair. We choose the four signed subsets jointly on each
+point orbit and combine choices on different orbits only when their
+records are disjoint. The check leaves 3172 assignments across the
+22 projections. No condition on a short block against its own
+nontrivial translates is needed for this upper bound.
+
+For each assignment let $L$ represent the selected long block orbit.
+In every projection there is a short point orbit on which $L$ uses
+two points. On the first such orbit minimize this signed two-set
+under the 21 affine permutations. This changes only the choice of
+representative of $L$, since the full set of translated short blocks
+is preserved. On each point orbit choose all signed subsets of the
+required size and sum for $L$, subject to this normalization.
+Two further families of records must have no repetitions.
+\begin{itemize}
+\item For each of the four fixed blocks and its seven translates,
+record the sign product at every point common with $L$. This gives
+$4\cdot7\cdot2=56$ slots, with translation computed by the same
+coordinate differences.
+\item For each nonidentity group element and each point common to
+$L$ and its image, record the sign product. These $20\cdot2=40$
+slots are computed from ordered pairs $x,y$ in the subset. On a
+short orbit use all $b$ and $a=x-2^b y$. On a long orbit take
+$b=t_x-t_y$ and the same $a$ for the second coordinates.
+This includes coincident points whenever the map fixing them is
+nonidentity. The image block is always different since $L$ has
+trivial stabilizer.
+\end{itemize}
+The program discards a local choice with a repeated record and tries
+one remaining set of records per point orbit, requiring pairwise
+disjointness. Equal record sets may be identified since this is the
+only remaining test. No assignment admits even this one long row.
+For clarity the distribution of the enumeration is
+\[
+\begin{array}{l|rrrrr}
+ \text{Assignments per projection}&40&64&190&260&720\\
+ \text{Number of projections}&8&8&2&2&2\\
+ \text{Assignments admitting }L&0&0&0&0&0
+\end{array}
+\]
+These numbers count the indicated normalized choices, with no
+assertion that the choices are inequivalent. Every putative action
+would pass each test, proving the exclusion.
+\end{proof}
+
+\begin{theorem}[Odd subgroups and automorphisms of the cover]\label{Odd:odd}
+Every odd order subgroup of the type-preserving automorphism group
+of a signable symmetric $2$-$(154,18,2)$ design has order
+$1,3,5,7$ or $11$. For any orthogonal signing, the type-preserving
+automorphism group of its order-17 double cover is cyclic of order
+$2,6,10,14$ or $22$.
+\end{theorem}
+\begin{proof}
+Combine Lemma~\ref{Odd:reduce} and Proposition~\ref{Odd:twentyone}.
+By Corollary~\ref{Sign:liftgroup} the cover group is an extension
+of the odd order signing-class stabilizer by the deck group of order
+two. The kernel is central, and the cyclic quotient is generated by
+the image of a single lift. Thus the group is abelian of square-free
+order and hence cyclic.
+\end{proof}
+The conclusion does not assert existence of any listed action.
+The restriction to odd subgroups concerns the unsigned design, while
+the cyclic group in the second statement belongs to the double cover.
+\endgroup

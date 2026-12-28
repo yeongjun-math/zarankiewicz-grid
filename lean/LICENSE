@@ -1,0 +1,15 @@
+Grid licensing
+
+Apache License 2.0 (SPDX Apache-2.0) applies to the Lean sources in
+Grid/ and Grid.lean, the build and lock files, lean-toolchain, and
+all verification code and test data in checks/. See LICENSES/Apache-2.0.txt.
+
+Creative Commons Attribution 4.0 International (SPDX CC-BY-4.0) applies
+to the authored documentation in README.md and SCOPE.md. See
+LICENSES/CC-BY-4.0.txt. When sharing these documents, identify the
+work and its contributors, retain attribution and license information,
+and indicate any changes. The Grid commit in README.md identifies
+the source version described by these documents.
+
+The license texts retain their own terms. Third-party packages are
+distributed separately under their respective licenses.

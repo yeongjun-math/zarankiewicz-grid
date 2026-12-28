@@ -1,0 +1,178 @@
+\clearpage
+\markboth{Computational methods}{}
+\phantomsection\addcontentsline{toc}{section}{Computational methods and certificates}
+\section*{Computational methods and certificates}
+
+The mathematical reductions specify finite sets in place of a search
+over all boards or planes. Their proofs must show that each object of
+interest contributes at least one test case. When the conclusion is
+an exclusion, it is permissible to retain extra cases. When counting
+objects, a multiplicity or an orbit size must also be justified.
+For instance, an ordered split in Section~\ref{sec:Counts}, a
+representative family in Section~\ref{sec:Cyclic} and a labelled
+completion in Section~\ref{sec:Rank} are three distinct counting units.
+
+\subsection*{How to check an assertion}
+Find its number and proof lines in \path{docs/theorem-index.csv}.
+Follow the dependencies to any finite tests. The corresponding section describes the input,
+the reduction and the terminal condition. In the repository a module
+called \texttt{Plane}, for example, has its driver at
+\path{code/Plane/run.py}, documentation at \path{docs/Plane.md}
+and any fixed records under \path{certificates/Plane/}. An input
+may be generated from first principles, with no record on disk.
+One can run the complete local calculation for this example with
+\begin{center}
+\texttt{make reproduce ONLY=Plane}.
+\end{center}
+
+There are several kinds of evidence. A witness can be checked by
+evaluating its defining conditions directly. An integer inequality
+obtained by optimization can be checked by evaluating the supplied
+coefficients on the complete domain. A row of aggregate counts, in
+contrast, says nothing by itself about the omission of a branch.
+For exclusions based on enumerations the exhaustive traversal,
+together with its mathematical reduction, is essential.
+
+\subsection*{What the commands establish}
+\begin{description}[leftmargin=2em,style=nextline]
+\item[\texttt{make integrity}] Compare the distributed bytes with
+the internal SHA-256 list. Check this before changing inputs.
+\item[\texttt{make test}] Exercise small instances and rejection
+of malformed inputs or known failures. This tests implementation
+behaviour.
+\item[\texttt{make verify}] Validate records and perform short
+recalculations. Some modules finish their entire computation here.
+Others deliberately check only selected branches.
+\item[\texttt{make reproduce}] Regenerate the standard calculations,
+including all pencil jobs, all ternary shards and the rectangle
+exclusions. This leaves one longer search for the next command.
+\item[\texttt{make full}] Run standard reproduction and the 63-orbit
+search of Section~\ref{sec:Cyclic}. For a new search regardless of
+local checkpoints use the separate command on the following page.
+\end{description}
+
+\clearpage
+\subsection*{Guide to the accompanying programs}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\noindent\begin{tabular}{@{}lp{297pt}@{}}
+\toprule
+Module & Object or calculation\\
+\midrule
+\texttt{Core}, \texttt{Ext} & Plane constructions, split multiplicities and insertions\\
+\texttt{Dist}, \texttt{Near} & Erasure tests and deficit inequalities\\
+\texttt{Rect} & Small boards and local bounds at order seven\\
+\texttt{Trees} & Bordered planes and disjoint rectangles\\
+\texttt{High} & Long vertices, deficits and reduced graphs\\
+\texttt{Eq} & Equality at 470 and 471 and exterior cases at 472\\
+\texttt{FortyNine} & Middle cases at 472 and nineteen minimizers\\
+\texttt{Super} & General-order integer exclusions\\
+\texttt{Partial} & Numerical checks for the general line bounds\\
+\texttt{Plane} & Residual representations at 134 lines\\
+\texttt{Hyper} & Small links, pair degrees and the counterexample\\
+\texttt{Affine}, \texttt{Omit} & Direction tables and omitted parallel lines\\
+\texttt{Transfer} & Candidate lists and finite orthogonal spaces\\
+\texttt{Rank} & Ternary label multiplicities and simultaneous tests\\
+\texttt{Four} & Four directions and the mixed configurations\\
+\texttt{Early} & Partial packings from triangle coordinates\\
+\texttt{Latin} & Prescribed triples and disjoint pencils\\
+\texttt{Parity} & Binary weights and residual cases\\
+\texttt{Cyclic} & Group orbits, extensions and distance bounds\\
+\texttt{Sign} & Integer weights, local repairs and dimension bounds\\
+\texttt{Balance} & Restrictions on block types at the next weight\\
+\texttt{Odd} & Actions of the nonabelian group of order 21\\
+\texttt{Restore} & Signed columns and residual arithmetic\\
+\texttt{EarlyExtra} & Matrix witnesses and bounds in the restricted model\\
+\texttt{Alg} & Witnesses for path selection and cancellation\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\subsection*{Repeating the long search}
+After standard reproduction, run
+\begin{center}
+\texttt{python3 code/Cyclic/run.py full --fresh --jobs 2}
+\end{center}
+to disregard saved orbit results. The test generates 3,441 maps,
+groups them into 63 orbits and follows the successive extension lists
+for each representative. It compares the individual terminal cases
+as well as the counts. A partial range establishes only its own rows.
+The first working manuscript records a run on all 63 orbits and
+six final families. The second retains the same programs and inputs.
+Standard reproduction does not repeat this traversal.
+The Latin square search
+has an independent facility for resuming individual jobs.
+The documentation gives the exact commands, compiler settings and
+integer bounds. Times and worker counts are operational information.
+No elapsed-time limit constitutes a mathematical rejection.
+
+\clearpage
+\markboth{Scope and verification}{}
+\phantomsection\addcontentsline{toc}{section}{Scope, limitations and verification}
+\section*{Scope, limitations and verification}
+
+\subsection*{Open distinctions}
+Theorem~\ref{Plane:order} guarantees extension from 134 lines.
+At 133 lines Corollary~\ref{Edge:decision} gives a decision test.
+We prove neither that every input passes nor that any input fails.
+The 63 determining lines are chosen for a given affine plane. Rank 70 gives an upper bound whose attainment is a
+separate question. None of the excluded Latin squares represents all
+possible coordinate systems of a plane of order twelve. Similarly,
+the restrictions on signings at order seventeen leave open the
+existence of a regular antipodal plane. No claim here settles these
+existence questions.
+
+At 472 marks the unrestricted minimum is 49. The nineteen witnesses
+give a lower bound on the number of classes. The enumeration excluding
+48 rectangles does not enumerate all minimizers. The tensor examples have
+their own restrictions on the available maps and on cancellation.
+In particular a bound for individual walks need not survive summation.
+
+\begingroup\small
+\subsection*{Author contributions, AI use and verification}
+Yeongjun Kim formulated the research objectives and directed the
+mathematical investigation. He proposed exploring arithmetic tensor
+geometry and cohomological methods in connection with the Zarankiewicz
+problem and related questions in finite geometry. These directions
+contributed to the discovery of structural arguments that avoid
+exhaustive enumeration. He also proposed combining existing approaches,
+pursued the generalization of the completion and threshold results to
+all integers $q\geq 7$, and directed the search for proofs independent
+of computer-assisted case analysis. He coordinated the independent
+examination of mathematical arguments and computational methods, as well
+as the Lean formalization of selected results.
+
+AI systems, including ChatGPT and Codex, explored mathematical ideas,
+developed and critiqued proofs, wrote and ran programs, produced Lean
+proofs, and drafted and revised the English text. The records do not
+attribute every idea or proof step to an individual contributor.
+Separate AI-assisted checks tested boundary cases and compared
+implementations or verified witnesses. These checks can share errors.
+The documentation distinguishes new computations from checks of
+archived output. No external peer review or personal rederivation of
+every result by the author is claimed.
+
+For $q\ge7$, the companion Lean proofs cover the degree test and
+unique completion formula in Theorem~\ref{core:criterion},
+Theorem~\ref{core:A}, and the threshold bound and equality criterion
+in Theorem~\ref{core:B}. At $P+3$, they show that failure of completion
+implies the existence of a plane. They do not establish the full
+classification in Theorem~\ref{core:boundary} or verify the entire
+report. See \path{lean/SCOPE.md} for the formal statements and the
+use of Davies's results.
+
+\subsection*{Version and attribution}
+Version 2.0.0 identifies this review copy and its calculations.
+The manuscript date and version imply no public release.
+A later article may develop a subset with revised numbering and proofs.
+Citations to this edition should specify the author, title, version and
+the relevant result number. Earlier work is identified at the point of
+use. No conclusion about priority follows from the order of presentation
+or the timestamps of the accompanying files.
+
+The author's contributions to this text are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Code and data have separate terms in \path{LICENSE.md}.
+\endgroup
