@@ -1,15 +1,14 @@
 \section{Complementary ranks and the short words of the affine code}\label{sec:TransferBase}
 \begingroup
-In an affine plane of order twelve let $D$ be the set of thirteen
-directions. Work over $\mathbb F_3$ with the coordinate dot product.
-Let $C$ be the span of the affine line indicators and $r(S)$ the
-rank using the directions in $S\subseteq D$. In direction $i$ put
+In an affine plane of order twelve let $D$ be its thirteen directions,
+$C$ the ternary span of the line indicators and $r(S)$ the rank on
+$S\subseteq D$. Use the coordinate dot product and put
 \[
  E_i=\{a\in\mathbb F_3^{12}:\textstyle\sum_j a_j=0\}/
        \langle\mathbf1\rangle,\qquad E_S=\bigoplus_{i\in S}E_i .
 \]
-The quotient form is nondegenerate since the radical of the
-zero-sum space consists of the constants.
+The radical on the zero-sum space consists of the constants, so the
+quotient form is nondegenerate.
 
 \begin{proposition}[A self-dual relation space]\label{Transfer:kernel}
 The affine code has dimension 78. Its orthogonal complement $V$
@@ -44,6 +43,11 @@ Projection to $E_i$ from $R_{S\cup\{i\}}$ has kernel $R_S$, and the
 two projections in the last assertion are orthogonal since the lifts
 can overlap only at $i$ and belong to a self-orthogonal space.
 \end{proof}
+
+The rank identity is Kobayashi's duality at $(n,p)=(12,3)$
+\cite[Theorem 1.3]{kobCodes}. His Proposition~1.5 assumes the revised
+conjecture. Moorhouse \cite[Theorem 4.2]{moorLoops} gives rank at least
+$33$ for every $3$-net of order twelve.
 
 \begin{corollary}[Recovery by rank]\label{Transfer:recover}
 Suppose some lines in each of $s$ named directions are given,

@@ -4,10 +4,11 @@ set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 test -f Grid.lean
 test -f lake-manifest.json
-export GIT_ALLOW_PROTOCOL=file
+export GIT_ALLOW_PROTOCOL=file GIT_NO_LAZY_FETCH=1
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 lake --wfail build Grid.Main.Criterion
-lake --wfail build Grid.Main.Criterion Grid.Main.CorollaryA Grid.Main.Results
+lake --wfail build Grid.Main.Yan
+lake --wfail build Grid.Main.CorollaryA Grid.Main.Results Grid.Classes.Results
 lake --wfail build
 lake build
 lake env lean -DwarningAsError=true Grid.lean

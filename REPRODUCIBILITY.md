@@ -6,11 +6,11 @@ All commands start at the root of the code distribution. No network access, solv
 
 ## Lean proofs
 
-For the formalization of selected results in Section 5, copy the entire `lean/` directory to a separate location, then follow the [replay instructions](lean/README.md#replay-from-an-extracted-copy) there. The pinned Lean dependencies must be available for that step. The calculation commands below do not run Lean.
+Copy the entire `lean/` directory to a separate location and follow the [replay instructions](lean/README.md#replay-from-an-extracted-copy) with the pinned dependencies. For integers q ≥ 7 these checks include Theorem 5.8 in both directions and the proof of Yan’s Conjecture 9.3 following Theorem 5.1. Corollary 7.9 remains unformalized. The calculation commands below do not run Lean.
 
 ## Environment
 
-The review build used macOS on Apple silicon, CPython 3.15.3, Apple Clang 21.0.0 (clang-2100.4.1.1), GNU Make 3.81, pdfTeX 1.40.29 and BibTeX 0.99e from TeX Live 2026. Use Python 3.10 or later, with assertions enabled. A Unix-like shell and a C++17 compiler with unsigned 128-bit integers, population count and trailing-zero builtins are needed. Use a single executable name in CXX. The inputs used by these programs are bundled or generated locally. External theorems are cited in the report. Use a writable working directory.
+The report was typeset on macOS with GNU Make 3.81, pdfTeX 1.40.29 and BibTeX 0.99e from TeX Live 2026. The recorded calculation run used Apple silicon, CPython 3.15.3 and Apple Clang 21.0.0 (clang-2100.4.1.1). Use Python 3.10 or later, with assertions enabled. A Unix-like shell and a C++17 compiler with unsigned 128-bit integers, population count and trailing-zero builtins are needed. Use a single executable name in CXX. The inputs used by these programs are bundled or generated locally. External theorems are cited in the report. Use a writable working directory.
 
 The Python drivers compile into temporary locations. Most C++ builds use -std=c++17 -O3. Super uses -O2. High uses -O2 on short runs and -O3 for reproduction with extra warnings. The exact argument arrays are in the drivers. Integer inequalities, rational reductions and finite field calculations have no numerical tolerance. Source comments and individual notes describe the integer ranges. System resource measurements are approximate and do not enter the proofs.
 
@@ -18,7 +18,9 @@ For typesetting, use a TeX distribution with the standard article class, Latin M
 
 ## Checks on this review copy
 
-The PDF built to 399 pages. With `GRID_WORKERS=3`, all 28 modules passed each of test, verify and standard reproduction. Latin completed 57 of 57 jobs in reproduction. FortyNine regenerated 2,107 graph records from 285,462 middle profiles and checked 179 placements on 13 records. The hand arguments in Proposition 17.13 complete the exclusion. This run omitted the separate 63-orbit traversal, external searches and any classification of all minimizers.
+The review PDF has 401 pages, including three preliminary pages. Its 393 numbered statements have been checked against the links and page numbers in the index. Of these, 68 have direct or inherited dependencies on the packaged computations. The figures below describe the earlier calculation run on the same programs and certificates.
+
+With `GRID_WORKERS=3`, all 28 modules passed each of test, verify and standard reproduction. Latin completed 57 of 57 jobs in reproduction. FortyNine regenerated 2,107 graph records from 285,462 middle profiles and checked 179 placements on 13 records. The hand arguments in Proposition 17.13 complete the exclusion. This run omitted the separate 63-orbit traversal, external searches and any classification of all minimizers.
 
 ## Commands and interpretation
 
@@ -30,7 +32,7 @@ make verify
 make reproduce
 ~~~
 
-* Integrity checks both the file inventory and file contents against `SHA256SUMS`. The full package has 302 files. Its 301 entries cover all files except the root `SHA256SUMS` itself and include both the hidden `.gitignore` and the separate Lean manifest. Section exports have their own inventories. The checker ignores only the top-level directories `build/` and `.git/`. Run it before adding files. A trusted copy of the manifest is necessary to establish provenance.
+* Use a matching manifest for a sealed distribution. Integrity checks both the file inventory and file contents against `SHA256SUMS`. In the complete distribution the 322 manifest entries cover all files except the root `SHA256SUMS` itself and include both the hidden `.gitignore` and the separate Lean manifest. Section exports have their own inventories. The checker ignores only the top-level directories `build/` and `.git/`. Run it before adding files. A trusted copy of the manifest is necessary to establish provenance.
 * Paper rebuilds the PDF under `build/` without replacing the supplied PDF under `results/`. To compare the two on the same toolchain use `cmp build/grid-research-report-v2.pdf results/grid-research-report-v2.pdf`. Printed page 1 is page 4 in the supplied PDF.
 * Test exercises small positive, negative and format checks. Which tests apply varies by module.
 * Verify checks records, witnesses and selected recomputations. Some exclusions require a full traversal. In particular the short Latin check runs six jobs out of 57. An aggregate count alone cannot establish exhaustiveness.
@@ -48,6 +50,9 @@ Use the [CSV index](docs/theorem-index.csv) to find a number and read its statem
 | Question | Target or reading path | What to verify |
 |---|---|---|
 | 5.1, 5.4, 5.8, 5.9 | [§5](paper/sections/Core.tex) and `make verify ONLY=Core` | The proof is mathematical. The separate examples test boundary constructions and deletions. |
+| Yan 9.3 and 9.4 | [Introduction](paper/front.tex#L185-L243) and [application of 5.1](paper/sections/Core.tex#L53-L62) | For 9.3 the caps are hypotheses. At q ≥ 7, 5.1 suffices, including the previously treated 7, 8 and 9. The interval is empty at 4. External bounds suffice at 5 and 6, including z(44) < 305. The zero-deficit step in 9.4 needs a separate nonexistence result. |
+| 7.4 and order eight | [Prime powers](paper/sections/Ext.tex#L131-L183) and [external inputs](paper/sections/Ext.tex#L240-L258) | The determinant suffices in the stated range of 7.4. Order eight uses the separate biplane computation cited in §7. |
+| 7.9 | [Degree spreads](paper/sections/Ext.tex#L305-L354) and [scope](docs/Ext.md) | Read 7.1 and 5.8, then 5.7 and 2.3 for joint realization and equality. The conditional statement uses no local computation. Application at q = 8 uses the external exclusion above. |
 | 17.8, 17.9 | `make reproduce ONLY="High Eq"` | Regenerate the 471-mark graphs and check placements. Read the reinsertion argument in [§17](paper/sections/Eq.tex#L519-L566). |
 | 17.10, 17.13, 16.6, 17.14 | `make reproduce ONLY="High Eq FortyNine"` | Eq regenerates 17 exterior stars. [FortyNine](docs/FortyNine.md) regenerates the middle list. Verify alone uses stored records. The six contradictions are mathematical. |
 | 20.9 and 21.1 | `make reproduce ONLY=Plane` | [Plane](docs/Plane.md) checks numerical exclusions at 134 lines. The test at 133 uses this result. [Partial](docs/Partial.md) also checks the separate comparison in §19. |

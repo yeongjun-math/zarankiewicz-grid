@@ -1,15 +1,21 @@
-Grid licensing
+Grid · Lean companion to Yeongjun Kim's research report, version 2.0.0
+Copyright 2026 Yeongjun Kim, to the extent applicable.
 
-Apache License 2.0 (SPDX Apache-2.0) applies to the Lean sources in
-Grid/ and Grid.lean, the build and lock files, lean-toolchain, and
-all verification code and test data in checks/. See LICENSES/Apache-2.0.txt.
+The following terms apply to the respective original contributions that
+the author has the right to license.
 
-Creative Commons Attribution 4.0 International (SPDX CC-BY-4.0) applies
-to the authored documentation in README.md and SCOPE.md. See
-LICENSES/CC-BY-4.0.txt. When sharing these documents, identify the
-work and its contributors, retain attribution and license information,
-and indicate any changes. The Grid commit in README.md identifies
-the source version described by these documents.
+Apache License 2.0 (SPDX Apache-2.0) covers Grid.lean, the Lean sources
+in Grid/, lean-toolchain, lakefile.toml, lake-manifest.json and the
+verification code and test data in checks/. The license text is in
+LICENSES/Apache-2.0.txt.
 
-The license texts retain their own terms. Third-party packages are
-distributed separately under their respective licenses.
+Creative Commons Attribution 4.0 International (SPDX CC-BY-4.0) covers
+the authored documentation in README.md, SCOPE.md and THIRD-PARTY.md.
+See LICENSES/CC-BY-4.0.txt. When sharing, credit Yeongjun Kim, identify
+the work and source version given in README.md, retain the license
+information, link to the license and indicate changes.
+
+Third-party works and license texts retain their own terms. The external
+packages are distributed separately. THIRD-PARTY.md identifies their
+locked revisions and upstream licenses. Checksums identify file contents
+and do not change the applicable terms.

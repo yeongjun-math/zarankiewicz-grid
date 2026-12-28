@@ -309,9 +309,27 @@ prime to $p$ and is linear on the elementary abelian $p$-factor.
 
 \subsection{McKay's seven directions}
 
-We give an algebraic specification of the design credited to Brendan
-McKay in \cite{LatinSage}. The specification avoids distributing the
-source table. In this subsection encode $(u,t)\in G$ by $4t+u$, as
+SageMath credits Brendan McKay with the five squares that give
+these seven directions \cite{LatinSage}. Kobayashi's exploratory
+notes \cite[Sections 2--4]{kobNets} report the ternary ranks of
+the subnets. Proposition~\ref{Transfer:net} gives the multiplicities
+of these ranks. The notes rule out affine extension for four or
+more retained directions and leave triples open.
+Theorem~\ref{Latin:mckay} excludes all $35$ triples, even after
+discarding the other four directions. It treats the $15$ triples
+containing the centre separately from the other $20$.
+Proposition~\ref{Latin:more} describes the free pairs and the
+exceptional binary system for larger subsets.
+
+Kobayashi marks ``Theorem T'' on four directions as an unverified
+observation. Its nonextension claim follows from
+Theorem~\ref{Latin:group}. In the difference matrix construction
+of Section~2 of the notes, three directions have labels $x,y,yx^{-1}$.
+Taking $y$ as row and $x^{-1}$ as column gives the group table.
+Our proofs use none of the computations in those notes.
+
+We specify the design algebraically without distributing the source
+table. In this subsection encode $(u,t)\in G$ by $4t+u$, as
 in the alphabet of that table. For words $w=(w_1,\ldots,w_6)$ with
 $w_1=0$, set
 \[

@@ -132,36 +132,33 @@ In particular a bound for individual walks need not survive summation.
 
 \begingroup\small
 \subsection*{Author contributions, AI use and verification}
-Yeongjun Kim formulated the research objectives and directed the
-mathematical investigation. He proposed exploring arithmetic tensor
-geometry and cohomological methods in connection with the Zarankiewicz
-problem and related questions in finite geometry. These directions
-contributed to the discovery of structural arguments that avoid
-exhaustive enumeration. He also proposed combining existing approaches,
-pursued the generalization of the completion and threshold results to
-all integers $q\geq 7$, and directed the search for proofs independent
-of computer-assisted case analysis. He coordinated the independent
-examination of mathematical arguments and computational methods, as well
-as the Lean formalization of selected results.
+Yeongjun Kim set the research objectives and designed the investigation.
+He proposed exploring arithmetic tensor geometry and cohomological
+methods, combining approaches, and seeking structural proofs that avoid
+exhaustive case analysis. He pursued the extension of the completion
+and threshold results to every integer $q\ge7$ and coordinated the
+mathematical and computational checks and the Lean formalization of
+selected results.
 
-AI systems, including ChatGPT and Codex, explored mathematical ideas,
-developed and critiqued proofs, wrote and ran programs, produced Lean
-proofs, and drafted and revised the English text. The records do not
-attribute every idea or proof step to an individual contributor.
-Separate AI-assisted checks tested boundary cases and compared
-implementations or verified witnesses. These checks can share errors.
-The documentation distinguishes new computations from checks of
-archived output. No external peer review or personal rederivation of
-every result by the author is claimed.
+ChatGPT and Codex contributed mathematical ideas, developed and
+critiqued proofs, wrote and ran programs, produced Lean proofs, and
+drafted and revised the English text. The records do not attribute
+each proof step to an individual. Separate AI-assisted checks can
+share errors. Replaying a calculation checks the implementation on
+the stated inputs. It does not establish that the reduction covers
+every case. The report has not undergone external peer review.
+No claim is made that the author personally checked or rederived
+every proof.
 
-For $q\ge7$, the companion Lean proofs cover the degree test and
-unique completion formula in Theorem~\ref{core:criterion},
-Theorem~\ref{core:A}, and the threshold bound and equality criterion
-in Theorem~\ref{core:B}. At $P+3$, they show that failure of completion
-implies the existence of a plane. They do not establish the full
-classification in Theorem~\ref{core:boundary} or verify the entire
-report. See \path{lean/SCOPE.md} for the formal statements and the
-use of Davies's results.
+For $q\ge7$, the Lean proofs cover the degree test and unique
+completion formula in Theorem~\ref{core:criterion}, Theorem~\ref{core:A},
+the full classification in Theorem~\ref{core:boundary}, and the threshold
+bound and equality criterion in Theorem~\ref{core:B}. The construction
+type is unique, but its witnesses need not be. Lean also proves
+Yan's Conjecture~9.3 for $q\ge7$. The ordered degree spreads, minimum
+and equality cases in Corollary~\ref{ext:degree-spreads} remain unformalized.
+The Lean checks exclude the computational certificates.
+See \path{lean/SCOPE.md} for the exact statements and the use of Davies's results.
 
 \subsection*{Version and attribution}
 Version 2.0.0 identifies this review copy and its calculations.

@@ -26,7 +26,7 @@ marks, such a board has a regular completion exactly when all degrees
 are at most $k$ and the product of the numbers of deficient rows
 and columns is at least $kn-e$. The completion is unique. It is
 automatic at $P+4$. At $P+3$ we classify both failure families and
-recover a plane of order $q$ from either. Conversely every plane of
+recover a projective plane of order $q$ from either. Conversely every projective plane of
 that order gives a failure.
 
 On the $58$ by $58$ board the minimum number of rectangles is
@@ -66,8 +66,10 @@ $P=kN$. A projective plane of order $q$ has $P$ incidences on a square
 of side $N$. On the square of side $n$, write $z(n)$ for the maximum
 size of a rectangle-free board and $f_q(e)$ for the fewest rectangles
 possible with $e$ marks. A regular board has no rectangle and has
-degree $k$ on both sides. The labels of both sides are kept when
-a board is completed.
+degree $k$ on both sides. On the larger square this is the incidence
+matrix of a regular antipodal plane. Each line misses exactly one other
+line, whereas in a projective plane all pairs meet. A completion
+preserves the labels on both sides.
 
 \subsection*{The main threshold}
 Let $R,S$ count rows and columns of degree less than $k$. For a
@@ -80,7 +82,7 @@ no rectangle. These insertions are compatible and give the unique
 regular completion (Theorem~\ref{core:criterion}). At $P+4$ and above
 both tests always pass (Theorem~\ref{core:A}). At $P+3$ the failures
 are exhausted by two constructions, each reversible to an order-$q$
-plane (Theorem~\ref{core:boundary}). Thus the largest deficit at which
+projective plane (Theorem~\ref{core:boundary}). Thus the largest deficit at which
 completion is guaranteed is at least $q-3$, with equality precisely in
 plane orders (Theorem~\ref{core:B}).
 
@@ -174,21 +176,76 @@ The classical plane count at $N$ follows by counting pairs on lines.
 For smaller boards of side $N-r$ with $4\le r\le7$, see Davies \cite[Theorem 1]{daviesnear}.
 For the larger side $n$, Hatala, H\'eger and Mattheus
 \cite[Lemma 4.5]{hatala} give the upper bound $kn$ and the equality
-condition. The interpretation of equality by antipodal planes and
-the external exclusions in small orders are discussed in
-\cite{abw}. Section~\ref{sec:Ext} compares the reduction in
-\cite{yan}. The rectangular bounds used here come from
-Davies \cite{davies}. Section~\ref{ext:davies} singles out the precise
-application at $q^2-1$. Some later arguments use a further rectangular
-estimate with separate hypotheses. The references to external
-calculations identify results used as theorems. Their original searches
-are outside the accompanying software.
+condition. In the manuscript dated 11 October, Yan
+\cite[Theorems 1.1(b) and 1.2]{yanThree} gives a general reduction
+under a rectangular bound and determines the values at sides
+$58,74,92$. See Section~\ref{sec:Ext} for the arithmetic test and
+the separate external input at $q=8$.
 
-Each part states the conventions that change with the input. In
-particular the missing objects in the line problem have no prescribed
-names, while the erasure problem keeps every label. The final part
-collects two independent studies. Its tensor results are logically
-separate from the geometric completion theorems. The accompanying
-index gives the section, printed page and proof dependencies for
-individual statements. The version number and the result number
-together specify a citation within this report.
+\subsection*{Yan's completion problem}
+In the paper of 15 October, Yan \cite[Definition 1.1, p.~2]{yanCapped}
+calls an admissible board \emph{capped} if both row and column degrees
+are at most $k$, and \emph{cap-terminal} if no single insertion
+preserves these bounds and admissibility. Saturation in our sense
+forbids even insertions that would exceed a degree bound.
+Yan's deficit $\Delta=kn-e$ (our $\delta$) sums the shortfalls
+on either axis separately.
+For integers $q\ge4$, Yan rules out cap-terminal boards of positive
+deficit, and hence proves completion, in the following two ranges
+\cite[Theorems 1.2 and 1.3]{yanCapped}.
+\[
+\begin{aligned}
+ &1\le\Delta\le\min\{60,\lfloor(q-1)/3\rfloor\},\\
+ &1\le\Delta\le\lfloor(q-1)/3\rfloor,\qquad
+ q\ge\Delta+2+\lfloor 3(\Delta-2)^2/20\rfloor .
+\end{aligned}
+\]
+The first proof uses finite computations. The second range has
+a proof without computation and allows deficits above $60$.
+
+Davies \cite[Theorem 1]{davies} gives Yan's rectangular bound
+$\mathrm{RECT}(q)$ in Conjecture~9.1 by taking $m=q^2$ and transposing.
+Conjecture~9.2 asks whether regular antipodal planes are absent for
+all $q\ge4$. This remains open in general.
+
+Yan's $B(q)$, Conjecture~9.3 \cite[pp.~14--15]{yanCapped}, excludes
+cap-terminal boards for $(q-1)/3<\Delta\le q-3$.
+The \hyperref[core:yan]{deduction after Theorem~\ref*{core:criterion}}
+covers $1\le\Delta\le q-3$ for every integer $q\ge7$.
+Our Theorem~B (Theorem~\ref{core:B}) concerns the sharp threshold for
+all admissible boards, including those with a long row or column.
+
+For $q=4$ the conjectured interval is empty. At $q=5$, $\Delta=2$
+requires $190$ marks, excluded by Yan's $z(32)=189$
+\cite[Theorem 1.1]{yan32}. At $q=6$, deficits $2$ and $3$ require $306$ and $305$
+marks respectively. It suffices that $z(44)<305$, since one can
+delete a mark from a board of size $306$. Yan's first version
+\cite[Theorem 1.1]{yan44First} already gives $z(44)\le303$.
+The revision \cite[Section 4.1 and Theorem 1.1]{yan44} excludes $305$
+before proving the exact value $302$. These computations are external.
+
+For $q=7,8,9$ Yan had already excluded the whole positive range
+$1\le\Delta\le q-3$ \cite[Lemma 5.2 and pp.~7--11]{yanThree}.
+In that range a capped insertion decreases the deficit, so the
+earlier perpendicular-free condition is precisely cap-terminality.
+
+\paragraph{The zero-deficit case.}
+For $4\le q\le183$, the argument of \cite[Theorem 9.4]{yanCapped}
+needs an order-$q$ projective plane, $\mathrm{RECT}(q)$, $B(q)$ and the separate
+exclusion of a regular board. From a hypothetical larger board keep
+$P+4$ marks. The rectangular bound forces both caps. Extend under
+them until terminal, with deficit $0\le\Delta'\le q-3$. For
+$F=\lfloor(q-1)/3\rfloor\le60$, Theorem~1.2 of \cite{yanCapped}
+rules out $1\le\Delta'\le F$ and $B(q)$ rules out $\Delta'>F$.
+At zero the board is regular, with $kn>P+3$ marks. Its exclusion is
+therefore necessary for $z(n)=P+3$. The plane gives the lower bound
+\cite[Construction 3.1]{yanThree}. See Section~\ref{sec:Ext} for
+the scope of Payne's test.
+
+\subsection*{Reading the report}
+Corollary~\ref{ext:degree-spreads} gives all ordered pairs of row and
+column degree spreads when a projective plane exists and no regular
+board exists. Later parts state
+their own conventions. The two studies in the final part are independent.
+The index gives printed pages and proof dependencies. The version and
+the statement number together specify a citation within this report.

@@ -314,3 +314,198 @@ example : Exact 12 9 ↔ HasPlane 12 := CB12
 example : ¬ HasPlane 12 → Good 12 10 := good12_of_not_hasPlane
 
 end Grid
+
+-- Grid.Main.Yan
+section
+open Grid
+example {m b : ℕ} (A : Board m) :
+    CapTerminal b A ↔ ∀ x, x ∉ A → ¬ (Free (insert x A) ∧ Bounded b (insert x A)) :=
+  Iff.rfl
+
+example {A : Board 58} (hf : Free A) (hb : Bounded 8 A) (he : e A = 460) :
+    ∃ x ∉ A, Free (insert x A) ∧ Bounded 8 (insert x A) := by
+  have hd : Defect 7 A 4 := by
+    change e A + 4 = 464
+    omega
+  exact exists_capped_insert (by decide) hf hb hd (by decide) (by decide)
+
+example : ¬ ∃ A : Board 58, Free A ∧ Bounded 8 A ∧ Defect 7 A 4 ∧ CapTerminal 8 A :=
+  Yan93 (q := 7) (δ := 4) (by decide) (by decide) (by decide)
+
+example : ¬ (7 - 1 < 3 * 2) ∧ 1 ≤ (2 : ℕ) ∧ 2 ≤ 7 - 3 := by decide
+
+variable {q : ℕ} {A : Board (n q)}
+
+example (hq : 7 ≤ q) (hf : Free A) (hb : Bounded (k q) A) (hd : Defect q A 0) :
+    CapTerminal (k q) A := by
+  have hc : Completes (k q) A A := ⟨Finset.Subset.refl _, hf, hd.regular_of_zero hb⟩
+  have hs : Saturated A :=
+    hf.saturated_iff.mpr fun _ _ hx => hc.kappa_pos (by omega) hd (Nat.zero_le _) hx
+  exact fun x hx h => hs x hx h.1
+
+example (hq : 7 ≤ q) (hd : Defect q A (q - 2)) :
+    e A = P q + 3 ∧ ¬ (q - 2 ≤ q - 3) := by
+  rw [Defect, k_mul_n, k] at hd
+  omega
+
+example (hq : 7 ≤ q) (hf : Free A) (hb : Bounded (k q) A)
+    (hd : Defect q A (q - 2)) (hx : Exception q A (q - 2)) :
+    CapTerminal (k q) A :=
+  fun x he h => hx.saturated hq hf hb hd x he h.1
+end
+
+-- Grid.Classes.Results
+section
+open Grid Grid.Classes Grid.Long Finset Sum
+
+example {A : Board 58} (hf : Free A) (he : e A = 459) :
+    (RegularType 7 A ∨ LongType 7 A ∨ ModifiedType 7 A) ∧
+    ¬ (RegularType 7 A ∧ LongType 7 A) ∧
+    ¬ (RegularType 7 A ∧ ModifiedType 7 A) ∧
+    ¬ (LongType 7 A ∧ ModifiedType 7 A) :=
+  Class3 (q := 7) le_rfl hf he
+
+example {A : Board 158} :
+    Free A ∧ e A = 2044 ↔ RegularType 12 A ∨ LongType 12 A ∨ ModifiedType 12 A :=
+  Class3_iff (q := 12) (by decide)
+
+example {A : Board 158} (hf : Free A) (he : e A = 2044) :
+    (RegularType 12 A ↔ ∃! B, Completes 13 A B) ∧
+    (LongType 12 A ↔ ¬ Bounded 13 A) ∧
+    (ModifiedType 12 A ↔ Bounded 13 A ∧ ¬ ∃ B, Completes 13 A B) :=
+  Class3_cases (q := 12) (by decide) hf he
+
+variable {q : ℕ} {A : Board (n q)} {C : Inc (Body q) (Body q)} {x y : Body q → Dir q}
+
+example (hq : 7 ≤ q) (h : RegularType q A) :
+    e (Z A) = k q - 3 ∧ Completes (k q) A (A ∪ Z A) ∧
+    (∀ i, u q A i = (rowDeg (Z A) i : ℤ)) ∧ (∀ p, v q A p = (colDeg (Z A) p : ℤ)) :=
+  h.degrees hq
+
+example (f g : Equiv.Perm (Fin (n q))) :
+    (RegularType q (transpose (reindex f g A)) ↔ RegularType q A) ∧
+    (LongType q (transpose (reindex f g A)) ↔ LongType q A) ∧
+    (ModifiedType q (transpose (reindex f g A)) ↔ ModifiedType q A) := by
+  obtain ⟨r,l,m⟩ := dual_types (reindex f g A)
+  obtain ⟨p,s,t⟩ := renumber_types A f g
+  exact ⟨r.trans p,l.trans s,m.trans t⟩
+
+example (h : LongType q A) :
+    ∃ i p, u q A i = -1 ∧ v q A p = -1 := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,hi,hp,_⟩ := h.degrees
+  exact ⟨_,_,hi,hp⟩
+
+example (hq : 7 ≤ q) {B : Board (N q)} {L T : Fin (N q)}
+    (hp : Plane q B) (ho : (L,T) ∉ B) :
+    LongType q (threeCells B L T) ∧ ¬ ∃ D, Completes (k q) (threeCells B L T) D := by
+  obtain ⟨C,x,y,hc,_⟩ := cut_plane hq hp ho
+  obtain ⟨f,g,he⟩ := hc.empty_pair
+  have hs : Same x y ∅ ∅ := ⟨⟨0,Nat.succ_pos _⟩,empty_subset _,empty_subset _⟩
+  have ht := hc.construct hp (.inl hs) f g
+  have h := (congrArg (LongType q) he).mp ht
+  exact ⟨h,h.no_completion hq⟩
+
+example (fr : Frame q C x y) (i : Dir q) :
+    Free (splitFan C x y (fiber x i) ∅) ∧ Free (splitFan C x y ∅ (fiber y i)) ∧
+    Free (splitFan C x y ∅ ∅) :=
+  fr.empty_sides (i := i) (Subset.refl _) (Subset.refl _)
+
+example (fr : Frame q C x y) (i : Dir q) :
+    Free (splitFan C x y (fiber x i) (fiber y i)) ∧
+    rowDeg (splitFan C x y (fiber x i) (fiber y i)) (inr (some (some i))) = 2 ∧
+    colDeg (splitFan C x y (fiber x i) (fiber y i)) (inr (some (some i))) = 2 := by
+  obtain ⟨_,_,_,_,hr,hc⟩ := fr.split_degrees (fiber x i) (fiber y i)
+  refine ⟨fr.split_free (.inl ⟨i,Subset.refl _,Subset.refl _⟩),?_,?_⟩
+  · simpa using hr (some i)
+  · simpa using hc (some i)
+
+example (hq : 7 ≤ q) (fr : Frame q C x y) (a : Body q) (j : Dir q) (hne : x a ≠ j) :
+    ∃ p r, Free (splitFan C x y {a} {p}) ∧ ¬ Free (splitFan C x y {a} {r}) ∧
+      ¬ Same x y {a} {p} := by
+  obtain ⟨p,r,_,_,_,_,hc,hf,hn⟩ := fr.singleton_test hq a j hne
+  exact ⟨p,r,hf,hn,fun hs => hs.not_cross hc⟩
+
+example (hq : 7 ≤ q) (hf : Free A) (s : SplitData q A) (hz : s.h = 0) :
+    ModifiedAt q A (q-1) ∧ ModifiedAt q A 1 ∧ R q A = 1 ∧ S q A = 1 := by
+  obtain ⟨h,t⟩ := Restoration.zero s hq hf hz
+  exact ⟨h,t,by simpa using h.support hq⟩
+
+example (hq : 7 ≤ q) (hf : Free A) (s : SplitData q A)
+    (f : s.Line ≃ Old q) (g : s.Point ≃ Old q) :
+    let d := Restoration.edit s hq hf f g
+    d.U.card = s.t + 1 ∧ reindex (Restoration.rows s f) (Restoration.cols s g) d.board = A :=
+  ⟨Restoration.parameter s hq hf f g,Restoration.reconstruct s hq hf f g⟩
+
+example (hq : 7 ≤ q) {B : Board (N q)} {L T c : Old q} (hp : Plane q B)
+    (ho : (L,T) ∉ B) (hc : (L,c) ∈ B) (f g : Option (Old q) ≃ Fin (n q)) :
+    ∃ d : Edit q, d.base = B ∧ d.U.card = q-1 ∧
+      ∃ s : SplitData q (reindex f g d.board), s.t = q - 2 ∧ s.h = 0 ∧
+        ModifiedAt q (reindex f g d.board) (q-1) ∧ ModifiedAt q (reindex f g d.board) 1 := by
+  obtain ⟨d,hb,_,_,_,_,he⟩ := Edit.for_size hp ho hc (a := q-1) (by omega) le_rfl
+  exact ⟨d,hb,he,d.split_zero hq he f g⟩
+
+example {A : Board 58} (h : ModifiedAt 7 A 6) : ModifiedAt 7 A 1 ∧ R 7 A = 1 ∧ S 7 A = 1 :=
+  ⟨h.complement, by simpa using h.support le_rfl⟩
+
+example {A : Board 158} (h : ModifiedAt 12 A 6) :
+    ModifiedAt 12 A 6 ∧ ModifiedType 12 A ∧ R 12 A = 2 ∧ S 12 A = 2 :=
+  ⟨h.complement,h.normalized,by simpa using h.support (by decide)⟩
+
+example (hq : 7 ≤ q) (fr : Frame q C x y) (b d : Body q → Slot q) :
+    Free (fan C b d) ↔ ∃ (U V : Finset (Body q)) (u : Equiv.Perm (Slot q)),
+      (Same x y U V ∨ Cross C x y U V) ∧ b = u ∘ piece x U ∧ d = u ∘ piece y V :=
+  fr.free_iff_plans hq
+
+example (hq : 7 ≤ q) (h : ModifiedAt q A 1) : ∃ s : SplitData q A, s.h = 0 :=
+  ((ModifiedAt.one_iff_zero hq).mp h).2
+
+example (hq : 7 ≤ q) {a : ℕ} (ha : 2 ≤ a) (h : ModifiedAt q A a) :
+    ∃ s : SplitData q A, s.t + 1 = a ∧ s.h = q - a - 1 :=
+  ((ModifiedAt.iff_split hq ha).mp h).2
+
+example (hq : 7 ≤ q) (hf : Free A) :
+    ModifiedType q A ↔ Nonempty (SplitData q A) := by
+  rw [ModifiedType.iff_split hq,and_iff_right hf]
+
+example (hq : 7 ≤ q) {B : Board (N q)} {L T : Fin (N q)}
+    (hp : Plane q B) (ho : (L,T) ∉ B) : LongType q (threeCells B L T) := by
+  obtain ⟨_,_,_,h,_⟩ := cut_plane hq hp ho
+  exact h.empty_long hp
+end
+
+-- Grid.Classes.Profiles
+section
+open Grid Grid.Classes Grid.Long Sum Finset
+
+variable {q a : ℕ} {A : Board (n q)}
+
+example (hq : 7 ≤ q) (h : RegularType q A) (i p : Fin (n q)) :
+    u q A i = (rowDeg (Z A) i : ℤ) ∧ v q A p = (colDeg (Z A) p : ℤ) :=
+  ⟨(h.degrees hq).2.2.1 i,(h.degrees hq).2.2.2 p⟩
+
+example (h : LongType q A) :
+    ∃ (U V : Finset (Body q)) (f g : SplitAxis q ≃ Fin (n q)),
+      u q A (f (inr none)) = -1 ∧ v q A (g (inr none)) = -1 ∧
+      u q A (f (inr (some none))) = (q : ℤ) - 1 - V.card ∧
+      v q A (g (inr (some none))) = (q : ℤ) - 1 - U.card := by
+  obtain ⟨C,x,y,U,V,f,g,_,_,_,hl,ht,_,_,hu,hv⟩ := h.degrees
+  exact ⟨U,V,f,g,hl,ht,by simpa using hu none,by simpa using hv none⟩
+
+example (h : LongType q A) :
+    ∃ (x y : Body q → Dir q) (U V : Finset (Body q)) (f g : SplitAxis q ≃ Fin (n q)),
+      ∀ i, u q A (f (inr (some (some i)))) = (q : ℤ) - 1 - (fiber y i \ V).card ∧
+           v q A (g (inr (some (some i)))) = (q : ℤ) - 1 - (fiber x i \ U).card := by
+  obtain ⟨C,x,y,U,V,f,g,_,_,_,_,_,_,_,hu,hv⟩ := h.degrees
+  exact ⟨x,y,U,V,f,g,fun i => ⟨by simpa using hu (some i),by simpa using hv (some i)⟩⟩
+
+example (h : ModifiedType q A) :
+    ∃ a : ℕ, 1 ≤ a ∧ a ≤ q / 2 ∧ ∃ L I B p,
+      u q A L = (a : ℤ) - 1 ∧ v q A B = (a : ℤ) - 1 ∧
+      u q A I = (q : ℤ) - a - 1 ∧ v q A p = (q : ℤ) - a - 1 := by
+  obtain ⟨a,ha,hu,h⟩ := h
+  obtain ⟨L,I,B,p,_,_,_,_,_,_,hl,hb,hi,hp,_⟩ := h.degrees
+  exact ⟨a,ha,hu,L,I,B,p,hl,hb,hi,hp⟩
+
+example (hq : 7 ≤ q) (h : ModifiedAt q A (q-1)) : R q A = 1 ∧ S q A = 1 := by
+  simpa using h.support hq
+end

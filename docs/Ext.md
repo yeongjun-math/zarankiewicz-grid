@@ -1,11 +1,24 @@
 # Extremal values and labelled boundary counts
 
-The proofs in [the extremal section](../paper/sections/Ext.tex) and
-[the counting section](../paper/sections/Counts.tex) are mathematical.
+The numbered results in [the extremal section](../paper/sections/Ext.tex) and
+[the counting section](../paper/sections/Counts.tex) need no local computation.
 The computations here check two numerical tables and the split construction
-on a fixed example. The separate applications of published computer-assisted
-exclusions for orders eight and ten rely on the sources cited in the paper.
-This program does not reproduce those exclusions.
+on a fixed example. [Theorem 7.4](../paper/sections/Ext.tex#L131-L183) leaves the order-eight
+extremal formula to an [external signing test](../paper/sections/Ext.tex#L240-L258).
+The possible prime exceptions concern q itself, so higher powers of these
+primes are covered. This program does not repeat the cited computer-assisted
+exclusions for orders eight and ten.
+
+## Ordered degree spreads
+
+[Corollary 7.9](../paper/sections/Ext.tex#L305-L354) uses [7.1](../paper/sections/Ext.tex#L17-L48) and [5.8](../paper/sections/Core.tex#L263-L280). For an integer $q\ge7$, assume an order-$q$ projective plane exists and a regular antipodal plane of that order does not. Write $L_q=\lceil(q-2)/2\rceil$ and $H_q=1+\lfloor q/2\rfloor$. Each spread is the maximum degree minus the minimum within one axis.
+
+| Family at $P+3$ | Ordered pairs, rows first | Why the range is exact |
+|---|---|---|
+| (ii), [split construction](../paper/sections/Core.tex#L200-L261) | All pairs from $\{H_q,\ldots,q\}^2$ | Row degrees use the column pieces, column degrees the row pieces. A zero-size cut gives spread $q$. At a common index the empty diagonal block permits both cuts independently. Distinct indices add no pairs. |
+| (iii), [bounded modification](../paper/sections/Exceptions.tex#L237-L327) | $(d,d)$ for $L_q\le d\le q-2$ | The two extra degrees on each side are $a+2$ and $q-a+2$. Transposition preserves the family. Either spread is minimal exactly when the two parts differ by at most one. |
+
+The two sets overlap. There are 17, 18 and 26 distinct pairs at orders 7, 8 and 9. These are counts of degree pairs. The labelled arrangements checked below have different multiplicities. The proof of 7.9 requires no program. Its [literature note](../paper/sections/Ext.tex#L361-L380) distinguishes the earlier announcements about nearly regular classes from the scope of the available abstracts.
 
 ## Commands and scope
 

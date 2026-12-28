@@ -1,60 +1,62 @@
 # Grid · Regular completion of rectangle-free boards
 
-This Lean package gives a degree criterion, a unique completion theorem above the boundary, and a sharp threshold expressed through plane existence. The [scope table](SCOPE.md) maps the statements to the manuscript. The boundary result proves an implication from failure of completion to plane existence. The full classification in Theorem 5.8 and a classification by degree differences remain outside this verification.
+For every integer `q ≥ 7`, this package proves the degree criterion and unique completion formula in Theorem 5.1, Theorem 5.4, the full three-family boundary classification in Theorem 5.8 and the threshold bound and equality criterion in Theorem 5.9. It also proves **Yan’s Conjecture 9.3 for `q ≥ 7`** by a single insertion that preserves both degree caps and rectangle-freeness. **Corollary 7.9 remains unformalized**, including the ordered degree spreads, the minimum on either axis and all equality cases.
 
-Source commit **`6836acf176c42727914ce6bbce689da2bfb6ec5b`**. The library contains 94 Lean files. Its entry point [Grid.lean](Grid.lean) has 16 public imports. Use `import Grid` for the full API or `import Grid.Main.Criterion` for the degree criterion alone.
+The [scope guide](SCOPE.md) gives the hypotheses, declarations and dependencies. At the boundary, exactly one construction type applies. Only the deletion type admits a regular completion, and that completion is unique on the given labels. The classification allows different witnesses for the same type.
+
+**Lean source** · `2c283e49698f8302c980db6e7ebd88533f0ed4da`  
+**Companion to** · Yeongjun Kim, *Completion, Stability, and Supersaturation in the Zarankiewicz Problem and Finite Projective Planes*, version 2.0.0.
+
+The [entry point](Grid.lean) has 18 public imports and reaches all 114 Grid modules. Choose one import according to the result you need.
+
+| Import | Main declarations |
+| --- | --- |
+| `import Grid` | Full library including `Grid.CAunique`, `Grid.Boundary` and `Grid.CB` |
+| `import Grid.Main.Criterion` | `Grid.Criterion` and `Grid.completes_iff_max` |
+| `import Grid.Main.Yan` | `Grid.CapTerminal`, `Grid.exists_capped_insert` and `Grid.Yan93` |
+| `import Grid.Classes.Results` | `Grid.Class3`, `Grid.Class3_cases` and `Grid.Class3_iff` |
+
+The criterion and Yan proofs are independent of Davies’s results. The full classification reaches Davies’s Theorems 1 and 2 through the long-axis case. The proof of Theorem 1 in the locked dependency also uses Theorem 3 transitively.
 
 ## Replay from an extracted copy
 
-1. Work in the extracted `lean/` directory. Verify [SHA256SUMS](SHA256SUMS) before building. Use `sha256sum -c SHA256SUMS` on systems without `shasum`.
-2. Use [Lean 4.37.0](lean-toolchain) with its bundled Lake and `leanchecker`. Have Git, POSIX sh, awk, sort, cmp, mktemp, Python 3.8 or later and a SHA-256 utility available.
-3. Provision the exact dependencies from [lake-manifest.json](lake-manifest.json). For offline replay, copy an independent, matching `.lake/packages` tree with its Git metadata and built dependencies into a fresh extraction. Leave `.lake/build` absent. For a first installation with network access, `lake build` can provision the packages in a separate copy. Keep the lock file unchanged.
-4. Run the following commands in the fresh extraction with dependencies ready.
+Use a fresh, writable copy of `lean/`. Run all commands below **from that directory**. The checks require [Lean 4.37.0](lean-toolchain) with Lake and `leanchecker`, Git, POSIX sh, awk, sort, cmp, mktemp, Python 3.8 or later and either shasum or sha256sum. The Python check uses the standard library.
 
-```sh
-shasum -a 256 -c SHA256SUMS
-export LEAN_NUM_THREADS=1 GIT_ALLOW_PROTOCOL=file GIT_NO_LAZY_FETCH=1
-sh checks/replay.sh
-```
+1. Verify [SHA256SUMS](SHA256SUMS) against the extracted files before building. Use `sha256sum -c SHA256SUMS` if shasum is unavailable.
 
-The [script](checks/replay.sh) builds the criterion alone, all three main modules together and the default target with warnings as errors. It then runs `lake build` and checks `Grid.lean` with `-DwarningAsError=true`. For an additional file-by-file check after the build, run
+   ```sh
+   shasum -a 256 -c SHA256SUMS
+   ```
 
-```sh
-lake env sh -ec 'for f in Grid.lean Grid/*/*.lean; do lean -DwarningAsError=true "$f"; done'
-```
+2. Prepare the [ten locked packages](THIRD-PARTY.md) at the revisions in [lake-manifest.json](lake-manifest.json). For offline use, make an existing, fully built `.lake/packages` tree with matching Git checkouts available at that path in this copy. Keep the extraction’s own `.lake/build` absent. If provisioning from scratch with network access, run `lake build Grid` in a separate copy first. Keep the [configuration](lakefile.toml) and lock file unchanged. The distribution excludes dependencies and build products.
 
-## Reading the results
+3. With dependencies ready, run the [replay script](checks/replay.sh). The settings below disable Lake cache downloads and restrict Git to local file transport.
 
-Each run prints its output directory under `.lake/L00.XXXXXXXX`. A successful run exits with zero after checking all six [reference digests](checks/expected.sha256). The digests depend on the locked toolchain, declaration order and printing options.
+   ```sh
+   export LAKE_NO_CACHE=1 GIT_ALLOW_PROTOCOL=file GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0
+   export LEAN_NUM_THREADS=2
+   sh checks/replay.sh
+   ```
 
-| Output | Check |
+The script builds the criterion and Yan modules separately, then the main and classification modules together. It builds the default target with warnings as errors, runs a normal build and checks `Grid.lean` with `-DwarningAsError=true`. A successful run prints a fresh output directory under `.lake/L00.XXXXXXXX`, verifies all six [reference digests](checks/expected.sha256) and exits with status zero. The digests depend on the pinned versions, declaration order and pretty-printing options. Preserve the original digest file when investigating a mismatch.
+
+## What the checks measure
+
+| Output | Verification |
 | --- | --- |
-| `inventory.tsv` | [Inventory](checks/Inventory.lean) enumerates 693 module and name pairs under `import Grid` and compares them with the [catalogue](checks/declarations.tsv). |
-| `public.log` | `#check` and `#print axioms` for 546 public names in block order. |
-| `generated.log` | The same checks for 147 generated names. Only this probe disables `linter.auxLemma`. |
-| `author.log` | [Two source theorems](checks/Davies.lean) in Jason Davies's PlaneCompletion library. |
-| `dependencies.tsv` | Reachability from 18 general and specialized results, including each starting declaration. |
-| `kernel.sorted` | Sorted `lake env leanchecker -v Grid PlaneCompletion` output for 94 Grid and 43 PlaneCompletion modules. |
+| `inventory.tsv` | [Inventory](checks/Inventory.lean) enumerates 1,002 module/name pairs under `import Grid` and compares them with the [catalogue](checks/declarations.tsv). Both the owning module and the name must be under `Grid`. |
+| `public.log` | `#check` and `#print axioms` for 710 public names, in catalogue block order. |
+| `generated.log` | The same probes for 292 generated names. Only this probe disables `linter.auxLemma`. |
+| `author.log` | Types and axioms of the [two directly referenced Davies theorems](checks/Davies.lean). |
+| `dependencies.tsv` | Reachability from 41 starting declarations, counting each start and recording which selected dependencies it reaches. |
+| `kernel.sorted` | Sorted verbose output from `leanchecker` for 114 Grid and 43 PlaneCompletion modules. The exit status checks kernel acceptance. The digest identifies the replay list. |
 
-The counts describe names, including definitions and supporting declarations. [Examples.lean](checks/Examples.lean) separately checks 60 applications with warnings as errors. [dependencies.py](checks/dependencies.py) examines types and bodies, including private and generated constants. It rejects unsafe declarations, new axioms and transitive axioms outside `propext`, `Classical.choice` and `Quot.sound` in the two projects. The kernel replay targets those two projects. It does not recheck all of Mathlib.
+[Examples.lean](checks/Examples.lean) runs separately with warnings as errors. Its 92 applications cover 60 core examples, 7 on Yan, 20 on the classification and 5 on degree formulas. The catalogue counts names, including definitions and generated declarations. It is a different inventory from the proof graph.
 
-## Locked packages
+[The graph check](checks/dependencies.py) opens each imported module with `import all`, including private and generated declarations. It checks 2,292 Grid and 1,177 PlaneCompletion declarations, rejects new axioms and unsafe declarations, and restricts transitive axioms to `propext`, `Classical.choice` and `Quot.sound`. It follows references in types and bodies within the two projects and compares isolated criterion and Yan imports with the full environment. The kernel replay covers the 157 imported modules of these two projects. Unused PlaneCompletion modules, Mathlib and the Lean toolchain are outside that replay.
 
-The archive contains the [Lake configuration](lakefile.toml) and lock file. Dependencies and build products are excluded. The license column records the root license of each pinned repository.
+## Authorship and licensing
 
-| Package | Relation | Commit | License |
-| --- | --- | --- | --- |
-| [projective_plane_completion](https://github.com/jasondavies/projective-plane-completion/tree/80f5875a9f96860021b35f58c4f7abfe086bfe2d) | Direct | `80f5875a9f96860021b35f58c4f7abfe086bfe2d` | Apache-2.0 |
-| [mathlib](https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a) | Direct | `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` | Apache-2.0 |
-| [plausible](https://github.com/leanprover-community/plausible/tree/a8bf4891aaf66ddc65658bd750547a9bf92d24e9) | Transitive | `a8bf4891aaf66ddc65658bd750547a9bf92d24e9` | Apache-2.0 |
-| [LeanSearchClient](https://github.com/leanprover-community/LeanSearchClient/tree/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c) | Transitive | `bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c` | Apache-2.0 |
-| [importGraph](https://github.com/leanprover-community/import-graph/tree/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4) | Transitive | `f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4` | Apache-2.0 |
-| [proofwidgets](https://github.com/leanprover-community/ProofWidgets4/tree/b73b2425e20b658d63cd5ae2ed30be6348834470) | Transitive | `b73b2425e20b658d63cd5ae2ed30be6348834470` | Apache-2.0 |
-| [aesop](https://github.com/leanprover-community/aesop/tree/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2) | Transitive | `ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2` | Apache-2.0 |
-| [Qq](https://github.com/leanprover-community/quote4/tree/18f91fdfbd847b5caa9f53cab0431d61a070bb7e) | Transitive | `18f91fdfbd847b5caa9f53cab0431d61a070bb7e` | Apache-2.0 |
-| [batteries](https://github.com/leanprover-community/batteries/tree/18769424d1fbdc9c879be31a1c59d2f3aa5622b1) | Transitive | `18769424d1fbdc9c879be31a1c59d2f3aa5622b1` | Apache-2.0 |
-| [Cli](https://github.com/leanprover/lean4-cli/tree/34f029c3662d55f9d83b8231c636030769aaa555) | Transitive | `34f029c3662d55f9d83b8231c636030769aaa555` | MIT |
+Yeongjun Kim directed the research and coordinated the formalization. ChatGPT and Codex contributed to the proofs, checks and documentation. The separate AI-assisted audit addressed selected statements. It provides no external peer review of the report.
 
-## License
-
-[Apache-2.0](LICENSES/Apache-2.0.txt) covers the code, configuration and verification inputs. [CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers this README and the scope notes. See [LICENSE](LICENSE) for the file boundaries.
+See [LICENSE](LICENSE) for the scope of [Apache-2.0](LICENSES/Apache-2.0.txt) and [CC BY 4.0](LICENSES/CC-BY-4.0.txt), and the [third-party notices](THIRD-PARTY.md) for upstream credits and licenses.

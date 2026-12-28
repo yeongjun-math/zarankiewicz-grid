@@ -2,6 +2,8 @@
 
 The argument for the degree criterion and Theorems A and B is entirely mathematical. These tests exercise the boundary constructions and show why the product of the two deficient counts ceases to decide the question one mark earlier. They make no assumption about a classification of finite planes.
 
+The [deduction of Yan’s Conjecture 9.3 for q ≥ 7](../paper/sections/Core.tex#L53-L62) uses only Theorem 5.1 and the caps. The [small-order discussion](../paper/front.tex#L218-L230) treats q = 4 by the empty interval and cites external computations for 5 and 6. At 6 an upper bound strictly below 305 suffices. Yan’s three-order paper already treats the positive deficits at 7, 8 and 9. The [zero-deficit step in 9.4](../paper/front.tex#L232-L243) requires a separate exclusion of regular boards. This module does not reproduce those external results.
+
 Use CPython 3.10 or later with the standard library from the root of the distribution.
 
 ~~~sh

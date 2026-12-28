@@ -1,22 +1,18 @@
 \section{Extremal values at the next side length}\label{sec:Ext}
 \begingroup
 
-Write \(z(s)\) for the maximum number of marks in an admissible
-\(s\times s\) board. Two existence questions govern \(z(n)\).
-Let \(\Pi_q\) mean the existence of a projective plane of order \(q\),
-and let \(\mathsf A_q\) mean the existence of a regular board. Throughout
-this section \(q\) is an integer at least seven.
+For integers \(q\ge7\), let \(\Pi_q\) denote existence of a projective
+plane on \(N\) points and \(\mathsf A_q\) existence of a regular
+antipodal plane on \(N+1\) points, both of order \(q\). The latter
+is a regular board \cite[Section 1]{abw}, or Yan's symmetric
+configuration \((q^2+q+2)_{q+1}\). Each line has one disjoint mate
+and each point one noncollinear mate.
 
-Hatala, H\'eger and Mattheus \cite[Lemma 4.5]{hatala} prove the bound
-\(z(n)\le kn\) and regularity at equality for \(q\ge5\).
-In the language of incidence geometry, a regular board is a regular
-antipodal plane of order \(q\) \cite[Section 1]{abw}. Indeed, every
-line has exactly one disjoint mate and every point exactly one
-noncollinear mate. Yan \cite[Theorem 1.1 and Sections 3--7]{yan}
-uses the three-mark construction and, under a rectangular bound,
-reduces the problem at \(P+4\) to regular boards and maximal
-degree-bounded systems of positive deficit. Here the completion and
-boundary theorems give the following further distinction.
+Hatala, H\'eger and Mattheus \cite[Lemma 4.5]{hatala} prove
+\(z(n)\le kn\) with regularity at equality for \(q\ge5\).
+Under a rectangular bound Yan \cite[Theorem 1.1]{yanThree}
+reduces the \(P+4\) case to regular boards or maximal degree-bounded
+systems of positive deficit.
 
 \begin{theorem}[Three extremal alternatives]\label{ext:branches}
 The outcomes are
@@ -53,17 +49,21 @@ gives equality.
 
 \subsection{Arithmetic obstructions}
 
-The following classical obstruction is included to specify precisely
-which exclusions use only the determinant. Compare
-\cite[Theorem 4.7, parts (1)--(2)]{hatala},
-\cite[Section 2, Theorem 2.6]{abw} and
-\cite[Proposition 6.1]{yan}. Payne \cite[pp.~277--278]{payne}
-gives the determinant obstruction and two further arithmetic tests
-(Theorems 5.1 and 5.2) without a cyclicity assumption.
-At the foot of p.~278 he assumes cyclicity. The check through order
-$401$ reported on p.~280 after Theorem 5.6 excludes cyclic examples
-for $4\le q\le401$. We use no general exclusion on this interval.
-See also \cite[p.~5, footnote 1]{abw}.
+Payne \cite[pp.~268--269]{payne}
+conjectured that the only orders of regular antipodal planes are
+$2$ and $3$. His determinant obstruction and Theorems 5.1 and 5.2
+\cite[pp.~277--278]{payne} apply without cyclicity. At the foot of
+p.~278 he assumes a cyclic incidence matrix, with a cyclic group
+acting regularly on the points. The check on p.~280 after Theorem 5.6
+excludes \emph{cyclic} examples for $4\le q\le401$
+(see also \cite[p.~5, footnote 1]{abw}).
+
+Theorem~4.7(3) of \cite{hatala} omits this restriction. Payne's check
+cannot supply the general exclusion at deficit zero in Yan's
+Corollary~1.4, proof of Theorem~9.4 or Remark~9.5 \cite{yanCapped}.
+The positive-deficit proofs stand. For the determinant test compare
+\cite[Theorem 4.7(1)--(2)]{hatala}, \cite[Theorem 2.6]{abw}
+and \cite[Proposition 6.1]{yanThree}.
 
 \begin{lemma}[Determinant test]\label{ext:det}
 For a regular board with incidence matrix \(H\) put \(m=n/2\).
@@ -130,7 +130,8 @@ Repeated division would therefore give even exponent.
 
 \begin{theorem}[Exact values for families of orders]\label{ext:families}
 Let \(q\ge7\) be a prime power. Then \(D(q)=q-3\).
-Unless \(q=8\) or \(q\) is a prime of the form \(4s^2+1\),
+Unless \(q=8\) or \(q\) itself is a prime of the form \(4s^2+1\)
+with \(s\) an integer,
 the determinant excludes a regular board and
 \[
  z(q^2+q+2)=(q+1)(q^2+q+1)+3 .
@@ -215,9 +216,8 @@ The plane of order seven exists by the field construction.
 Now \(P=456\), so Theorem~\ref{ext:branches} gives both claims.
 \end{proof}
 
-The next table specializes Theorem~\ref{ext:families}. Its test columns
-give the required square from Lemma~\ref{ext:det}, and the value of
-\(z(n)\) is obtained by adding three to \(k(n-1)\).
+For these instances of Theorem~\ref{ext:families}, the test column
+gives the required square in Lemma~\ref{ext:det} and \(z(n)=k(n-1)+3\).
 \begin{center}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{rrrrr@{\qquad}rrrrr}
@@ -241,9 +241,16 @@ give the required square from Lemma~\ref{ext:det}, and the value of
 For \(q=8,10\) the determinant permits the square \(9\).
 Adriaensen, Bamberg and Williford \cite[Theorem 2.8]{abw} exclude
 regular antipodal planes at these two orders by the signing test
-on biplanes. An order-eight plane exists, so Theorem~\ref{ext:branches}
-gives \(z(74)=660\) and \(D(8)=5\).
-Yan \cite[Theorem 1.2]{yan} also states the values for \(58,74,92\).
+on biplanes. Their Corollary~2.9 gives the full conclusion for
+\(2\le q\le14\), where precisely \(2,3\) admit regular antipodal
+planes. A projective plane of order eight exists, so
+Theorem~\ref{ext:branches} gives \(z(74)=660\) and \(D(8)=5\).
+This supplies the external \(q=8\) case of the extremal formula.
+Only primes \(4s^2+1\) remain possible exceptions. Their higher
+powers are covered.
+Yan \cite[Theorem 1.2 and Propositions 6.1 and 6.3]{yanThree}
+gives the values for \(58,74,92\), with separate determinant
+arguments for orders seven and nine and a biplane computation for eight.
 For order ten the plane is excluded by the resolution of Lam's
 problem, see Bright et al.\ \cite[Sections 5.2 and 6]{bright}.
 Thus \(z(112)\le1223\) and \(D(10)\ge8\). These applications use
@@ -292,4 +299,83 @@ Substitution in Theorem~\ref{ext:branches} gives the assertions.
 Neither the arithmetic test nor these alternatives settle the
 existence of a plane of order twelve or a regular board of order
 seventeen.
+
+\subsection{Degree spreads of extremal boards}
+
+\begin{corollary}[Degree spreads]\label{ext:degree-spreads}
+Let \(q\ge7\), assume \(\Pi_q\) and suppose \(\mathsf A_q\) fails.
+Write \(\operatorname{spr}_R\) and \(\operatorname{spr}_C\) for the
+maximum degree minus the minimum degree among rows and among columns,
+respectively. Put
+\(L_q=\lceil(q-2)/2\rceil\) and \(H_q=1+\lfloor q/2\rfloor\).
+Over all boards attaining \(z(n)\), the ordered pairs
+\((\operatorname{spr}_R,\operatorname{spr}_C)\) form exactly
+\[
+ \{(d,d):d\in\mathbb Z,\ L_q\le d\le q-2\}
+ \ \cup\ \{H_q,\ldots,q\}^{\,2}.
+\]
+Either spread attains its minimum \(L_q\) precisely for the bounded
+modifications of Theorem~\ref{Exceptions:restore} with \(|2a-q|\le1\).
+Both spreads then equal \(L_q\).
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{ext:branches}, \(z(n)=P+3\).
+Family (i) of Theorem~\ref{core:boundary} needs a regular board.
+Thus families (ii) and (iii) give all extremizers, in both directions.
+
+In (ii), Theorem~\ref{core:split} gives degree \(q+2\) to \(L,T\)
+and degree \(k\) to every retained object. The new row \(D_h\)
+has degree \(2+|A_h|\) and the new column \(x_h\) has degree
+\(2+|B_h|\). On either axis, \(q+2\) pieces cover \(q+1\) classes
+of size \(q-1\), each piece confined to one class. Thus one piece
+is empty or one class splits in two, even if the axes use different
+indices. The degree multiset on that axis consists of \(n-3\) copies
+of \(k\) together with
+\[
+ q+2,\quad 2+b,\quad k-b \qquad (0\le b\le q-1).
+\]
+The endpoints include an extra copy of \(k\). The spread is
+\(q-\min(b,q-1-b)\), ranging from \(H_q\) to \(q\).
+For any \((u,v)\in\{H_q,\ldots,q\}^2\), cut \(q-u\) columns
+from \(Y_i\) and \(q-v\) rows from \(X_i\) at the same index.
+Both sizes lie between zero and \(\lfloor(q-1)/2\rfloor\).
+The entire block \(X_i\times Y_i\) is empty, so the cuts are
+independent, including empty cuts. This realizes the ordered pair.
+
+In (iii), Theorem~\ref{Exceptions:restore} gives each axis \(n-2\)
+copies of \(k\) and the degrees \(a+2,q-a+2\) for \(1\le a\le q-1\).
+Transposition preserves this family. The common spread is
+\(q-1-\min(a,q-a)\), unchanged by exchanging the parts.
+For every \(L_q\le d\le q-2\), take \(a=q-1-d\) between \(1\) and
+\(\lfloor q/2\rfloor\). The minimum occurs exactly when the
+two sizes differ by at most one. Since \(H_q>L_q\), this proves
+the equality assertion.
+\end{proof}
+
+There are \((q-H_q+1)^2+H_q-L_q\) distinct pairs, counting the
+overlap once. For \(q=7,8,9\) this gives \(17,18,26\) pairs.
+Theorem~\ref{ext:families} supplies the hypotheses in its determinant
+range. At \(q=8\) use the separate exclusion in \cite[Theorem 2.8]{abw}.
+
+\paragraph{Nearly regular classes.}
+Dam\'asdi, H\'eger and Sz\H{o}nyi \cite[Questions 3.34 and 3.35]{dhs}
+ask whether an extremal graph can have both classes nearly regular
+for equal part sizes, or at least one for general sizes. This means
+spread at most one. Here each spread is at least \(L_q\ge3\).
+At side \(24\), Tan's list \cite[Section 5, pp.~8 and~15]{Tan22v2}
+already implies \((2,2)\) for every extremal \(C_4\)-free board.
+
+Bogn\'ar \cite{Bognar24} reported several counterexamples in 2024.
+Bogn\'ar and Egyh\'azi \cite{BEtdk25} announced infinitely many from
+projective planes in 2025. In 2026 H\'eger \cite{Heger26} reported
+their joint result that for infinitely many square sizes no extremizer
+has even one nearly regular class. The abstracts omit the sizes and
+spread pairs. The full 2025 TDK report was unavailable for comparison,
+so the extent of overlap with Corollary~\ref{ext:degree-spreads} is open.
+
+Deleting a degree-two row at \(P+3\) gives the rectangular equality
+case of \cite[Corollary 3.27]{dhs}. Yan's anti-flag construction
+\cite[Construction 3.1]{yanThree} gives \((q,q)\). For a related split
+in ordinary graphs see He, Ma and Yang \cite[p.~38]{HMY19v1}.
 \endgroup

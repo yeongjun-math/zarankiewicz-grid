@@ -50,6 +50,17 @@ assumed that a completion automatically respects an erased flag.
 Lemma~\ref{base:force} gives the asserted description.
 \end{proof}
 
+\begin{proof}[Proof of Yan's Conjecture 9.3 for \(q\ge7\)]
+\phantomsection\label{core:yan}
+Take any capped admissible board with $1\le\Delta=\delta\le q-3$.
+Then $e=P+k-\Delta\ge P+4$ and $\Delta\le k-4$. Both exceptional
+triples in Theorem~\ref{core:criterion} have deficit $k-3$, so the board
+completes. Since $\Delta>0$, the completion supplies a new mark.
+Adding just that mark preserves both caps and admissibility by
+containment. This excludes cap-terminality \cite[Conjecture 9.3]{yanCapped}
+without Davies's bound or a plane existence assumption.
+\end{proof}
+
 \begin{corollary}[Equality of the sum]\label{core:equality}
 For an admissible board with both maximum degrees at most $k$, $e\ge P+3$ and $R+S=k$, completion is automatic.
 On either axis, each line $i$ has $H_i\ge k-\delta$ ordinary points
@@ -63,21 +74,18 @@ the cited recovery lemma.
 \end{proof}
 
 \subsection{Excluding long objects}\label{ext:davies}
-We isolate the external input from Davies
-\cite[Theorems 1 and 2, pp.~1 and 3]{davies}. For integers $q\ge2$,
-$N=q^2+q+1$, put $T_m=qm+q^2+1$. For $1\le m\le N$ one has
+For integers $q\ge2$ and $1\le m\le N$, Davies
+\cite[Theorems 1 and 2, pp.~1 and 3]{davies} gives
 \[
- z(m,N)\le\max\{(q+1)m,T_m\}.
+ z(m,N)\le\max\{(q+1)m,T_m\},\qquad T_m=qm+q^2+1.
 \]
+At $m=q^2$ this gives $z(q^2,N)\le q^3+q^2+1$, exactly
+Yan's $\mathrm{RECT}(q)$ \cite[Conjecture 9.1]{yanCapped}.
 For $2\le m<q^2$, equality $z(m,N)=T_m$ holds precisely when
 $s=q^2+1-m$ satisfies $s^2=q$ and an order-$q$ plane contains an
-order-$s$ subplane. In particular
-\[
- z(q^2-1,N)\le q(q^2-1)+q^2\qquad(q\ge7),
-\]
-because $s=2$ would force $q=4$. At $q=7$ the improved bound
-$z(m,57)\le7m+49$ holds throughout $2\le m<49$ since $7$ is not a square.
-The equality theorem is never applied at $m=q^2$.
+order-$s$ subplane. Thus $z(q^2-1,N)\le q(q^2-1)+q^2$ for
+$q\ge7$, since $s=2$ would force $q=4$. For nonsquare $q=7$
+we get $z(m,57)\le7m+49$ throughout $2\le m<49$.
 
 \begin{lemma}[Length bound]\label{core:long}
 If an admissible board has a line of length $h\ge q+2$, then
@@ -185,6 +193,9 @@ $Y_i$ are disjoint by the preceding full-class argument, and have
 total size $(q+1)r=q^2-1$. Each row of $X_i$ meets each $Y_j$ for
 $j\ne i$ once and these meetings are disjoint within $X_i$.
 \end{proof}
+
+Compare the one-sided split on the $(N+1)\times N$ rectangle
+\cite[Corollary 3.27]{dhs}. Here the pieces on the two axes are paired.
 
 \begin{theorem}[Split construction]\label{core:split}
 All admissible boards of size $P+3$ with a long object arise, up to

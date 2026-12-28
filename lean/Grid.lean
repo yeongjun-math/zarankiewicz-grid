@@ -16,3 +16,5 @@ public import Grid.Large.Results
 public import Grid.Induction.Results
 public import Grid.Restore.Results
 public import Grid.Main.Results
+public import Grid.Main.Yan
+public import Grid.Classes.Results
