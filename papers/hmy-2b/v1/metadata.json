@@ -1,0 +1,17 @@
+{
+  "abstract": "For every sufficiently large power of two $q$ and every integer $1\\le t\\le q/2$, the minimum number of four-cycles in a simple graph on $q^2+q+1$ vertices with $q(q+1)^2/2+t$ edges is $t(q-1)$. This answers Question 10.5 of He, Ma and Yang (arXiv:1912.00986v1) in the affirmative. The minimizers are exactly the graphs obtained by adding a matching of size $t$ on the absolute points of a polarity graph with $q(q+1)^2/2$ edges. He, Ma and Yang proved the formula and classification for $1\\le t<q^{1/8}/30$. A vertex deletion and restoration argument using Sun's results on one fewer vertex gives them for $1\\le t\\le q^{1/4}/1024$. We reach the largest possible matching, at $t=q/2$. For every sufficiently large even $q$ the lower bound and equality criterion hold throughout $1\\le t\\le q/2$. We assert attainment only for powers of two. Our main step applies to every sufficiently large even $q$ and every $1\\le t\\le q/2$. If $H$ has the stated numbers of vertices and edges and at most $t(q-1)$ four-cycles, we find $O(q)$ vertices meeting every pair with at least two common neighbors in $H$. This cover lets us destroy all four-cycles by deleting at most $t+o(q)$ edges. We then use the stability theorem and recovery argument of He, Ma and Yang to identify a polarity graph inside $H$.",
+  "keywords": [
+    "Four-cycles",
+    "supersaturation",
+    "extremal graphs",
+    "polarity graphs",
+    "projective planes",
+    "stability"
+  ],
+  "license": "CC BY 4.0",
+  "pdf_sha256": "f60bfcf7ef96af02a44c0bc1d5062e0df5b6339bda17cf6fc7468628f13ac9a9",
+  "slug": "hmy-2b",
+  "source_sha256": "d3122fb07115afa2676287e78e0dfd59f0fd8b2c30a76c081b990e3196d01629",
+  "title": "Sharp four-cycle supersaturation on q²+q+1 vertices",
+  "version": "v1"
+}
